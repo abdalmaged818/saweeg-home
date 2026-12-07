@@ -39,7 +39,7 @@ export const approvedHaramSourceTransition = {
     "7e8eb50c9b507b3027f2aeb409c7b84dedc62be87c1ed4a3ca5d18156a4aa952"
   ]
 };
-export const sourceDigest = bytes => createHash("sha256").update(bytes).digest("hex");
+const approvedIpadBuildTransition={"package.json":["58727fe823253ca4fc813a0f9be44fbd7f6401fedb17249c571d142c76e18444","7c44606efae325aa54969a94248e317c1f4caceec17758832533e4e11785fffe"],"vite.config.ts":["b44b6640aaf1ebaf26972430b16f72e0a6c5d397ffe395a958932b856874d2e8","3ee4198be0c1c182535b5bf15c6dd47255f6d8060fd52b37a20d0d08036c9a66"]}; export const sourceDigest = bytes => createHash("sha256").update(bytes).digest("hex");
 export function approvedHaramSourceHash(file, originalHash) {
   const transition = approvedHaramSourceTransition[file];
   let expected=originalHash;
@@ -56,7 +56,7 @@ export function approvedHaramSourceHash(file, originalHash) {
   }
   const hours=bustanHours.files[file];
   if(hours){assert.equal(expected,hours.before,file+": unexpected pre-hours-correction source");expected=hours.after;}
-  return expected;
+  const ipadBuild=approvedIpadBuildTransition[file]; if(ipadBuild){assert.equal(expected,ipadBuild[0],file+": unexpected pre-iPad build source");expected=ipadBuild[1];} return expected;
 }
 export function assertProtectedSource(file, before, after) {
   assert.equal(sourceDigest(after), approvedHaramSourceHash(file, sourceDigest(before)), file);
