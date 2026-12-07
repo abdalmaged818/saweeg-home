@@ -48,7 +48,24 @@ export default defineConfig({
         menuHaramMs: resolve(projectRoot, "menu/haram/ms/index.html"),
         menuHaramRu: resolve(projectRoot, "menu/haram/ru/index.html"),
         menuHaramNotFound: resolve(projectRoot, "menu/haram/404.html"),
-        menuNotFound: resolve(projectRoot, "menu/404.html")
+        menuNotFound: resolve(projectRoot, "menu/404.html"),
+        ipadMaqsed: resolve(projectRoot, "menu/ipad/maqsed/index.html"),
+        ipadMaqsedAr: resolve(projectRoot, "menu/ipad/maqsed/ar/index.html"),
+        ipadMaqsedEn: resolve(projectRoot, "menu/ipad/maqsed/en/index.html"),
+        ipadBustan: resolve(projectRoot, "menu/ipad/bustan/index.html"),
+        ipadBustanAr: resolve(projectRoot, "menu/ipad/bustan/ar/index.html"),
+        ipadBustanEn: resolve(projectRoot, "menu/ipad/bustan/en/index.html"),
+        ipadHaram: resolve(projectRoot, "menu/ipad/haram/index.html"),
+        ipadHaramAr: resolve(projectRoot, "menu/ipad/haram/ar/index.html"),
+        ipadHaramEn: resolve(projectRoot, "menu/ipad/haram/en/index.html"),
+        ipadHaramUr: resolve(projectRoot, "menu/ipad/haram/ur/index.html"),
+        ipadHaramId: resolve(projectRoot, "menu/ipad/haram/id/index.html"),
+        ipadHaramBn: resolve(projectRoot, "menu/ipad/haram/bn/index.html"),
+        ipadHaramTr: resolve(projectRoot, "menu/ipad/haram/tr/index.html"),
+        ipadHaramFa: resolve(projectRoot, "menu/ipad/haram/fa/index.html"),
+        ipadHaramFr: resolve(projectRoot, "menu/ipad/haram/fr/index.html"),
+        ipadHaramMs: resolve(projectRoot, "menu/ipad/haram/ms/index.html"),
+        ipadHaramRu: resolve(projectRoot, "menu/ipad/haram/ru/index.html")
       }
     }
   }

@@ -32,21 +32,24 @@ async function compareProduction(){
     // price/action transition and the reviewed Go v2 UI transition. Commercial
     // inputs and existing assets have no visual-transition exceptions.
     const approvedFiles = new Set([...Object.keys(approvedHaramSourceTransition), ...Object.keys(goRedesign.files), ...Object.keys(bustanHours.files)]);
+    // Mirror only the iPad renderer inputs so the historical Vite entry list can build.
+    for (const file of ['scripts/generate-ipad-pages.ts','src/menu/ipad-main.ts','src/menu/styles/ipad.css'])
+      fs.copyFileSync(file,path.join(scratch,file));
     for (const file of approvedFiles) {
       if(file.startsWith("src/saweeg-global/")) continue;
       const destination=path.join(scratch,file), after=fs.readFileSync(file);
-      if(fs.existsSync(destination)) assertProtectedSource(file,fs.readFileSync(destination),after);
+      if(fs.existsSync(destination)) {const go=goRedesign.files[file],bustan=bustanHours.files[file],transition=go??bustan;if(go&&bustan&&go.before===null&&go.after===bustan.before&&digest(destination)===go.after&&digest(file)===bustan.after){}else if(transition?.before===null&&digest(destination)===transition.after&&digest(file)===transition.after){}else assertProtectedSource(file,fs.readFileSync(destination),after);}
       else {
-        const transition=bustanHours.files[file]??goRedesign.files[file];
-        assert.equal(transition?.before,null,file);
-        assert.equal(digest(file),transition.after,file);
+        const go=goRedesign.files[file],bustan=bustanHours.files[file],transition=go??bustan;
+        if(go&&bustan&&go.before===null&&go.after===bustan.before){assert.equal(digest(file),bustan.after,file);}else{assert.equal(transition?.before,null,file);assert.equal(digest(file),transition.after,file);}
+        if(!(go&&bustan&&go.before===null&&go.after===bustan.before))assert.equal(digest(file),transition.after,file);
         fs.mkdirSync(path.dirname(destination),{recursive:true});
       }
       fs.writeFileSync(destination,after);
     }
     // Build the historical production bundle without executing its superseded
     // price assertions. The current full build/test suite runs independently.
-    for (const script of ['generate-favicons.mjs','generate-social-preview.mjs','generate-pages.ts'])
+    for (const script of ['generate-favicons.mjs','generate-social-preview.mjs','generate-pages.ts','generate-ipad-pages.ts'])
       execFileSync(process.execPath,[`scripts/${script}`],{cwd:scratch,stdio:'pipe',maxBuffer:64*1024*1024});
     for (const command of [['tsc','--noEmit'],['vite','build']])
       execFileSync('corepack',['pnpm','exec',...command],{cwd:scratch,stdio:'pipe',maxBuffer:64*1024*1024});

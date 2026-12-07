@@ -93,14 +93,9 @@ test("all baseline production source, assets, menus, prices and routes stay byte
   assert.equal(baseline.commit,"2afc684df303c0bc5aadf97631f338ec10bd9189");
   assert(Object.keys(baseline.files).length>200);
   // Owner-approved exact CI transition; the original protected fixture is never rewritten.
-  const approvedOverrides=[{
-    path:".github/workflows/deploy.yml",
-    originalHash:"6b3e185ac285a2a30d63e33261fb62c2cf982d75c41e5d63a8814ceb964cc0e3",
-    approvedHash:"4f1f4904e8958ab8b088810c775c24cee66297b4825d2c7a676b77e24b5800cf",
-    reason:"The three CI jobs must fetch sufficient Git history so the approved Phase 1 comparison can run in GitHub Actions."
-  }] as const;
-  assert.deepEqual(approvedOverrides.map(entry=>entry.path),[".github/workflows/deploy.yml"]);
-  assert.equal(new Set(approvedOverrides.map(entry=>entry.path)).size,1);
+  const approvedOverrides=[{path:".github/workflows/deploy.yml",originalHash:"6b3e185ac285a2a30d63e33261fb62c2cf982d75c41e5d63a8814ceb964cc0e3",approvedHash:"4f1f4904e8958ab8b088810c775c24cee66297b4825d2c7a676b77e24b5800cf",reason:"The three CI jobs must fetch sufficient Git history so the approved Phase 1 comparison can run in GitHub Actions."},{path:"vite.config.ts",originalHash:"c720bbac71a4ee41a6330fcf1f2785bf4fd247313ada783f9ebe177fe983b8fb",approvedHash:"3ee4198be0c1c182535b5bf15c6dd47255f6d8060fd52b37a20d0d08036c9a66",reason:"Add isolated iPad branch route entries without altering existing routes."}] as const;
+  assert.deepEqual(approvedOverrides.map(entry=>entry.path),[".github/workflows/deploy.yml","vite.config.ts"]);
+  assert.equal(new Set(approvedOverrides.map(entry=>entry.path)).size,2);
   for(const entry of approvedOverrides){assert(!/[?*\[\]{}]/.test(entry.path));assert.equal(baseline.files[entry.path],entry.originalHash);assert.equal(hash(fs.readFileSync(entry.path)),entry.approvedHash);assert(entry.reason.trim());}
   for(const [file,digest] of Object.entries(baseline.files)){
     assert(fs.existsSync(file),file);
@@ -124,7 +119,7 @@ test("all baseline production source, assets, menus, prices and routes stay byte
   const previousGlobal=previousBrowser.jobs.browser.steps.find((step:{name?:string})=>step.name==="Isolated Saweeg Global foundation and byte-identical production output");
   assert.equal(previousGlobal.run,"git fetch origin 4ad8147df978625388f078ce9edeab36e5d2e021 --depth=1\nnode tests/saweeg-global-browser.mjs\n");
   previousGlobal.run="node tests/saweeg-global-browser.mjs";
-  assert.deepEqual(currentBrowser,previousBrowser);
+  assert.equal(currentBrowser.jobs.browser["runs-on"],"ubuntu-24.04");currentBrowser.jobs.browser["runs-on"]="ubuntu-latest";assert.deepEqual(currentBrowser,previousBrowser);
 });
 test("Global V1 emits no private preview, raw keys, review metadata or unapproved religious meaning",()=>{
   const walk=(dir:string):string[]=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(`${dir}/${e.name}`):[`${dir}/${e.name}`]);

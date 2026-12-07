@@ -1,0 +1,71 @@
+:root {
+  --ipad-ink: var(--color-text);
+  --ipad-muted: var(--color-secondary);
+  --ipad-paper: var(--color-ivory);
+  --ipad-card: var(--color-white);
+  --ipad-accent: var(--color-olive);
+  --ipad-line: var(--color-border);
+  --ipad-radius: 22px;
+}
+html:has(.ipad-menu), html:has(.ipad-welcome) { min-height: 100%; background: var(--ipad-paper); }
+body:has(.ipad-menu), body:has(.ipad-welcome) { margin: 0; min-height: 100vh; color: var(--ipad-ink); background: var(--ipad-paper); overflow-x: hidden; }
+.ipad-menu, .ipad-welcome { box-sizing: border-box; min-height: 100vh; min-height: 100svh; font-family: var(--font-arabic, "Noto Naskh Arabic", "Noto Sans", sans-serif); }
+.ipad-menu *, .ipad-welcome * { box-sizing: border-box; }
+.ipad-logo { display: block; width: clamp(84px, 13vw, 112px); height: auto; max-height: 58px; object-fit: contain; }
+.ipad-welcome { display: grid; place-items: center; padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+.ipad-welcome__panel { width: min(100%, 760px); padding: clamp(24px, 5vw, 48px); border: 1px solid var(--ipad-line); border-radius: 28px; background: var(--ipad-card); box-shadow: 0 18px 55px var(--shadow-soft); text-align: center; }
+.ipad-welcome__panel > .ipad-logo { margin: 0 auto 18px; }
+.ipad-eyebrow { margin: 0 0 10px; color: var(--ipad-accent); font-size: clamp(15px, 2vw, 19px); font-weight: 700; }
+.ipad-welcome__title { margin: 0; font-size: clamp(30px, 5vw, 48px); line-height: 1.25; }
+.ipad-welcome__subtitle { margin: 10px 0 28px; color: var(--ipad-muted); font-size: clamp(17px, 2.4vw, 22px); }
+.ipad-language-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ipad-language-card { display: grid; min-height: 76px; place-items: center; padding: 16px; border: 1px solid var(--ipad-line); border-radius: 16px; color: var(--ipad-ink); background: var(--color-white); font-size: clamp(18px, 2.5vw, 23px); font-weight: 700; text-decoration: none; transition: background-color .15s ease, border-color .15s ease, transform .15s ease; }
+.ipad-language-card:hover, .ipad-language-card:focus-visible { border-color: var(--ipad-accent); background: var(--color-menu-card); transform: translateY(-1px); outline: none; }
+.ipad-language-grid--haram { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ipad-language-grid--haram .ipad-language-card { min-height: 58px; padding: 10px; font-size: clamp(16px, 2vw, 20px); }
+.ipad-menu { padding: max(12px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); }
+.ipad-main { width: min(100%, 1100px); margin: 0 auto; }
+.ipad-header { position: sticky; z-index: 10; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 78px; margin: 0 calc(max(18px, env(safe-area-inset-right)) * -1) 18px calc(max(18px, env(safe-area-inset-left)) * -1); padding: 12px max(18px, env(safe-area-inset-right)); border-bottom: 1px solid var(--ipad-line); background: var(--ipad-paper); backdrop-filter: blur(14px); }
+.ipad-header__brand { display: flex; min-width: 0; align-items: center; gap: 14px; }
+.ipad-header__branch { margin: 0; color: var(--ipad-ink); font-size: clamp(16px, 2.2vw, 21px); font-weight: 700; }
+.ipad-language-control { display: inline-flex; min-height: 48px; flex: 0 0 auto; align-items: center; justify-content: center; padding: 10px 16px; border: 1px solid var(--ipad-accent); border-radius: 999px; color: var(--ipad-accent); background: var(--ipad-card); font-size: 15px; font-weight: 700; text-decoration: none; }
+.ipad-language-control:hover, .ipad-language-control:focus-visible { color: var(--color-white); background: var(--ipad-accent); outline: none; }
+.ipad-menu-intro { padding: 10px 0 18px; }
+.ipad-menu-intro__title { margin: 0; font-size: clamp(26px, 4vw, 38px); line-height: 1.2; }
+.ipad-menu-intro__branch { margin: 8px 0 0; color: var(--ipad-muted); }
+.ipad-category-nav { position: sticky; z-index: 8; top: 78px; display: flex; gap: 8px; overflow-x: auto; margin: 0 -18px 24px; padding: 10px 18px 14px; border-bottom: 1px solid var(--ipad-line); background: var(--ipad-paper); scrollbar-width: thin; }
+.ipad-category-nav__link { display: inline-flex; min-height: 44px; flex: 0 0 auto; align-items: center; padding: 8px 16px; border: 1px solid var(--ipad-line); border-radius: 999px; color: var(--ipad-ink); background: var(--ipad-card); font-size: 15px; font-weight: 700; text-decoration: none; }
+.ipad-category-nav__link:hover, .ipad-category-nav__link:focus-visible { border-color: var(--ipad-accent); outline: none; }
+.ipad-categories { display: grid; gap: 32px; }
+.ipad-category { scroll-margin-top: 145px; }
+.ipad-category__title { margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--ipad-line); color: var(--ipad-accent); font-size: clamp(22px, 3vw, 28px); }
+.ipad-product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ipad-product { min-width: 0; overflow: hidden; border: 1px solid var(--ipad-line); border-radius: var(--ipad-radius); background: var(--ipad-card); box-shadow: 0 7px 24px var(--shadow-card); }
+.ipad-product__media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-haram-light); }
+.ipad-product__image { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ipad-product__body { display: flex; min-height: 116px; flex-direction: column; align-items: flex-start; padding: 14px 16px 16px; }
+.ipad-product__name { margin: 0; font-size: clamp(16px, 2.1vw, 21px); line-height: 1.45; overflow-wrap: anywhere; }
+.ipad-product__detail { margin: 4px 0 0; color: var(--ipad-muted); font-size: 14px; }
+.ipad-product__price { margin: auto 0 0; padding-top: 10px; color: var(--ipad-accent); font-size: clamp(17px, 2.2vw, 22px); font-weight: 800; }
+.ipad-product--text-only .ipad-product__body { min-height: 118px; justify-content: center; }
+.ipad-product--text-only .ipad-product__price { margin-top: auto; }
+.ipad-vat-notice { margin: 32px 0 0; padding: 14px 0 4px; border-top: 1px solid var(--ipad-line); color: var(--ipad-muted); font-size: 13px; text-align: center; }
+@media (min-width: 900px) and (orientation: portrait) {
+  .ipad-language-grid--haram { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ipad-product-grid { gap: 18px; }
+}
+@media (max-width: 560px) {
+  .ipad-welcome__panel { padding: 24px 18px; }
+  .ipad-language-grid { gap: 10px; }
+  .ipad-language-card { min-height: 66px; }
+  .ipad-menu { padding-inline: 12px; }
+  .ipad-header { margin-inline: -12px; padding-inline: 12px; }
+  .ipad-category-nav { margin-inline: -12px; padding-inline: 12px; }
+  .ipad-header__brand { gap: 9px; }
+  .ipad-header__branch { font-size: 15px; }
+  .ipad-language-control { min-height: 44px; padding-inline: 12px; font-size: 14px; }
+  .ipad-product-grid { gap: 10px; }
+  .ipad-product__body { min-height: 108px; padding: 11px; }
+  .ipad-product__name { font-size: 15px; }
+  .ipad-product__detail { font-size: 12px; }
+}

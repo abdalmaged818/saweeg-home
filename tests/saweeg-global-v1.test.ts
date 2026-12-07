@@ -100,7 +100,7 @@ test('Only approved Global routes/assets are emitted; all original image bytes a
   }
   const goFiles=walk('dist').filter(file=>!file.startsWith('global/'));
   const approvedGoPages=['branches/index.html','en/branches/index.html','contact/index.html','en/contact/index.html'];
-  assert.equal(goFiles.length,183+approvedGoPages.length);
+  assert.equal(goFiles.length,183+approvedGoPages.length+22);
   for(const page of approvedGoPages)assert(goFiles.includes(page),page);
   assert(!/from\s+["'][^"']*review/.test(fs.readFileSync('src/saweeg-global/main.ts','utf8')));
 });
