@@ -56,7 +56,7 @@ async function settle(page) {
 
 async function semantic(page) {
   return JSON.parse(JSON.stringify(await page.evaluate(() => {
-    const text = element => { if(!element) return ''; const copy=element.cloneNode(true);copy.querySelectorAll('[aria-hidden="true"],svg').forEach(node=>node.remove());return copy.textContent.replace(/\s+/g,' ').trim(); };
+    const text = element => { if(!element) return ''; const copy=element.cloneNode(true);copy.querySelectorAll('[aria-hidden="true"],svg,.menu-addition').forEach(node=>node.remove());return copy.textContent.replace(/\s+/g,' ').trim(); };
     const products = [...document.querySelectorAll('article[data-product-id], .extra-row')].map(element => {
       const image=element.querySelector('img');
       return { id:element.dataset.productId || element.dataset.extraId, catalog:element.dataset.catalogId || null,

@@ -22,7 +22,7 @@ export const getIceCreamNutsAddition = (
   const formatter = new Intl.NumberFormat(locale, {
     style: "currency",
     currency: "SAR",
-    currencyDisplay: "code",
+    currencyDisplay: "symbol",
     maximumFractionDigits: 0
   });
   const parts = formatter.formatToParts(iceCreamNutsAddition.price);
