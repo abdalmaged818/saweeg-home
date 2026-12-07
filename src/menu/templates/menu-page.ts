@@ -12,6 +12,7 @@ import { canonicalImageFor } from "../data/catalog-images";
 import { extras } from "../data/extras";
 import { products as defaultProducts } from "../data/products";
 import { getMessages } from "../i18n";
+import { getIceCreamNutsAddition } from "../i18n/ice-cream-additions.ts";
 import type {
   AppState,
   Branch,
@@ -450,6 +451,15 @@ const createProductCard = (
     messages.priceLabel(product.price)
   );
   content.append(copy, price);
+  const addition = getIceCreamNutsAddition(product.id, language);
+  if (addition) {
+    const additionLine = createElement("p", "menu-addition");
+    additionLine.append(
+      createElement("span", undefined, addition.label),
+      createElement("bdi", "menu-addition__price", addition.price)
+    );
+    content.append(additionLine);
+  }
   article.append(content);
   return article;
 };

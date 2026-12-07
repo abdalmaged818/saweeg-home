@@ -10,6 +10,8 @@ import { fileURLToPath } from "node:url";
 
 import { canonicalImageFor, canonicalProductImages } from "../src/menu/data/catalog-images.ts";
 import { extras } from "../src/menu/data/extras.ts";
+import { hasIceCreamNutsAddition, iceCreamNutsAddition } from "../src/menu/data/ice-cream-additions.ts";
+import { getIceCreamNutsAddition } from "../src/menu/i18n/ice-cream-additions.ts";
 import { categories } from "../src/menu/data/categories.ts";
 import { ar as sharedArabic } from "../src/menu/i18n/ar.ts";
 import { products } from "../src/menu/data/products.ts";
@@ -215,19 +217,22 @@ test("Maqsed and Bustan menus retain their confirmed products and prices", () =>
   const maqsed = branchProductIds("maqsed");
   const bustan = branchProductIds("bustan");
   assert.equal(maqsed.length, 22);
-  assert.equal(bustan.length, 23);
-  for (const productId of [
-    "chocolate-ice-cream-cup",
-    "chocolate-ice-cream-biscuit",
-    "mixed-ice-cream-cup",
-    "mixed-ice-cream-biscuit"
-  ]) {
+  assert.equal(bustan.length, 21);
+  for (const productId of ["chocolate-ice-cream-cup", "mixed-ice-cream-cup"]) {
     const product = products.find((candidate) => candidate.id === productId);
-    assert(product, `Missing shared product ${productId}`);
+    assert(product, "Missing shared product " + productId);
     assert.deepEqual(product.branches, ["maqsed", "bustan"]);
-    assert.equal(product.price, productId.includes("cup") ? 14 : 10);
+    assert.equal(product.price, 14);
     assert(maqsed.includes(productId));
     assert(bustan.includes(productId));
+  }
+  for (const productId of ["chocolate-ice-cream-biscuit", "mixed-ice-cream-biscuit"]) {
+    const product = products.find((candidate) => candidate.id === productId);
+    assert(product, "Missing shared product " + productId);
+    assert.deepEqual(product.branches, ["maqsed"]);
+    assert.equal(product.price, 10);
+    assert(maqsed.includes(productId));
+    assert(!bustan.includes(productId));
   }
   assert(maqsed.includes("hot-talbinah-one-liter"));
   assert(!bustan.includes("hot-talbinah-one-liter"));
@@ -236,9 +241,25 @@ test("Maqsed and Bustan menus retain their confirmed products and prices", () =>
     water: 1, maamoul: 21, tart: 11, basbousa: 11
   });
   assert.deepEqual(branchExtraPrices("bustan"), {
-    "saudi-coffee-cup": 6, water: 1, maamoul: 21, tart: 11, basbousa: 11,
+    "saudi-coffee-cup": 6, "saudi-coffee-dallah": 21, "saudi-coffee-dallah-with-sweets": 39,
+    water: 1, maamoul: 21, tart: 11, basbousa: 11,
     "coffee-of-the-day-bustan": 10, tea: 5, "tea-flask": 25
   });
+});
+
+test("optional nuts addition is centrally priced and scoped to ice-cream variants", () => {
+  assert.equal(iceCreamNutsAddition.price, 2);
+  const eligibleIds = ["talbinah-ice-cream", "talbinah-ice-cream-cup", "talbinah-ice-cream-biscuit", "chocolate-ice-cream-cup", "chocolate-ice-cream-biscuit", "mixed-ice-cream-cup", "mixed-ice-cream-biscuit"];
+  for (const id of eligibleIds) assert.equal(hasIceCreamNutsAddition(id), true, id);
+  for (const id of ["hot-talbinah", "cold-talbinah", "talbinah-matcha", "talbinah-lotus-cheesecake", "lotus-cheesecake"]) assert.equal(hasIceCreamNutsAddition(id), false, id);
+  for (const locale of haramLocales) {
+    const addition = getIceCreamNutsAddition("talbinah-ice-cream-cup", locale);
+    assert(addition?.label, "Missing localized nuts addition for " + locale);
+    assert.match(addition.price, /\+.*SAR/);
+  }
+  assert.equal(getIceCreamNutsAddition("talbinah-ice-cream", "ar")?.label, "إضافة مكسرات");
+  assert.equal(getIceCreamNutsAddition("talbinah-ice-cream", "en")?.label, "Add nuts");
+  assert.equal(getIceCreamNutsAddition("hot-talbinah", "ar"), undefined);
 });
 
 test("Al Haram has exactly the approved 34 priced variants without duplicates", () => {

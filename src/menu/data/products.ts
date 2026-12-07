@@ -24,7 +24,7 @@ const records: Omit<Product, "nameAr" | "nameEn" | "quantityAr" | "quantityEn" |
     price: 10,
     category: "talbinah",
     displayMode: "image",
-    branches: [...sharedBranches]
+    branches: ["maqsed"]
   },
   {
     id: "mixed-ice-cream-cup",
@@ -38,7 +38,7 @@ const records: Omit<Product, "nameAr" | "nameEn" | "quantityAr" | "quantityEn" |
     price: 10,
     category: "talbinah",
     displayMode: "image",
-    branches: [...sharedBranches]
+    branches: ["maqsed"]
   },
   {
     id: "cold-talbinah",
