@@ -1,6 +1,8 @@
 import { withApprovedHaramPrices } from "./helpers/approved-haram-prices.ts";
 import approvedHaramPrices from "./fixtures/approved-haram-prices.json" with { type: "json" };
 import { localizationSnapshot } from "./helpers/menu-localization-snapshot.ts";
+import {withApprovedMenuContentUpdates} from "./helpers/approved-menu-content.ts";
+import {approvedMenuDataHashes} from "./helpers/approved-haram-update.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -26,7 +28,7 @@ interface Baseline {
   processingJobs: { outputName: string; sourceName: string }[];
 }
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const baseline: Baseline = JSON.parse(fs.readFileSync(path.join(root, "tests/fixtures/foundation-phase2-baseline.json"), "utf8"));
+const baseline: Baseline = withApprovedMenuContentUpdates(JSON.parse(fs.readFileSync(path.join(root, "tests/fixtures/foundation-phase2-baseline.json"), "utf8")));
 const normalizeImage = (image: CanonicalProductImage | undefined): Image => image ? { file: image.file, fit: image.fit, position: image.position, scale: 1 } : null;
 const dataOnly = (value: object) => Object.fromEntries(Object.entries(value).filter(([key]) => !["image", "imageFit", "imagePosition", "imageScale"].includes(key)));
 const hash = (file: string) => createHash("sha256").update(fs.readFileSync(path.join(root, file))).digest("hex");
@@ -84,6 +86,12 @@ test("every approved variant resolves identically; product records cannot declar
   for (const item of shared) for (const other of haram.filter(r => r.key === item.key)) assert.deepEqual(item.image, other.image);
 });
 
+test("approved menu changes are limited to the exact intended source files", () => {
+  assert.deepEqual(Object.keys(approvedMenuDataHashes).sort(), ["src/menu/data/extras.ts", "src/menu/data/products.ts"]);
+  assert.equal(hash("src/menu/data/products.ts"), approvedMenuDataHashes["src/menu/data/products.ts"]);
+  assert.equal(hash("src/menu/data/extras.ts"), approvedMenuDataHashes["src/menu/data/extras.ts"]);
+});
+
 test("complete shared-branch and independent Haram price tables equal the approved baseline", () => {
   const sharedPrices = (branch: "maqsed" | "bustan") => [...products.filter(p => p.branches.includes(branch)).map(p => ["product", p.id, p.price]), ...extras.filter(p => p.branches.includes(branch)).map(p => ["extra", p.id, p.price])];
   assert.deepEqual({ maqsed: sharedPrices("maqsed"), bustan: sharedPrices("bustan"), haram: haramMenuItems.map(p => ["product", p.id, p.price]) }, { ...baseline.prices, haram: baseline.prices.haram.map(([kind, id]) => [kind, id, approvedHaramPrices[id as keyof typeof approvedHaramPrices]]) });
@@ -97,7 +105,7 @@ test("all non-image product data, availability, ordering, categories and transla
   assert.deepEqual(haramMenuItems.map(dataOnly), baseline.haramProducts.map(record => { const item = record as {id: keyof typeof approvedHaramPrices}; return {...item, price: approvedHaramPrices[item.id]}; }));
   // Source layout changes in Phase 3; preserve all resolved values rather than source bytes.
   const { protectedFileHashes, ...semanticBaseline } = JSON.parse(fs.readFileSync(path.join(root, "tests/fixtures/foundation-phase3-localization-baseline.json"), "utf8"));
-  assert.deepEqual(localizationSnapshot(), withApprovedHaramPrices(semanticBaseline));
+  assert.deepEqual(localizationSnapshot(), withApprovedHaramPrices(withApprovedMenuContentUpdates(semanticBaseline)));
   for (const [file, expected] of Object.entries(baseline.protectedFiles)) assert.equal(protectedFileHashes[file], expected, file + ": original baseline provenance");
 });
 

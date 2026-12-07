@@ -16,6 +16,7 @@ import { createPathFor } from "../src/pages/routes.ts";
 import { renderReturnNavigation, safeInternalPrevious } from "../src/components/return-navigation.ts";
 import { goCopy, returnCopy } from "../src/content/go-redesign.ts";
 import "./bustan-hours.test.ts";
+import {approvedMenuDataHashes,sourceDigest} from "./helpers/approved-haram-update.mjs";
 
 const baseline = "dc961fd9810857c0f544b40698f179a90fe21a61";
 const gitFile=promisify(execFile);
@@ -67,6 +68,7 @@ test("v2 preserves all commercial data, localization, image assets, campaigns an
     const after=await fs.promises.readFile(file);
     if(file==="public/sitemap.xml") assertAdditiveSitemap(before.toString("utf8"),after.toString("utf8"));
     else if(file==="public/assets/social/saweeg-gateway-preview-20260910.png") await assertBaselineSocialPreview(file,before,after);
+    else if(approvedMenuDataHashes[file]) assert.equal(sourceDigest(after),approvedMenuDataHashes[file],file+": exact approved menu data");
     // Compare the complete buffers byte-for-byte, but report only the filename
     // and comparison result instead of constructing a multi-megabyte image diff.
     else assert.equal(Buffer.compare(after,before),0,file);

@@ -3,6 +3,7 @@ import test from "node:test";
 import {execFileSync} from "node:child_process";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
+import {approvedMenuDataHashes} from "./helpers/approved-haram-update.mjs";
 import {bustanHours,bustanPeriods} from "../src/content/bustan-hours.ts";
 import {goCopy} from "../src/content/go-redesign.ts";
 import {publicV1Content,translationPackages} from "../src/saweeg-global/validation.ts";
@@ -28,6 +29,8 @@ test("Hours correction preserves other branches, all menu data and all design fi
   const digest=(bytes:Buffer)=>createHash("sha256").update(bytes).digest("hex");
   for(const file of files){
     const previous=execFileSync("git",["show",baseline+":"+file],{maxBuffer:64*1024*1024});
-    assert.equal(digest(readFileSync(file)),digest(previous),file);
+    const approved=approvedMenuDataHashes[file as keyof typeof approvedMenuDataHashes];
+    if(approved) assert.equal(digest(readFileSync(file)),approved,file);
+    else assert.equal(digest(readFileSync(file)),digest(previous),file);
   }
 });
