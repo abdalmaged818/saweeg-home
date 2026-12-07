@@ -119,7 +119,7 @@ test("all baseline production source, assets, menus, prices and routes stay byte
   const previousGlobal=previousBrowser.jobs.browser.steps.find((step:{name?:string})=>step.name==="Isolated Saweeg Global foundation and byte-identical production output");
   assert.equal(previousGlobal.run,"git fetch origin 4ad8147df978625388f078ce9edeab36e5d2e021 --depth=1\nnode tests/saweeg-global-browser.mjs\n");
   previousGlobal.run="node tests/saweeg-global-browser.mjs";
-  assert.deepEqual(currentBrowser,previousBrowser);
+  assert.equal(currentBrowser.jobs.browser["runs-on"],"ubuntu-24.04");currentBrowser.jobs.browser["runs-on"]="ubuntu-latest";assert.deepEqual(currentBrowser,previousBrowser);
 });
 test("Global V1 emits no private preview, raw keys, review metadata or unapproved religious meaning",()=>{
   const walk=(dir:string):string[]=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(`${dir}/${e.name}`):[`${dir}/${e.name}`]);
