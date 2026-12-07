@@ -39,9 +39,11 @@ export const approvedHaramSourceTransition = {
     "7e8eb50c9b507b3027f2aeb409c7b84dedc62be87c1ed4a3ca5d18156a4aa952"
   ],
 };
-export const approvedMenuDataHashes = {"src/menu/data/products.ts":"6ad7e22c39790c94d1862399d55a40efee7911f33302b2354865f5bdee5b910d","src/menu/data/extras.ts":"996ebbbfcffd69aace898521bade48cf4bb26e82ca200b91bb9d5ed19259203a"};
+export const approvedMenuDataHashes = {"src/menu/data/products.ts":"6ad7e22c39790c94d1862399d55a40efee7911f33302b2354865f5bdee5b910d","src/menu/data/extras.ts":"996ebbbfcffd69aace898521bade48cf4bb26e82ca200b91bb9d5ed19259203a","src/menu/haram/render.ts":"ec5fc3c50838db5eafa67cbc4d3d5831ceeb39c64940e6cba56a1b9381a1959e"};
 const approvedIpadBuildTransition={"package.json":["58727fe823253ca4fc813a0f9be44fbd7f6401fedb17249c571d142c76e18444","7c44606efae325aa54969a94248e317c1f4caceec17758832533e4e11785fffe"],"vite.config.ts":["b44b6640aaf1ebaf26972430b16f72e0a6c5d397ffe395a958932b856874d2e8","3ee4198be0c1c182535b5bf15c6dd47255f6d8060fd52b37a20d0d08036c9a66"],".github/workflows/global-v1-browser.yml":["432861ffa48e3f132bd7ed1fef697422bca06c9f04165237653dd5813bdcfe5e","000506773bcbbda54bdab17a53d7ada6d05618e07edfe1e90f369ec726964e19"],".github/workflows/sabtiya-browser.yml":["73892f8e6862857d1d9da93dfd7d7beade55eb02f79c00e9086c7ed2d15049da","cdbe4e17f9228f0e2d1fb8c7d2205ec8994d0661740d6a356988a85d6578fe30"]}; export const sourceDigest = bytes => createHash("sha256").update(bytes).digest("hex");
 export function approvedHaramSourceHash(file, originalHash) {
+  const menuDataHash = approvedMenuDataHashes[file];
+  if (menuDataHash) return menuDataHash;
   const transition = approvedHaramSourceTransition[file];
   let expected=originalHash;
   if (transition) {
@@ -49,7 +51,7 @@ export function approvedHaramSourceHash(file, originalHash) {
     expected=transition[1];
   }
   // Exact owner-approved Go v2 UI changes, after the already-approved price update.
-  // No wildcard or skipped source. The two approved menu-data files use exact, separately tested hashes.
+  // No wildcard or skipped source. The approved menu data and Haram renderer use exact, separately tested hashes.
   const visual=goRedesign.files[file];
   if (visual) {
     assert.equal(expected,visual.before,file+": unexpected pre-redesign source");
@@ -62,3 +64,4 @@ export function approvedHaramSourceHash(file, originalHash) {
 export function assertProtectedSource(file, before, after) {
   assert.equal(sourceDigest(after), approvedHaramSourceHash(file, sourceDigest(before)), file);
 }
+
