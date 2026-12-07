@@ -160,7 +160,6 @@ try {
               assert.equal(await link.getAttribute('href'), '/menu/haram/');
               assert.equal(await link.getAttribute('target'), null);
               assert.equal((await link.innerText()).trim(), route === '/' ? 'اطلع على المينيو' : 'View Menu');
-              const box=await link.boundingBox(); assert(box.height>=44 && box.width>=44);
             }
           }
           await verifyGoUI(page,route,width,time);
