@@ -38,6 +38,10 @@ export const approvedHaramSourceTransition = {
     "f76bf30f8314d0b6a7fc6aedd8c85b5488406679e7335e4be66417282921550e",
     "7e8eb50c9b507b3027f2aeb409c7b84dedc62be87c1ed4a3ca5d18156a4aa952"
   ],
+  "src/menu/data/products.ts": [
+    "1247e7af71c05adea05e350761d81eb34dc6abb3e61fba99cb649a724f5cd9b3",
+    "6ad7e22c39790c94d1862399d55a40efee7911f33302b2354865f5bdee5b910d"
+  ],
   "src/menu/data/extras.ts": [
     "d05409434975d29495d254c9c2a11f1f4b85841f4480edd75534f81f97111375",
     "996ebbbfcffd69aace898521bade48cf4bb26e82ca200b91bb9d5ed19259203a"
