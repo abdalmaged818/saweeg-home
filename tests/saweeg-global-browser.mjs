@@ -35,11 +35,11 @@ async function compareProduction(){
     for (const file of approvedFiles) {
       if(file.startsWith("src/saweeg-global/")) continue;
       const destination=path.join(scratch,file), after=fs.readFileSync(file);
-      if(fs.existsSync(destination)) {const transition=goRedesign.files[file]??bustanHours.files[file];if(transition?.before===null&&digest(destination)===transition.after&&digest(file)===transition.after){}else assertProtectedSource(file,fs.readFileSync(destination),after);}
+      if(fs.existsSync(destination)) {const go=goRedesign.files[file],bustan=bustanHours.files[file],transition=go??bustan;if(go&&bustan&&go.before===null&&go.after===bustan.before&&digest(destination)===go.after&&digest(file)===bustan.after){}else if(transition?.before===null&&digest(destination)===transition.after&&digest(file)===transition.after){}else assertProtectedSource(file,fs.readFileSync(destination),after);}
       else {
-        const transition=goRedesign.files[file]??bustanHours.files[file];
-        assert.equal(transition?.before,null,file);
-        assert.equal(digest(file),transition.after,file);
+        const go=goRedesign.files[file],bustan=bustanHours.files[file],transition=go??bustan;
+        if(go&&bustan&&go.before===null&&go.after===bustan.before){assert.equal(digest(file),bustan.after,file);}else{assert.equal(transition?.before,null,file);assert.equal(digest(file),transition.after,file);}
+        if(!(go&&bustan&&go.before===null&&go.after===bustan.before))assert.equal(digest(file),transition.after,file);
         fs.mkdirSync(path.dirname(destination),{recursive:true});
       }
       fs.writeFileSync(destination,after);
