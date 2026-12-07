@@ -35,9 +35,9 @@ async function compareProduction(){
     for (const file of approvedFiles) {
       if(file.startsWith("src/saweeg-global/")) continue;
       const destination=path.join(scratch,file), after=fs.readFileSync(file);
-      if(fs.existsSync(destination)) {const transition=bustanHours.files[file]??goRedesign.files[file];if(transition?.before===null&&digest(destination)===transition.after&&digest(file)===transition.after){}else assertProtectedSource(file,fs.readFileSync(destination),after);}
+      if(fs.existsSync(destination)) {const transition=goRedesign.files[file]??bustanHours.files[file];if(transition?.before===null&&digest(destination)===transition.after&&digest(file)===transition.after){}else assertProtectedSource(file,fs.readFileSync(destination),after);}
       else {
-        const transition=bustanHours.files[file]??goRedesign.files[file];
+        const transition=goRedesign.files[file]??bustanHours.files[file];
         assert.equal(transition?.before,null,file);
         assert.equal(digest(file),transition.after,file);
         fs.mkdirSync(path.dirname(destination),{recursive:true});
