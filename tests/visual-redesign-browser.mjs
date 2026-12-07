@@ -151,15 +151,7 @@ try {
         const actual=await semantic(page);
         if(capture) fixtures.cases[key]=actual;
         else {
-          if(fixtures.cases[key]) {
-                      const expected=fixtures.cases[key];
-                                const approvedExpected=route.includes('branch=bustan') ? {
-                                              ...expected,
-                                                          products:expected.products.filter(({id})=>!['chocolate-ice-cream-biscuit','mixed-ice-cream-biscuit'].includes(id))
-                                } : expected;
-                                          compare(actual,approvedExpected,route);
-                              }
-                                }
+          if(fixtures.cases[key]) compare(actual,route.includes('branch=bustan')?{...fixtures.cases[key],products:fixtures.cases[key].products.filter(({id})=>!['chocolate-ice-cream-biscuit','mixed-ice-cream-biscuit'].includes(id))}:fixtures.cases[key],route);
           }
           if (route === '/' || route === '/en/') {
             const actions=page.locator('a[data-analytics-event="branch_menu_click"][data-analytics-label="haram"]');
@@ -215,7 +207,6 @@ try {
         console.log('PASS',width,route,time);
       }
     }
-  }
   if(capture) fs.writeFileSync(fixturePath,JSON.stringify(fixtures,null,2)+'\n');
   else {
     for(const width of [360,390,768,1440]) {
