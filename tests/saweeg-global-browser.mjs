@@ -59,7 +59,7 @@ async function compareProduction(){
   for(const file of before)assert.equal(digest(path.join('dist',file)),digest(path.join(baseline,file)),`Production bytes changed: ${file}`);
   report.productionComparison={baseline:'4ad8147df978625388f078ce9edeab36e5d2e021',files:before.length,byteIdentical:true,approvedGlobalFiles:allAfter.length-after.length};
 }
-const server=await createServer({configFile:false,root:process.cwd(),server:{host:'127.0.0.1',port:0,hmr:false},plugins:[{
+const server=await createServer({configFile:false,root:process.cwd(),optimizeDeps:{noDiscovery:true,include:[]},server:{host:'127.0.0.1',port:0,hmr:false},plugins:[{
   name:'isolated-global-test-only',configureServer(server){server.middlewares.use(async(req,res,next)=>{
     const url=new URL(req.url,'http://127.0.0.1');
     if(url.pathname==='/_global-preview/'){
