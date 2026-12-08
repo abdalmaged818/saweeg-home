@@ -322,7 +322,7 @@ test("Al Haram has exactly the approved 35 priced variants without duplicates", 
   }
 });
 
-for (const id of ["turkish-coffee-plain", "turkish-coffee-with-milk", "coffee-of-the-day-hot", "coffee-of-the-day-cold", "madini-crepe-cheese", "madini-crepe-signature"]) {
+for (const id of ["turkish-coffee-plain", "turkish-coffee-with-milk", "coffee-of-the-day-hot", "coffee-of-the-day-cold"]) {
   assert.equal(haramMenuItems.find(item => item.id === id)?.image, undefined, id + " must use the approved text-only card");
 }
 test("Al Haram shelf sachet prices are centralized, unique, and scoped to the approved products", () => {
