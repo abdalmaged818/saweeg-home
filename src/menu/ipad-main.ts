@@ -7,6 +7,7 @@ import { products } from "./data/products.ts";
 import { sharedItemText, sharedNameFor } from "./i18n/catalog.ts";
 import { haramMenuItems } from "./haram/data.ts";
 import { getHaramLocale, haramProductName } from "./haram/locales.ts";
+import { getIceCreamNutsAddition } from "./i18n/ice-cream-additions.ts";
 import { haramCategoryIds, haramLocales, type HaramLocale, type HaramMenuItem } from "./haram/types.ts";
 import { assetUrl, siteConfig } from "./config/site.ts";
 import type { BranchId, Language } from "./types/menu.ts";
@@ -112,8 +113,17 @@ const renderItem = (item: IpadItem, priceLabel: (price: number) => string, image
   if (item.quantity) text.append(create("p", "sm-detail", item.quantity));
   if (item.note) text.append(create("p", "sm-detail", item.note));
   const price = create("p", "sm-price", priceLabel(item.price));
+  const addition = getIceCreamNutsAddition(item.id, document.documentElement.lang);
+  const additionLine = addition ? create("p", "menu-addition") : undefined;
+  if (addition && additionLine) {
+    additionLine.append(
+      create("span", undefined, addition.label),
+      create("bdi", "menu-addition__price", addition.price)
+    );
+  }
   if (!item.image) {
     card.append(text, price);
+    if (additionLine) card.append(additionLine);
     return card;
   }
   const media = create("div", "sm-card__media");
@@ -126,11 +136,13 @@ const renderItem = (item: IpadItem, priceLabel: (price: number) => string, image
   image.style.objectPosition = item.image.position;
   const body = create("div", "sm-card__body");
   body.append(text, price);
+  if (additionLine) body.append(additionLine);
   image.addEventListener("error", () => {
     media.remove();
     body.remove();
     card.classList.add("sm-card--text");
     card.append(text, price);
+    if (additionLine) card.append(additionLine);
   }, { once: true });
   media.append(image);
   card.append(media, body);

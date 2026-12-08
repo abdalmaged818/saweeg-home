@@ -6,6 +6,7 @@ import { renderReturnNavigation } from "../../components/return-navigation.ts";
 import { assetUrl, siteConfig } from "../config/site";
 import { haramMenuItems } from "./data";
 import { haramLocaleContent, getHaramLocale, haramProductName } from "./locales";
+import { getIceCreamNutsAddition } from "../i18n/ice-cream-additions.ts";
 import type { HaramCategoryId, HaramLocale, HaramLocaleContent, HaramMenuItem } from "./types";
 
 const selectorPath = "/menu/haram/";
@@ -135,10 +136,17 @@ const createProduct = (item: HaramMenuItem, copy: HaramLocaleContent): HTMLEleme
   article.dataset.catalogId = item.catalogId;
   const media = createImageMedia(item, name, copy, article);
   const body = create("div", "haram-product__body");
-  body.append(
-    create("h3", "haram-product__name", name),
-    create("p", "haram-product__price", copy.priceLabel(item.price))
-  );
+  const price = create("p", "haram-product__price", copy.priceLabel(item.price));
+  body.append(create("h3", "haram-product__name", name), price);
+  const addition = getIceCreamNutsAddition(item.id, copy.locale);
+  if (addition) {
+    const additionLine = create("p", "menu-addition");
+    additionLine.append(
+      create("span", undefined, addition.label),
+      create("bdi", "menu-addition__price", addition.price)
+    );
+    body.append(additionLine);
+  }
   if (media) article.append(media);
   article.append(body);
   return article;

@@ -1,6 +1,6 @@
 import goRedesign from "./fixtures/go-redesign-v2-source-transition.json" with {type:"json"};
 import bustanHours from "./fixtures/bustan-hours-source-transition.json" with {type:"json"};
-import { approvedHaramSourceTransition, assertProtectedSource } from "./helpers/approved-haram-update.mjs";
+import { approvedHaramSourceTransition, approvedMenuDataHashes, assertProtectedSource } from "./helpers/approved-haram-update.mjs";
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,9 +31,9 @@ async function compareProduction(){
     // Rebuild the immutable pre-Global output with exactly the approved Haram
     // price/action transition and the reviewed Go v2 UI transition. Commercial
     // inputs and existing assets have no visual-transition exceptions.
-    const approvedFiles = new Set([...Object.keys(approvedHaramSourceTransition), ...Object.keys(goRedesign.files), ...Object.keys(bustanHours.files)]);
-    // Mirror only the iPad renderer inputs so the historical Vite entry list can build.
-    for (const file of ['scripts/generate-ipad-pages.ts','src/menu/ipad-main.ts','src/menu/styles/ipad.css'])
+    const approvedFiles = new Set([...Object.keys(approvedHaramSourceTransition), ...Object.keys(approvedMenuDataHashes).filter(file => file !== 'src/menu/i18n/ice-cream-additions.ts'), ...Object.keys(goRedesign.files), ...Object.keys(bustanHours.files)]);
+    // Mirror the renderer inputs required by the approved localized menu additions so the historical build can resolve their imports.
+    for (const file of ['scripts/generate-ipad-pages.ts','src/menu/ipad-main.ts','src/menu/styles/ipad.css','src/menu/i18n/ice-cream-additions.ts','src/menu/data/ice-cream-additions.ts'])
       fs.copyFileSync(file,path.join(scratch,file));
     for (const file of approvedFiles) {
       if(file.startsWith("src/saweeg-global/")) continue;
@@ -52,14 +52,14 @@ async function compareProduction(){
     for (const script of ['generate-favicons.mjs','generate-social-preview.mjs','generate-pages.ts','generate-ipad-pages.ts'])
       execFileSync(process.execPath,[`scripts/${script}`],{cwd:scratch,stdio:'pipe',maxBuffer:64*1024*1024});
     for (const command of [['tsc','--noEmit'],['vite','build']])
-      execFileSync('corepack',['pnpm','exec',...command],{cwd:scratch,stdio:'pipe',maxBuffer:64*1024*1024});
+      try { execFileSync('corepack',['pnpm','exec',...command],{cwd:scratch,stdio:'pipe',maxBuffer:64*1024*1024}); } catch (error) { console.error(`Historical baseline ${command.join(' ')} failed in ${scratch}:`); if (error.stdout) process.stderr.write(error.stdout); if (error.stderr) process.stderr.write(error.stderr); throw error; }
     baseline=path.join(scratch,'dist');
   }
   const before=walk(baseline),allAfter=walk('dist'),after=allAfter.filter(file=>!file.startsWith('global/'));assert.deepEqual(after,before,'Existing production emitted-file set changed');
   for(const file of before)assert.equal(digest(path.join('dist',file)),digest(path.join(baseline,file)),`Production bytes changed: ${file}`);
   report.productionComparison={baseline:'4ad8147df978625388f078ce9edeab36e5d2e021',files:before.length,byteIdentical:true,approvedGlobalFiles:allAfter.length-after.length};
 }
-const server=await createServer({configFile:false,root:process.cwd(),server:{host:'127.0.0.1',port:0,hmr:false},plugins:[{
+const server=await createServer({configFile:false,root:process.cwd(),optimizeDeps:{noDiscovery:true,include:[]},server:{host:'127.0.0.1',port:0,hmr:false},plugins:[{
   name:'isolated-global-test-only',configureServer(server){server.middlewares.use(async(req,res,next)=>{
     const url=new URL(req.url,'http://127.0.0.1');
     if(url.pathname==='/_global-preview/'){

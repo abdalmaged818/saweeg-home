@@ -1,3 +1,5 @@
+import { getIceCreamNutsAddition } from "../src/menu/i18n/ice-cream-additions.ts";
+import { iceCreamNutsAddition, hasIceCreamNutsAddition } from "../src/menu/data/ice-cream-additions.ts";
 import { withApprovedHaramPrices } from "./helpers/approved-haram-prices.ts";
 import approvedHaramPrices from "./fixtures/approved-haram-prices.json" with { type: "json" };
 import assert from "node:assert/strict";
@@ -15,9 +17,10 @@ import { sharedLocaleCatalogs, sharedItemText, sharedNameFor, sharedCatalogFor }
 import { sharedProductIds, sharedExtraIds, sharedCategoryIds, sharedBranchIds } from "../src/menu/i18n/ids.ts";
 import { getMessages } from "../src/menu/i18n/index.ts";
 import { localizationSnapshot } from "./helpers/menu-localization-snapshot.ts";
+import {withApprovedMenuContentUpdates} from "./helpers/approved-menu-content.ts";
 const fixture = JSON.parse(fs.readFileSync(new URL("./fixtures/foundation-phase3-localization-baseline.json", import.meta.url), "utf8"));
 const exactKeys = (object: object, keys: readonly string[]) => { assert.equal(new Set(keys).size, keys.length); assert.deepEqual(Object.keys(object).sort(), [...keys].sort()); };
-test("resolved localization and every commercial record equal the approved Phase 2 semantic baseline", () => { const { protectedFileHashes, ...expected } = fixture; assert.deepEqual(localizationSnapshot(), withApprovedHaramPrices(expected)); });
+test("resolved localization and every commercial record equal the approved Phase 2 semantic baseline", () => { const { protectedFileHashes, ...expected } = fixture; assert.deepEqual(localizationSnapshot(), withApprovedHaramPrices(withApprovedMenuContentUpdates(expected))); });
 test("shared product, extra, category and branch catalogs have complete exact stable IDs", () => { const domains = { products: sharedProductIds, extras: sharedExtraIds, categories: sharedCategoryIds, branches: sharedBranchIds }; const records = { products, extras, categories, branches }; for (const locale of ["ar", "en"] as const)
     for (const domain of Object.keys(domains) as (keyof typeof domains)[]) {
         exactKeys(sharedLocaleCatalogs[locale][domain], domains[domain]);
@@ -87,3 +90,18 @@ test("localization does not own prices or images; branch-specific prices remain 
     assert.equal(haram.price, approvedHaramPrices[id as keyof typeof approvedHaramPrices]);
 } for (const [id, price] of [["mixed-nuts-sachet", 12], ["saweeg-powder-sachet", 25], ["talbinah-powder-sachet", 25], ["al-jabirah-sachet", 6]] as const)
     assert.equal(haramMenuItems.find(p => p.id === id)!.price, price); });
+
+test("optional nuts additions use localized labels and SAR formatting only on eligible ice cream", () => {
+  const labels = { ar: "إضافة مكسرات", en: "Add nuts", ur: "گری دار میوے شامل کریں", id: "Tambahkan kacang", bn: "বাদাম যোগ করুন", tr: "Kuruyemiş ekle", fa: "افزودن مغزها", fr: "Ajouter des fruits à coque", ms: "Tambah kekacang", ru: "Добавить орехи" };
+  const locales = ["ar", "en", ...haramLocales.filter(locale => locale !== "ar" && locale !== "en")];
+  assert.equal(iceCreamNutsAddition.price, 2);
+  for (const locale of locales) {
+    const addition = getIceCreamNutsAddition("mixed-ice-cream-biscuit", locale)!;
+    assert.equal(addition.label, labels[locale as keyof typeof labels]);
+    assert(addition.price.startsWith("+"), locale);
+  }
+  assert.match(getIceCreamNutsAddition("mixed-ice-cream-biscuit", "en")!.price, /^\+2\sSAR$/);
+  assert.match(getIceCreamNutsAddition("mixed-ice-cream-biscuit", "ar")!.price, /ر\.س/);
+  for (const id of iceCreamNutsAddition.productIds) assert(hasIceCreamNutsAddition(id));
+  for (const id of ["cold-talbinah", "hot-talbinah", "talbinah-matcha", "talbinah-cheesecake"]) assert.equal(getIceCreamNutsAddition(id, "ar"), undefined, id);
+});
