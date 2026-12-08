@@ -37,6 +37,30 @@ export const sharedLocaleCatalogs = {
         "note": null,
         "showQuantity": false
       },
+      "mango-ice-cream-cup": {
+        "name": "آيس كريم مانجا – كوب",
+        "quantity": null,
+        "note": null,
+        "showQuantity": false
+      },
+      "mango-ice-cream-biscuit": {
+        "name": "آيس كريم مانجا – بسكوت",
+        "quantity": null,
+        "note": null,
+        "showQuantity": false
+      },
+      "mixed-mango-ice-cream-cup": {
+        "name": "آيس كريم مكس (تلبينة + مانجا) – كوب",
+        "quantity": null,
+        "note": null,
+        "showQuantity": false
+      },
+      "mixed-mango-ice-cream-biscuit": {
+        "name": "آيس كريم مكس (تلبينة + مانجا) – بسكوت",
+        "quantity": null,
+        "note": null,
+        "showQuantity": false
+      },
       "cold-talbinah": {
         "name": "تلبينة باردة",
         "quantity": null,
@@ -108,6 +132,12 @@ export const sharedLocaleCatalogs = {
         "quantity": "14 قطعة",
         "note": null,
         "showQuantity": true
+      },
+      "pecan-basbousa-box": {
+        "name": "بوكس بسبوسة بيكان",
+        "quantity": null,
+        "note": null,
+        "showQuantity": false
       },
       "talbinah-sachet-box": {
         "name": "بوكس أظرف التلبينة",
@@ -264,6 +294,30 @@ export const sharedLocaleCatalogs = {
         "note": null,
         "showQuantity": false
       },
+      "mango-ice-cream-cup": {
+        "name": "Mango Ice Cream – Cup",
+        "quantity": null,
+        "note": null,
+        "showQuantity": false
+      },
+      "mango-ice-cream-biscuit": {
+        "name": "Mango Ice Cream – Biscuit",
+        "quantity": null,
+        "note": null,
+        "showQuantity": false
+      },
+      "mixed-mango-ice-cream-cup": {
+        "name": "Mixed Ice Cream (Talbinah + Mango) – Cup",
+        "quantity": null,
+        "note": null,
+        "showQuantity": false
+      },
+      "mixed-mango-ice-cream-biscuit": {
+        "name": "Mixed Ice Cream (Talbinah + Mango) – Biscuit",
+        "quantity": null,
+        "note": null,
+        "showQuantity": false
+      },
       "cold-talbinah": {
         "name": "Cold Talbinah",
         "quantity": null,
@@ -335,6 +389,12 @@ export const sharedLocaleCatalogs = {
         "quantity": "14 Pieces",
         "note": null,
         "showQuantity": true
+      },
+      "pecan-basbousa-box": {
+        "name": "Pecan Basbousa Box",
+        "quantity": null,
+        "note": null,
+        "showQuantity": false
       },
       "talbinah-sachet-box": {
         "name": "Talbinah Sachet Box",

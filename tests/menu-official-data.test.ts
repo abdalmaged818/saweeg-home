@@ -39,11 +39,11 @@ test("Arabic terminology changes are targeted to approved categories and stable 
     assert.doesNotMatch(title, /(?:^|\s)وال|آيسكريم|الآيس كريم/);
   }
   const expected = {
-    "talbinah-ice-cream-biscuit": "آيس كريم تلبينة — بسكوت",
     "talbinah-ice-cream-cup": "آيس كريم تلبينة — كوب",
     "lotus-cheesecake": "تشيز كيك تلبينة",
     "talbinah-matcha": "ماتشا تلبينة"
   };
+  assert.equal(haramMenuItems.some(item => item.id.endsWith("-biscuit")), false);
   for (const [id, name] of Object.entries(expected)) {
     assert.equal(haramLocaleContent.ar.productNames[id as keyof typeof haramLocaleContent.ar.productNames], name);
     assert.equal(haramMenuItems.filter(item => item.id === id).length, 1);
@@ -59,21 +59,26 @@ test("Arabic terminology changes are targeted to approved categories and stable 
   }
   // Protect every resolved locale value while allowing the approved ID-keyed source representation.
   const expectedLocales = JSON.parse(fs.readFileSync(path.join(projectRoot, "tests/fixtures/foundation-phase3-localization-baseline.json"), "utf8")).haramLocales;
-  assert.deepEqual(localizationSnapshot().haramLocales, expectedLocales);
+  const actualLocales = localizationSnapshot().haramLocales;
+  const addedHaramIds = ["turkish-coffee-plain", "turkish-coffee-with-milk", "coffee-of-the-day-hot", "coffee-of-the-day-cold", "madini-crepe-cheese", "madini-crepe-signature"] as const;
+  for (const locale of haramLocales) for (const id of addedHaramIds) {
+    assert.ok(haramLocaleContent[locale].productNames[id].trim(), "Missing " + locale + " translation for " + id);
+    delete actualLocales[locale].productNames[id];
+  }
+  assert.deepEqual(actualLocales, expectedLocales);
 });
-test("Only the 34 workbook-approved centralized Haram prices may change", () => {
+test("Only the approved Haram price and availability rows may change", () => {
   const source = fs.readFileSync(path.join(projectRoot, "src/menu/haram/data.ts"), "utf8").replace(/\r/g, "");
   const withoutPrices = (text: string) => text.replace(/(item\("[^"]+", "[^"]+", )\d+/g, "$1<price>");
-  assert.equal(withoutPrices(source), withoutPrices("import { canonicalImageFor } from \"../data/catalog-images.ts\";\nimport type { HaramMenuItem } from \"./types.ts\";\n\nconst item = (\n  id: HaramMenuItem[\"id\"],\n  category: HaramMenuItem[\"category\"],\n  price: number,\n  catalogId = id\n): HaramMenuItem => ({ id, category, price, catalogId, image: canonicalImageFor(catalogId) });\n\n// This is the single Al Haram price and availability source for every locale.\nexport const haramMenuItems: HaramMenuItem[] = [\n  item(\"talbinah-ice-cream-biscuit\", \"iceCream\", 11),\n  item(\"talbinah-ice-cream-cup\", \"iceCream\", 15),\n  item(\"chocolate-ice-cream-biscuit\", \"iceCream\", 11),\n  item(\"chocolate-ice-cream-cup\", \"iceCream\", 15),\n  item(\"mixed-ice-cream-biscuit\", \"iceCream\", 11),\n  item(\"mixed-ice-cream-cup\", \"iceCream\", 15),\n  item(\"lotus-cheesecake\", \"desserts\", 20),\n  item(\"damkah\", \"desserts\", 20),\n  item(\"dates-with-saweeg\", \"desserts\", 20),\n  item(\"pecan-basbousa\", \"desserts\", 13),\n  item(\"date-tart\", \"desserts\", 13),\n  item(\"saweeg-maamoul\", \"desserts\", 25),\n  item(\"cold-talbinah\", \"drinks\", 16),\n  item(\"hot-talbinah\", \"drinks\", 16),\n  item(\"hot-talbinah-one-liter\", \"drinks\", 55),\n  item(\"saudi-coffee\", \"drinks\", 7),\n  item(\"saudi-coffee-dallah\", \"drinks\", 25),\n  item(\"saudi-coffee-dallah-with-sweets\", \"drinks\", 45),\n  item(\"tea\", \"drinks\", 5),\n  item(\"tea-thermos\", \"drinks\", 25),\n  item(\"talbinah-matcha\", \"drinks\", 25),\n  item(\"bottled-water\", \"drinks\", 1),\n  item(\"talbinah-powder-sachet\", \"powders\", 25),\n  item(\"saweeg-powder-sachet\", \"powders\", 25),\n  item(\"mixed-nuts-sachet\", \"powders\", 12),\n  item(\"al-jabirah-sachet\", \"powders\", 6),\n  item(\"safawi-dates-nuts-box\", \"boxes\", 78),\n  item(\"ajwa-dates-nuts-box\", \"boxes\", 85),\n  item(\"al-jabirah-box\", \"boxes\", 75),\n  item(\"gift-box\", \"boxes\", 45),\n  item(\"saweeg-maamoul-box\", \"boxes\", 89),\n  item(\"pecan-basbousa-box\", \"boxes\", 55),\n  item(\"sachet-box\", \"boxes\", 75),\n  item(\"date-tart-box\", \"boxes\", 55)\n];\n"));
+  assert.equal(withoutPrices(source), withoutPrices("import { canonicalImageFor } from \"../data/catalog-images.ts\";\nimport type { HaramMenuItem } from \"./types.ts\";\n\nconst item = (\n  id: HaramMenuItem[\"id\"],\n  category: HaramMenuItem[\"category\"],\n  price: number,\n  catalogId = id\n): HaramMenuItem => ({ id, category, price, catalogId, image: canonicalImageFor(catalogId) });\n\n// This is the single Al Haram price and availability source for every locale.\nexport const haramMenuItems: HaramMenuItem[] = [\n  item(\"talbinah-ice-cream-cup\", \"iceCream\", 14),\n  item(\"chocolate-ice-cream-cup\", \"iceCream\", 14),\n  item(\"mixed-ice-cream-cup\", \"iceCream\", 14),\n  item(\"lotus-cheesecake\", \"desserts\", 19),\n  item(\"damkah\", \"desserts\", 19),\n  item(\"dates-with-saweeg\", \"desserts\", 19),\n  item(\"pecan-basbousa\", \"desserts\", 11),\n  item(\"date-tart\", \"desserts\", 11),\n  item(\"saweeg-maamoul\", \"desserts\", 21),\n  item(\"cold-talbinah\", \"drinks\", 15),\n  item(\"hot-talbinah\", \"drinks\", 15),\n  item(\"hot-talbinah-one-liter\", \"drinks\", 49),\n  item(\"saudi-coffee\", \"drinks\", 6),\n  item(\"turkish-coffee-plain\", \"drinks\", 12),\n  item(\"turkish-coffee-with-milk\", \"drinks\", 12),\n  item(\"coffee-of-the-day-hot\", \"drinks\", 10),\n  item(\"coffee-of-the-day-cold\", \"drinks\", 10),\n  item(\"madini-crepe-cheese\", \"desserts\", 9),\n  item(\"madini-crepe-signature\", \"desserts\", 9),\n  item(\"tea\", \"drinks\", 5),\n  item(\"tea-thermos\", \"drinks\", 25),\n  item(\"talbinah-matcha\", \"drinks\", 22),\n  item(\"bottled-water\", \"drinks\", 1),\n  item(\"talbinah-powder-sachet\", \"powders\", 25),\n  item(\"saweeg-powder-sachet\", \"powders\", 25),\n  item(\"mixed-nuts-sachet\", \"powders\", 12),\n  item(\"al-jabirah-sachet\", \"powders\", 6),\n  item(\"safawi-dates-nuts-box\", \"boxes\", 78),\n  item(\"ajwa-dates-nuts-box\", \"boxes\", 85),\n  item(\"al-jabirah-box\", \"boxes\", 68),\n  item(\"gift-box\", \"boxes\", 42),\n  item(\"saweeg-maamoul-box\", \"boxes\", 78),\n  item(\"pecan-basbousa-box\", \"boxes\", 51),\n  item(\"sachet-box\", \"boxes\", 68),\n  item(\"date-tart-box\", \"boxes\", 51)\n];\n"));
   for (const locale of haramLocales) for (const item of haramMenuItems) {
     assert.equal(item.price, approvedHaramPrices[item.id]);
     assert.equal(haramLocaleContent[locale].priceLabel(item.price),
       haramLocaleContent[locale].priceLabel(approvedHaramPrices[item.id]));
   }
 });
-test("Shared product prices, order, availability and image settings remain unchanged", () => {
-  // Approved PR #34 (a0384be), verified against its parent: only approved names changed.
-  // Compare every runtime field, including names and quantities, not platform-dependent whitespace.
+test("Shared product records outside the approved Maqsed changes remain unchanged", () => {
+  // Keep the approved PR #34 snapshot for all products outside this request's exact scope.
   const approved = JSON.parse(fs.readFileSync(
     path.join(projectRoot, "tests/fixtures/shared-products-approved-pr34.json"), "utf8"));
   const approvedArabicNames: Record<string, string> = {
@@ -84,13 +89,33 @@ test("Shared product prices, order, availability and image settings remain uncha
   for (const product of approved) {
     if (approvedArabicNames[product.id]) product.nameAr = approvedArabicNames[product.id];
   }
+  const changedAvailabilityIds = new Set([
+    "chocolate-ice-cream-cup", "chocolate-ice-cream-biscuit",
+    "mixed-ice-cream-cup", "mixed-ice-cream-biscuit"
+  ]);
+  const addedMaqsedIds = new Set([
+    "mango-ice-cream-cup", "mango-ice-cream-biscuit",
+    "mixed-mango-ice-cream-cup", "mixed-mango-ice-cream-biscuit", "pecan-basbousa-box"
+  ]);
   const withoutLegacyImageFields = ({ image, imageFit, imagePosition, imageScale, ...data }: Record<string, unknown>) => data;
-  assert.deepEqual(products.map(product => withoutLegacyImageFields({ ...product })), approved.map(withoutLegacyImageFields));
+  assert.deepEqual(
+    products.filter(product => !changedAvailabilityIds.has(product.id) && !addedMaqsedIds.has(product.id)).map(product => withoutLegacyImageFields({ ...product })),
+    approved.filter((product: { id: string }) => !changedAvailabilityIds.has(product.id)).map(withoutLegacyImageFields)
+  );
+  for (const id of changedAvailabilityIds) {
+    const current = products.find(product => product.id === id);
+    const baseline = approved.find((product: { id: string }) => product.id === id);
+    assert(current && baseline, "Expected stable shared ice-cream record " + id);
+    assert.equal(current.price, baseline.price);
+    assert.equal(current.category, baseline.category);
+    assert.equal(current.displayMode, baseline.displayMode);
+    assert.equal(current.catalogId, baseline.catalogId);
+  }
 });
+
 test("Management-approved terminology is consistent across all ten Haram locales", () => {
   const expected = {
   "ar": {
-    "chocolate-ice-cream-biscuit": "آيس كريم تلبينة شوكلت — بسكوت",
     "chocolate-ice-cream-cup": "آيس كريم تلبينة شوكلت — كوب",
     "lotus-cheesecake": "تشيز كيك تلبينة",
     "talbinah-powder-sachet": "ظرف بودرة تلبينة",
@@ -100,7 +125,6 @@ test("Management-approved terminology is consistent across all ten Haram locales
     "pecan-basbousa-box": "بوكس بسبوسة بيكان"
   },
   "en": {
-    "chocolate-ice-cream-biscuit": "Talbinah Chocolate Ice Cream — Biscuit",
     "chocolate-ice-cream-cup": "Talbinah Chocolate Ice Cream — Cup",
     "lotus-cheesecake": "Talbinah Cheesecake",
     "talbinah-powder-sachet": "Talbinah Powder Pack",
@@ -110,7 +134,6 @@ test("Management-approved terminology is consistent across all ten Haram locales
     "pecan-basbousa-box": "Pecan Basbousa Box"
   },
   "ur": {
-    "chocolate-ice-cream-biscuit": "تلبینہ چاکلیٹ آئس کریم — کون",
     "chocolate-ice-cream-cup": "تلبینہ چاکلیٹ آئس کریم — کپ",
     "lotus-cheesecake": "تلبینہ چیز کیک",
     "talbinah-powder-sachet": "تلبینہ پاؤڈر پیک",
@@ -120,7 +143,6 @@ test("Management-approved terminology is consistent across all ten Haram locales
     "pecan-basbousa-box": "پیکان بسبوسہ باکس"
   },
   "id": {
-    "chocolate-ice-cream-biscuit": "Es Krim Talbinah Cokelat — Cone",
     "chocolate-ice-cream-cup": "Es Krim Talbinah Cokelat — Cup",
     "lotus-cheesecake": "Cheesecake Talbinah",
     "talbinah-powder-sachet": "Kemasan Bubuk Talbinah",
@@ -130,7 +152,6 @@ test("Management-approved terminology is consistent across all ten Haram locales
     "pecan-basbousa-box": "Kotak Basbousa Pecan"
   },
   "bn": {
-    "chocolate-ice-cream-biscuit": "তালবিনা চকলেট আইসক্রিম — কোন",
     "chocolate-ice-cream-cup": "তালবিনা চকলেট আইসক্রিম — কাপ",
     "lotus-cheesecake": "তালবিনা চিজকেক",
     "talbinah-powder-sachet": "তালবিনা পাউডারের প্যাকেট",
@@ -140,7 +161,6 @@ test("Management-approved terminology is consistent across all ten Haram locales
     "pecan-basbousa-box": "পেকান বাদামের বাসবুসা বক্স"
   },
   "tr": {
-    "chocolate-ice-cream-biscuit": "Talbinah Çikolatalı Dondurma — Külah",
     "chocolate-ice-cream-cup": "Talbinah Çikolatalı Dondurma — Kap",
     "lotus-cheesecake": "Talbinah Cheesecake",
     "talbinah-powder-sachet": "Talbina Tozu Paketi",
@@ -150,7 +170,6 @@ test("Management-approved terminology is consistent across all ten Haram locales
     "pecan-basbousa-box": "Pekanlı Basbousa Kutusu"
   },
   "fa": {
-    "chocolate-ice-cream-biscuit": "بستنی تلبینه شکلاتی — قیفی",
     "chocolate-ice-cream-cup": "بستنی تلبینه شکلاتی — لیوانی",
     "lotus-cheesecake": "چیزکیک تلبینه",
     "talbinah-powder-sachet": "بسته پودر تلبینه",
@@ -160,7 +179,6 @@ test("Management-approved terminology is consistent across all ten Haram locales
     "pecan-basbousa-box": "باکس بسبوسه پکان"
   },
   "fr": {
-    "chocolate-ice-cream-biscuit": "Glace à la talbinah au chocolat — Cornet",
     "chocolate-ice-cream-cup": "Glace à la talbinah au chocolat — Pot",
     "lotus-cheesecake": "Cheesecake à la talbinah",
     "talbinah-powder-sachet": "Paquet de poudre de talbinah",
@@ -170,7 +188,6 @@ test("Management-approved terminology is consistent across all ten Haram locales
     "pecan-basbousa-box": "Boîte de Basbousa aux noix de pécan"
   },
   "ms": {
-    "chocolate-ice-cream-biscuit": "Ais Krim Talbinah Coklat — Kon",
     "chocolate-ice-cream-cup": "Ais Krim Talbinah Coklat — Cawan",
     "lotus-cheesecake": "Kek Keju Talbinah",
     "talbinah-powder-sachet": "Pek Serbuk Talbinah",
@@ -180,7 +197,6 @@ test("Management-approved terminology is consistent across all ten Haram locales
     "pecan-basbousa-box": "Kotak Basbousa Pecan"
   },
   "ru": {
-    "chocolate-ice-cream-biscuit": "Шоколадное мороженое из тальбины — рожок",
     "chocolate-ice-cream-cup": "Шоколадное мороженое из тальбины — стаканчик",
     "lotus-cheesecake": "Чизкейк из тальбины",
     "talbinah-powder-sachet": "Упаковка порошка тальбины",
@@ -213,31 +229,50 @@ const branchExtraPrices = (branch: BranchId): Record<string, number> =>
     extras.filter((extra) => extra.branches.includes(branch)).map((extra) => [extra.id, extra.price])
   );
 
-test("Maqsed and Bustan menus retain their confirmed products and prices", () => {
+test("Maqsed and Bustan product availability reflects the approved branch updates", () => {
   const maqsed = branchProductIds("maqsed");
   const bustan = branchProductIds("bustan");
-  assert.equal(maqsed.length, 22);
+  assert.equal(maqsed.length, 23);
   assert.equal(bustan.length, 21);
   for (const productId of ["chocolate-ice-cream-cup", "mixed-ice-cream-cup"]) {
     const product = products.find((candidate) => candidate.id === productId);
     assert(product, "Missing shared product " + productId);
-    assert.deepEqual(product.branches, ["maqsed", "bustan"]);
+    assert.deepEqual(product.branches, ["bustan"]);
     assert.equal(product.price, 14);
-    assert(maqsed.includes(productId));
+    assert(!maqsed.includes(productId));
     assert(bustan.includes(productId));
   }
   for (const productId of ["chocolate-ice-cream-biscuit", "mixed-ice-cream-biscuit"]) {
     const product = products.find((candidate) => candidate.id === productId);
     assert(product, "Missing shared product " + productId);
-    assert.deepEqual(product.branches, ["maqsed"]);
+    assert.deepEqual(product.branches, []);
     assert.equal(product.price, 10);
-    assert(maqsed.includes(productId));
+    assert(!maqsed.includes(productId));
     assert(!bustan.includes(productId));
   }
+  const newMaqsedPrices = {
+    "mango-ice-cream-cup": 14,
+    "mango-ice-cream-biscuit": 10,
+    "mixed-mango-ice-cream-cup": 14,
+    "mixed-mango-ice-cream-biscuit": 10,
+    "pecan-basbousa-box": 51
+  } as const;
+  for (const [id, price] of Object.entries(newMaqsedPrices)) {
+    const product = products.find((candidate) => candidate.id === id);
+    assert(product, "Missing Maqsed product " + id);
+    assert.equal(product.price, price);
+    assert.deepEqual(product.branches, ["maqsed"]);
+    assert(maqsed.includes(id));
+    assert(!bustan.includes(id));
+  }
+  assert.equal(products.find((item) => item.id === "mixed-mango-ice-cream-cup")?.nameAr, "آيس كريم مكس (تلبينة + مانجا) – كوب");
+  assert.equal(products.find((item) => item.id === "mixed-mango-ice-cream-biscuit")?.nameEn, "Mixed Ice Cream (Talbinah + Mango) – Biscuit");
+  assert.equal(canonicalImageFor("pecan-basbousa-box")?.file, "haram-pecan-basbousa-box.webp");
+  assert.equal(canonicalImageFor("mango-ice-cream-cup"), undefined);
   assert(maqsed.includes("hot-talbinah-one-liter"));
   assert(!bustan.includes("hot-talbinah-one-liter"));
   assert.deepEqual(branchExtraPrices("maqsed"), {
-    "saudi-coffee-cup": 6, "saudi-coffee-dallah": 21, "saudi-coffee-dallah-with-sweets": 39,
+    "saudi-coffee-cup": 6, "saudi-coffee-dallah-with-sweets": 39,
     water: 1, maamoul: 21, tart: 11, basbousa: 11
   });
   assert.deepEqual(branchExtraPrices("bustan"), {
@@ -249,7 +284,7 @@ test("Maqsed and Bustan menus retain their confirmed products and prices", () =>
 
 test("optional nuts addition is centrally priced and scoped to ice-cream variants", () => {
   assert.equal(iceCreamNutsAddition.price, 2);
-  const eligibleIds = ["talbinah-ice-cream", "talbinah-ice-cream-cup", "talbinah-ice-cream-biscuit", "chocolate-ice-cream-cup", "chocolate-ice-cream-biscuit", "mixed-ice-cream-cup", "mixed-ice-cream-biscuit"];
+  const eligibleIds = ["talbinah-ice-cream", "talbinah-ice-cream-cup", "talbinah-ice-cream-biscuit", "chocolate-ice-cream-cup", "chocolate-ice-cream-biscuit", "mixed-ice-cream-cup", "mixed-ice-cream-biscuit", "mango-ice-cream-cup", "mango-ice-cream-biscuit", "mixed-mango-ice-cream-cup", "mixed-mango-ice-cream-biscuit"];
   for (const id of eligibleIds) assert.equal(hasIceCreamNutsAddition(id), true, id);
   for (const id of ["hot-talbinah", "cold-talbinah", "talbinah-matcha", "talbinah-lotus-cheesecake", "lotus-cheesecake"]) assert.equal(hasIceCreamNutsAddition(id), false, id);
   for (const locale of haramLocales) {
@@ -262,15 +297,23 @@ test("optional nuts addition is centrally priced and scoped to ice-cream variant
   assert.equal(getIceCreamNutsAddition("hot-talbinah", "ar"), undefined);
 });
 
-test("Al Haram has exactly the approved 34 priced variants without duplicates", () => {
+test("Al Haram has exactly the approved 35 priced variants without duplicates", () => {
   const expectedPrices = approvedHaramPrices;
-  assert.equal(haramMenuItems.length, 34);
-  assert.equal(new Set(haramMenuItems.map((item) => item.id)).size, 34);
+  assert.equal(haramMenuItems.length, 35);
+  assert.equal(new Set(haramMenuItems.map((item) => item.id)).size, 35);
   assert.deepEqual(Object.fromEntries(haramMenuItems.map((item) => [item.id, item.price])), expectedPrices);
   const matcha = haramMenuItems.find((item) => item.id === "talbinah-matcha");
   assert.equal(matcha?.category, "drinks");
-  assert.equal(haramMenuItems.filter((item) => item.category === "iceCream").length, 6);
-  assert.equal(haramMenuItems.filter((item) => item.category === "drinks").length, 10);
+  assert.equal(haramMenuItems.filter((item) => item.category === "iceCream").length, 3);
+  assert.equal(haramMenuItems.filter((item) => item.category === "drinks").length, 12);
+  assert.equal(haramMenuItems.some((item) => item.id.endsWith("-biscuit")), false);
+  assert.equal(haramMenuItems.some((item) => item.id === "saudi-coffee-dallah" || item.id === "saudi-coffee-dallah-with-sweets"), false);
+  const additions = { "turkish-coffee-plain": 12, "turkish-coffee-with-milk": 12, "coffee-of-the-day-hot": 10, "coffee-of-the-day-cold": 10, "madini-crepe-cheese": 9, "madini-crepe-signature": 9 } as const;
+  for (const [id, price] of Object.entries(additions)) {
+    const item = haramMenuItems.find(candidate => candidate.id === id);
+    assert(item, "Missing approved Haram product " + id);
+    assert.equal(item.price, price);
+  }
 });
 
 test("Al Haram shelf sachet prices are centralized, unique, and scoped to the approved products", () => {
@@ -371,7 +414,6 @@ test("approved Talbinah photos follow existing availability in every applicable 
   );
 
   const haramProductImages = {
-    "talbinah-ice-cream-biscuit": "talbinah-ice-cream-biscuit-2026-10.webp",
     "talbinah-matcha": "talbinah-matcha-2026-10.webp",
     "sachet-box": "talbinah-sachet-box-2026-10.webp"
   } as const;

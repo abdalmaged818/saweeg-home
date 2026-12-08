@@ -10,11 +10,8 @@ const item = (
 
 // This is the single Al Haram price and availability source for every locale.
 export const haramMenuItems: HaramMenuItem[] = [
-  item("talbinah-ice-cream-biscuit", "iceCream", 10),
   item("talbinah-ice-cream-cup", "iceCream", 14),
-  item("chocolate-ice-cream-biscuit", "iceCream", 10),
   item("chocolate-ice-cream-cup", "iceCream", 14),
-  item("mixed-ice-cream-biscuit", "iceCream", 10),
   item("mixed-ice-cream-cup", "iceCream", 14),
   item("lotus-cheesecake", "desserts", 19),
   item("damkah", "desserts", 19),
@@ -26,8 +23,12 @@ export const haramMenuItems: HaramMenuItem[] = [
   item("hot-talbinah", "drinks", 15),
   item("hot-talbinah-one-liter", "drinks", 49),
   item("saudi-coffee", "drinks", 6),
-  item("saudi-coffee-dallah", "drinks", 21),
-  item("saudi-coffee-dallah-with-sweets", "drinks", 39),
+  item("turkish-coffee-plain", "drinks", 12),
+  item("turkish-coffee-with-milk", "drinks", 12),
+  item("coffee-of-the-day-hot", "drinks", 10),
+  item("coffee-of-the-day-cold", "drinks", 10),
+  item("madini-crepe-cheese", "desserts", 9),
+  item("madini-crepe-signature", "desserts", 9),
   item("tea", "drinks", 5),
   item("tea-thermos", "drinks", 25),
   item("talbinah-matcha", "drinks", 22),

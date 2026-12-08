@@ -17,27 +17,55 @@ const records: Omit<Product, "nameAr" | "nameEn" | "quantityAr" | "quantityEn" |
     price: 14,
     category: "talbinah",
     displayMode: "image",
-    branches: [...sharedBranches]
+    branches: ["bustan"]
   },
   {
     id: "chocolate-ice-cream-biscuit",
     price: 10,
     category: "talbinah",
     displayMode: "image",
-    branches: ["maqsed"]
+    branches: []
   },
   {
     id: "mixed-ice-cream-cup",
     price: 14,
     category: "talbinah",
     displayMode: "image",
-    branches: [...sharedBranches]
+    branches: ["bustan"]
   },
   {
     id: "mixed-ice-cream-biscuit",
     price: 10,
     category: "talbinah",
     displayMode: "image",
+    branches: []
+  },
+  {
+    id: "mango-ice-cream-cup",
+    price: 14,
+    category: "talbinah",
+    displayMode: "compact",
+    branches: ["maqsed"]
+  },
+  {
+    id: "mango-ice-cream-biscuit",
+    price: 10,
+    category: "talbinah",
+    displayMode: "compact",
+    branches: ["maqsed"]
+  },
+  {
+    id: "mixed-mango-ice-cream-cup",
+    price: 14,
+    category: "talbinah",
+    displayMode: "compact",
+    branches: ["maqsed"]
+  },
+  {
+    id: "mixed-mango-ice-cream-biscuit",
+    price: 10,
+    category: "talbinah",
+    displayMode: "compact",
     branches: ["maqsed"]
   },
   {
@@ -126,6 +154,13 @@ const records: Omit<Product, "nameAr" | "nameEn" | "quantityAr" | "quantityEn" |
     category: "boxes",
     displayMode: "image",
     branches: [...sharedBranches]
+  },
+  {
+    id: "pecan-basbousa-box",
+    price: 51,
+    category: "boxes",
+    displayMode: "image",
+    branches: ["maqsed"]
   },
   {
     id: "talbinah-sachet-box",
