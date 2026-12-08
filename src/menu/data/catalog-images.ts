@@ -44,7 +44,11 @@ export const canonicalProductImages = {
   "tea-thermos": null,
   "bottled-water": null,
   "ajwa-dates-nuts-box": null,
-  "date-tart-box": null
+  "date-tart-box": null,
+  "mango-ice-cream-cup": null,
+  "mango-ice-cream-biscuit": null,
+  "mixed-mango-ice-cream-cup": null,
+  "mixed-mango-ice-cream-biscuit": null
 } satisfies Record<string, CanonicalProductImage | null>;
 
 export type ProductImageKey = keyof typeof canonicalProductImages;

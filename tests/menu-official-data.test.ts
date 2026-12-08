@@ -238,7 +238,7 @@ const branchExtraPrices = (branch: BranchId): Record<string, number> =>
 test("Maqsed and Bustan product availability reflects the approved branch updates", () => {
   const maqsed = branchProductIds("maqsed");
   const bustan = branchProductIds("bustan");
-  assert.equal(maqsed.length, 23);
+  assert.equal(maqsed.length, 24);
   assert.equal(bustan.length, 21);
   for (const productId of ["chocolate-ice-cream-cup", "mixed-ice-cream-cup"]) {
     const product = products.find((candidate) => candidate.id === productId);
