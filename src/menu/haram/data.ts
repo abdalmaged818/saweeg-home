@@ -5,8 +5,15 @@ const item = (
   id: HaramMenuItem["id"],
   category: HaramMenuItem["category"],
   price: number,
-  catalogId = id
-): HaramMenuItem => ({ id, category, price, catalogId, image: canonicalImageFor(catalogId) });
+  catalogId = id,
+  hasImage = true
+): HaramMenuItem => ({
+  id,
+  category,
+  price,
+  catalogId,
+  ...(hasImage ? { image: canonicalImageFor(catalogId) } : {})
+});
 
 // This is the single Al Haram price and availability source for every locale.
 export const haramMenuItems: HaramMenuItem[] = [
@@ -23,12 +30,12 @@ export const haramMenuItems: HaramMenuItem[] = [
   item("hot-talbinah", "drinks", 15),
   item("hot-talbinah-one-liter", "drinks", 49),
   item("saudi-coffee", "drinks", 6),
-  item("turkish-coffee-plain", "drinks", 12),
-  item("turkish-coffee-with-milk", "drinks", 12),
-  item("coffee-of-the-day-hot", "drinks", 10),
-  item("coffee-of-the-day-cold", "drinks", 10),
-  item("madini-crepe-cheese", "desserts", 9),
-  item("madini-crepe-signature", "desserts", 9),
+  item("turkish-coffee-plain", "drinks", 12, undefined, false),
+  item("turkish-coffee-with-milk", "drinks", 12, undefined, false),
+  item("coffee-of-the-day-hot", "drinks", 10, undefined, false),
+  item("coffee-of-the-day-cold", "drinks", 10, undefined, false),
+  item("madini-crepe-cheese", "desserts", 9, undefined, false),
+  item("madini-crepe-signature", "desserts", 9, undefined, false),
   item("tea", "drinks", 5),
   item("tea-thermos", "drinks", 25),
   item("talbinah-matcha", "drinks", 22),

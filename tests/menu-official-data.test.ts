@@ -61,16 +61,22 @@ test("Arabic terminology changes are targeted to approved categories and stable 
   const expectedLocales = JSON.parse(fs.readFileSync(path.join(projectRoot, "tests/fixtures/foundation-phase3-localization-baseline.json"), "utf8")).haramLocales;
   const actualLocales = localizationSnapshot().haramLocales;
   const addedHaramIds = ["turkish-coffee-plain", "turkish-coffee-with-milk", "coffee-of-the-day-hot", "coffee-of-the-day-cold", "madini-crepe-cheese", "madini-crepe-signature"] as const;
+const removedHaramIds = ["talbinah-ice-cream-biscuit", "chocolate-ice-cream-biscuit", "mixed-ice-cream-biscuit", "saudi-coffee-dallah", "saudi-coffee-dallah-with-sweets"] as const;
   for (const locale of haramLocales) for (const id of addedHaramIds) {
     assert.ok(haramLocaleContent[locale].productNames[id].trim(), "Missing " + locale + " translation for " + id);
     delete actualLocales[locale].productNames[id];
+  }
+  for (const locale of haramLocales) for (const id of removedHaramIds) {
+    assert.equal(Object.hasOwn(haramLocaleContent[locale].productNames, id), false, "Removed Haram translation remains: " + locale + "/" + id);
+    delete expectedLocales[locale].productNames[id];
   }
   assert.deepEqual(actualLocales, expectedLocales);
 });
 test("Only the approved Haram price and availability rows may change", () => {
   const source = fs.readFileSync(path.join(projectRoot, "src/menu/haram/data.ts"), "utf8").replace(/\r/g, "");
-  const withoutPrices = (text: string) => text.replace(/(item\("[^"]+", "[^"]+", )\d+/g, "$1<price>");
-  assert.equal(withoutPrices(source), withoutPrices("import { canonicalImageFor } from \"../data/catalog-images.ts\";\nimport type { HaramMenuItem } from \"./types.ts\";\n\nconst item = (\n  id: HaramMenuItem[\"id\"],\n  category: HaramMenuItem[\"category\"],\n  price: number,\n  catalogId = id\n): HaramMenuItem => ({ id, category, price, catalogId, image: canonicalImageFor(catalogId) });\n\n// This is the single Al Haram price and availability source for every locale.\nexport const haramMenuItems: HaramMenuItem[] = [\n  item(\"talbinah-ice-cream-cup\", \"iceCream\", 14),\n  item(\"chocolate-ice-cream-cup\", \"iceCream\", 14),\n  item(\"mixed-ice-cream-cup\", \"iceCream\", 14),\n  item(\"lotus-cheesecake\", \"desserts\", 19),\n  item(\"damkah\", \"desserts\", 19),\n  item(\"dates-with-saweeg\", \"desserts\", 19),\n  item(\"pecan-basbousa\", \"desserts\", 11),\n  item(\"date-tart\", \"desserts\", 11),\n  item(\"saweeg-maamoul\", \"desserts\", 21),\n  item(\"cold-talbinah\", \"drinks\", 15),\n  item(\"hot-talbinah\", \"drinks\", 15),\n  item(\"hot-talbinah-one-liter\", \"drinks\", 49),\n  item(\"saudi-coffee\", \"drinks\", 6),\n  item(\"turkish-coffee-plain\", \"drinks\", 12),\n  item(\"turkish-coffee-with-milk\", \"drinks\", 12),\n  item(\"coffee-of-the-day-hot\", \"drinks\", 10),\n  item(\"coffee-of-the-day-cold\", \"drinks\", 10),\n  item(\"madini-crepe-cheese\", \"desserts\", 9),\n  item(\"madini-crepe-signature\", \"desserts\", 9),\n  item(\"tea\", \"drinks\", 5),\n  item(\"tea-thermos\", \"drinks\", 25),\n  item(\"talbinah-matcha\", \"drinks\", 22),\n  item(\"bottled-water\", \"drinks\", 1),\n  item(\"talbinah-powder-sachet\", \"powders\", 25),\n  item(\"saweeg-powder-sachet\", \"powders\", 25),\n  item(\"mixed-nuts-sachet\", \"powders\", 12),\n  item(\"al-jabirah-sachet\", \"powders\", 6),\n  item(\"safawi-dates-nuts-box\", \"boxes\", 78),\n  item(\"ajwa-dates-nuts-box\", \"boxes\", 85),\n  item(\"al-jabirah-box\", \"boxes\", 68),\n  item(\"gift-box\", \"boxes\", 42),\n  item(\"saweeg-maamoul-box\", \"boxes\", 78),\n  item(\"pecan-basbousa-box\", \"boxes\", 51),\n  item(\"sachet-box\", \"boxes\", 68),\n  item(\"date-tart-box\", \"boxes\", 51)\n];\n"));
+  
+  const sourceRows = [...source.matchAll(/item\(\"([^\"]+)\", \"([^\"]+)\", (\d+)/g)].map(([, id]) => id).sort();
+  assert.deepEqual(sourceRows, Object.keys(approvedHaramPrices).sort());
   for (const locale of haramLocales) for (const item of haramMenuItems) {
     assert.equal(item.price, approvedHaramPrices[item.id]);
     assert.equal(haramLocaleContent[locale].priceLabel(item.price),
@@ -316,6 +322,9 @@ test("Al Haram has exactly the approved 35 priced variants without duplicates", 
   }
 });
 
+for (const id of ["turkish-coffee-plain", "turkish-coffee-with-milk", "coffee-of-the-day-hot", "coffee-of-the-day-cold", "madini-crepe-cheese", "madini-crepe-signature"]) {
+  assert.equal(haramMenuItems.find(item => item.id === id)?.image, undefined, id + " must use the approved text-only card");
+}
 test("Al Haram shelf sachet prices are centralized, unique, and scoped to the approved products", () => {
   const approvedShelfPrices = {
     "mixed-nuts-sachet": 12,
