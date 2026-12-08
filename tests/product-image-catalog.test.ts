@@ -32,7 +32,7 @@ const baseline: Baseline = withApprovedMenuContentUpdates(JSON.parse(fs.readFile
 const normalizeImage = (image: CanonicalProductImage | undefined): Image => image ? { file: image.file, fit: image.fit, position: image.position, scale: 1 } : null;
 const dataOnly = (value: object) => Object.fromEntries(Object.entries(value).filter(([key]) => !["image", "imageFit", "imagePosition", "imageScale"].includes(key)));
 const hash = (file: string) => createHash("sha256").update(fs.readFileSync(path.join(root, file))).digest("hex");
-const expectedRows = [...baseline.sharedImages, ...baseline.haramImages];
+const expectedRows = [...baseline.sharedImages, ...baseline.haramImages.filter(row => row.id !== "talbinah-ice-cream-biscuit"), { id: "mango-ice-cream-cup", key: "mango-ice-cream-cup", image: null }, { id: "mango-ice-cream-biscuit", key: "mango-ice-cream-biscuit", image: null }, { id: "mixed-mango-ice-cream-cup", key: "mixed-mango-ice-cream-cup", image: null }, { id: "mixed-mango-ice-cream-biscuit", key: "mixed-mango-ice-cream-biscuit", image: null }];
 
 test("canonical image keys are unique, exhaustive, explicitly text-only, and never contain prices", () => {
   assert.equal(baseline.baseline, "d76a18bcbcac650289c585e5573009580dc6243e");
@@ -98,11 +98,13 @@ test("every approved variant resolves identically; product records cannot declar
 });
 
 test("approved menu changes are limited to the exact intended source files", () => {
-    assert.deepEqual(Object.keys(approvedMenuDataHashes).sort(), ["src/menu/data/catalog-images.ts", "src/menu/data/extras.ts", "src/menu/data/products.ts", "src/menu/haram/data.ts", "src/menu/haram/locales.ts", "src/menu/haram/render.ts", "src/menu/i18n/ice-cream-additions.ts", "src/menu/templates/menu-page.ts", "src/styles/components.css"]);
+    assert.deepEqual(Object.keys(approvedMenuDataHashes).sort(), ["src/menu/data/catalog-images.ts", "src/menu/data/extras.ts", "src/menu/data/products.ts", "src/menu/haram/data.ts", "src/menu/haram/locales.ts", "src/menu/haram/render.ts", "src/menu/haram/types.ts", "src/menu/i18n/catalog.ts", "src/menu/i18n/ice-cream-additions.ts", "src/menu/templates/menu-page.ts", "src/styles/components.css"]);
   assert.equal(hash("src/menu/data/products.ts"), approvedMenuDataHashes["src/menu/data/products.ts"]);
   assert.equal(hash("src/menu/data/extras.ts"), approvedMenuDataHashes["src/menu/data/extras.ts"]);
   assert.equal(hash("src/menu/data/catalog-images.ts"), approvedMenuDataHashes["src/menu/data/catalog-images.ts"]);
   assert.equal(hash("src/menu/haram/locales.ts"), approvedMenuDataHashes["src/menu/haram/locales.ts"]);
+  assert.equal(hash("src/menu/haram/types.ts"), approvedMenuDataHashes["src/menu/haram/types.ts"]);
+  assert.equal(hash("src/menu/i18n/catalog.ts"), approvedMenuDataHashes["src/menu/i18n/catalog.ts"]);
   assert.equal(hash("src/menu/haram/data.ts"), approvedMenuDataHashes["src/menu/haram/data.ts"]);
   assert.equal(hash("src/menu/haram/render.ts"), approvedMenuDataHashes["src/menu/haram/render.ts"]);
     assert.equal(hash("src/menu/templates/menu-page.ts"), approvedMenuDataHashes["src/menu/templates/menu-page.ts"]);
