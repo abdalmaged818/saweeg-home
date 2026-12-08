@@ -52,7 +52,7 @@ async function compareProduction(){
     for (const script of ['generate-favicons.mjs','generate-social-preview.mjs','generate-pages.ts','generate-ipad-pages.ts'])
       execFileSync(process.execPath,[`scripts/${script}`],{cwd:scratch,stdio:'pipe',maxBuffer:64*1024*1024});
     for (const command of [['tsc','--noEmit'],['vite','build']])
-      execFileSync('corepack',['pnpm','exec',...command],{cwd:scratch,stdio:'pipe',maxBuffer:64*1024*1024});
+      try { execFileSync('corepack',['pnpm','exec',...command],{cwd:scratch,stdio:'pipe',maxBuffer:64*1024*1024}); } catch (error) { console.error(`Historical baseline ${command.join(' ')} failed in ${scratch}:`); if (error.stdout) process.stderr.write(error.stdout); if (error.stderr) process.stderr.write(error.stderr); throw error; }
     baseline=path.join(scratch,'dist');
   }
   const before=walk(baseline),allAfter=walk('dist'),after=allAfter.filter(file=>!file.startsWith('global/'));assert.deepEqual(after,before,'Existing production emitted-file set changed');
