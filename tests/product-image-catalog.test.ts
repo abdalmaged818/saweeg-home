@@ -85,7 +85,7 @@ test("every approved variant resolves identically; product records cannot declar
   assert.deepEqual(haram.filter(row => addedHaramIds.includes(row.id)), addedHaramIds.map(id => ({
     id,
     key: id,
-    image: null
+    image: id === "madini-crepe-cheese" ? { file: "madini-crepe-cheese.webp", fit: "cover", position: "center", scale: 1 } : id === "madini-crepe-signature" ? { file: "madini-crepe-signature.webp", fit: "cover", position: "center", scale: 1 } : null
   })));
   for (const record of [...products, ...haramProducts]) for (const field of ["image", "imageFit", "imagePosition", "imageScale"]) assert(!Object.hasOwn(record, field), record.id + ": competing " + field);
   for (const file of ["src/menu/data/products.ts", "src/menu/data/haram.ts"]) assert.doesNotMatch(fs.readFileSync(path.join(root, file), "utf8"), /\.webp|\bimage(?:Fit|Position|Scale)?\s*:/);
