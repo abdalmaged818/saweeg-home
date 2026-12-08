@@ -87,9 +87,10 @@ test("every approved variant resolves identically; product records cannot declar
 });
 
 test("approved menu changes are limited to the exact intended source files", () => {
-    assert.deepEqual(Object.keys(approvedMenuDataHashes).sort(), ["src/menu/data/extras.ts", "src/menu/data/products.ts", "src/menu/haram/render.ts", "src/menu/i18n/ice-cream-additions.ts", "src/menu/templates/menu-page.ts", "src/styles/components.css"]);
+    assert.deepEqual(Object.keys(approvedMenuDataHashes).sort(), ["src/menu/data/extras.ts", "src/menu/data/products.ts", "src/menu/haram/data.ts", "src/menu/haram/render.ts", "src/menu/i18n/ice-cream-additions.ts", "src/menu/templates/menu-page.ts", "src/styles/components.css"]);
   assert.equal(hash("src/menu/data/products.ts"), approvedMenuDataHashes["src/menu/data/products.ts"]);
   assert.equal(hash("src/menu/data/extras.ts"), approvedMenuDataHashes["src/menu/data/extras.ts"]);
+  assert.equal(hash("src/menu/haram/data.ts"), approvedMenuDataHashes["src/menu/haram/data.ts"]);
   assert.equal(hash("src/menu/haram/render.ts"), approvedMenuDataHashes["src/menu/haram/render.ts"]);
     assert.equal(hash("src/menu/templates/menu-page.ts"), approvedMenuDataHashes["src/menu/templates/menu-page.ts"]);
   assert.equal(hash("src/styles/components.css"), approvedMenuDataHashes["src/styles/components.css"]);
