@@ -32,8 +32,8 @@ async function compareProduction(){
     // price/action transition and the reviewed Go v2 UI transition. Commercial
     // inputs and existing assets have no visual-transition exceptions.
     const approvedFiles = new Set([...Object.keys(approvedHaramSourceTransition), ...Object.keys(goRedesign.files), ...Object.keys(bustanHours.files)]);
-    // Mirror only the iPad renderer inputs so the historical Vite entry list can build.
-    for (const file of ['scripts/generate-ipad-pages.ts','src/menu/ipad-main.ts','src/menu/styles/ipad.css'])
+    // Mirror the renderer inputs required by the approved localized menu additions so the historical build can resolve their imports.
+    for (const file of ['scripts/generate-ipad-pages.ts','src/menu/ipad-main.ts','src/menu/styles/ipad.css','src/menu/i18n/ice-cream-additions.ts','src/menu/data/ice-cream-additions.ts'])
       fs.copyFileSync(file,path.join(scratch,file));
     for (const file of approvedFiles) {
       if(file.startsWith("src/saweeg-global/")) continue;
