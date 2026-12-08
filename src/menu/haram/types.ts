@@ -4,11 +4,8 @@ export const haramLocales = ["ar", "en", "ur", "id", "bn", "tr", "fa", "fr", "ms
 export type HaramLocale = (typeof haramLocales)[number];
 
 export const haramItemIds = [
-  "talbinah-ice-cream-biscuit",
   "talbinah-ice-cream-cup",
-  "chocolate-ice-cream-biscuit",
   "chocolate-ice-cream-cup",
-  "mixed-ice-cream-biscuit",
   "mixed-ice-cream-cup",
   "lotus-cheesecake",
   "damkah",
@@ -20,8 +17,12 @@ export const haramItemIds = [
   "hot-talbinah",
   "hot-talbinah-one-liter",
   "saudi-coffee",
-  "saudi-coffee-dallah",
-  "saudi-coffee-dallah-with-sweets",
+  "turkish-coffee-plain",
+  "turkish-coffee-with-milk",
+  "coffee-of-the-day-hot",
+  "coffee-of-the-day-cold",
+  "madini-crepe-cheese",
+  "madini-crepe-signature",
   "tea",
   "tea-thermos",
   "talbinah-matcha",

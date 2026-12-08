@@ -8,7 +8,11 @@ export const iceCreamNutsAddition = {
     "chocolate-ice-cream-cup",
     "chocolate-ice-cream-biscuit",
     "mixed-ice-cream-cup",
-    "mixed-ice-cream-biscuit"
+    "mixed-ice-cream-biscuit",
+    "mango-ice-cream-cup",
+    "mango-ice-cream-biscuit",
+    "mixed-mango-ice-cream-cup",
+    "mixed-mango-ice-cream-biscuit"
   ] as const
 };
 

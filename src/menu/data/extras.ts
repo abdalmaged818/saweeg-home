@@ -12,7 +12,7 @@ const records: Omit<Extra, "nameAr" | "nameEn" | "quantityAr" | "quantityEn" | "
   {
     id: "saudi-coffee-dallah",
     price: 21,
-    branches: ["maqsed", "bustan"]
+    branches: ["bustan"]
   },
   {
     id: "saudi-coffee-dallah-with-sweets",

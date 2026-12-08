@@ -7,7 +7,6 @@ export interface CanonicalProductImage {
 // Product photographs belong to a stable variant identifier, never to a branch,
 // language, display name, or card position. Branches only supply availability and price.
 export const canonicalProductImages = {
-  "talbinah-ice-cream-biscuit": {"file":"talbinah-ice-cream-biscuit-2026-10.webp","fit":"cover","position":"center"},
   "talbinah-ice-cream-cup": {"file":"talbinah-ice-cream-2026-09.webp","fit":"cover","position":"center"},
   "chocolate-ice-cream-biscuit": {"file":"chocolate-ice-cream-biscuit-2026-10-refresh.webp","fit":"cover","position":"center"},
   "chocolate-ice-cream-cup": {"file":"chocolate-ice-cream-cup-2026-10-refresh.webp","fit":"cover","position":"center"},
@@ -44,7 +43,11 @@ export const canonicalProductImages = {
   "tea-thermos": null,
   "bottled-water": null,
   "ajwa-dates-nuts-box": null,
-  "date-tart-box": null
+  "date-tart-box": null,
+  "mango-ice-cream-cup": null,
+  "mango-ice-cream-biscuit": null,
+  "mixed-mango-ice-cream-cup": null,
+  "mixed-mango-ice-cream-biscuit": null
 } satisfies Record<string, CanonicalProductImage | null>;
 
 export type ProductImageKey = keyof typeof canonicalProductImages;
@@ -60,5 +63,6 @@ export const canonicalImageFor = (catalogId: string): CanonicalProductImage | un
 // Retained historical processor outputs; deliberately not assigned to active variants.
 export const retainedLegacyImageOutputs = {
   "talbinah-matcha.webp": "Superseded by the approved 2026-10 Matcha image",
-  "talbinah-sachet-box-12-2026-09.webp": "Superseded by the approved 2026-10 sachet box image"
+  "talbinah-sachet-box-12-2026-09.webp": "Superseded by the approved 2026-10 sachet box image",
+  "talbinah-ice-cream-biscuit-2026-10.webp": "Biscuit serving removed from all active branches"
 } as const;

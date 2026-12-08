@@ -1,9 +1,6 @@
 {
-  "talbinah-ice-cream-biscuit": 10,
   "talbinah-ice-cream-cup": 14,
-  "chocolate-ice-cream-biscuit": 10,
   "chocolate-ice-cream-cup": 14,
-  "mixed-ice-cream-biscuit": 10,
   "mixed-ice-cream-cup": 14,
   "lotus-cheesecake": 19,
   "damkah": 19,
@@ -15,8 +12,6 @@
   "hot-talbinah": 15,
   "hot-talbinah-one-liter": 49,
   "saudi-coffee": 6,
-  "saudi-coffee-dallah": 21,
-  "saudi-coffee-dallah-with-sweets": 39,
   "tea": 5,
   "tea-thermos": 25,
   "talbinah-matcha": 22,
@@ -32,5 +27,11 @@
   "saweeg-maamoul-box": 78,
   "pecan-basbousa-box": 51,
   "sachet-box": 68,
-  "date-tart-box": 51
+  "date-tart-box": 51,
+  "turkish-coffee-plain": 12,
+  "turkish-coffee-with-milk": 12,
+  "coffee-of-the-day-hot": 10,
+  "coffee-of-the-day-cold": 10,
+  "madini-crepe-cheese": 9,
+  "madini-crepe-signature": 9
 }
