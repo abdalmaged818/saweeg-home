@@ -8,7 +8,7 @@ import test from "node:test";
 import sharp from "sharp";
 import { fileURLToPath } from "node:url";
 
-import { canonicalImageFor, canonicalProductImages } from "../src/menu/data/catalog-images.ts";
+import { canonicalImageFor, canonicalProductImages, retainedLegacyImageOutputs } from "../src/menu/data/catalog-images.ts";
 import { extras } from "../src/menu/data/extras.ts";
 import { hasIceCreamNutsAddition, iceCreamNutsAddition } from "../src/menu/data/ice-cream-additions.ts";
 import { getIceCreamNutsAddition } from "../src/menu/i18n/ice-cream-additions.ts";
@@ -385,7 +385,6 @@ test("every Haram locale supplies all translations, UI labels, and the approved 
 
 test("canonical product photos map only to their stable product variants", () => {
   const approvedCanonicalImages = {
-    "talbinah-ice-cream-biscuit": "talbinah-ice-cream-biscuit-2026-10.webp",
     "chocolate-ice-cream-cup": "chocolate-ice-cream-cup-2026-10-refresh.webp",
     "chocolate-ice-cream-biscuit": "chocolate-ice-cream-biscuit-2026-10-refresh.webp",
     "mixed-ice-cream-cup": "mixed-ice-cream-cup-2026-10-refresh.webp",
@@ -393,6 +392,8 @@ test("canonical product photos map only to their stable product variants", () =>
     "talbinah-matcha": "talbinah-matcha-2026-10.webp",
     "sachet-box": "talbinah-sachet-box-2026-10.webp"
   } as const;
+  assert.equal(Object.hasOwn(canonicalProductImages, "talbinah-ice-cream-biscuit"), false);
+  assert.equal(retainedLegacyImageOutputs["talbinah-ice-cream-biscuit-2026-10.webp"], "Biscuit serving removed from all active branches");
   for (const [catalogId, file] of Object.entries(approvedCanonicalImages)) {
     assert.equal(canonicalImageFor(catalogId)?.file, file);
     const users = Object.entries(canonicalProductImages)

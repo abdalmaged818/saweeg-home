@@ -82,7 +82,11 @@ test("every approved variant resolves identically; product records cannot declar
   const removedHaramIds = new Set(["talbinah-ice-cream-biscuit", "chocolate-ice-cream-biscuit", "mixed-ice-cream-biscuit", "saudi-coffee-dallah", "saudi-coffee-dallah-with-sweets"]);
   const addedHaramIds = ["turkish-coffee-plain", "turkish-coffee-with-milk", "coffee-of-the-day-hot", "coffee-of-the-day-cold", "madini-crepe-cheese", "madini-crepe-signature"];
   assert.deepEqual(haram.filter(row => !addedHaramIds.includes(row.id)), baseline.haramImages.filter(row => !removedHaramIds.has(row.id)));
-  assert.deepEqual(haram.filter(row => addedHaramIds.includes(row.id)), addedHaramIds.map(id => ({ id, key: id, image: null })));
+  assert.deepEqual(haram.filter(row => addedHaramIds.includes(row.id)), addedHaramIds.map(id => ({
+    id,
+    key: id,
+    image: id === "madini-crepe-cheese" ? { file: "madini-crepe-cheese.webp", fit: "cover", position: "center", scale: 1 } : id === "madini-crepe-signature" ? { file: "madini-crepe-signature.webp", fit: "cover", position: "center", scale: 1 } : null
+  })));
   for (const record of [...products, ...haramProducts]) for (const field of ["image", "imageFit", "imagePosition", "imageScale"]) assert(!Object.hasOwn(record, field), record.id + ": competing " + field);
   for (const file of ["src/menu/data/products.ts", "src/menu/data/haram.ts"]) assert.doesNotMatch(fs.readFileSync(path.join(root, file), "utf8"), /\.webp|\bimage(?:Fit|Position|Scale)?\s*:/);
 
@@ -98,13 +102,14 @@ test("every approved variant resolves identically; product records cannot declar
 });
 
 test("approved menu changes are limited to the exact intended source files", () => {
-    assert.deepEqual(Object.keys(approvedMenuDataHashes).sort(), ["src/menu/data/catalog-images.ts", "src/menu/data/extras.ts", "src/menu/data/products.ts", "src/menu/haram/data.ts", "src/menu/haram/locales.ts", "src/menu/haram/render.ts", "src/menu/haram/types.ts", "src/menu/i18n/catalog.ts", "src/menu/i18n/ice-cream-additions.ts", "src/menu/templates/menu-page.ts", "src/styles/components.css"]);
+    assert.deepEqual(Object.keys(approvedMenuDataHashes).sort(), ["src/menu/data/catalog-images.ts", "src/menu/data/extras.ts", "src/menu/data/products.ts", "src/menu/haram/data.ts", "src/menu/haram/locales.ts", "src/menu/haram/render.ts", "src/menu/haram/types.ts", "src/menu/i18n/catalog.ts", "src/menu/i18n/ice-cream-additions.ts", "src/menu/i18n/ids.ts", "src/menu/templates/menu-page.ts", "src/styles/components.css"]);
   assert.equal(hash("src/menu/data/products.ts"), approvedMenuDataHashes["src/menu/data/products.ts"]);
   assert.equal(hash("src/menu/data/extras.ts"), approvedMenuDataHashes["src/menu/data/extras.ts"]);
   assert.equal(hash("src/menu/data/catalog-images.ts"), approvedMenuDataHashes["src/menu/data/catalog-images.ts"]);
   assert.equal(hash("src/menu/haram/locales.ts"), approvedMenuDataHashes["src/menu/haram/locales.ts"]);
   assert.equal(hash("src/menu/haram/types.ts"), approvedMenuDataHashes["src/menu/haram/types.ts"]);
   assert.equal(hash("src/menu/i18n/catalog.ts"), approvedMenuDataHashes["src/menu/i18n/catalog.ts"]);
+  assert.equal(hash("src/menu/i18n/ids.ts"), approvedMenuDataHashes["src/menu/i18n/ids.ts"]);
   assert.equal(hash("src/menu/haram/data.ts"), approvedMenuDataHashes["src/menu/haram/data.ts"]);
   assert.equal(hash("src/menu/haram/render.ts"), approvedMenuDataHashes["src/menu/haram/render.ts"]);
     assert.equal(hash("src/menu/templates/menu-page.ts"), approvedMenuDataHashes["src/menu/templates/menu-page.ts"]);
