@@ -80,6 +80,23 @@ jobs:
         with:
           name: site-consistency-results
           path: test-results/site-consistency
+      - name: iPad kiosk redesign and image delivery browser checks (Chromium)
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/sabtiya-browser/node_modules/playwright/index.mjs
+        run: node tests/ipad-kiosk-browser.mjs
+      - name: iPad kiosk browser checks (WebKit engine, not a physical iPad)
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/sabtiya-browser/node_modules/playwright/index.mjs
+          KIOSK_BROWSER: webkit
+        run: |
+          node "$RUNNER_TEMP/sabtiya-browser/node_modules/playwright/cli.js" install --with-deps webkit
+          node tests/ipad-kiosk-browser.mjs
+      - name: Save iPad kiosk screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ipad-kiosk-results
+          path: test-results/ipad-kiosk
       - name: Save non-public Global test evidence
         if: always()
         uses: actions/upload-artifact@v4

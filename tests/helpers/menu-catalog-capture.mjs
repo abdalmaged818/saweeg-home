@@ -15,7 +15,9 @@ export const captureCatalog = async (page) => page.evaluate(() => {
     id: card.dataset.productId,
     name: text(card.querySelector("h3")),
     price: text(card.querySelector(".product-card__price, .compact-product-card__price, .haram-product__price, .sm-price")),
-    image: card.querySelector("img")?.getAttribute("src")?.split("/").pop() ?? null
+    // Photograph identity: the approved file. Renderers expose it as data-product-image since the image
+    // delivery release (the browser may download a smaller variant of the same file).
+    image: (() => { const image = card.querySelector("img"); return image ? image.dataset.productImage ?? image.getAttribute("src")?.split("/").pop() ?? null : null; })()
   }));
   const extras = [...document.querySelectorAll(".extra-row")].map((row) => ({
     name: text(row.querySelector(".extra-row__name")),

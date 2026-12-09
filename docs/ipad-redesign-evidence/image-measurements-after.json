@@ -1,0 +1,400 @@
+{
+ "measuredAt": "2026-12-09T12:29:56.983Z",
+ "pages": [
+  {
+   "id": "public-maqsed-ar-phone",
+   "path": "/menu/?branch=maqsed",
+   "viewport": [
+    390,
+    844
+   ],
+   "dpr": 3,
+   "lcp": {
+    "time": 164,
+    "size": 4284,
+    "element": "H2",
+    "url": ""
+   },
+   "coldFirstScreen": {
+    "requests": 19,
+    "bytes": 174724
+   },
+   "coldFullScroll": {
+    "requests": 19,
+    "bytes": 174724,
+    "files": [
+     "talbinah-ice-cream-2026-09-560w.webp",
+     "cold-talbinah-2026-09-560w.webp",
+     "hot-talbinah-2026-09-560w.webp",
+     "talbinah-matcha-2026-10-560w.webp",
+     "talbinah-lotus-cheesecake-2026-09-560w.webp",
+     "dates-with-saweeg-2026-09-560w.webp",
+     "damkah-2026-09-560w.webp",
+     "maamoul-box-2026-09-560w.webp",
+     "safawi-dates-gift-box-2026-09-560w.webp",
+     "hot-talbinah-one-liter-560w.webp",
+     "date-pecan-tart-box-560w.webp",
+     "haram-pecan-basbousa-box-560w.webp",
+     "talbinah-sachet-box-2026-10-560w.webp",
+     "al-jabirah-box-560w.webp",
+     "gift-box-2026-09-560w.webp",
+     "talbinah-powder-560w.webp",
+     "talbinah-sachets-560w.webp",
+     "mixed-caramelized-nuts-pack-560w.webp",
+     "sawiq-powder-560w.webp"
+    ]
+   },
+   "warmFullScroll": {
+    "requests": 19,
+    "bytes": 0,
+    "networkRequests": 19
+   }
+  },
+  {
+   "id": "public-maqsed-ar-ipad-air",
+   "path": "/menu/?branch=maqsed",
+   "viewport": [
+    820,
+    1180
+   ],
+   "dpr": 2,
+   "lcp": {
+    "time": 396,
+    "size": 9812,
+    "element": "H3",
+    "url": ""
+   },
+   "coldFirstScreen": {
+    "requests": 19,
+    "bytes": 174724
+   },
+   "coldFullScroll": {
+    "requests": 19,
+    "bytes": 174724,
+    "files": [
+     "talbinah-ice-cream-2026-09-560w.webp",
+     "cold-talbinah-2026-09-560w.webp",
+     "hot-talbinah-2026-09-560w.webp",
+     "talbinah-matcha-2026-10-560w.webp",
+     "hot-talbinah-one-liter-560w.webp",
+     "talbinah-lotus-cheesecake-2026-09-560w.webp",
+     "safawi-dates-gift-box-2026-09-560w.webp",
+     "date-pecan-tart-box-560w.webp",
+     "dates-with-saweeg-2026-09-560w.webp",
+     "damkah-2026-09-560w.webp",
+     "maamoul-box-2026-09-560w.webp",
+     "talbinah-sachet-box-2026-10-560w.webp",
+     "haram-pecan-basbousa-box-560w.webp",
+     "gift-box-2026-09-560w.webp",
+     "talbinah-powder-560w.webp",
+     "sawiq-powder-560w.webp",
+     "al-jabirah-box-560w.webp",
+     "mixed-caramelized-nuts-pack-560w.webp",
+     "talbinah-sachets-560w.webp"
+    ]
+   },
+   "warmFullScroll": {
+    "requests": 19,
+    "bytes": 0,
+    "networkRequests": 19
+   }
+  },
+  {
+   "id": "public-haram-ar-phone",
+   "path": "/menu/haram/ar/",
+   "viewport": [
+    390,
+    844
+   ],
+   "dpr": 3,
+   "lcp": null,
+   "coldFirstScreen": {
+    "requests": 16,
+    "bytes": 139822
+   },
+   "coldFullScroll": {
+    "requests": 22,
+    "bytes": 201966,
+    "files": [
+     "talbinah-ice-cream-2026-09-560w.webp",
+     "chocolate-ice-cream-cup-2026-10-refresh-560w.webp",
+     "talbinah-lotus-cheesecake-2026-09-560w.webp",
+     "damkah-2026-09-560w.webp",
+     "mixed-ice-cream-cup-2026-10-refresh-560w.webp",
+     "dates-with-saweeg-2026-09-560w.webp",
+     "madini-crepe-cheese-560w.webp",
+     "madini-crepe-signature-560w.webp",
+     "cold-talbinah-2026-09-560w.webp",
+     "hot-talbinah-2026-09-560w.webp",
+     "hot-talbinah-one-liter-560w.webp",
+     "talbinah-matcha-2026-10-560w.webp",
+     "talbinah-powder-560w.webp",
+     "sawiq-powder-560w.webp",
+     "mixed-caramelized-nuts-pack-560w.webp",
+     "haram-al-jabirah-sachet-560w.webp",
+     "safawi-dates-gift-box-2026-09-560w.webp",
+     "al-jabirah-box-560w.webp",
+     "gift-box-2026-09-560w.webp",
+     "maamoul-box-2026-09-560w.webp",
+     "haram-pecan-basbousa-box-560w.webp",
+     "talbinah-sachet-box-2026-10-560w.webp"
+    ]
+   },
+   "warmFullScroll": {
+    "requests": 22,
+    "bytes": 0,
+    "networkRequests": 22
+   }
+  },
+  {
+   "id": "ipad-maqsed-ar-mini",
+   "path": "/menu/ipad/maqsed/ar/",
+   "viewport": [
+    744,
+    1133
+   ],
+   "dpr": 2,
+   "lcp": {
+    "time": 216,
+    "size": 36076,
+    "element": "IMG",
+    "url": "talbinah-matcha-2026-10-560w.webp"
+   },
+   "coldFirstScreen": {
+    "requests": 19,
+    "bytes": 174724
+   },
+   "coldFullScroll": {
+    "requests": 19,
+    "bytes": 174724,
+    "files": [
+     "talbinah-ice-cream-2026-09-560w.webp",
+     "cold-talbinah-2026-09-560w.webp",
+     "hot-talbinah-2026-09-560w.webp",
+     "talbinah-matcha-2026-10-560w.webp",
+     "hot-talbinah-one-liter-560w.webp",
+     "talbinah-lotus-cheesecake-2026-09-560w.webp",
+     "dates-with-saweeg-2026-09-560w.webp",
+     "damkah-2026-09-560w.webp",
+     "maamoul-box-2026-09-560w.webp",
+     "talbinah-sachet-box-2026-10-560w.webp",
+     "safawi-dates-gift-box-2026-09-560w.webp",
+     "date-pecan-tart-box-560w.webp",
+     "haram-pecan-basbousa-box-560w.webp",
+     "al-jabirah-box-560w.webp",
+     "gift-box-2026-09-560w.webp",
+     "talbinah-powder-560w.webp",
+     "sawiq-powder-560w.webp",
+     "talbinah-sachets-560w.webp",
+     "mixed-caramelized-nuts-pack-560w.webp"
+    ]
+   },
+   "warmFullScroll": {
+    "requests": 19,
+    "bytes": 0,
+    "networkRequests": 19
+   }
+  },
+  {
+   "id": "ipad-maqsed-ar-air",
+   "path": "/menu/ipad/maqsed/ar/",
+   "viewport": [
+    820,
+    1180
+   ],
+   "dpr": 2,
+   "lcp": {
+    "time": 184,
+    "size": 44897,
+    "element": "IMG",
+    "url": "cold-talbinah-2026-09-560w.webp"
+   },
+   "coldFirstScreen": {
+    "requests": 19,
+    "bytes": 174724
+   },
+   "coldFullScroll": {
+    "requests": 19,
+    "bytes": 174724,
+    "files": [
+     "talbinah-ice-cream-2026-09-560w.webp",
+     "hot-talbinah-2026-09-560w.webp",
+     "cold-talbinah-2026-09-560w.webp",
+     "talbinah-matcha-2026-10-560w.webp",
+     "hot-talbinah-one-liter-560w.webp",
+     "talbinah-lotus-cheesecake-2026-09-560w.webp",
+     "dates-with-saweeg-2026-09-560w.webp",
+     "damkah-2026-09-560w.webp",
+     "maamoul-box-2026-09-560w.webp",
+     "safawi-dates-gift-box-2026-09-560w.webp",
+     "date-pecan-tart-box-560w.webp",
+     "haram-pecan-basbousa-box-560w.webp",
+     "talbinah-sachet-box-2026-10-560w.webp",
+     "al-jabirah-box-560w.webp",
+     "gift-box-2026-09-560w.webp",
+     "talbinah-powder-560w.webp",
+     "sawiq-powder-560w.webp",
+     "talbinah-sachets-560w.webp",
+     "mixed-caramelized-nuts-pack-560w.webp"
+    ]
+   },
+   "warmFullScroll": {
+    "requests": 19,
+    "bytes": 0,
+    "networkRequests": 19
+   }
+  },
+  {
+   "id": "ipad-maqsed-ar-pro13",
+   "path": "/menu/ipad/maqsed/ar/",
+   "viewport": [
+    1024,
+    1366
+   ],
+   "dpr": 2,
+   "lcp": {
+    "time": 168,
+    "size": 39675,
+    "element": "IMG",
+    "url": "cold-talbinah-2026-09-560w.webp"
+   },
+   "coldFirstScreen": {
+    "requests": 19,
+    "bytes": 174724
+   },
+   "coldFullScroll": {
+    "requests": 19,
+    "bytes": 174724,
+    "files": [
+     "talbinah-ice-cream-2026-09-560w.webp",
+     "cold-talbinah-2026-09-560w.webp",
+     "hot-talbinah-2026-09-560w.webp",
+     "talbinah-matcha-2026-10-560w.webp",
+     "hot-talbinah-one-liter-560w.webp",
+     "talbinah-lotus-cheesecake-2026-09-560w.webp",
+     "dates-with-saweeg-2026-09-560w.webp",
+     "maamoul-box-2026-09-560w.webp",
+     "damkah-2026-09-560w.webp",
+     "safawi-dates-gift-box-2026-09-560w.webp",
+     "date-pecan-tart-box-560w.webp",
+     "haram-pecan-basbousa-box-560w.webp",
+     "talbinah-sachet-box-2026-10-560w.webp",
+     "al-jabirah-box-560w.webp",
+     "gift-box-2026-09-560w.webp",
+     "talbinah-powder-560w.webp",
+     "sawiq-powder-560w.webp",
+     "talbinah-sachets-560w.webp",
+     "mixed-caramelized-nuts-pack-560w.webp"
+    ]
+   },
+   "warmFullScroll": {
+    "requests": 19,
+    "bytes": 0,
+    "networkRequests": 19
+   }
+  },
+  {
+   "id": "ipad-bustan-en-air",
+   "path": "/menu/ipad/bustan/en/",
+   "viewport": [
+    820,
+    1180
+   ],
+   "dpr": 2,
+   "lcp": {
+    "time": 152,
+    "size": 44897,
+    "element": "IMG",
+    "url": "talbinah-matcha-2026-10-560w.webp"
+   },
+   "coldFirstScreen": {
+    "requests": 21,
+    "bytes": 199078
+   },
+   "coldFullScroll": {
+    "requests": 21,
+    "bytes": 199078,
+    "files": [
+     "talbinah-ice-cream-2026-09-560w.webp",
+     "chocolate-ice-cream-cup-2026-10-refresh-560w.webp",
+     "mixed-ice-cream-cup-2026-10-refresh-560w.webp",
+     "cold-talbinah-2026-09-560w.webp",
+     "hot-talbinah-2026-09-560w.webp",
+     "talbinah-matcha-2026-10-560w.webp",
+     "talbinah-lotus-cheesecake-2026-09-560w.webp",
+     "dates-with-saweeg-2026-09-560w.webp",
+     "madini-crepe-cheese-560w.webp",
+     "madini-crepe-signature-560w.webp",
+     "damkah-2026-09-560w.webp",
+     "maamoul-box-2026-09-560w.webp",
+     "safawi-dates-gift-box-2026-09-560w.webp",
+     "date-pecan-tart-box-560w.webp",
+     "talbinah-sachet-box-2026-10-560w.webp",
+     "al-jabirah-box-560w.webp",
+     "gift-box-2026-09-560w.webp",
+     "talbinah-powder-560w.webp",
+     "sawiq-powder-560w.webp",
+     "talbinah-sachets-560w.webp",
+     "mixed-caramelized-nuts-pack-560w.webp"
+    ]
+   },
+   "warmFullScroll": {
+    "requests": 21,
+    "bytes": 0,
+    "networkRequests": 21
+   }
+  },
+  {
+   "id": "ipad-haram-ur-air",
+   "path": "/menu/ipad/haram/ur/",
+   "viewport": [
+    820,
+    1180
+   ],
+   "dpr": 2,
+   "lcp": {
+    "time": 228,
+    "size": 44774,
+    "element": "IMG",
+    "url": "dates-with-saweeg-2026-09-560w.webp"
+   },
+   "coldFirstScreen": {
+    "requests": 22,
+    "bytes": 201966
+   },
+   "coldFullScroll": {
+    "requests": 22,
+    "bytes": 201966,
+    "files": [
+     "talbinah-ice-cream-2026-09-560w.webp",
+     "chocolate-ice-cream-cup-2026-10-refresh-560w.webp",
+     "mixed-ice-cream-cup-2026-10-refresh-560w.webp",
+     "talbinah-lotus-cheesecake-2026-09-560w.webp",
+     "damkah-2026-09-560w.webp",
+     "dates-with-saweeg-2026-09-560w.webp",
+     "madini-crepe-cheese-560w.webp",
+     "madini-crepe-signature-560w.webp",
+     "cold-talbinah-2026-09-560w.webp",
+     "hot-talbinah-2026-09-560w.webp",
+     "hot-talbinah-one-liter-560w.webp",
+     "talbinah-matcha-2026-10-560w.webp",
+     "talbinah-powder-560w.webp",
+     "sawiq-powder-560w.webp",
+     "mixed-caramelized-nuts-pack-560w.webp",
+     "haram-al-jabirah-sachet-560w.webp",
+     "safawi-dates-gift-box-2026-09-560w.webp",
+     "al-jabirah-box-560w.webp",
+     "gift-box-2026-09-560w.webp",
+     "maamoul-box-2026-09-560w.webp",
+     "haram-pecan-basbousa-box-560w.webp",
+     "talbinah-sachet-box-2026-10-560w.webp"
+    ]
+   },
+   "warmFullScroll": {
+    "requests": 22,
+    "bytes": 0,
+    "networkRequests": 22
+   }
+  }
+ ]
+}

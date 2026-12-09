@@ -13,6 +13,7 @@ import {worldBranches,worldLinks,branchMenu} from '../src/saweeg-global/branches
 import {editorialMedia} from '../src/saweeg-global/media.ts';
 import {renderGlobalPage,composeGlobalPage} from '../src/saweeg-global/render.ts';
 import {isolateWorldRuns} from '../src/saweeg-global/bidi.ts';
+import {productImageVariants} from '../src/menu/data/product-image-variants.ts';
 const origin='https://go.saweegsa.com';
 const read=(locale?:string)=>parseHTML(fs.readFileSync(`dist/global/${locale?locale+'/':''}index.html`,'utf8')).document;
 test('Wave 1 plus Wave 2 activate ten complete locales without granting religious meaning approval',()=>{
@@ -104,7 +105,10 @@ test('Only approved Global routes/assets are emitted; all original image bytes a
   const approvedKioskFonts=fs.readdirSync('src/menu/assets/fonts').filter(file=>file.endsWith('.woff2'));
   // Site consistency release: header-controller chunk pair folded into one shared CSS chunk (one file fewer).
   const approvedSiteConsistencyChunkDelta=-1;
-  assert.equal(goFiles.length,183+approvedGoPages.length+22+approvedKioskFonts.length+approvedSiteConsistencyChunkDelta);
+  // iPad redesign and image delivery release: exactly the manifest's responsive variants are added.
+  const approvedResponsiveImages=Object.entries(productImageVariants).flatMap(([file,entry])=>entry.variants.map(width=>'menu/assets/products/responsive/'+file.replace(/\.webp$/,`-${width}w.webp`)));
+  for(const file of approvedResponsiveImages)assert(goFiles.includes(file),file);
+  assert.equal(goFiles.length,183+approvedGoPages.length+22+approvedKioskFonts.length+approvedSiteConsistencyChunkDelta+approvedResponsiveImages.length);
   assert.equal(goFiles.filter(file=>file.endsWith('.woff2')).length,approvedKioskFonts.length);
   for(const page of approvedGoPages)assert(goFiles.includes(page),page);
   assert(!/from\s+["'][^"']*review/.test(fs.readFileSync('src/saweeg-global/main.ts','utf8')));

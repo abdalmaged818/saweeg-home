@@ -130,6 +130,12 @@ test("all baseline production source, assets, menus, prices and routes stay byte
   assert(siteRun>=0);assert.equal(repairSteps[siteRun].run,"node tests/site-consistency-browser.mjs");
   assert.equal(repairSteps[siteRun+1].name,"Save site consistency screenshots and report");assert.equal(repairSteps[siteRun+1].with?.path,"test-results/site-consistency");
   repairSteps.splice(siteRun,2);
+  // iPad redesign and image delivery release: exactly three more added steps (Chromium, WebKit, evidence upload).
+  const kioskRun=repairSteps.findIndex(step=>step.name==="iPad kiosk redesign and image delivery browser checks (Chromium)");
+  assert(kioskRun>=0);assert.equal(repairSteps[kioskRun].run,"node tests/ipad-kiosk-browser.mjs");
+  assert.equal(repairSteps[kioskRun+1].name,"iPad kiosk browser checks (WebKit engine, not a physical iPad)");assert.match(repairSteps[kioskRun+1].run??"",/install --with-deps webkit\nnode tests\/ipad-kiosk-browser\.mjs/);
+  assert.equal(repairSteps[kioskRun+2].name,"Save iPad kiosk screenshots and report");assert.equal(repairSteps[kioskRun+2].with?.path,"test-results/ipad-kiosk");
+  repairSteps.splice(kioskRun,3);
   assert.equal(currentBrowser.jobs.browser["runs-on"],"ubuntu-24.04");currentBrowser.jobs.browser["runs-on"]="ubuntu-latest";assert.deepEqual(currentBrowser,previousBrowser);
 });
 test("Global V1 emits no private preview, raw keys, review metadata or unapproved religious meaning",()=>{

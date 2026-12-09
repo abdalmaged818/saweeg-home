@@ -98,3 +98,12 @@ test("/menu/en/?branch=haram keeps English, parameters and only valid Haram frag
     await vite.close();
   }
 });
+
+test("a reachable section near the end stays active for small manual scrolls after its click (iPad redesign geometry)", () => {
+  // Measured on /menu/ipad/maqsed/ar/ at 820x1180 after the 2026-12 redesign: section 3 lands at 2309,
+  // section 4 cannot reach the line (max scroll 2336). A 5 px scroll either way must keep section 3.
+  const docTops = [138, 1088, 1455, 2439, 3096], line = 130, viewport = 1180, max = 2336;
+  const pick = (y: number) => pickActiveSection(docTops.map((top) => top - y), line, viewport, y, max);
+  for (const y of [2304, 2309, 2314]) assert.equal(pick(y), 3, `scroll ${y}`);
+  assert.equal(pick(max), 4, "the short final section is still selected at the bottom");
+});

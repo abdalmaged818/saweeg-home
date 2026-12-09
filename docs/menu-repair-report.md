@@ -468,3 +468,200 @@ export const initializeSabtiya = (visibility: SiteVisibility = siteVisibility): 
 - **لم يُختبر على جهاز فعلي:** لا آيباد ولا Safari ولا قارئات شاشة.
 - **الخطوط في الاختبار المحلي:** بيئة الاختبار المحلية لا تصل إلى Google Fonts، فقيست الترويسات بالخطوط البديلة وكانت متطابقة. وفي CI تُحمَّل الخطوط الحقيقية.
 - **ملفات PDF:** ما زالت تُفتح بروابطها المباشرة. الإخفاء يخص واجهة الموقع فقط.
+
+## 11. إصدار إعادة تصميم الآيباد وتسليم الصور (ديسمبر 2026)
+
+- **الفرع:** `feat/ipad-redesign-image-delivery`.
+- **الأساس:** `main` عند `e45978e`.
+- **طلب الدمج:** [#61](https://github.com/abdalmaged818/saweeg-home/pull/61).
+- **الشرح التقني الكامل:** `docs/menu-technical-guide.md`، الأقسام 11–16.
+- **ملخص التسليم:** `docs/AI_HANDOFF.md`.
+
+### ما تغيّر
+
+| الجزء | قبل | بعد | الملفات |
+| --- | --- | --- | --- |
+| ترويسة الآيباد | شريط شفاف بشعار 40 بكسل، وزر دائري، واسم الفرع | ترويسة الموقع نفسها: سطح أبيض، و64 بكسل، وشعار 48، وزر بإطار. بلا روابط عامة | `ipad-main.ts` (`createKioskHeader`)، `ipad.css` |
+| شاشة الترحيب | شعار كبير، واسم الفرع، وخط زخرفي، وعنوان إنجليزي كبير، وأزرار لغة صغيرة | الترويسة، ثم «حيّاكم في سويق»، ثم إرشاد عربي وسطر إنجليزي، ثم بطاقات بشكل بطاقات الرئيسية (2 أو 10) | `ipad-main.ts` (`renderWelcome`)، `ipad-copy.ts` (`ipadWelcome`)، `ipad.css` |
+| زر اللغة | «تغيير اللغة» في العربية | «Change language» في كل صفحات العربية والإنجليزية (`lang="en" dir="ltr"`). لغات الحرم الأخرى بلا تغيير | `ipad-main.ts` |
+| بطاقات المنتجات | عمودان في Air، وحواف 16، وبلا ظل | 3 أعمدة في mini وAir، و4 في Pro 13، وظل البطاقات العام، واسم بوزن 600، وسعر أخضر داكن | `ipad.css` |
+| شريط الأقسام | أزرار بلا إطار | أزرار بإطار وحواف 10 مثل المنيو العام، والمختار زيتي بنص أبيض | `ipad.css` |
+| قاعدة اختيار القسم | تمرير 5 بكسل بعد النقر على القسم قبل الأخير ينقل الاختيار للأخير | المسافة المشتركة تبدأ من موضع الهبوط الفعلي | `section-navigation.ts` (`pickActiveSection`) |
+| الصور | ملف 1400 بكسل لكل بطاقة، وكلها `lazy` | `srcset` بعرض 400 و560 و800 مع الأصل، و`sizes` حسب كل تخطيط، وصور الشاشة الأولى في الآيباد `eager` وأولاها `high` | `process-menu-product-images.mjs`، `product-image-variants.ts`، `product-image.ts`، العارضات الثلاثة |
+
+```ts
+// src/menu/ipad-main.ts — زر اللغة
+const englishControl = locale === "ar" || locale === "en";
+changeLanguage.append(englishControl
+  ? labelled("span", "sm-lang-control__label", "Change language", "en", "ltr")
+  : labelled("span", "sm-lang-control__label", harborCopy!.changeLanguage, locale, direction));
+```
+
+```ts
+// src/menu/ipad-main.ts — أولوية الصور بعد التخطيط
+const prioritiseImages = (scope: HTMLElement): void => {
+  let first = true;
+  for (const image of scope.querySelectorAll<HTMLImageElement>("img[data-pending-image]")) {
+    const box = (image.parentElement ?? image).getBoundingClientRect();
+    const visible = box.top < window.innerHeight + firstScreenMargin && box.bottom > 0; // هامش 160 بكسل لتبديل الخط
+    applyProductImage(image, image.dataset.pendingImage!, { sizes: productImageSizes.ipad,
+      loading: visible ? "eager" : "lazy", fetchPriority: visible && first ? "high" : visible ? "auto" : "low" });
+    if (visible) first = false;
+  }
+};
+```
+
+### جرد الصور النشطة
+
+**طريقة القياس:**
+
+- القياس على بناء `main` (`e45978e`) قبل أي تغيير.
+- عرض البطاقة بالبكسل CSS من `scripts/measure-menu-images.mjs`.
+- كل الصور قبل الإصدار كانت WebP بعرض كامل، وكلها `loading="lazy"`.
+- كل صورة نشطة كانت أكبر من حاجة البطاقة بنحو مرتين.
+- كل صورة نزلت مرة واحدة لكل صفحة، لا مرة لكل لغة.
+
+| المعرّف (`catalogId`) | الملف | الأبعاد | الحجم قبل | 560w | 800w | عرض البطاقة: آيباد Air / جوال عام | أكبر من الحاجة قبل؟ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| al-jabirah-box | `al-jabirah-box.webp` | 1400×1050 WebP | 38 KB | 8 KB | 13 KB | 376 / 171 px | نعم (1400 مقابل نحو 752 مطلوب) |
+| chocolate-ice-cream-biscuit | `chocolate-ice-cream-biscuit-2026-10-refresh.webp` | 1080×1080 WebP | 21 KB | 6 KB | 10 KB | — / — px | لا يظهر في الصفحات المقيسة |
+| chocolate-ice-cream-cup | `chocolate-ice-cream-cup-2026-10-refresh.webp` | 1080×1080 WebP | 39 KB | 8 KB | 14 KB | 376 / 171 px | نعم (1080 مقابل نحو 752 مطلوب) |
+| cold-talbinah | `cold-talbinah-2026-09.webp` | 1400×1050 WebP | 14 KB | 3 KB | 5 KB | 376 / 171 px | نعم (1400 مقابل نحو 752 مطلوب) |
+| damkah | `damkah-2026-09.webp` | 1400×1050 WebP | 58 KB | 10 KB | 18 KB | 376 / 171 px | نعم (1400 مقابل نحو 752 مطلوب) |
+| date-pecan-tart-box | `date-pecan-tart-box.webp` | 1400×1050 WebP | 54 KB | 11 KB | 19 KB | 376 / 171 px | نعم (1400 مقابل نحو 752 مطلوب) |
+| dates-with-saweeg | `dates-with-saweeg-2026-09.webp` | 1400×1050 WebP | 24 KB | 6 KB | 10 KB | 376 / 171 px | نعم (1400 مقابل نحو 752 مطلوب) |
+| gift-box | `gift-box-2026-09.webp` | 1400×1050 WebP | 50 KB | 10 KB | 17 KB | 376 / 171 px | نعم (1400 مقابل نحو 752 مطلوب) |
+| al-jabirah-sachet | `haram-al-jabirah-sachet.webp` | 1400×1050 WebP | 37 KB | 4 KB | 7 KB | 376 / 171 px | نعم (1400 مقابل نحو 752 مطلوب) |
+| pecan-basbousa-box | `haram-pecan-basbousa-box.webp` | 1400×1050 WebP | 40 KB | 7 KB | 13 KB | 376 / 171 px | نعم (1400 مقابل نحو 752 مطلوب) |
+| hot-talbinah | `hot-talbinah-2026-09.webp` | 1400×1050 WebP | 28 KB | 6 KB | 10 KB | 376 / 171 px | نعم (1400 مقابل نحو 752 مطلوب) |
+| hot-talbinah-one-liter | `hot-talbinah-one-liter.webp` | 1400×1050 WebP | 40 KB | 9 KB | 14 KB | 376 / 171 px | نعم (1400 مقابل نحو 752 مطلوب) |
+| saweeg-maamoul-box | `maamoul-box-2026-09.webp` | 1400×1050 WebP | 35 KB | 9 KB | 14 KB | 376 / 171 px | نعم (1400 مقابل نحو 752 مطلوب) |
+| madini-crepe-cheese | `madini-crepe-cheese.webp` | 1400×1050 WebP | 77 KB | 11 KB | 19 KB | 376 / 171 px | نعم (1400 مقابل نحو 752 مطلوب) |
+| madini-crepe-signature | `madini-crepe-signature.webp` | 1400×1050 WebP | 96 KB | 13 KB | 24 KB | 376 / 171 px | نعم (1400 مقابل نحو 752 مطلوب) |
+| mixed-nuts-sachet | `mixed-caramelized-nuts-pack.webp` | 1400×1050 WebP | 10 KB | 2 KB | 3 KB | 376 / 171 px | نعم (1400 مقابل نحو 752 مطلوب) |
+| mixed-ice-cream-biscuit | `mixed-ice-cream-biscuit-2026-10-refresh.webp` | 1080×1080 WebP | 21 KB | 6 KB | 10 KB | — / — px | لا يظهر في الصفحات المقيسة |
+| mixed-ice-cream-cup | `mixed-ice-cream-cup-2026-10-refresh.webp` | 1080×1080 WebP | 27 KB | 7 KB | 11 KB | 376 / 171 px | نعم (1080 مقابل نحو 752 مطلوب) |
+| safawi-dates-nuts-box | `safawi-dates-gift-box-2026-09.webp` | 1400×1050 WebP | 51 KB | 11 KB | 18 KB | 376 / 171 px | نعم (1400 مقابل نحو 752 مطلوب) |
+| saweeg-powder-sachet | `sawiq-powder.webp` | 1400×1050 WebP | 40 KB | 7 KB | 13 KB | 376 / 171 px | نعم (1400 مقابل نحو 752 مطلوب) |
+| talbinah-ice-cream-cup | `talbinah-ice-cream-2026-09.webp` | 1400×1050 WebP | 71 KB | 10 KB | 19 KB | 376 / 171 px | نعم (1400 مقابل نحو 752 مطلوب) |
+| lotus-cheesecake | `talbinah-lotus-cheesecake-2026-09.webp` | 1400×1050 WebP | 68 KB | 11 KB | 20 KB | 376 / 171 px | نعم (1400 مقابل نحو 752 مطلوب) |
+| talbinah-matcha | `talbinah-matcha-2026-10.webp` | 1400×1050 WebP | 43 KB | 9 KB | 15 KB | 376 / 171 px | نعم (1400 مقابل نحو 752 مطلوب) |
+| talbinah-powder-sachet | `talbinah-powder.webp` | 1400×1050 WebP | 60 KB | 11 KB | 20 KB | 376 / 171 px | نعم (1400 مقابل نحو 752 مطلوب) |
+| sachet-box | `talbinah-sachet-box-2026-10.webp` | 1400×1050 WebP | 50 KB | 11 KB | 18 KB | 376 / 171 px | نعم (1400 مقابل نحو 752 مطلوب) |
+| talbinah-sachets | `talbinah-sachets.webp` | 1400×1050 WebP | 31 KB | 7 KB | 12 KB | 376 / 171 px | نعم (1400 مقابل نحو 752 مطلوب) |
+
+**ما لم يتغير:**
+
+- الملفات الأصلية بعرض 1400 و1080 بقيت كما هي بايتاً ببايت، ويثبت ذلك `--verify` واختبار `product-image-catalog`.
+- الصور القديمة المحتفظ بها لم تُحذف، ولم تُولَّد لها نسخ.
+
+### القياس قبل وبعد
+
+**ظروف القياس:**
+
+- خادم محلي يحاكي GitHub Pages: `Cache-Control: max-age=600` مع ETag.
+- Chromium مع كثافة الشاشة المذكورة لكل صف.
+- تحميل بارد في سياق جديد، ثم تمرير كامل، ثم إعادة تحميل دافئة في السياق نفسه.
+
+البيانات الكاملة في `docs/ipad-redesign-evidence/image-measurements-{before,after}.json`.
+
+| الصفحة والمقاس | الشاشة الأولى قبل → بعد | بعد التمرير الكامل قبل → بعد | الانخفاض | عدد طلبات الصور | التحميل الدافئ | LCP قبل → بعد | أولوية صورة الشاشة الأولى قبل → بعد |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| منيو المقصد العام — جوال 390×844 @3x | 816 → 170 KB | 816 → 170 KB | 79% | 19 → 19 | 0 → 0 بايت | H2 484 ms → H2 164 ms | lazy → lazy/auto |
+| منيو المقصد العام — 820×1180 @2x | 816 → 170 KB | 816 → 170 KB | 79% | 19 → 19 | 0 → 0 بايت | H3 168 ms → H3 396 ms | lazy → lazy/auto |
+| منيو الحرم العربي العام — جوال 390×844 @3x | 742 → 136 KB | 1010 → 197 KB | 80% | 22 → 22 | 0 → 0 بايت | H3 368 ms → — | lazy → lazy/auto |
+| آيباد المقصد عربي — mini 744×1133 @2x | 673 → 170 KB | 816 → 170 KB | 79% | 19 → 19 | 0 → 0 بايت | IMG 168 ms → IMG 216 ms | lazy → eager/high |
+| آيباد المقصد عربي — Air 820×1180 @2x | 673 → 170 KB | 816 → 170 KB | 79% | 19 → 19 | 0 → 0 بايت | IMG 144 ms → IMG 184 ms | lazy → eager/high |
+| آيباد المقصد عربي — Pro 13 1024×1366 @2x | 816 → 170 KB | 816 → 170 KB | 79% | 19 → 19 | 0 → 0 بايت | IMG 164 ms → IMG 168 ms | lazy → eager/high |
+| آيباد البستان إنجليزي — Air @2x | 935 → 194 KB | 976 → 194 KB | 80% | 21 → 21 | 0 → 0 بايت | IMG 152 ms → IMG 152 ms | lazy → eager/high |
+| آيباد الحرم أوردو — Air @2x | 694 → 197 KB | 1010 → 197 KB | 80% | 22 → 22 | 0 → 0 بايت | IMG 176 ms → IMG 228 ms | lazy → eager/high |
+
+**قراءة الجدول:**
+
+- **البايتات:** انخفضت بين 79% و80% في كل صفحة مقيسة. المتصفح يختار نسخة 560w لكل بطاقة، ولا ينزّل الصورة الواحدة مرتين.
+- **التحميل الدافئ:** 0 بايت قبل وبعد. الاسم الثابت للملف مع مدة التخزين تكفي، ولا يوجد معامل يتغير مع كل زيارة.
+- **LCP في الآيباد:** صار صورة `eager` بأولوية عالية، بدل صورة `lazy`.
+- **أزمنة LCP:** على خادم محلي بلا تقييد للشبكة لا تعني شيئاً، ولا تُعد دليلاً على تحسن أو تراجع.
+- **منيو الحرم العام:** لم يسجّل المراقب قيمة LCP في القياس الثاني.
+
+### الجودة البصرية
+
+قورنت نسخة 560w بالأصل المصغّر إلى العرض نفسه في ثلاث صور:
+
+- كيس التلبينة: كتابة دقيقة على الغلاف.
+- كريب مديني: صورة فوتوغرافية.
+- آيس كريم الشوكولاتة: خلفية شفافة.
+
+لم يظهر فرق: النصوص والحواف والألوان والشفافية سليمة. اختبار `tests/product-image-delivery.test.ts` يتحقق من بقاء الشفافية ومن نسبة الأبعاد في كل نسخة.
+
+### صور قبل وبعد
+
+كلها في `docs/ipad-redesign-evidence/` بالمقاس نفسه للصورتين:
+
+- شاشات الترحيب:
+  - `welcome-maqsed-air`.
+  - `welcome-haram-air` و`welcome-haram-mini`.
+- قوائم المنيو:
+  - المقصد العربي بثلاثة مقاسات: `menu-maqsed-ar-mini` و`menu-maqsed-ar-air` و`menu-maqsed-ar-pro`.
+  - `menu-bustan-en-air`.
+  - `menu-haram-ur-air`.
+  - `menu-haram-bn-mini`.
+
+### الاختبارات
+
+| الفحص | النتيجة |
+| --- | --- |
+| `pnpm run build` (توليد، وأنواع، وبناء، وكل اختبارات Node) | 109/109 محلياً |
+| `tests/ipad-kiosk-browser.mjs` في Chromium | 43 مجموعة فحص محلياً: الترحيب، والقوائم الأربع عشرة، والمقاسات، والتنقل، وفشل الصورة، والرجوع والخمول، والمنيو العام |
+| `tests/ipad-kiosk-browser.mjs` في WebKit | في CI فقط: نجح: 43 مجموعة فحص، بالأقسام نفسها التي يغطيها Chromium (التشغيل [48311822297](https://github.com/abdalmaged818/saweeg-home/actions/runs/48311822297)) |
+| `tests/menu-repair-browser.mjs` | 107 فحصاً محلياً، والكتالوج محفوظ في 28 مساراً |
+| `tests/site-consistency-browser.mjs` | 73 فحصاً محلياً |
+| `tests/saweeg-global-browser.mjs` | محلياً: 309 ملفات إنتاج مطابقة بايتاً ببايت، ثم توقف عند Google Fonts المحجوبة محلياً. النتيجة الكاملة في CI |
+| CI | `78e0ffd`: build وbrowser وglobal-v1-browser كلها ناجحة. فيها اختبارات Sabtiya وGlobal كاملة، ومقارنة البايتات التاريخية، و`menu-repair-browser`، و`site-consistency-browser`، والكشك في Chromium وWebKit. ثم كشف WebKit حالة تبديل الخط (أدناه)، وأُصلحت. نتيجة الالتزام الأخير في فحوص الطلب #61 |
+
+**ما كشفه CI في WebKit (أُصلح في الاختبار، لا في الواجهة):**
+
+- قرأ الاختبار لون القسم المختار في منتصف انتقاله اللوني (180 ms). صار ينتظر انتهاء الانتقال عبر `getAnimations()`.
+- لم تكتمل الصور الكسولة في `/menu/ipad/bustan/en/` بين خطوات تمرير ثابتة. صار التمرير ينتظر الصور الظاهرة في كل خطوة.
+
+**ما أصلحه WebKit في الواجهة:** في `/menu/ipad/haram/ar/` ارتفع المحتوى قليلاً بعد تحميل الخط العربي، فدخلت صورة إلى الشاشة الأولى وهي ما زالت كسولة.
+
+- **الإصلاح:** صار `prioritiseImages` يعدّ الصور ضمن 160 بكسل تحت حافة الشاشة من الشاشة الأولى (`firstScreenMargin`).
+- **الأثر على البايتات:** لا يتغير، لأن هذه الصور كانت تُحمَّل في التحميل البارد أصلاً.
+
+**ملاحظات:**
+
+- ملف `tests/visual-redesign-browser.mjs` ما زال فارغاً، ولا يُحسب دليلاً.
+- WebKit هو محرك Safari عبر Playwright، وليس جهاز iPad فعلياً.
+
+### تغييرات الحماية المعتمدة
+
+- **`approvedIpadRedesignTransition`:** في `tests/helpers/approved-haram-update.mjs`. فيها `[قبل، بعد]` لكل ملف محمي تغيّر:
+  - `.github/workflows/sabtiya-browser.yml`
+  - `scripts/process-menu-product-images.mjs`
+  - `src/menu/ipad-copy.ts`
+  - `src/menu/ipad-main.ts`
+  - `src/menu/scripts/section-navigation.ts`
+  - `src/menu/styles/ipad.css`
+- **`approvedMenuDataHashes`:** تغيّرت بصمتا `menu-page.ts` و`haram/render.ts` فقط. التغيير فيهما استدعاء `applyProductImage` بدل بناء مسار الصورة يدوياً.
+- **عدد ملفات الإنتاج:** زاد بعدد النسخ المذكورة في `product-image-variants.ts` بالضبط (78)، مع التأكد من وجود كل منها. التحقق في `scripts/build-global-v1.mjs` و`tests/saweeg-global-v1.test.ts`.
+- **هوية الصورة:** اختبارات حفظ الكتالوج صارت تقرأ `data-product-image`، وتتحقق أن الأصل هو أكبر خيار في `srcset`.
+- **المقارنة التاريخية:** `tests/saweeg-global-browser.mjs` ينسخ التغييرات المعتمدة والملفات الجديدة. ويتحقق أن كل ملف جديد لم يكن موجوداً في الأساس.
+- **سير العمل:** `tests/saweeg-global-foundation.test.ts` يقبل ثلاث خطوات مضافة فقط: Chromium، وWebKit، ورفع الأدلة.
+
+### الرجوع
+
+```bash
+git revert -m 1 <merge-sha>   # في فرع جديد، ثم Pull Request ودمج بعد نجاح الفحوص
+```
+
+الرجوع يعيد ترويسة الآيباد وبطاقاته السابقة، ومسار الصورة الكامل. ملفات `responsive/` تُحذف مع الرجوع، ولا يعتمد عليها أي شيء آخر.
+
+### المتبقي
+
+- **فحص على جهاز فعلي:** iPad mini وiPad Air وiPad Pro في وضع الكشك. يشمل اللمس، ووضوح الخط الأردي، وزمن العودة بعد الخمول.
+- **أعمال تحريرية مؤجلة، وليست تنفيذاً ناقصاً:**
+  - مراجعة أسماء المنتجات.
+  - الصور المتشابهة.
+  - الأصناف التي تبدو مكررة.
+  - الترجمات المتخصصة.

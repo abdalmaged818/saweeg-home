@@ -25,7 +25,12 @@ const approvedKioskFonts=fs.readdirSync('src/menu/assets/fonts').filter(file=>fi
 // Site consistency release: the public menu now imports the shared header controller, so Vite folds the
 // former header-controller-*.js/.css chunk pair into one shared main-*.css chunk (one file fewer).
 const approvedSiteConsistencyChunkDelta=-1;
-const previous=walk('dist');assert.equal(previous.length,183+approvedGoPages.length+approvedIpadOutputCount+approvedKioskFonts.length+approvedSiteConsistencyChunkDelta,'Existing production file set changed beyond approved Go, iPad and kiosk font outputs');
+// iPad redesign and image delivery release: the responsive product-image variants listed in the generated
+// manifest (src/menu/data/product-image-variants.ts) are the only new production files; each must exist.
+const {productImageVariants}=await import('../src/menu/data/product-image-variants.ts');
+const approvedResponsiveImages=Object.entries(productImageVariants).flatMap(([file,entry])=>entry.variants.map(width=>'menu/assets/products/responsive/'+file.replace(/\.webp$/,`-${width}w.webp`)));
+for(const file of approvedResponsiveImages)assert(fs.existsSync(path.join('dist',file)),'Missing responsive image output: '+file);
+const previous=walk('dist');assert.equal(previous.length,183+approvedGoPages.length+approvedIpadOutputCount+approvedKioskFonts.length+approvedSiteConsistencyChunkDelta+approvedResponsiveImages.length,'Existing production file set changed beyond approved Go, iPad and kiosk font outputs');
 assert.equal(previous.filter(file=>file.endsWith('.woff2')).length,approvedKioskFonts.length,'Only the approved kiosk fonts may be emitted as WOFF2');
 for(const page of approvedGoPages)assert(previous.includes(page),page);
 const protectedFiles=Object.fromEntries(previous.map(file=>[file,hash(path.join('dist',file))]));
