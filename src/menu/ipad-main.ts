@@ -1,4 +1,9 @@
-import "../styles/main.css";
+// Kiosk styles are isolated from the general website (SAW-09): only the canonical colour tokens,
+// the shared nuts-addition line and the kiosk's own self-hosted fonts are imported. The general
+// site's scroll-padding, section scroll-margin and page layout rules no longer reach the iPad.
+import "../styles/tokens.css";
+import "../styles/menu-addition.css";
+import "./styles/ipad-fonts.css";
 import "./styles/ipad.css";
 import { categories } from "./data/categories.ts";
 import { canonicalImageFor } from "./data/catalog-images.ts";
@@ -7,10 +12,13 @@ import { products } from "./data/products.ts";
 import { sharedItemText, sharedNameFor } from "./i18n/catalog.ts";
 import { haramMenuItems } from "./haram/data.ts";
 import { getHaramLocale, haramProductName } from "./haram/locales.ts";
-import { getIceCreamNutsAddition } from "./i18n/ice-cream-additions.ts";
+import { createAdditionLine } from "./scripts/addition-line.ts";
+import { bindSectionNavigation } from "./scripts/section-navigation.ts";
+import { haramVatNotice, sharedVatNotice } from "./i18n/vat-notice.ts";
 import { haramCategoryIds, haramLocales, type HaramLocale, type HaramMenuItem } from "./haram/types.ts";
 import { assetUrl, siteConfig } from "./config/site.ts";
 import type { BranchId, Language } from "./types/menu.ts";
+import { ipadBranchArabicName, ipadMenuDocument, ipadScriptFor, ipadWelcomeDocument } from "./ipad-copy.ts";
 
 const branch = document.body.dataset.ipadBranch as BranchId | undefined;
 const pageKind = document.body.dataset.ipadPage;
@@ -28,9 +36,8 @@ const create = <K extends keyof HTMLElementTagNameMap>(tag: K, className?: strin
 const branchName = (language: Language): string => branch === "maqsed"
   ? (language === "ar" ? "فرع المقصد" : "Al Maqsed Branch")
   : (language === "ar" ? "فرع بستان المستظل" : "Bustan Al Mustazill Branch");
-const branchArabicName = (): string => branch === "maqsed" ? "فرع المقصد" : branch === "bustan" ? "فرع بستان المستظل" : "فرع الحرم";
-const scriptFor = (locale: string): "arabic" | "latin" | "urdu" | "persian" | "bengali" =>
-  locale === "ar" ? "arabic" : locale === "ur" ? "urdu" : locale === "fa" ? "persian" : locale === "bn" ? "bengali" : "latin";
+const branchArabicName = (): string => ipadBranchArabicName(branch);
+const scriptFor = ipadScriptFor;
 const setDocumentLanguage = (locale: string, direction: "rtl" | "ltr"): void => {
   document.documentElement.lang = locale;
   document.documentElement.dir = direction;
@@ -48,7 +55,7 @@ const addLogo = (parent: HTMLElement, className: string, alt: string): void => {
 
 const renderWelcome = (): void => {
   setDocumentLanguage("ar", "rtl");
-  document.title = branchArabicName() + " | سويق";
+  document.title = ipadWelcomeDocument(branch).title;
   const page = create("main", "sm-welcome");
   const inner = create("div", "sm-welcome__inner");
   addLogo(inner, "sm-welcome__logo", "سويق · Saweeg");
@@ -103,7 +110,9 @@ interface IpadItem {
   note?: string;
 }
 interface IpadCategory { id: string; name: string; items: IpadItem[]; }
-const renderItem = (item: IpadItem, priceLabel: (price: number) => string, imageAlt: (name: string) => string): HTMLElement => {
+interface ItemFormat { locale: string; direction: "rtl" | "ltr"; priceLabel: (price: number) => string; imageAlt: (name: string) => string; }
+const renderItem = (item: IpadItem, format: ItemFormat): HTMLElement => {
+  const { priceLabel, imageAlt } = format;
   const card = create("article", item.image ? "sm-card" : "sm-card sm-card--text");
   card.dataset.productId = item.id;
   card.dataset.catalogId = item.catalogId;
@@ -113,14 +122,7 @@ const renderItem = (item: IpadItem, priceLabel: (price: number) => string, image
   if (item.quantity) text.append(create("p", "sm-detail", item.quantity));
   if (item.note) text.append(create("p", "sm-detail", item.note));
   const price = create("p", "sm-price", priceLabel(item.price));
-  const addition = getIceCreamNutsAddition(item.id, document.documentElement.lang);
-  const additionLine = addition ? create("p", "menu-addition") : undefined;
-  if (addition && additionLine) {
-    additionLine.append(
-      create("span", undefined, addition.label),
-      create("bdi", "menu-addition__price", addition.price)
-    );
-  }
+  const additionLine = createAdditionLine(item.id, format.locale, format.direction, priceLabel);
   if (!item.image) {
     card.append(text, price);
     if (additionLine) card.append(additionLine);
@@ -141,6 +143,7 @@ const renderItem = (item: IpadItem, priceLabel: (price: number) => string, image
     media.remove();
     body.remove();
     card.classList.add("sm-card--text");
+    card.parentElement?.classList.add("sm-grid__item--text");
     card.append(text, price);
     if (additionLine) card.append(additionLine);
   }, { once: true });
@@ -198,10 +201,11 @@ const renderMenu = (locale: string): void => {
 
   setDocumentLanguage(locale, direction);
   const title = harborCopy?.menuTitle ?? (sharedLocale === "ar" ? "قائمة سويق" : "Saweeg Menu");
-  document.title = title + " | " + name;
+  document.title = ipadMenuDocument(branch, locale).title;
   const priceLabel = harborCopy?.priceLabel ?? ((price: number) => sharedLocale === "ar" ? price + " ر.س" : "SAR " + price);
   const imageAlt = harborCopy?.imageAlt ?? ((itemName: string) => sharedLocale === "ar" ? "صورة " + itemName : itemName + " product photo");
-  const vat = harborCopy?.vatNotice ?? (sharedLocale === "ar" ? "جميع الأسعار بالريال السعودي وتشمل ضريبة القيمة المضافة" : "All prices are in Saudi riyals and include VAT");
+  const vat = harbor ? haramVatNotice(locale as HaramLocale) : sharedVatNotice[sharedLocale];
+  const format: ItemFormat = { locale, direction, priceLabel, imageAlt };
   const page = create("div", "sm-menu");
   const top = create("div", "sm-top");
   const header = create("header", "sm-header");
@@ -233,8 +237,9 @@ const renderMenu = (locale: string): void => {
     heading.id = id + "-title";
     const grid = create("ul", "sm-grid");
     for (const item of category.items) {
-      const row = create("li");
-      row.append(renderItem(item, priceLabel, imageAlt));
+      // Approved catalog order is kept; text-only cards size to their content (SAW-05).
+      const row = create("li", item.image ? "sm-grid__item" : "sm-grid__item sm-grid__item--text");
+      row.append(renderItem(item, format));
       grid.append(row);
     }
     section.append(heading, grid);
@@ -247,55 +252,30 @@ const renderMenu = (locale: string): void => {
   root.replaceChildren(page);
   window.scrollTo(0, 0);
 
-  const setActive = (index: number): void => {
-    buttons.forEach((button, i) => button.setAttribute("aria-current", i === index ? "true" : "false"));
-    const active = buttons[index];
-    if (!active) return;
-    const navBox = categoryNav.getBoundingClientRect();
-    const buttonBox = active.getBoundingClientRect();
-    if (buttonBox.left < navBox.left || buttonBox.right > navBox.right) {
-      categoryNav.scrollBy({ left: buttonBox.left + buttonBox.width / 2 - (navBox.left + navBox.width / 2), behavior: "smooth" });
-    }
-  };
-  let lockActiveUntil = 0;
-  buttons.forEach((button, index) => button.addEventListener("click", () => {
-    lockActiveUntil = Date.now() + 900;
-    const target = sections[index];
-    if (target) target.scrollIntoView({ block: "start", behavior: "smooth" });
-    setActive(index);
-  }));
-  let scrollFrame = 0;
+  const navigation = bindSectionNavigation({
+    bar: categoryNav,
+    controls: buttons,
+    sections,
+    stickyBottom: () => Math.max(0, top.getBoundingClientRect().bottom)
+  });
   let timeout = 0;
   const reset = (): void => location.replace(selectorPath);
   const resetInactivity = (): void => {
     window.clearTimeout(timeout);
     timeout = window.setTimeout(reset, 180000);
   };
-  const onScroll = (): void => {
-    resetInactivity();
-    if (scrollFrame) return;
-    scrollFrame = window.requestAnimationFrame(() => {
-      scrollFrame = 0;
-      if (Date.now() < lockActiveUntil) return;
-      const offset = top.getBoundingClientRect().height + 40;
-      let activeIndex = 0;
-      sections.forEach((section, index) => { if (section.getBoundingClientRect().top - offset <= 0) activeIndex = index; });
-      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) activeIndex = sections.length - 1;
-      setActive(activeIndex);
-    });
-  };
+  const onScroll = (): void => resetInactivity();
   const interactionEvents = ["pointerdown", "touchstart", "keydown"] as const;
   for (const event of interactionEvents) window.addEventListener(event, resetInactivity, { passive: true });
   window.addEventListener("scroll", onScroll, { passive: true });
   const cleanup = (): void => {
     window.clearTimeout(timeout);
-    if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
+    navigation.destroy();
     for (const event of interactionEvents) window.removeEventListener(event, resetInactivity);
     window.removeEventListener("scroll", onScroll);
     window.removeEventListener("pagehide", cleanup);
   };
   window.addEventListener("pagehide", cleanup, { once: true });
-  setActive(0);
   resetInactivity();
 };
 
