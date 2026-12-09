@@ -198,11 +198,14 @@ const renderItem = (item: IpadItem, format: ItemFormat): HTMLElement => {
  * everything below loads lazily. Positions are measured once after layout, before any image request,
  * because each media box reserves its 4:3 space. Category clicks never call this again.
  */
+// Priority is decided before the web fonts swap in; the swap can move content by a few dozen pixels,
+// so photos within this margin below the fold also count as first screen.
+export const firstScreenMargin = 160;
 const prioritiseImages = (scope: HTMLElement): void => {
   let first = true;
   for (const image of scope.querySelectorAll<HTMLImageElement>("img[data-pending-image]")) {
     const box = (image.parentElement ?? image).getBoundingClientRect();
-    const visible = box.top < window.innerHeight && box.bottom > 0;
+    const visible = box.top < window.innerHeight + firstScreenMargin && box.bottom > 0;
     applyProductImage(image, image.dataset.pendingImage!, {
       sizes: productImageSizes.ipad,
       loading: visible ? "eager" : "lazy",
