@@ -72,10 +72,10 @@ try {
       homeChrome[`${vname}:${locale}`] = await chrome(page);
       // Footer
       assert.equal(await page.locator(".footer-downloads, .footer-language, a[download]").count(), 0);
-      const footer = await page.evaluate(() => { const f = document.querySelector(".site-footer").getBoundingClientRect(); const content = document.querySelector(".footer-content").getBoundingClientRect(); const copy = document.querySelector(".footer-bottom span").getBoundingClientRect(); return { height: Math.round(f.height), centerOffset: Math.abs((copy.left + copy.right) / 2 - (content.left + content.right) / 2), links: [...document.querySelectorAll(".footer-nav a, .footer-order a, .footer-social a")].map((a) => a.getAttribute("href")), copies: document.querySelectorAll(".footer-bottom span").length, minTarget: Math.min(...[...document.querySelectorAll(".site-footer a")].map((a) => a.getBoundingClientRect().height)) }; });
+      const footer = await page.evaluate(() => { const f = document.querySelector(".site-footer").getBoundingClientRect(); const content = document.querySelector(".footer-content").getBoundingClientRect(); const copy = document.querySelector(".footer-bottom span").getBoundingClientRect(); return { height: Math.round(f.height), centerOffset: Math.abs((copy.left + copy.right) / 2 - (content.left + content.right) / 2), links: [...document.querySelectorAll(".footer-nav a, .footer-order a, .footer-social a")].map((a) => a.getAttribute("href")), copies: document.querySelectorAll(".footer-bottom span").length, minTarget: Math.min(...[...document.querySelectorAll(".site-footer a")].map((a) => { const r = a.getBoundingClientRect(); return Math.min(r.width, r.height); })) }; });
       assert(footer.centerOffset <= 2, "copyright centred");
       assert.equal(footer.copies, 1);
-      assert(footer.minTarget >= 44, "footer touch targets stay 44px");
+      assert(footer.minTarget >= 44, "footer touch targets stay at least 44px wide and tall");
       for (const href of ["https://saweegsa.com/ar", "https://linktr.ee/saweeg"]) assert(footer.links.includes(href), href);
       const before = footerBefore[`home-${locale}@${vname}`];
       report.footer[`home-${locale}@${vname}`] = { before, after: footer.height, reduction: Math.round(100 * (1 - footer.height / before)) };

@@ -36,6 +36,10 @@ async function settle(page){
 }
 async function mainGeometry(page){return page.evaluate(()=>{const top=document.querySelector('main').getBoundingClientRect().top;return [...document.querySelectorAll('main .world-split,main .world-media,main .world-product,main .world-branch,main h1,main h2,main p')].map(element=>{const r=element.getBoundingClientRect(),s=getComputedStyle(element);return{tag:element.tagName,class:element.className,text:element.textContent,x:r.left,y:r.top-top,width:r.width,height:r.height,font:s.fontFamily,fontSize:s.fontSize,lineHeight:s.lineHeight};});});}
 const chromeBaseline=new Map();
+// The official public footer language switch is hidden centrally (src/config/visibility.ts); Global keeps its own
+// footer utility buttons. They are compared with the unchanged shared .footer-language rule instead of a missing element.
+const {siteVisibility}=await import('../src/config/visibility.ts');
+const approvedFooterUtility={backgroundColor:'rgba(0, 0, 0, 0)',borderRadius:'10px',boxShadow:'none',fontSize:'13px',fontWeight:'600',minHeight:'44px',paddingInlineEnd:'13px',paddingInlineStart:'13px'};
 async function chromeState(page){return page.evaluate(()=>Object.fromEntries(['.site-header','.header-inner','.brand img','.menu-button','.site-footer','.footer-brand img','.footer-nav-title','.footer-nav a','.footer-language'].map(selector=>{const element=document.querySelector(selector);if(!element)return[selector,null];const style=getComputedStyle(element);return[selector,Object.fromEntries(['backgroundColor','borderRadius','boxShadow','fontFamily','fontSize','fontWeight','minHeight','paddingInlineStart','paddingInlineEnd'].map(key=>[key,style[key]]))];})));}
 try{
   for(const width of [320,360,390,430,768,1280])for(const view of ['home-ar','home-en',null,...globalContentLocales,'redirect-ar','redirect-en']){
@@ -104,7 +108,7 @@ try{
       const footerLayout=await page.evaluate(()=>({content:document.querySelector('.footer-content').getBoundingClientRect().width,navigation:document.querySelector('.footer-nav').getBoundingClientRect().width}));
       assert(footerLayout.navigation>=footerLayout.content*(width<768?.95:.4),'Localized two-slot footer must remain balanced without empty desktop columns');
       const chrome=initialChrome,expected=chromeBaseline.get(width+'-'+state.dir);assert(expected);for(const selector of Object.keys(chrome)){
-      const actual={...chrome[selector]},reference={...expected[selector]};
+      const actual={...chrome[selector]},reference=selector==='.footer-language'&&expected[selector]===null&&!siteVisibility.footerLanguageSwitch&&chrome[selector]?{...approvedFooterUtility,fontFamily:chrome['.site-footer'].fontFamily}:{...expected[selector]};
       // Bengali needs its approved script font; every other shared-shell property stays exact.
       if(code==='bn'){assert(actual.fontFamily.includes('Noto Sans Bengali'));delete actual.fontFamily;delete reference.fontFamily;}
       assert.deepEqual(actual,reference,`Official shared chrome: ${selector}`);

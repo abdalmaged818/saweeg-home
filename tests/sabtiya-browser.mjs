@@ -3,6 +3,10 @@ import fs from "node:fs";
 import { spawn } from "node:child_process";
 import { pathToFileURL } from "node:url";
 const { chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
+// Owner-approved visibility: the homepage Al-Haram and Sabtiya cards may be hidden centrally
+// (src/config/visibility.ts). Hidden means absent with no empty container on every date.
+const { siteVisibility } = await import(pathToFileURL("src/config/visibility.ts").href);
+const showHaram = siteVisibility.homeHaramAnnouncement, showSabtiya = siteVisibility.homeSabtiyaAnnouncement;
 const output = "test-results/sabtiya";
 fs.mkdirSync(output, { recursive: true });
 const server = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "preview", "--host", "127.0.0.1", "--port", "4173"], { stdio: "inherit" });
@@ -49,8 +53,9 @@ try {
           fontInherited: !section || getComputedStyle(section.querySelector(".sab-card")).fontFamily === getComputedStyle(document.body).fontFamily,
           direction: section && getComputedStyle(section).direction,
           positioned: !section || bounds(section).top >= bounds(destinations).bottom - 1,
-          beforeGap: bounds(introduction).top - bounds(destinations).bottom,
-          introduction: (() => {
+          beforeGap: introduction ? bounds(introduction).top - bounds(destinations).bottom : null,
+          announcements: document.querySelectorAll(".home-announcements").length,
+          introduction: !introduction ? { count: 0 } : (() => {
             const media = introduction.querySelector(".swg-haram__media"), body = introduction.querySelector(".swg-haram__intro");
             const image = media.querySelector("img"), button = introduction.querySelector('a[target="_blank"]');
             return { count: document.querySelectorAll(".swg-haram").length,
@@ -70,6 +75,9 @@ try {
       assert(!metrics.overflow && !metrics.clipped.length, JSON.stringify(metrics));
       assert(metrics.fontInherited && metrics.positioned);
       const intro = metrics.introduction;
+      if (!showHaram || !showSabtiya) assert.equal(metrics.announcements, showHaram || (showSabtiya && state.name !== "before") ? 1 : 0, "No empty announcement container");
+      if (!showHaram) assert.equal(intro.count, 0, "Hidden Al-Haram announcement is absent");
+      else {
       assert.equal(intro.count, 1);
       assert(intro.positioned && intro.font && !intro.clipped.length);
       assert(Math.abs(intro.ratio - 4 / 5) < 0.01);
@@ -85,11 +93,14 @@ try {
         await action.focus();
         assert(await action.evaluate(e => getComputedStyle(e).outlineStyle !== "none"));
       }
+      }
       assert.equal(metrics.media, 0);
       assert(!/النسخة|REPLACE|data-replace/.test(metrics.text));
-      if (state.name === "before") {
+      if (!showSabtiya) {
+        assert.equal(metrics.count, 0, "Hidden Sabtiya stays hidden on launch and weekly Saturdays");
+      } else if (state.name === "before") {
         assert.equal(metrics.count, 0);
-        assert(Math.abs(metrics.beforeGap - (width >= 900 ? 56 : 48)) < 1, "Only the approved announcement margin follows destinations");
+        if (showHaram) assert(Math.abs(metrics.beforeGap - (width >= 900 ? 56 : 48)) < 1, "Only the approved announcement margin follows destinations");
       } else {
         assert.equal(metrics.count, 1);
         assert.equal(metrics.direction, "rtl");
