@@ -473,7 +473,7 @@ export const initializeSabtiya = (visibility: SiteVisibility = siteVisibility): 
 
 - **الفرع:** `feat/ipad-redesign-image-delivery`.
 - **الأساس:** `main` عند `e45978e`.
-- **طلب الدمج:** {{PR_LINK}}.
+- **طلب الدمج:** [#61](https://github.com/abdalmaged818/saweeg-home/pull/61).
 - **الشرح التقني الكامل:** `docs/menu-technical-guide.md`، الأقسام 11–16.
 - **ملخص التسليم:** `docs/AI_HANDOFF.md`.
 
@@ -613,11 +613,16 @@ const prioritiseImages = (scope: HTMLElement): void => {
 | --- | --- |
 | `pnpm run build` (توليد، وأنواع، وبناء، وكل اختبارات Node) | 109/109 محلياً |
 | `tests/ipad-kiosk-browser.mjs` في Chromium | 43 مجموعة فحص محلياً: الترحيب، والقوائم الأربع عشرة، والمقاسات، والتنقل، وفشل الصورة، والرجوع والخمول، والمنيو العام |
-| `tests/ipad-kiosk-browser.mjs` في WebKit | في CI فقط: {{WEBKIT_RESULT}} |
+| `tests/ipad-kiosk-browser.mjs` في WebKit | في CI فقط: نجح: 43 مجموعة فحص، بالأقسام نفسها التي يغطيها Chromium (التشغيل [48311822297](https://github.com/abdalmaged818/saweeg-home/actions/runs/48311822297)) |
 | `tests/menu-repair-browser.mjs` | 107 فحصاً محلياً، والكتالوج محفوظ في 28 مساراً |
 | `tests/site-consistency-browser.mjs` | 73 فحصاً محلياً |
 | `tests/saweeg-global-browser.mjs` | محلياً: 309 ملفات إنتاج مطابقة بايتاً ببايت، ثم توقف عند Google Fonts المحجوبة محلياً. النتيجة الكاملة في CI |
-| CI على آخر التزام برمجي | {{CI_RESULT}} |
+| CI على آخر التزام برمجي | `78e0ffd`: build وbrowser وglobal-v1-browser كلها ناجحة. فيها اختبارات Sabtiya وGlobal كاملة، ومقارنة البايتات التاريخية، و`menu-repair-browser`، و`site-consistency-browser`، والكشك في Chromium وWebKit |
+
+**ما كشفه CI في WebKit (أُصلح في الاختبار، لا في الواجهة):**
+
+- قرأ الاختبار لون القسم المختار في منتصف انتقاله اللوني (180 ms). صار ينتظر انتهاء الانتقال عبر `getAnimations()`.
+- لم تكتمل الصور الكسولة في `/menu/ipad/bustan/en/` بين خطوات تمرير ثابتة. صار التمرير ينتظر الصور الظاهرة في كل خطوة.
 
 **ملاحظات:**
 
