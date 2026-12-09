@@ -486,6 +486,15 @@ const createCompactProductCard = (
     messages.priceLabel(product.price)
   );
   article.append(copy, price);
+    const addition = getIceCreamNutsAddition(product.id, language);
+  if (addition) {
+    const additionLine = createElement("p", "menu-addition");
+    additionLine.append(
+      createElement("span", undefined, addition.label),
+      createElement("bdi", "menu-addition__price", addition.price)
+    );
+    article.append(additionLine);
+  }
   return article;
 };
 
