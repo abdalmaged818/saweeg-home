@@ -1,3 +1,4 @@
+import { siteVisibility, type SiteVisibility } from "../config/visibility.ts";
 export const sabtiyaSchedule = {
   timeZone: "Asia/Riyadh",
   start: Date.parse("2026-10-10T00:00:00+03:00"),
@@ -63,7 +64,9 @@ export const renderSabtiya = (now = new Date()): string => {
   return `<section class="sabtiya-section announcement-card" id="sabtiya" dir="rtl" aria-labelledby="sabtiya-title"><div class="sab-card">${content}</div></section>`;
 };
 
-export const initializeSabtiya = (): void => {
+export const initializeSabtiya = (visibility: SiteVisibility = siteVisibility): void => {
+  // Hidden through src/config/visibility.ts: never insert the card, on any date.
+  if (!visibility.homeSabtiyaAnnouncement) return;
   const slot = document.querySelector<HTMLTemplateElement>("#sabtiya-slot");
   if (!slot) return;
   let current = "";
