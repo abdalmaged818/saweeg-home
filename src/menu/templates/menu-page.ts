@@ -3,10 +3,10 @@ import { goCopy } from "../../content/go-redesign.ts";
 import { getCopy } from "../../i18n/index.ts";
 import { renderHeader } from "../../components/header.ts";
 import { renderFooter } from "../../components/footer.ts";
+import { renderDestinationGates, type DestinationGate } from "../../components/destination-gate.ts";
 import { createPathFor } from "../../pages/routes.ts";
 import { sharedNameFor, sharedItemText } from "../i18n/catalog.ts";
 import { assetUrl, menuBasePath, siteConfig } from "../config/site";
-import { branches } from "../data/branches";
 import { categories } from "../data/categories";
 import { canonicalImageFor } from "../data/catalog-images";
 import { extras } from "../data/extras";
@@ -42,8 +42,15 @@ export interface MenuPageRefs {
   categoryNavigation: HTMLElement;
   menuSections: HTMLElement;
   extrasList: HTMLElement;
-  mobileMenu: HTMLElement;
-  mobileMenuButton: HTMLButtonElement;
+}
+
+/** The public menu entry (/menu/, /menu/en/) without a valid branch shows the branch selector. */
+export interface MenuSelectorOptions {
+  language: Language;
+  /** A branch value was supplied but is not a public branch: say so instead of guessing one. */
+  invalidBranch: boolean;
+  /** Query string without "branch" (e.g. tracking parameters), kept on the branch links. */
+  query: string;
 }
 
 const createElement = <K extends keyof HTMLElementTagNameMap>(
@@ -100,57 +107,29 @@ const appHref = (
 
 const brandHref = (language: Language, _branch: AppState["branch"]): string => language === "en" ? "/en/" : "/";
 
-const createBrand = (
-  language: Language,
-  branch: AppState["branch"]
-): HTMLAnchorElement => {
-  const brand = createElement("a", "brand");
-  brand.href = brandHref(language, branch);
-  brand.setAttribute(
-    "aria-label",
-    getCopy(language).nav.home
-  );
-  brand.dataset.brandLink = "";
-
-  const mark = createElement("span", "brand__mark");
-  const fallback = createElement(
-    "span",
-    "brand__fallback",
-    siteConfig.brandName[language]
-  );
-  const image = createElement("img", "brand__image");
-  image.src = assetUrl(siteConfig.logoPath);
-  image.alt = getMessages(language).logoAlt;
-  image.width = 80;
-  image.height = 40;
-  image.decoding = "async";
-  image.dataset.fallbackKind = "logo";
-
-  mark.append(fallback, image);
-  brand.append(mark);
-  return brand;
+/** The branch selector for a language, keeping non-branch parameters such as tracking codes. */
+export const selectorHref = (language: Language, query = ""): string => {
+  const params = new URLSearchParams(query);
+  params.delete("branch");
+  const rest = params.toString();
+  return `${menuBasePath}${language === "en" ? "en/" : ""}${rest ? `?${rest}` : ""}`;
 };
 
-const createHeader = (state: AppState): HTMLElement => {
-  const copy = getCopy(state.language);
+/**
+ * Canonical site header (src/components/header.ts), used as rendered: same greeting strip, brand,
+ * container, language control and mobile navigation as the rest of Go Saweeg (bound by
+ * bindSharedHeader). Only the menu entry is marked current and the language link keeps the
+ * selected branch or the selector state.
+ */
+const createHeader = (language: Language, localeSwitchPath: string): HTMLElement => {
+  const copy = getCopy(language);
   const holder = createElement("div");
   holder.innerHTML = renderHeader({
-    locale: state.language, page: "home", copy, prefix: "/",
-    pathFor: createPathFor("/"),
-    localeSwitchPath: appHref(state.language === "ar" ? "en" : "ar", state.branch)
+    locale: language, page: "home", activeId: "menu", copy, prefix: "/",
+    pathFor: createPathFor("/"), localeSwitchPath
   });
   const header = holder.firstElementChild as HTMLElement;
-  header.querySelector(".header-inner")?.classList.add("header-shell");
-  header.querySelector(".brand")?.replaceWith(createBrand(state.language, state.branch));
-  header.querySelector(".mobile-navigation")?.remove();
-  header.querySelector('[aria-current="page"]')?.removeAttribute("aria-current");
-  const button = header.querySelector<HTMLButtonElement>("[data-menu-button]")!;
-  button.dataset.mobileMenuButton = "";
-  button.setAttribute("aria-controls", "mobile-menu");
-  button.setAttribute("aria-label", getMessages(state.language).mobileMenuOpen);
-  const language = header.querySelector<HTMLAnchorElement>(".language-link")!;
-  language.dataset.languageLink = "";
-  language.textContent = getMessages(state.language).desktopLanguage;
+  header.querySelector<HTMLAnchorElement>(".language-link")!.dataset.languageLink = "";
   return header;
 };
 
@@ -165,83 +144,59 @@ const createExternalMenuLink = (
   return link;
 };
 
-const createMobileMenu = (state: AppState): HTMLElement => {
-  const messages = getMessages(state.language);
-  const menu = createElement("div", "mobile-menu container");
-  menu.id = "mobile-menu";
-  menu.hidden = true;
-  menu.dataset.mobileMenu = "";
-
-  const card = createElement("nav", "mobile-menu__card");
-  card.setAttribute("aria-label", messages.navLabel);
-  const storeLink = createExternalMenuLink(
-    messages.store,
-    siteConfig.links.onlineStore
-  );
-  const maqsedLink = createExternalMenuLink(
-    messages.maqsedLocation,
-    siteConfig.links.maqsedMap
-  );
-  const bustanLink = createExternalMenuLink(
-    messages.bustanLocation,
-    siteConfig.links.bustanMap
-  );
-  const whatsappLink = createExternalMenuLink(
-    messages.contactWhatsapp,
-    siteConfig.links.whatsapp
-  );
-  const linktreeLink = createExternalMenuLink(
-    messages.saweegLinks,
-    siteConfig.links.linktree
-  );
-  const languageLink = createElement(
-    "a",
-    "mobile-menu__link",
-    messages.language
-  );
-  languageLink.href = appHref(
-    state.language === "ar" ? "en" : "ar",
-    state.branch
-  );
-  languageLink.dataset.languageLink = "";
-  const copy = getCopy(state.language), paths = createPathFor("/");
-  const internal = [
-    [copy.nav.home, paths(state.language, "home")],
-    [goCopy[state.language].menu, appHref(state.language, state.branch)],
-    [goCopy[state.language].branches, paths(state.language, "branches")],
-    [copy.nav.about, paths(state.language, "about")],
-    [copy.nav.news, paths(state.language, "news")],
-    [copy.nav.contact, paths(state.language, "contact")]
-  ].map(([label, href]) => { const link = createElement("a", "mobile-menu__link", label); link.href = href; return link; });
-  card.append(
-    ...internal,
-    storeLink,
-    maqsedLink,
-    bustanLink,
-    whatsappLink,
-    linktreeLink,
-    languageLink
-  );
-  menu.append(card);
-  return menu;
-};
-
 const createHero = (
   state: AppState,
-  hero?: MenuPageOptions["hero"],
-  hasBranchSelection = true
+  hero?: MenuPageOptions["hero"]
 ): HTMLElement => {
   const messages = getMessages(state.language);
   const section = createElement("section", "hero");
   const inner = createElement("div", "hero__inner container");
   const content = createElement("div", "hero__content");
   content.append(
-    createElement("p", "eyebrow", hero?.eyebrow ?? messages.heroEyebrow),
-    createElement("h1", "hero__title", hero?.title ?? messages.heroTitle),
-    createElement("p", "hero__body", hero?.body ?? messages.heroBody)
+    createElement("p", "eyebrow", hero?.eyebrow ?? messages.heroTitle),
+    createElement("h1", "hero__title", hero?.title ?? localName({ id: state.branch }, state.language))
   );
+  // A selected branch never repeats the three-card selector; one small link returns to it.
+  const change = createElement("a", "branch-change-link", goCopy[state.language].menuSelector.changeBranch);
+  change.href = selectorHref(state.language, typeof window === "undefined" ? "" : window.location.search);
+  change.dataset.changeBranch = "";
+  content.append(change);
   inner.append(content);
   section.append(inner);
+  return section;
+};
+
+/** Branch-selection page body (SAW journey: choose a branch, then browse its menu). */
+export const createBranchSelector = (options: MenuSelectorOptions): HTMLElement => {
+  const ui = goCopy[options.language].menuSelector;
+  const section = createElement("section", "branch-selector-page container");
+  section.setAttribute("aria-labelledby", "branch-selector-title");
+  const heading = createElement("div", "branch-selector-page__heading");
+  heading.append(createElement("h1", undefined, ui.title), createElement("p", undefined, ui.text));
+  if (options.invalidBranch) {
+    const notice = createElement("p", "branch-selector-page__notice", ui.invalid);
+    notice.setAttribute("role", "status");
+    heading.append(notice);
+  }
+  heading.querySelector("h1")!.id = "branch-selector-title";
+  const prefix = options.language === "en" ? "en/" : "";
+  const params = new URLSearchParams(options.query);
+  params.delete("branch");
+  const withBranch = (branch: "maqsed" | "bustan"): string => {
+    const query = new URLSearchParams(params);
+    query.set("branch", branch);
+    return `${menuBasePath}${prefix}?${query.toString()}`;
+  };
+  const gates: DestinationGate[] = [
+    { id: "maqsed", href: withBranch("maqsed"), icon: "menu", ...ui.branches.maqsed },
+    { id: "bustan", href: withBranch("bustan"), icon: "menu", ...ui.branches.bustan },
+    // The Al-Haram card opens its language selector; /menu/en/?branch=haram stays a direct English alias.
+    { id: "haram", href: `${menuBasePath}haram/`, icon: "pin", ...ui.branches.haram }
+  ];
+  const list = createElement("nav", "branch-selector-page__cards");
+  list.setAttribute("aria-label", ui.label);
+  list.innerHTML = renderDestinationGates(gates, options.language, "branches");
+  section.append(heading, list);
   return section;
 };
 
@@ -249,50 +204,6 @@ const createBackNavigation = (state: AppState): HTMLElement => {
   const holder = createElement("div");
   holder.innerHTML = renderReturnNavigation(state.language, state.language === "en" ? "/en/" : "/");
   return holder.firstElementChild as HTMLElement;
-};
-
-const createBranchButton = (
-  branch: Branch,
-  state: AppState
-): HTMLButtonElement => {
-  const messages = getMessages(state.language);
-  const name = state.language === "ar" ? (branch.id === "maqsed" ? "فرع المقصد" : "فرع البستان") : localName(branch, state.language);
-  const button = createElement(
-    "button",
-    "branch-option",
-    name
-  ) as HTMLButtonElement;
-  button.type = "button";
-  button.dataset.branch = branch.id;
-  button.setAttribute("aria-pressed", String(state.branch === branch.id));
-  if (state.branch === branch.id) {
-    button.classList.add("is-active");
-    button.setAttribute(
-      "aria-label",
-      `${name}${messages.activeSeparator}${messages.branchActive}`
-    );
-  }
-  return button;
-};
-
-const createBranchSection = (state: AppState): HTMLElement => {
-  const messages = getMessages(state.language);
-  const section = createElement("section", "branch-section section");
-  section.id = "branch-picker";
-  const inner = createElement("div", "container branch-section__inner");
-  const controls = createElement("div", "branch-controls");
-  const selector = createElement("div", "branch-selector");
-  selector.setAttribute("role", "group");
-  selector.setAttribute("aria-label", messages.branchSelectorLabel);
-  branches.forEach((branch) => selector.append(createBranchButton(branch, state)));
-
-  const haram = createElement("a", "branch-option", state.language === "ar" ? "فرع الحرم" : "Al Haram Branch");
-  haram.href = menuBasePath + "haram/";
-  selector.append(haram);
-  controls.append(selector);
-  inner.append(controls);
-  section.append(inner);
-  return section;
 };
 
 const createSectionHeading = (title: string, id: string): HTMLElement => {
@@ -336,7 +247,8 @@ const createStoreSection = (state: AppState): HTMLElement => {
   const inner = createElement("div", "store-card container");
   const copy = createElement("div", "store-card__copy");
   copy.append(
-    createElement("p", "eyebrow eyebrow--light", messages.storeEyebrow),
+    // Dark brand text on the light store card (previously the light-on-dark variant).
+    createElement("p", "eyebrow store-card__eyebrow", messages.storeEyebrow),
     createElement("h2", "store-card__title", messages.storeTitle),
     createElement("p", "store-card__body", messages.storeBody)
   );
@@ -387,27 +299,19 @@ const createContactSection = (state: AppState): HTMLElement => {
   return section;
 };
 
-const createFooter = (state: AppState): HTMLElement => {
-  const messages = getMessages(state.language);
+const createFooter = (language: Language, localeSwitchPath: string): HTMLElement => {
+  const messages = getMessages(language);
   const holder = createElement("div");
   holder.innerHTML = renderFooter({
-    locale: state.language, page: "home", copy: getCopy(state.language), prefix: "/",
-    pathFor: createPathFor("/"),
-    localeSwitchPath: appHref(state.language === "ar" ? "en" : "ar", state.branch)
+    locale: language, page: "home", copy: getCopy(language), prefix: "/",
+    pathFor: createPathFor("/"), localeSwitchPath
   });
   const footer = holder.firstElementChild as HTMLElement;
   footer.querySelector<HTMLImageElement>(".footer-brand img")!.alt = messages.logoAlt;
-  const legacy = createElement("nav", "menu-footer-context-links");
-  legacy.setAttribute("aria-label", messages.footerNavLabel);
-  for (const [label, href] of [
-    [messages.store, siteConfig.links.onlineStore],
-    [messages.contactWhatsapp, siteConfig.links.whatsapp],
-    [messages.saweegLinks, siteConfig.links.linktree]
-  ]) legacy.append(createExternalMenuLink(label, href));
-  footer.querySelector(".footer-nav")!.append(legacy);
-  footer.querySelector<HTMLAnchorElement>(".footer-language")!.dataset.languageLink = "";
+  const language_ = footer.querySelector<HTMLAnchorElement>(".footer-language");
+  if (language_) language_.dataset.languageLink = "";
   footer.querySelector(".footer-bottom span")!.textContent =
-    `© ${new Date().getFullYear()} ${siteConfig.copyrightName[state.language]}. ${messages.copyright}`;
+    `© ${new Date().getFullYear()} ${siteConfig.copyrightName[language]}. ${messages.copyright}`;
   return footer;
 };
 
@@ -589,17 +493,15 @@ export const renderExtras = (
   container.replaceChildren(fragment);
 };
 
-export const renderMenuPage = (
+const createPageShell = (
   root: HTMLElement,
-  state: AppState,
-  options: MenuPageOptions = {}
-): MenuPageRefs => {
-  const messages = getMessages(state.language);
+  language: Language,
+  localeSwitchPath: string,
+  body: HTMLElement[]
+): void => {
+  const messages = getMessages(language);
   const skipLink = createElement("a", "skip-link", messages.skipToContent);
   skipLink.href = "#main-content";
-  const header = createHeader(state);
-  const mobileMenu = createMobileMenu(state);
-  header.append(mobileMenu);
   const welcome = createElement("div", "welcome-strip");
   welcome.lang = "ar";
   welcome.dir = "rtl";
@@ -607,6 +509,27 @@ export const renderMenuPage = (
   welcome.append(createElement("p", "welcome-strip__text", "سلام من لدن أرض السلام"));
   const main = createElement("main");
   main.id = "main-content";
+  main.append(...body);
+  const page = createElement("div", "site");
+  page.append(skipLink, welcome, createHeader(language, localeSwitchPath), main, createFooter(language, localeSwitchPath));
+  root.replaceChildren(page);
+};
+
+export const renderMenuSelectorPage = (root: HTMLElement, options: MenuSelectorOptions): void => {
+  const state = { language: options.language, branch: "maqsed" as const };
+  createPageShell(root, options.language, selectorHref(options.language === "ar" ? "en" : "ar", options.query), [
+    createBranchSelector(options),
+    createStoreSection(state),
+    createContactSection(state),
+    createBackNavigation(state)
+  ]);
+};
+
+export const renderMenuPage = (
+  root: HTMLElement,
+  state: AppState,
+  options: MenuPageOptions = {}
+): MenuPageRefs => {
   const menuSection = createMenuSection(state);
   const extrasSection = createExtrasSection(state);
   // The sticky bar's containing block spans every product section and drinks/extras (SAW-03).
@@ -614,29 +537,19 @@ export const renderMenuPage = (
   const categoryNavigation = createElement("nav", "container category-navigation");
   categoryNavigation.dataset.categoryNavigation = "";
   browse.append(categoryNavigation, menuSection, extrasSection);
-  main.append(
-    createHero(state, options.hero, options.showBranchSection !== false),
-    ...(options.showBranchSection === false ? [] : [createBranchSection(state)]),
+  createPageShell(root, state.language, appHref(state.language === "ar" ? "en" : "ar", state.branch), [
+    createHero(state, options.hero),
     browse,
     createStoreSection(state),
     createContactSection(state),
     createBackNavigation(state)
-  );
-  const page = createElement("div", "site");
-  page.append(skipLink, welcome, header, main, createFooter(state));
-  root.replaceChildren(page);
+  ]);
 
   const menuSections =
     root.querySelector<HTMLElement>("[data-menu-sections]");
   const extrasList = root.querySelector<HTMLElement>("[data-extras-list]");
-  const mobileMenuButton =
-    root.querySelector<HTMLButtonElement>("[data-mobile-menu-button]");
 
-  if (
-    !menuSections ||
-    !extrasList ||
-    !mobileMenuButton
-  ) {
+  if (!menuSections || !extrasList) {
     throw new Error("Menu page could not be initialized.");
   }
 
@@ -648,9 +561,7 @@ export const renderMenuPage = (
     root,
     categoryNavigation,
     menuSections,
-    extrasList,
-    mobileMenu,
-    mobileMenuButton
+    extrasList
   };
 };
 
