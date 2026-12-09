@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import { getSabtiyaState, renderSabtiya, sabtiyaSchedule } from "../src/components/sabtiya.ts";
+import { parseHTML } from "linkedom";
+import { getSabtiyaState, initializeSabtiya, renderSabtiya, sabtiyaSchedule } from "../src/components/sabtiya.ts";
+import { renderHomePage } from "../src/pages/home.ts";
+import { getCopy } from "../src/i18n/index.ts";
 
 test("Sabtiya is absent before the authoritative Riyadh launch", () => {
   assert.equal(sabtiyaSchedule.timeZone, "Asia/Riyadh");
@@ -67,7 +70,30 @@ test("Customer component has exact destinations and no template guidance or medi
   const css = fs.readFileSync(new URL("../src/styles/sabtiya.css", import.meta.url), "utf8");
   assert(!/@import|font-face|font-family:(?! inherit)/.test(css));
   assert.match(css, /min-height:\s*44px/);
-  const home = fs.readFileSync(new URL("../src/pages/home.ts", import.meta.url), "utf8");
+  // Site consistency release: the slot still follows the destinations on the Arabic homepage, but
+  // only when siteVisibility.homeSabtiyaAnnouncement is enabled (src/config/visibility.ts).
+  const restored = { homeHaramAnnouncement: true, homeSabtiyaAnnouncement: true, profileDownloads: true, footerLanguageSwitch: true };
+  const home = renderHomePage("ar", getCopy("ar"), "/", "/about/", "/opportunities/", restored);
   assert(home.indexOf('id="destinations"') < home.indexOf('id="sabtiya-slot"'));
-  assert(home.includes('locale === "ar"'));
+  assert(!renderHomePage("en", getCopy("en"), "/", "/en/about/", "/en/opportunities/", restored).includes("sabtiya-slot"));
+  assert(!renderHomePage("ar", getCopy("ar"), "/", "/about/", "/opportunities/").includes("sabtiya-slot"));
+});
+
+test("hidden Sabtiya can never be inserted by its runtime initializer, including on future Saturdays", () => {
+  const { document, window } = parseHTML('<html><body><section class="home-announcements"><template id="sabtiya-slot"></template></section></body></html>');
+  const previous = { document: globalThis.document, window: (globalThis as { window?: unknown }).window };
+  Object.assign(globalThis, { document, window });
+  const RealDate = Date;
+  try {
+    for (const iso of ["2026-12-12T10:00:00+03:00", "2027-03-06T20:00:00+03:00", "2028-01-01T09:00:00+03:00"]) {
+      const fixed = new RealDate(iso).getTime();
+      (globalThis as { Date: DateConstructor }).Date = class extends RealDate { constructor(...args: []) { super(...(args.length ? args : [fixed]) as []); } static now() { return fixed; } } as DateConstructor;
+      assert.notEqual(renderSabtiya(new Date()), "", "the campaign itself would still render on " + iso);
+      initializeSabtiya();
+      assert.equal(document.querySelector("#sabtiya"), null, iso);
+    }
+  } finally {
+    (globalThis as { Date: DateConstructor }).Date = RealDate;
+    Object.assign(globalThis, previous);
+  }
 });
