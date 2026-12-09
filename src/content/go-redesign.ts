@@ -6,11 +6,32 @@ export const goCopy = {
   ar: {
     welcome: "يا هلا فيك", welcomeSub: "كل ما يخص سويق، في مكان واحد.",
     menu: "المنيو", branches: "الفروع", branchesTitle: "فروع سويق",
-    gates: [
-      { title: "المنيو", text: "اختر فرعك وشوف الأصناف والأسعار.", cta: "شوف المنيو", meta: "المقصد، بستان المستظل، والحرم بعشر لغات" },
-      { title: "فروعنا", text: "تعرّف على فروع سويق وافتح موقع الفرع.", cta: "شوف الفروع", meta: "3 فروع في المدينة المنورة" },
-      { title: "المتجر الإلكتروني", text: "تسوّق منتجات سويق أونلاين.", cta: "تسوّق الآن", meta: "saweegsa.com" }
-    ],
+    // Homepage destinations by stable id (order is set in src/pages/home.ts, never by array index).
+    destinations: {
+      about: { title: "تعرّف على سويق", text: "حكايتنا من المدينة المنورة، ومنتجات تجمع الأصالة بروح عصرية.", cta: "تعرّف علينا" },
+      menu: { title: "المنيو", text: "اختر فرعك واستعرض الأصناف والأسعار.", cta: "استعرض المنيو" },
+      branches: { title: "فروعنا", text: "تعرّف على فروع سويق وأوقات العمل ومواقعها.", cta: "اكتشف الفروع" },
+      store: { title: "المتجر الإلكتروني", text: "منتجات سويق وهداياها إلى باب بيتك.", cta: "تسوّق الآن" }
+    },
+    /** Label of the store link in the header, mobile navigation and footer. */
+    storeLabel: "المتجر الإلكتروني",
+    socialHeading: "تابعنا وتواصل معنا",
+    social: {
+      instagram: { title: "إنستقرام", text: "تابع جديد سويق ومنتجاتنا ولحظاتنا.", cta: "تابعنا على إنستقرام" },
+      snapchat: { title: "سناب شات", text: "خلك قريب من يوميات سويق وجديدنا.", cta: "تابعنا على سناب" },
+      tiktok: { title: "تيك توك", text: "اكتشف سويق بطريقتنا، وشاهد أحدث مقاطعنا.", cta: "شاهد حسابنا" },
+      x: { title: "X", text: "تابع أخبار سويق وآخر مستجداتنا.", cta: "تابعنا على X" },
+      whatsapp: { title: "واتساب", text: "نسعد بتواصلكم ونجيب عن استفساراتكم.", cta: "تواصل معنا" }
+    },
+    menuSelector: {
+      title: "اختر فرعك", text: "استعرض الأصناف والأسعار المتاحة في الفرع الذي ترغب بزيارته.",
+      label: "فروع سويق", changeBranch: "تغيير الفرع", invalid: "الفرع المطلوب غير متاح. اختر أحد فروعنا.",
+      branches: {
+        maqsed: { title: "فرع المقصد", text: "استعرض أصناف وأسعار فرع المقصد.", cta: "استعرض المنيو" },
+        bustan: { title: "فرع بستان المستظل", text: "استعرض أصناف وأسعار فرع بستان المستظل.", cta: "استعرض المنيو" },
+        haram: { title: "فرع الحرم", text: "اختر لغتك واستعرض منيو فرع الحرم.", cta: "اختر اللغة" }
+      }
+    },
     footerMain: "تجربة تتوارثها الأجيال", footerSub: "أول علامة سعودية متخصصة بالتلبينة",
     hours: "أوقات العمل", hourUnit: "ساعة", aroundClock: "نستقبلكم على مدار الساعة",
     branchNames: { maqsed: "فرع المقصد", bustan: "فرع بستان المستظل", haram: "فرع الحرم" },
@@ -25,11 +46,30 @@ export const goCopy = {
   en: {
     welcome: "Welcome to Saweeg", welcomeSub: "Everything Saweeg, in one place.",
     menu: "Menu", branches: "Branches", branchesTitle: "Saweeg branches",
-    gates: [
-      { title: "Menu", text: "Choose your branch to see items and prices.", cta: "View the menu", meta: "Al-Maqsed, Bustan Al-Mustazal, and Al Haram in ten languages" },
-      { title: "Our branches", text: "Find a Saweeg branch and open its location.", cta: "View branches", meta: "3 branches in Madinah" },
-      { title: "Online store", text: "Shop Saweeg products online.", cta: "Shop now", meta: "saweegsa.com" }
-    ],
+    destinations: {
+      about: { title: "Meet Saweeg", text: "Discover our story and products, rooted in Madinah.", cta: "About Saweeg" },
+      menu: { title: "Menu", text: "Choose your branch and explore its items and prices.", cta: "View the menu" },
+      branches: { title: "Our Branches", text: "Find our branches, opening hours, and locations.", cta: "Explore our branches" },
+      store: { title: "Online Store", text: "Discover Saweeg products and gifts, delivered to your door.", cta: "Shop now" }
+    },
+    storeLabel: "Online Store",
+    socialHeading: "Follow and contact us",
+    social: {
+      instagram: { title: "Instagram", text: "Discover our latest products and Saweeg moments.", cta: "Follow us" },
+      snapchat: { title: "Snapchat", text: "Stay close to our daily moments and latest updates.", cta: "Follow us" },
+      tiktok: { title: "TikTok", text: "Discover Saweeg through our latest videos.", cta: "Watch our videos" },
+      x: { title: "X", text: "Follow Saweeg news and updates.", cta: "Follow us on X" },
+      whatsapp: { title: "WhatsApp", text: "We’re happy to help with your questions.", cta: "Contact us" }
+    },
+    menuSelector: {
+      title: "Choose your branch", text: "Explore the items and prices available at your chosen branch.",
+      label: "Saweeg branches", changeBranch: "Change branch", invalid: "That branch isn’t available. Please choose one of our branches.",
+      branches: {
+        maqsed: { title: "Al-Maqsad Branch", text: "Explore this branch’s items and prices.", cta: "View the menu" },
+        bustan: { title: "Bustan Al-Mustazal Branch", text: "Explore this branch’s items and prices.", cta: "View the menu" },
+        haram: { title: "Al-Haram Branch", text: "Choose your language to explore the menu.", cta: "Choose your language" }
+      }
+    },
     footerMain: "An experience passed down through generations", footerSub: "The first Saudi brand specializing in Talbinah",
     hours: "Opening hours", hourUnit: "hours", aroundClock: "Welcoming you around the clock",
     branchNames: { maqsed: "Al-Maqsed Branch", bustan: "Bustan Al-Mustazal Branch", haram: "Al Haram Branch" },
