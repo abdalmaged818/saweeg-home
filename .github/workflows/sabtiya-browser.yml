@@ -60,6 +60,16 @@ jobs:
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/sabtiya-browser/node_modules/playwright/index.mjs
         run: node tests/saweeg-global-browser.mjs
+      - name: Menu technical repair browser regression (kiosk 404, navigation, fonts, cards, additions, VAT)
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/sabtiya-browser/node_modules/playwright/index.mjs
+        run: node tests/menu-repair-browser.mjs
+      - name: Save menu repair screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: menu-repair-results
+          path: test-results/menu-repair
       - name: Save non-public Global test evidence
         if: always()
         uses: actions/upload-artifact@v4
