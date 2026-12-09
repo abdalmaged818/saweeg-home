@@ -195,7 +195,7 @@ const amount = (currencyFirst ? "" : "+") + digits;     // «+SAR 2» أو «+2 
 | اختبارات Node داخل البناء | 97 من 97 |
 | `tests/saweeg-global-browser.mjs`، مقارنة البايتات التاريخية | 232 ملف إنتاج مطابقة بايتاً ببايت لبناء الأساس مع التغييرات المعتمدة فقط. ثم توقف محلياً لأن بيئة التشغيل تحجب Google Fonts، ويُشغَّل كاملاً في GitHub Actions |
 | `tests/menu-repair-browser.mjs` (Chrome محلياً، وChromium من Playwright في CI) | نجح محلياً: 107 فحوص في 28 مساراً، و12 صورة. يشمل ذلك مطابقة الكتالوج، وتحويل 404 الكشك، والتنقل في 14 مسار آيباد، و10 تشغيلات للمنيو العام، و14 تشغيلاً لمنيو الحرم، والخطوط، والبطاقات، والإضافة، والضريبة، والعودة، والخمول |
-| GitHub Actions على طلب الدمج | تظهر في تبويب Checks في طلب الدمج [#57](https://github.com/abdalmaged818/saweeg-home/pull/57)، وتُسجَّل نتيجتها النهائية في القسم 9 |
+| GitHub Actions على طلب الدمج | نجحت كلها (البناء، وGlobal V1 browser، وSabtiya browser مع اختبار الإصلاح الجديد). الروابط في القسم 9 |
 
 **المقاسات:** 390×844 (جوال)، و768×1024 (آيباد ميني)، و820×1180 (آيباد رأسي)، و1024×1366، و1180×820 (آيباد أفقي)، و1440×900 (سطح مكتب).
 
@@ -203,7 +203,7 @@ const amount = (currencyFirst ? "" : "+") + digits;     // «+SAR 2» أو «+2 
 
 ### المسارات الحية بعد النشر
 
-تُسجَّل في القسم 9 بعد الدمج والنشر.
+في القسم 9.
 
 ### القيود
 
@@ -270,8 +270,8 @@ const amount = (currencyFirst ? "" : "+") + digits;     // «+SAR 2» أو «+2 
   - [`1649f23`](https://github.com/abdalmaged818/saweeg-home/commit/1649f23e11aa47cd1c318ac380119f213c59f24a) test(protection): exact approved hashes for the reviewed menu repair; catalog capture helper
   - [`43dd858`](https://github.com/abdalmaged818/saweeg-home/commit/43dd8587efea23118d726760cbabf6b798faa97c) test(fixture): rendered catalog of all 28 menu routes captured from main before the repair
   - [`06dbbef`](https://github.com/abdalmaged818/saweeg-home/commit/06dbbef490e77e90e81bcf72641bc658487aff1b) ci: run the menu repair browser regression and keep its evidence
-  - ومعها commit هذين المستندين.
-- **Merge commit وتشغيل النشر:** تُسجَّل في القسم 9 بعد الدمج.
+  - ومعها commitا الصور والمستندين ([`15a7c5e`](https://github.com/abdalmaged818/saweeg-home/commit/15a7c5e)).
+- **Merge commit وتشغيل النشر:** [`9a46e37`](https://github.com/abdalmaged818/saweeg-home/commit/9a46e37a298c0a5cbb1b7f0594080201c02e29df)، و[تشغيل النشر 48269618607](https://github.com/abdalmaged818/saweeg-home/actions/runs/48269618607).
 - **الرجوع عن الإصدار:**
   1. افتح Pull Request بالأمر `git revert -m 1 <merge-commit>` على فرع جديد من `main`.
   2. انتظر نجاح GitHub Actions، ثم ادمجه.
@@ -282,4 +282,30 @@ const amount = (currencyFirst ? "" : "+") + digits;     // «+SAR 2» أو «+2 
 
 ## 9. سجل الإصدار والتحقق الحي
 
-يُستكمل هذا القسم بعد الدمج والنشر في طلب دمج للوثائق فقط.
+- **طلب الدمج:** [#57](https://github.com/abdalmaged818/saweeg-home/pull/57)، دُمج في `main` يوم 9 ديسمبر 2026.
+- **Merge commit:** [`9a46e37`](https://github.com/abdalmaged818/saweeg-home/commit/9a46e37a298c0a5cbb1b7f0594080201c02e29df). آخر commit في الفرع: `15a7c5e`.
+- **فحوص GitHub Actions على آخر commit في الفرع:** نجحت كلها.
+  - البناء الكامل `pnpm run build`: [تشغيل 48266150830](https://github.com/abdalmaged818/saweeg-home/actions/runs/48266150830).
+  - Global V1 browser: [تشغيل 48266151218](https://github.com/abdalmaged818/saweeg-home/actions/runs/48266151218).
+  - Sabtiya browser: [تشغيل 48266151065](https://github.com/abdalmaged818/saweeg-home/actions/runs/48266151065). يشمل:
+    - المقارنة التاريخية بايتاً ببايت.
+    - الخطوة الجديدة `tests/menu-repair-browser.mjs`، وحفظ نتائجها في artifact باسم `menu-repair-results`.
+- **النشر:** [تشغيل 48269618607](https://github.com/abdalmaged818/saweeg-home/actions/runs/48269618607) على `main`، ونجح.
+
+### التحقق الحي على go.saweegsa.com بعد النشر (Chrome لسطح المكتب)
+
+| المسار | ما فُحص | النتيجة |
+| --- | --- | --- |
+| `/menu/ipad/maqsed/fr/` | تحويل الكشك | وصل إلى `/menu/ipad/maqsed/`، وشاشة الترحيب ظاهرة، وبلا ترويسة أو تذييل للموقع العام |
+| `/menu/ipad/haram/de/` | تحويل الكشك | وصل إلى `/menu/ipad/haram/` |
+| `/menu/ipad/foo/en/` | فرع غير معروف | بقيت صفحة 404 العامة بعنوان «الصفحة غير موجودة \| سويق». في `<head>` سكربت كشك واحد |
+| `/menu/en/?branch=haram` | التحويل | وصل إلى `/menu/haram/en/`، والشريط فيه 5 أقسام بالإنجليزية، وإشعار الضريبة مرة واحدة |
+| `/menu/ipad/maqsed/ar/` | HTML الأولي والعزل | الوسم الأولي `<html lang="ar" dir="rtl" data-script="arabic">`، و`scroll-padding-top: 0px`، ولا قواعد للموقع العام |
+| `/menu/ipad/maqsed/ar/` | الخط | IBM Plex Sans Arabic محمّل من النطاق نفسه |
+| `/menu/ipad/maqsed/ar/` | البطاقات والإضافة والضريبة | 10 بطاقات نصية بلا تمدد (0 بكسل)، والإضافة «+2 ر.س»، والإشعار مرة واحدة، و29 منتجاً |
+| `/menu/ipad/maqsed/ar/` | التنقل | الأقسام 1 و2 و3 تهبط على بعد 0 بكسل تحت الشريط، وتبقى مختارة بعد تمرير ±5 بكسل. آخر قسم يُختار في القاع |
+| `/menu/?branch=maqsed` | التنقل | النقر على 3 أقسام، منها المشروبات والإضافات، يهبط على بعد 0 بكسل. الشريط ظاهر عند 73 بكسل داخل `#extras` |
+| `/menu/?branch=maqsed` | الصور والتاريخ | لم يُضف أي سجل في التاريخ، وبقيت كل عناصر الصور نفسها. الإضافة «إضافة مكسرات +2 ر.س»، والإشعار مرة واحدة |
+| `/menu/ipad/haram/ur/` | الخط والإضافة والضريبة | الخط Noto Nastaliq Urdu محمّل، و`dir="rtl"`، والإضافة «+2 سعودی ریال»، والإشعار مرة واحدة |
+
+ما زالت الفحوص على آيباد فعلي وSafari مطلوبة، كما في القسم 4.
