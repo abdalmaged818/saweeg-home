@@ -132,7 +132,8 @@ try {
     for (const locale of locales) {
       const route = `/menu/ipad/${branch}/${locale}/`;
       const { page, context, errors, requests } = await open(route, devices.air);
-      await page.waitForTimeout(300); // let the selected chip's 180 ms colour transition finish
+      // Wait for the chips' 180 ms colour transitions to finish (WebKit in CI can still be mid-fade after a fixed delay).
+      await page.evaluate(() => Promise.all([...document.querySelectorAll(".sm-chip")].flatMap((chip) => chip.getAnimations().map((animation) => animation.finished.catch(() => undefined)))));
       const state = await page.evaluate(() => {
         const control = document.querySelector(".sm-lang-control"), label = control?.querySelector(".sm-lang-control__label");
         const chip = document.querySelector('.sm-chip[aria-current="true"]');
