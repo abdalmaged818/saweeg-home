@@ -37,7 +37,7 @@ html[lang="en"] :is(.site-header,.site-footer){font-family:var(--font-en)}
 .footer-nav,.footer-order{display:flex;flex-wrap:wrap;align-content:flex-start;column-gap:14px;row-gap:0}
 .footer-nav h2,.footer-order h2,.footer-downloads h2{flex:1 0 100%;font-size:14px;color:var(--color-icon-tile);margin:0 0 2px}
 .footer-nav-title{grid-column:1/-1}
-.footer-nav a,.footer-order a{display:flex;align-items:center;gap:6px;min-height:44px;font-size:14px;color:var(--color-ivory)}
+.footer-nav a,.footer-order a{display:flex;align-items:center;gap:6px;min-width:44px;min-height:44px;font-size:14px;color:var(--color-ivory)}
 .footer-nav a:hover,.footer-order a:hover{text-decoration:underline}
 .footer-downloads{margin:0;padding:0;border:0}
 .footer-downloads__links{display:grid;gap:8px;margin-block-start:10px}
