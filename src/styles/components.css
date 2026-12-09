@@ -463,22 +463,3 @@ html[dir="rtl"] .button-icon {
 .contact-card .button { min-width: 0; width: auto; padding-inline: 10px; font-size: 0.9375rem; }
 
 
-.menu-addition {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 0.45rem;
-  margin: 0.2rem 0 0;
-  color: inherit;
-  opacity: 0.78;
-  font-size: 0.82rem;
-  line-height: 1.4;
-  font-weight: 500;
-}
-
-.menu-addition__price {
-  direction: ltr;
-  unicode-bidi: isolate;
-  white-space: nowrap;
-  font-weight: 600;
-}

@@ -1,0 +1,28 @@
+/* Optional nuts addition (SAW-06), shared by the public, Al-Haram and iPad menus.
+   Markup: <p.menu-addition><span label/> <bdi.menu-addition__price dir=page><bdi.menu-addition__amount dir=ltr/></bdi></p>
+   The price keeps the page direction so its currency sits where the base price puts it; the signed
+   amount is an inner left-to-right run, and the whole price never wraps apart. */
+.menu-addition {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.4rem;
+  margin: 0.2rem 0 0;
+  color: inherit;
+  opacity: 0.78;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.menu-addition__price {
+  unicode-bidi: isolate;
+  white-space: nowrap;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.menu-addition__amount {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
