@@ -1,6 +1,6 @@
 import goRedesign from "./fixtures/go-redesign-v2-source-transition.json" with {type:"json"};
 import bustanHours from "./fixtures/bustan-hours-source-transition.json" with {type:"json"};
-import { approvedHaramSourceTransition, approvedMenuDataHashes, assertProtectedSource } from "./helpers/approved-haram-update.mjs";
+import { approvedHaramSourceTransition, approvedMenuDataHashes, approvedMenuRepairTransition, assertProtectedSource } from "./helpers/approved-haram-update.mjs";
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -33,8 +33,18 @@ async function compareProduction(){
     // inputs and existing assets have no visual-transition exceptions.
     const approvedFiles = new Set([...Object.keys(approvedHaramSourceTransition), ...Object.keys(approvedMenuDataHashes).filter(file => file !== 'src/menu/i18n/ice-cream-additions.ts'), ...Object.keys(goRedesign.files), ...Object.keys(bustanHours.files)]);
     // Mirror the renderer inputs required by the approved localized menu additions so the historical build can resolve their imports.
-    for (const file of ['scripts/generate-ipad-pages.ts','src/menu/ipad-main.ts','src/menu/styles/ipad.css','src/menu/i18n/ice-cream-additions.ts','src/menu/data/ice-cream-additions.ts'])
+    const mirrored=['scripts/generate-ipad-pages.ts','src/menu/ipad-main.ts','src/menu/styles/ipad.css','src/menu/i18n/ice-cream-additions.ts','src/menu/data/ice-cream-additions.ts'];
+    for (const file of mirrored)
       fs.copyFileSync(file,path.join(scratch,file));
+    // Menu technical repair: the exact reviewed source transitions (checked below like every approved
+    // file) and only the new modules, stylesheet and kiosk fonts those sources import.
+    for (const file of Object.keys(approvedMenuRepairTransition)) if (!mirrored.includes(file) && !file.startsWith('.github/')) approvedFiles.add(file);
+    const fonts=fs.readdirSync('src/menu/assets/fonts').map(file=>'src/menu/assets/fonts/'+file);
+    for (const file of ['src/menu/scripts/section-navigation.ts','src/menu/scripts/addition-line.ts','src/menu/i18n/vat-notice.ts','src/menu/ipad-copy.ts','src/styles/menu-addition.css','src/menu/styles/ipad-fonts.css',...fonts]) {
+      assert(!fs.existsSync(path.join(scratch,file)),file+' must be new in the repair');
+      fs.mkdirSync(path.dirname(path.join(scratch,file)),{recursive:true});
+      fs.copyFileSync(file,path.join(scratch,file));
+    }
     for (const file of approvedFiles) {
       if(file.startsWith("src/saweeg-global/")) continue;
       const destination=path.join(scratch,file), after=fs.readFileSync(file);

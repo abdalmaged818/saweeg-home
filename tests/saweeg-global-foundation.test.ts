@@ -119,6 +119,12 @@ test("all baseline production source, assets, menus, prices and routes stay byte
   const previousGlobal=previousBrowser.jobs.browser.steps.find((step:{name?:string})=>step.name==="Isolated Saweeg Global foundation and byte-identical production output");
   assert.equal(previousGlobal.run,"git fetch origin 4ad8147df978625388f078ce9edeab36e5d2e021 --depth=1\nnode tests/saweeg-global-browser.mjs\n");
   previousGlobal.run="node tests/saweeg-global-browser.mjs";
+  // Menu technical repair: exactly two added steps (browser regression and its evidence upload); every other step is unchanged.
+  const repairSteps=currentBrowser.jobs.browser.steps as {name?:string;run?:string;with?:Record<string,unknown>}[];
+  const repairRun=repairSteps.findIndex(step=>step.name==="Menu technical repair browser regression (kiosk 404, navigation, fonts, cards, additions, VAT)");
+  assert(repairRun>=0);assert.equal(repairSteps[repairRun].run,"node tests/menu-repair-browser.mjs");
+  assert.equal(repairSteps[repairRun+1].name,"Save menu repair screenshots and report");assert.equal(repairSteps[repairRun+1].with?.path,"test-results/menu-repair");
+  repairSteps.splice(repairRun,2);
   assert.equal(currentBrowser.jobs.browser["runs-on"],"ubuntu-24.04");currentBrowser.jobs.browser["runs-on"]="ubuntu-latest";assert.deepEqual(currentBrowser,previousBrowser);
 });
 test("Global V1 emits no private preview, raw keys, review metadata or unapproved religious meaning",()=>{
