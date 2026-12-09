@@ -1,3 +1,6 @@
+import { parseHTML } from "linkedom";
+import { getMessages } from "../src/menu/i18n/index.ts";
+import { renderMenuSections } from "../src/menu/templates/menu-page.ts";
 import approvedHaramPrices from "./fixtures/approved-haram-prices.json" with { type: "json" };
 import { localizationSnapshot } from "./helpers/menu-localization-snapshot.ts";
 import assert from "node:assert/strict";
@@ -506,5 +509,50 @@ test("supplied product source assets, outputs, and processing jobs remain one-to
     assert.equal(metadata.format, "webp");
     assert.equal(metadata.width, 1400);
     assert.equal(metadata.height, 1050);
+  }
+});
+
+test("compact ice-cream cards show the nuts addition in Arabic and English without changing base prices", () => {
+  const eligibleIds = [
+    "mango-ice-cream-cup",
+    "mango-ice-cream-biscuit",
+    "mixed-mango-ice-cream-cup",
+    "mixed-mango-ice-cream-biscuit"
+  ];
+
+  for (const language of ["ar", "en"] as const) {
+    const { document } = parseHTML("<html><body></body></html>");
+    const previousDocument = Object.getOwnPropertyDescriptor(globalThis, "document");
+    Object.defineProperty(globalThis, "document", { configurable: true, value: document });
+
+    try {
+      const container = document.createElement("div");
+      renderMenuSections(container, { branch: "maqsed", language }, products);
+
+      for (const id of eligibleIds) {
+        const product = products.find((item) => item.id === id);
+        assert.ok(product, `Missing approved product ${id}`);
+        const card = container.querySelector(`[data-product-id="${id}"]`);
+        assert.ok(card, `Missing ${language} card for ${id}`);
+        assert.equal(card.querySelector("img"), null, `${id} should use a compact text-only card`);
+
+        const addition = getIceCreamNutsAddition(id, language);
+        assert.ok(addition, `Missing centralized nuts addition for ${id}`);
+        assert.equal(card.querySelector(".menu-addition span")?.textContent, addition.label);
+        assert.equal(card.querySelector(".menu-addition__price")?.textContent, addition.price);
+        assert.equal(card.querySelectorAll(".menu-addition").length, 1);
+        assert.equal(
+          card.querySelector(".compact-product-card__price")?.textContent,
+          getMessages(language).priceLabel(product.price)
+        );
+      }
+
+      const unrelated = container.querySelector(`[data-product-id="talbinah-matcha"]`);
+      assert.ok(unrelated, "Expected an unrelated Talbinah product for the exclusion check");
+      assert.equal(unrelated.querySelector(".menu-addition"), null);
+    } finally {
+      if (previousDocument) Object.defineProperty(globalThis, "document", previousDocument);
+      else Reflect.deleteProperty(globalThis, "document");
+    }
   }
 });
