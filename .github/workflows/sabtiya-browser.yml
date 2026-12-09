@@ -70,6 +70,16 @@ jobs:
         with:
           name: menu-repair-results
           path: test-results/menu-repair
+      - name: Site consistency browser checks (homepage cards, menu selector, headers, footer, store label)
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/sabtiya-browser/node_modules/playwright/index.mjs
+        run: node tests/site-consistency-browser.mjs
+      - name: Save site consistency screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-consistency-results
+          path: test-results/site-consistency
       - name: Save non-public Global test evidence
         if: always()
         uses: actions/upload-artifact@v4
