@@ -22,7 +22,10 @@ const approvedGoPages=['branches/index.html','en/branches/index.html','contact/i
 const approvedIpadOutputCount=22;
 // Menu technical repair: the kiosk's self-hosted WOFF2 fonts are the only new production files.
 const approvedKioskFonts=fs.readdirSync('src/menu/assets/fonts').filter(file=>file.endsWith('.woff2'));
-const previous=walk('dist');assert.equal(previous.length,183+approvedGoPages.length+approvedIpadOutputCount+approvedKioskFonts.length,'Existing production file set changed beyond approved Go, iPad and kiosk font outputs');
+// Site consistency release: the public menu now imports the shared header controller, so Vite folds the
+// former header-controller-*.js/.css chunk pair into one shared main-*.css chunk (one file fewer).
+const approvedSiteConsistencyChunkDelta=-1;
+const previous=walk('dist');assert.equal(previous.length,183+approvedGoPages.length+approvedIpadOutputCount+approvedKioskFonts.length+approvedSiteConsistencyChunkDelta,'Existing production file set changed beyond approved Go, iPad and kiosk font outputs');
 assert.equal(previous.filter(file=>file.endsWith('.woff2')).length,approvedKioskFonts.length,'Only the approved kiosk fonts may be emitted as WOFF2');
 for(const page of approvedGoPages)assert(previous.includes(page),page);
 const protectedFiles=Object.fromEntries(previous.map(file=>[file,hash(path.join('dist',file))]));

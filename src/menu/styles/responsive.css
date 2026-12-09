@@ -56,10 +56,6 @@
   .brand__image {
     width: 68px;
   }
-
-  .language-link {
-    padding-inline: 0.7rem;
-  }
 }
 
 @media (max-width: 600px) {

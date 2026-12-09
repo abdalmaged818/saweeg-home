@@ -1,0 +1,39 @@
+/* Shared destination cards (".destination-gate"), used by the homepage destinations, the homepage
+   social/contact cards and the public menu branch selector (src/components/destination-gate.ts).
+   Moved unchanged from go-pages.css; only the multi-card grids were added. */
+.destination-gates{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0;padding:0}
+.destination-gate{height:100%;min-height:100px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;position:relative;text-align:start;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface);box-shadow:var(--shadow-card);color:inherit;text-decoration:none;transition:border-color var(--transition),box-shadow var(--transition)}
+.destination-gate:hover{border-color:var(--color-olive);box-shadow:var(--shadow-hover)}
+.destination-gate .icon-chip{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--color-icon-tile);color:var(--color-white)}
+.destination-gate .icon-chip svg{width:24px;height:24px}
+.destination-gate__copy{display:grid;gap:2px}
+.destination-gate__copy strong{font-size:19px;line-height:1.4;color:var(--color-primary-dark)}
+.destination-gate__copy>span{font-size:15px;color:var(--text-soft)}
+.destination-gate__meta{display:none;font-size:13px;color:var(--text-soft);margin-block-start:16px;padding-block-start:16px;border-block-start:1px solid var(--border)}
+.destination-gate__cta{display:none;align-items:center;justify-content:center;gap:8px;min-height:48px;align-self:stretch;background:var(--color-olive);color:var(--color-white);border-radius:12px;padding:10px 20px;font-size:15px;font-weight:600;margin-block-start:20px}
+.destination-gate__arrow{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--color-bg-soft);color:var(--color-primary-dark)}
+.destination-gate .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.destination-group{margin-block-start:32px}
+.destination-group__title{margin:0 0 12px;font-size:16px;font-weight:600;color:var(--text-soft)}
+@media(min-width:768px){
+.destination-gates{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.destination-gates--branches{grid-template-columns:repeat(3,minmax(0,1fr))}
+.destination-gate{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:24px}
+.destination-gate .icon-chip{width:56px;height:56px;margin-block-end:20px}
+.destination-gate .icon-chip svg{width:26px;height:26px}
+.destination-gate__copy{flex:1;gap:4px}
+.destination-gate__copy strong{font-size:22px}
+.destination-gate__copy>span{font-size:16px}
+.destination-gate__meta{display:flex}
+.destination-gate__cta{display:flex}
+.destination-gate__arrow{display:none}
+.destination-gates--social{grid-template-columns:repeat(3,minmax(0,1fr))}
+.destination-group{margin-block-start:40px}
+}
+@media(min-width:1100px){
+.destination-gates--primary{grid-template-columns:repeat(4,minmax(0,1fr))}
+.destination-gates--social{grid-template-columns:repeat(5,minmax(0,1fr))}
+.destination-gates--social .destination-gate{padding:20px}
+.destination-gates--social .destination-gate__copy strong{font-size:19px}
+.destination-gates--social .destination-gate__copy>span{font-size:15px}
+}

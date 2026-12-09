@@ -125,6 +125,11 @@ test("all baseline production source, assets, menus, prices and routes stay byte
   assert(repairRun>=0);assert.equal(repairSteps[repairRun].run,"node tests/menu-repair-browser.mjs");
   assert.equal(repairSteps[repairRun+1].name,"Save menu repair screenshots and report");assert.equal(repairSteps[repairRun+1].with?.path,"test-results/menu-repair");
   repairSteps.splice(repairRun,2);
+  // Site consistency release: exactly two more added steps (its browser checks and evidence upload).
+  const siteRun=repairSteps.findIndex(step=>step.name==="Site consistency browser checks (homepage cards, menu selector, headers, footer, store label)");
+  assert(siteRun>=0);assert.equal(repairSteps[siteRun].run,"node tests/site-consistency-browser.mjs");
+  assert.equal(repairSteps[siteRun+1].name,"Save site consistency screenshots and report");assert.equal(repairSteps[siteRun+1].with?.path,"test-results/site-consistency");
+  repairSteps.splice(siteRun,2);
   assert.equal(currentBrowser.jobs.browser["runs-on"],"ubuntu-24.04");currentBrowser.jobs.browser["runs-on"]="ubuntu-latest";assert.deepEqual(currentBrowser,previousBrowser);
 });
 test("Global V1 emits no private preview, raw keys, review metadata or unapproved religious meaning",()=>{

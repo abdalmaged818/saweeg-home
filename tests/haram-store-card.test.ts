@@ -22,9 +22,15 @@ test("compact Haram announcement retains exact customer content and its distinct
   assert.match(html, /width="1142" height="1377" loading="lazy" decoding="async"/);
 });
 
-test("Haram announcement is Arabic-only, after destinations and before the unchanged Sabtiya mount", () => {
-  const ar = renderHomePage("ar", getCopy("ar"), "/", "/about/", "/opportunities/");
-  const en = renderHomePage("en", getCopy("en"), "/", "/en/about/", "/en/opportunities/");
+test("Haram announcement is hidden by default and, when restored, stays Arabic-only, after destinations and before the Sabtiya mount", () => {
+  // Site consistency release: hidden through src/config/visibility.ts, implementation retained.
+  for (const locale of ["ar", "en"] as const) {
+    const hidden = renderHomePage(locale, getCopy(locale), "/", "/about/", "/opportunities/");
+    assert(!hidden.includes('class="swg-haram') && !hidden.includes("sabtiya-slot") && !hidden.includes("home-announcements"), locale);
+  }
+  const restored = { homeHaramAnnouncement: true, homeSabtiyaAnnouncement: true, profileDownloads: true, footerLanguageSwitch: true };
+  const ar = renderHomePage("ar", getCopy("ar"), "/", "/about/", "/opportunities/", restored);
+  const en = renderHomePage("en", getCopy("en"), "/", "/en/about/", "/en/opportunities/", restored);
   assert.equal((ar.match(/class="swg-haram announcement-card"/g) ?? []).length, 1);
   assert(!en.includes('class="swg-haram'));
   assert(ar.indexOf('id="destinations"') < ar.indexOf('class="home-announcements'));

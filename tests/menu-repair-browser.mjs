@@ -346,18 +346,25 @@ try {
           return { below: add.top >= name.bottom - 1, lines: card.querySelector(".menu-addition__price").getClientRects().length };
         }));
         for (const card of compact) { assert(card.below, route + " addition below name/price"); assert.equal(card.lines, 1); }
-        // Branch switching, Back and refresh still keep branch and language.
+        // Site consistency release: branches are chosen on the selector page; "Change branch" returns to it.
+        // Back, refresh and the language link keep the branch and language.
         if (name === "ipadPortrait") {
           const other = branch === "maqsed" ? "bustan" : "maqsed";
-          const before = await page.evaluate(() => history.length);
-          await page.locator(`[data-branch="${other}"]`).click();
-          assert.equal(new URL(page.url()).searchParams.get("branch"), other);
-          assert.equal(await page.evaluate(() => history.length), before + 1, "branch change adds one history entry");
+          await page.locator("[data-change-branch]").click();
+          await page.waitForURL(origin + prefix);
+          assert.equal(await page.locator("[data-product-id]").count(), 0, "selector shows no products");
+          await page.locator(`.destination-gate[data-destination="${other}"]`).click();
+          await page.waitForURL((url) => url.searchParams.get("branch") === other);
           await page.goBack();
-          await page.waitForFunction((branch) => document.querySelector(`[data-branch="${branch}"]`)?.getAttribute("aria-pressed") === "true", branch);
+          await page.waitForURL(origin + prefix);
+          await page.goBack();
+          await page.waitForURL((url) => url.searchParams.get("branch") === branch);
+          await page.waitForSelector("[data-product-id]");
           await page.reload(); await page.waitForLoadState("load");
           assert.equal(new URL(page.url()).searchParams.get("branch"), branch);
           assert.equal(await page.evaluate(() => document.documentElement.lang), language);
+          const switchHref = await page.locator(".site-header .language-link").getAttribute("href");
+          assert.equal(new URL(switchHref, origin).searchParams.get("branch"), branch, "language link keeps the branch");
         }
         assert.deepEqual(errors, [], route + " console");
         await context.close();

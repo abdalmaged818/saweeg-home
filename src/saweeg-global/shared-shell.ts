@@ -63,7 +63,7 @@ export function worldFooter(props: WorldShellProps): HTMLElement {
   const c=props.content;
   const locale=props.direction==="rtl"?"ar":"en";
   const copy=getCopy(locale);
-  const root=parsed(renderFooter({locale,page:"home",copy,prefix:"/",pathFor:()=>props.selectorHref}));
+  const root=parsed(renderFooter({locale,page:"home",copy,prefix:"/",pathFor:()=>props.selectorHref,visibility:{profileDownloads:true,footerLanguageSwitch:true}}));
   root.querySelectorAll(".footer-subtitle,.footer-social,.footer-order").forEach(element=>element.remove());
   const nav=required<HTMLElement>(root,".footer-nav");
   nav.setAttribute("aria-label",c["world.navigation.label"]);

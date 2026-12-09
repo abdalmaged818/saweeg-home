@@ -1,12 +1,3 @@
-.brand {
-  min-width: 56px;
-  min-height: 52px;
-  display: inline-flex;
-  align-items: center;
-  border-radius: var(--radius-sm);
-  color: var(--green-dark);
-}
-
 .brand__mark {
   position: relative;
   width: 56px;
@@ -39,7 +30,6 @@
   opacity: 0;
 }
 
-.language-link,
 .mobile-menu__link,
 .footer-link {
   min-height: 44px;
@@ -52,17 +42,6 @@
   transition:
     background-color var(--transition),
     color var(--transition);
-}
-
-.language-link {
-  min-height: 44px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--green-dark);
-}
-
-.language-link:hover {
-  background: var(--green-soft);
 }
 
 .mobile-menu-button {
@@ -141,6 +120,11 @@ html[lang="ar"] .eyebrow {
 
 .eyebrow--light {
   color: var(--brand-beige);
+}
+
+/* Store promotion card label: dark brand text on the light card (eyebrow--light stays for dark surfaces). */
+.store-card__eyebrow {
+  color: var(--color-primary-dark);
 }
 
 .hero__title,
@@ -728,7 +712,3 @@ html[lang="ar"] .eyebrow {
   box-shadow: var(--focus-ring);
 }
 
-.mobile-menu {
-  position: absolute;
-  inset-block-start: 100%;
-}
