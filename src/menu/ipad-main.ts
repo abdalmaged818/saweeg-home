@@ -13,12 +13,13 @@ import { sharedItemText, sharedNameFor } from "./i18n/catalog.ts";
 import { haramMenuItems } from "./haram/data.ts";
 import { getHaramLocale, haramProductName } from "./haram/locales.ts";
 import { createAdditionLine } from "./scripts/addition-line.ts";
+import { applyProductImage, productImageSizes } from "./scripts/product-image.ts";
 import { bindSectionNavigation } from "./scripts/section-navigation.ts";
 import { haramVatNotice, sharedVatNotice } from "./i18n/vat-notice.ts";
 import { haramCategoryIds, haramLocales, type HaramLocale, type HaramMenuItem } from "./haram/types.ts";
 import { assetUrl, siteConfig } from "./config/site.ts";
 import type { BranchId, Language } from "./types/menu.ts";
-import { ipadBranchArabicName, ipadMenuDocument, ipadScriptFor, ipadWelcomeDocument } from "./ipad-copy.ts";
+import { ipadBranchArabicName, ipadBranchEnglishName, ipadMenuDocument, ipadScriptFor, ipadWelcome, ipadWelcomeDocument } from "./ipad-copy.ts";
 
 const branch = document.body.dataset.ipadBranch as BranchId | undefined;
 const pageKind = document.body.dataset.ipadPage;
@@ -47,39 +48,71 @@ const addLogo = (parent: HTMLElement, className: string, alt: string): void => {
   const logo = create("img", className) as HTMLImageElement;
   logo.src = assetUrl(siteConfig.logoPath);
   logo.alt = alt;
-  logo.width = 96;
-  logo.height = 96;
+  logo.width = 48;
+  logo.height = 48;
   logo.decoding = "async";
   parent.append(logo);
+};
+const labelled = (tag: "span" | "p" | "h1", className: string, text: string, locale: string, direction: "rtl" | "ltr"): HTMLElement => {
+  const element = create(tag, className, text);
+  element.lang = locale;
+  element.dir = direction;
+  element.dataset.script = scriptFor(locale);
+  return element;
+};
+
+/**
+ * Kiosk header (2026-12 redesign): the Go Saweeg header's surface, height, logo scale and control style,
+ * without any public navigation. The logo returns to this branch's language screen; nothing links to other
+ * branches, the public site, the store or social channels.
+ */
+const createKioskHeader = (options: { identity: HTMLElement[]; logoLabel?: string; control?: HTMLAnchorElement }): HTMLElement => {
+  const header = create("header", "sm-header");
+  const inner = create("div", "sm-header__inner");
+  const brand = create(options.logoLabel ? "a" : "div", "sm-header__brand");
+  if (brand instanceof HTMLAnchorElement) {
+    brand.href = selectorPath;
+    brand.setAttribute("aria-label", options.logoLabel!);
+  }
+  addLogo(brand, "sm-logo", options.logoLabel ? "" : "سويق · Saweeg");
+  const identity = create("p", "sm-header__branch");
+  identity.append(...options.identity);
+  brand.append(identity);
+  inner.append(brand);
+  if (options.control) inner.append(options.control);
+  header.append(inner);
+  return header;
+};
+
+const arrowIcon = (): SVGSVGElement => {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", "M9 6l6 6-6 6");
+  svg.append(path);
+  return svg;
 };
 
 const renderWelcome = (): void => {
   setDocumentLanguage("ar", "rtl");
   document.title = ipadWelcomeDocument(branch).title;
-  const page = create("main", "sm-welcome");
-  const inner = create("div", "sm-welcome__inner");
-  addLogo(inner, "sm-welcome__logo", "سويق · Saweeg");
-  const branchLabel = create("p", "sm-welcome__branch");
-  const arabic = create("span", "sm-welcome__branch-primary", branchArabicName());
-  arabic.lang = "ar";
-  const english = create("span", "sm-welcome__branch-secondary", branch === "maqsed" ? "Al Maqsed Branch" : branch === "bustan" ? "Bustan Al Mustazill Branch" : "Al Haram Branch");
-  english.lang = "en";
-  english.dir = "ltr";
-  branchLabel.append(arabic, english);
-  const title = create("h1", "sm-welcome__title", "حيّاكم في سويق");
-  title.lang = "ar";
-  const titleEnglish = create("p", "sm-welcome__title-en", "Welcome to Saweeg");
-  titleEnglish.lang = "en";
-  titleEnglish.dir = "ltr";
-  const instructions = create("p", "sm-welcome__instruction");
-  const instructionArabic = create("span", undefined, "اختر لغتك لعرض المينيو");
-  instructionArabic.lang = "ar";
-  const instructionEnglish = create("span", undefined, "Choose your language to view the menu");
-  instructionEnglish.lang = "en";
-  instructionEnglish.dir = "ltr";
-  instructions.append(instructionArabic, instructionEnglish);
+  const copy = ipadWelcome;
+  const page = create("div", "sm-welcome");
+  const header = createKioskHeader({
+    identity: [
+      labelled("span", "sm-header__branch-primary", branchArabicName(), "ar", "rtl"),
+      labelled("span", "sm-header__branch-secondary", ipadBranchEnglishName(branch), "en", "ltr")
+    ]
+  });
+  const main = create("main", "sm-welcome__main");
+  const title = labelled("h1", "sm-welcome__title", copy.greeting, "ar", "rtl");
+  const instruction = labelled("p", "sm-welcome__instruction", copy.instruction, "ar", "rtl");
+  const instructionEnglish = labelled("p", "sm-welcome__instruction-en", copy.instructionEnglish, "en", "ltr");
   const grid = create("nav", "sm-lang-grid " + (branch === "haram" ? "sm-lang-grid--many" : "sm-lang-grid--pair"));
-  grid.setAttribute("aria-label", "اختيار اللغة / Language");
+  grid.setAttribute("aria-label", copy.navigationLabel);
+  const list = create("ul", "sm-lang-list");
   const languages = branch === "haram" ? haramLocales.map((locale) => {
     const entry = getHaramLocale(locale);
     return { locale, label: entry.nativeLabel, direction: entry.direction };
@@ -88,15 +121,22 @@ const renderWelcome = (): void => {
     { locale: "en", label: "English", direction: "ltr" as const }
   ];
   for (const language of languages) {
-    const link = create("a", "sm-lang-card", language.label);
+    // The whole card is one link; the label carries the language so each script gets its own font.
+    const item = create("li");
+    const link = create("a", "sm-lang-card");
     link.href = localePath(language.locale);
-    link.lang = language.locale;
-    link.dir = language.direction;
-    link.dataset.script = scriptFor(language.locale);
-    grid.append(link);
+    link.hreflang = language.locale;
+    link.dataset.locale = language.locale;
+    const arrow = create("span", "sm-lang-card__arrow");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.append(arrowIcon());
+    link.append(labelled("span", "sm-lang-card__label", language.label, language.locale, language.direction), arrow);
+    item.append(link);
+    list.append(item);
   }
-  inner.append(branchLabel, create("span", "sm-welcome__divider"), title, titleEnglish, instructions, grid);
-  page.append(inner);
+  grid.append(list);
+  main.append(title, instruction, instructionEnglish, grid);
+  page.append(header, main);
   root.replaceChildren(page);
 };
 
@@ -130,10 +170,11 @@ const renderItem = (item: IpadItem, format: ItemFormat): HTMLElement => {
   }
   const media = create("div", "sm-card__media");
   const image = create("img") as HTMLImageElement;
-  image.src = assetUrl("assets/products/" + item.image.file);
+  // Delivery attributes (srcset, sizes, priority) are applied after layout in prioritiseImages().
+  image.dataset.pendingImage = item.image.file;
   image.alt = imageAlt(item.name);
-  image.loading = "lazy";
-  image.decoding = "async";
+  image.width = 1400;
+  image.height = 1050;
   image.style.objectFit = "contain";
   image.style.objectPosition = item.image.position;
   const body = create("div", "sm-card__body");
@@ -152,6 +193,26 @@ const renderItem = (item: IpadItem, format: ItemFormat): HTMLElement => {
   return card;
 };
 
+/**
+ * Images on the first screen load eagerly (the first one with high priority, it is the LCP candidate);
+ * everything below loads lazily. Positions are measured once after layout, before any image request,
+ * because each media box reserves its 4:3 space. Category clicks never call this again.
+ */
+const prioritiseImages = (scope: HTMLElement): void => {
+  let first = true;
+  for (const image of scope.querySelectorAll<HTMLImageElement>("img[data-pending-image]")) {
+    const box = (image.parentElement ?? image).getBoundingClientRect();
+    const visible = box.top < window.innerHeight && box.bottom > 0;
+    applyProductImage(image, image.dataset.pendingImage!, {
+      sizes: productImageSizes.ipad,
+      loading: visible ? "eager" : "lazy",
+      fetchPriority: visible && first ? "high" : visible ? "auto" : "low"
+    });
+    if (visible) first = false;
+    delete image.dataset.pendingImage;
+  }
+};
+
 const renderMenu = (locale: string): void => {
   const harbor = branch === "haram";
   if (harbor && !(haramLocales as readonly string[]).includes(locale)) { location.replace(selectorPath); return; }
@@ -160,7 +221,6 @@ const renderMenu = (locale: string): void => {
   const harborCopy = harbor ? getHaramLocale(locale as HaramLocale) : undefined;
   const direction = harborCopy?.direction ?? (sharedLocale === "ar" ? "rtl" : "ltr");
   const name = harborCopy?.branchName ?? branchName(sharedLocale);
-  const logoAlt = harborCopy?.logoAlt ?? (sharedLocale === "ar" ? "شعار سويق" : "Saweeg logo");
   const menuCategories: IpadCategory[] = harbor
     ? haramCategoryIds.map((id) => ({
       id,
@@ -208,16 +268,22 @@ const renderMenu = (locale: string): void => {
   const format: ItemFormat = { locale, direction, priceLabel, imageAlt };
   const page = create("div", "sm-menu");
   const top = create("div", "sm-top");
-  const header = create("header", "sm-header");
-  const brand = create("a", "sm-header__brand");
-  brand.href = selectorPath;
-  brand.setAttribute("aria-label", name);
-  addLogo(brand, "sm-logo", "");
-  brand.append(create("p", "sm-header__branch", name));
-  const changeLanguage = create("a", "sm-lang-control", harborCopy?.changeLanguage ?? (sharedLocale === "ar" ? "تغيير اللغة" : "Change language"));
+  // Arabic and English pages (all branches) show the control in English by design; the other Al-Haram
+  // languages keep their localized label. It always returns to this branch's language screen.
+  const englishControl = locale === "ar" || locale === "en";
+  const changeLanguage = create("a", "sm-lang-control");
   changeLanguage.href = selectorPath;
-  header.append(brand, changeLanguage);
-  const categoryNav = create("nav", "sm-cats");
+  changeLanguage.append(englishControl
+    ? labelled("span", "sm-lang-control__label", "Change language", "en", "ltr")
+    : labelled("span", "sm-lang-control__label", harborCopy!.changeLanguage, locale, direction));
+  const header = createKioskHeader({
+    identity: [labelled("span", "sm-header__branch-primary", name, locale, direction)],
+    logoLabel: locale === "ar" ? "سويق — اختيار اللغة" : locale === "en" ? "Saweeg — Choose language" : harborCopy!.logoAlt + " — " + harborCopy!.changeLanguage,
+    control: changeLanguage
+  });
+  const categoryBar = create("div", "sm-cats");
+  const categoryNav = create("nav", "sm-cats__inner");
+  categoryBar.append(categoryNav);
   categoryNav.setAttribute("aria-label", harborCopy?.menuTitle ?? (sharedLocale === "ar" ? "أقسام القائمة" : "Menu categories"));
   const content = create("main", "sm-content");
   content.append(create("h1", "sm-visually-hidden", title + " — " + name));
@@ -247,10 +313,11 @@ const renderMenu = (locale: string): void => {
     sections.push(section);
   }
   content.append(create("p", "sm-footnote", vat));
-  top.append(header, categoryNav);
+  top.append(header, categoryBar);
   page.append(top, content);
   root.replaceChildren(page);
   window.scrollTo(0, 0);
+  prioritiseImages(content);
 
   const navigation = bindSectionNavigation({
     bar: categoryNav,

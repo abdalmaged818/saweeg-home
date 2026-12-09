@@ -15,9 +15,20 @@ export const ipadScriptFor = (locale: string): IpadScript =>
 export const ipadBranchArabicName = (branch: IpadBranch): string =>
   branch === "maqsed" ? "فرع المقصد" : branch === "bustan" ? "فرع بستان المستظل" : "فرع الحرم";
 
+export const ipadBranchEnglishName = (branch: IpadBranch): string =>
+  branch === "maqsed" ? "Al Maqsed Branch" : branch === "bustan" ? "Bustan Al Mustazill Branch" : "Al Haram Branch";
+
 const sharedBranchName = (branch: "maqsed" | "bustan", locale: "ar" | "en"): string => locale === "ar"
   ? ipadBranchArabicName(branch)
-  : (branch === "maqsed" ? "Al Maqsed Branch" : "Bustan Al Mustazill Branch");
+  : ipadBranchEnglishName(branch);
+
+/** Welcome-screen copy (same for the three branches; the branch is named in the header). */
+export const ipadWelcome = {
+  greeting: "حيّاكم في سويق",
+  instruction: "اختر لغتك لعرض المنيو",
+  instructionEnglish: "Choose your language to view the menu",
+  navigationLabel: "اختيار اللغة · Choose language"
+} as const;
 
 export interface IpadDocumentCopy {
   lang: string;
