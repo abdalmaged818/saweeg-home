@@ -447,13 +447,16 @@ html[lang="ar"] .eyebrow {
   line-height: 1.45;
 }
 
+/* Name and price share the first row; the optional addition gets its own full-width row,
+   so narrow screens never squeeze name, price and addition into one line (Phase 3). */
 .compact-product-card {
   min-width: 0;
   min-height: 64px;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  column-gap: 1rem;
+  row-gap: 0.35rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -461,6 +464,11 @@ html[lang="ar"] .eyebrow {
   transition:
     border-color var(--transition),
     background-color var(--transition);
+}
+
+.compact-product-card > .menu-addition {
+  grid-column: 1 / -1;
+  margin: 0;
 }
 
 .compact-product-card:hover {
