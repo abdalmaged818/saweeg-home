@@ -10,6 +10,7 @@ import { createAdditionLine } from "../scripts/addition-line.ts";
 import { bindSectionNavigation, stickBelow } from "../scripts/section-navigation.ts";
 import { haramVatNotice } from "../i18n/vat-notice.ts";
 import type { HaramCategoryId, HaramLocale, HaramLocaleContent, HaramMenuItem } from "./types";
+import { applyProductImage, productImageSizes } from "../scripts/product-image.ts";
 
 const selectorPath = "/menu/haram/";
 const categoryOrder: HaramCategoryId[] = ["iceCream", "desserts", "drinks", "powders", "boxes"];
@@ -111,12 +112,8 @@ const createImageMedia = (
   if (!item.image) return undefined;
   const media = create("div", "haram-product__media");
   const image = create("img", "haram-product__image") as HTMLImageElement;
-  image.src = assetUrl(`assets/products/${item.image.file}`);
   image.alt = copy.imageAlt(name);
-  image.loading = "lazy";
-  image.decoding = "async";
-  image.width = 1400;
-  image.height = 1050;
+  applyProductImage(image, item.image.file, { sizes: productImageSizes.publicHaram });
   image.style.objectFit = item.image.fit;
   image.style.objectPosition = item.image.position;
   const removeMedia = (): void => {
