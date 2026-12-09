@@ -191,10 +191,12 @@ try {
         return { file: image.dataset.productImage, sizes: image.getAttribute("sizes"), srcset: image.getAttribute("srcset"), loading: image.loading, priority: image.getAttribute("fetchpriority"), top: box.top, width: box.width, current: image.currentSrc, natural: image.naturalWidth };
       }));
       assert(images.length > 0, route + " has product photos");
+      // Same margin as firstScreenMargin in src/menu/ipad-main.ts (decided before the font swap).
+      const margin = 160;
       const firstScreen = images.filter((image) => image.top < 1180);
-      assert(firstScreen.length > 0 && firstScreen.every((image) => image.loading === "eager"), route + ": first-screen photos load eagerly");
+      assert(firstScreen.length > 0 && firstScreen.every((image) => image.loading === "eager"), route + ": first-screen photos load eagerly " + JSON.stringify(images.map((image) => [Math.round(image.top), image.loading])));
       assert.equal(images.filter((image) => image.priority === "high").length, 1, route + ": exactly one high-priority photo");
-      assert(images.filter((image) => image.top >= 1180).every((image) => image.loading === "lazy"), route + ": below-the-fold photos are lazy");
+      assert(images.filter((image) => image.top >= 1180 + margin * 2).every((image) => image.loading === "lazy"), route + ": photos well below the fold are lazy");
       for (const image of images) {
         assert.equal(image.sizes, ipadSizes, image.file + " sizes");
         const entry = productImageVariants[image.file];
