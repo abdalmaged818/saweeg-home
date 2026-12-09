@@ -302,7 +302,10 @@ const rootNotFound = renderDocument({
   prefix: "./",
   content: notFoundContent,
   noIndex: true,
-  dynamicBase: true
+  dynamicBase: true,
+  // A missing address must not reuse the homepage title (SAW-16).
+  title: `${notFoundCopy.notFound.title} | سويق`,
+  description: notFoundCopy.notFound.description
 });
 await writeFile(
   resolve(projectRoot, "404.html"),
