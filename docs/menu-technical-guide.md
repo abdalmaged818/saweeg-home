@@ -13,6 +13,7 @@
 
 | المسار | ملف HTML (مُولَّد أو ثابت) | المدخل | العارض |
 | --- | --- | --- | --- |
+| `/menu/` و`/menu/en/` بلا فرع | `menu/index.html` و`menu/en/index.html` | `src/menu/main.ts` | صفحة اختيار الفرع: `renderMenuSelectorPage` في `src/menu/templates/menu-page.ts` |
 | `/menu/?branch=maqsed\|bustan` | `menu/index.html` | `src/menu/main.ts` | `src/menu/templates/menu-page.ts` و`src/menu/scripts/app.ts` |
 | `/menu/en/?branch=…` | `menu/en/index.html` | `src/menu/main.ts` | نفسه، واللغة من `<html lang>` |
 | `/menu/haram/` | `menu/haram/index.html` (من `scripts/generate-pages.ts`) | `src/menu/haram-main.ts` | `renderHaramSelector` في `src/menu/haram/render.ts` |
@@ -163,3 +164,90 @@ PLAYWRIGHT_MODULE=/tmp/pw/node_modules/playwright/index.mjs node tests/menu-repa
 - **صورة منتج:** أضف الملف عبر `pnpm run images:optimize:menu`، ثم اربطه في `catalog-images.ts` بمعرّف `catalogId`. الترتيب لا يتغير عند إضافة صورة، لأن العرض يتبع الكتالوج لا توفر الصور.
 - **ترتيب المنتجات:** ترتيبها داخل `products.ts`، أو `haram/types.ts` و`haram/data.ts` للحرم، هو الترتيب المعروض في العام والآيباد معاً.
 - **لغة جديدة للحرم:** أضفها إلى `haramLocales` وإلى `locales.ts` مع `direction`. ثم أضف ملف خطها إلى `ipad-fonts.css` إن كانت كتابتها جديدة، ومسارها في `vite.config.ts`.
+
+## 10. بنية الموقع بعد إصدار توحيد الواجهة (ديسمبر 2026)
+
+### بطاقات الصفحة الرئيسية
+
+- **العارض المشترك:** `src/components/destination-gate.ts` (`renderDestinationGate` و`renderDestinationGates`). البطاقة كلها رابط واحد، بلا روابط أو أزرار متداخلة، وتحمل معرّفاً ثابتاً في `data-destination`.
+- **التنسيق:** `src/styles/destination-gates.css`. نُقل من `go-pages.css` كما هو، ويستورده الموقع (`src/styles/main.css`) والمنيو العام (`src/menu/styles/main.css`)، فتبقى بطاقات الرئيسية وبطاقات اختيار الفرع متطابقة في الحواف والظل والأيقونة والخط والزر.
+- **الترتيب:** `src/pages/home.ts`:
+  - `homeDestinationOrder = ["about", "menu", "branches", "store"]`.
+  - `homeSocialOrder = ["instagram", "snapchat", "tiktok", "x", "whatsapp"]`.
+- **النصوص:** في `src/content/go-redesign.ts` حسب المعرّف لا حسب الموضع: `destinations.about|menu|branches|store`، و`social.*`، و`socialHeading`، و`menuSelector.*`. حُذفت المصفوفة الموضعية `gates`، وكانت الترويسة والتذييل يقرآن منها `gates[2].title`. يقرآن الآن الحقل المسمّى `storeLabel`، وهو يساوي `destinations.store.title`.
+
+### روابط التواصل
+
+كلها في `siteConfig.links` داخل `src/config/site.ts`:
+
+| المنصة | الرابط |
+| --- | --- |
+| Instagram | `https://www.instagram.com/saweeg.sa/` |
+| Snapchat | `https://www.snapchat.com/add/saweeg.sa` |
+| TikTok | `https://www.tiktok.com/@saweeg.sa` |
+| X | `https://x.com/saweegsa`، وهو حساب مختلف عمداً |
+| WhatsApp | `https://wa.me/966570052424` |
+
+يتأكد الاختبار `tests/site-consistency.test.ts` أن روابط Instagram وSnapchat وTikTok لا تتكرر في أي ملف آخر.
+
+### إعدادات الإظهار وطريقة الاسترجاع
+
+الملف المركزي هو `src/config/visibility.ts`. القيمة `false` تخفي الميزة دون حذفها، فلا يُنتج العارض أي عنصر، ولا تبقى حاوية فارغة أو رابط مخفي يمكن الوصول إليه بلوحة المفاتيح.
+
+| الإعداد | ما يخفيه | ما يبقى محفوظاً |
+| --- | --- | --- |
+| `homeHaramAnnouncement` | بطاقة «فرع الحرم الجديد» في الرئيسية العربية | `src/components/haram-store-card.ts`، والصورة، والتنسيق. الحرم يبقى في الفروع والمنيو والخرائط |
+| `homeSabtiyaAnnouncement` | بطاقة سبتية سويق ومكانها. `initializeSabtiya` يتوقف فوراً، فلا يُدرج البطاقة في أي سبت قادم | `src/components/sabtiya.ts`، و`sabtiya.css`، والمحتوى والجدولة |
+| `profileDownloads` | قسم «تحميل الملفات التعريفية» في التذييل وفي صفحة التواصل، وتعود الشبكة بلا عمود أو صف فارغ | ملفات PDF في `public/assets/documents/` وروابطها، وتفحص البناءُ وجودَها |
+| `footerLanguageSwitch` | زر اللغة في التذييل، ويتوسط سطرُ الحقوق | زر اللغة في الترويسة يعمل كما هو |
+
+**للاسترجاع:**
+1. غيّر القيمة إلى `true` في `src/config/visibility.ts`.
+2. شغّل `pnpm run build`. تختبر الفحوص الوضعين: `verify-unified-build.mjs`، و`tests/haram-store-card.test.ts`، و`tests/sabtiya.test.ts`، و`tests/go-redesign-v2.test.ts`.
+
+صفحات Saweeg Global تمرر لـ `renderFooter` الإعداد `visibility:{profileDownloads:true,footerLanguageSwitch:true}`، لأن غلافها يزيل هذين العنصرين أو يستبدلهما بنفسه.
+
+### اختيار الفرع ومسارات المنيو
+
+يقرر المسار `resolveMenuRoute` في `src/menu/scripts/app.ts`:
+
+| الرابط | ما يظهر |
+| --- | --- |
+| `/menu/` و`/menu/en/`، ولو بمعاملات تتبع فقط | صفحة «اختر فرعك» بثلاث بطاقات، بلا منتجات وبلا شريط أقسام |
+| `?branch=maqsed` أو `?branch=bustan` | منيو الفرع، ويعمل عند التحديث وBack/Forward ومع روابط الأقسام `#category-*` |
+| قيمة غير صالحة مثل `?branch=foo` | صفحة الاختيار مع تنبيه «الفرع المطلوب غير متاح»، ولا يُختار فرع آخر |
+| `?branch=haram` | تحويل كما كان: `/menu/en/?branch=haram` يذهب إلى `/menu/haram/en/`، والعربية إلى `/menu/haram/` |
+| بطاقة الحرم في صفحة الاختيار | `/menu/haram/`، أي صفحة اختيار لغة الحرم |
+
+- **التفضيل المخزّن** (`localStorage`) لم يعد يُقرأ، فلا يتخطى صفحة الاختيار.
+- **صفحة الفرع** تعرض في أعلاها اسم الفرع ورابطاً صغيراً «تغيير الفرع» (`data-change-branch`) يعود إلى صفحة الاختيار مع معاملات التتبع.
+- **زر اللغة في الترويسة** يحتفظ بالفرع، أو بصفحة الاختيار.
+- **منيو الآيباد** تحت `/menu/ipad/` لم يتغير.
+
+### الترويسة المشتركة في المنيو العام
+
+صار المنيو العام يستخدم `renderHeader` من `src/components/header.ts` كما هو، مع الخيار الجديد `activeId: "menu"` لتمييز رابط المنيو، ويربطه `bindSharedHeader`، وهو نفس ما تستخدمه الرئيسية والحرم. حُذف ما كان خاصاً بالمنيو:
+
+- في `menu-page.ts`: `createBrand`، و`createMobileMenu`، وصنف `.header-shell`، وأزرار الفروع.
+- في CSS المنيو: قواعد `.site-header`، و`.header-shell`، و`.brand`، و`.language-link`، و`.mobile-menu`، والتذييل.
+
+**ثلاثة تعديلات في `src/styles/chrome.css`، وتنطبق على كل الصفحات:**
+- `margin:0` لنص شريط الترحيب، لأن هامش الفقرة الافتراضي كان يفصل الشريط عن الترويسة في المنيو.
+- خط الترويسة والتذييل من رموز الموقع، في الصفحات العربية والإنجليزية فقط، حتى لا يتأثر خط كل لغة في الحرم.
+- التذييل المضغوط (التفاصيل أدناه).
+
+**الشريط الأفقي للأقسام:** يجلس تحت الترويسة الجديدة عبر `stickBelow`. القسم المختار صار بخلفية `--color-olive` ونص `--color-white` وحدّ زيتي، مثل الحرم (`src/menu/styles/layout.css`).
+
+### التذييل المضغوط
+
+في `src/styles/chrome.css`:
+- حشوات وفراغات أصغر.
+- روابط «روابط سويق» و«اطلب سويق» تلتف في صفوف بدل رابط واحد في كل سطر، وكل رابط ما زال بارتفاع 44 بكسل.
+- ثلاثة أعمدة على الشاشات الواسعة عند إخفاء التحميلات (`site-footer--no-downloads`).
+- سطر الحقوق في الوسط (`footer-bottom--centered`).
+
+لا يوجد تصغير بـ scale ولا قص ولا ارتفاع ثابت. تذييل الحرم المترجم (`.haram-footer`) كان مضغوطاً أصلاً، فلم يتغير.
+
+### بطاقة المتجر في المنيو
+
+صار عنوانها الصغير «متجر سويق» / «Saweeg Store» يستخدم `eyebrow store-card__eyebrow`، بلون `--color-primary-dark` على الخلفية الفاتحة. الصنف `eyebrow--light` باقٍ للخلفيات الداكنة.

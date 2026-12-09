@@ -309,3 +309,136 @@ const amount = (currencyFirst ? "" : "+") + digits;     // «+SAR 2» أو «+2 
 | `/menu/ipad/haram/ur/` | الخط والإضافة والضريبة | الخط Noto Nastaliq Urdu محمّل، و`dir="rtl"`، والإضافة «+2 سعودی ریال»، والإشعار مرة واحدة |
 
 ما زالت الفحوص على آيباد فعلي وSafari مطلوبة، كما في القسم 4.
+
+## 10. إصدار توحيد الواجهة والتنقل (ديسمبر 2026)
+
+- **الفرع:** `feat/site-consistency-navigation`.
+- **طلب الدمج:** [#59](https://github.com/abdalmaged818/saweeg-home/pull/59)
+- **الأساس:** `main` على `c439166`، أي بعد #57 و#58، وكل ما فيهما محفوظ.
+- **البنية التفصيلية:** في القسم 10 من `docs/menu-technical-guide.md`.
+
+### ما تغيّر
+
+| المجال | التغيير | الملفات والدوال |
+| --- | --- | --- |
+| الرئيسية | 4 بطاقات رئيسية بالترتيب: تعرّف على سويق، والمنيو، وفروعنا، والمتجر. ثم 5 بطاقات تواصل بنفس التصميم. أُخفيت بطاقتا الحرم والسبتية | `src/pages/home.ts`: `homeDestinations`، و`homeSocialDestinations`، و`renderHomePage`. و`src/components/destination-gate.ts` و`src/styles/destination-gates.css` |
+| إزالة الاعتماد على المواضع | `gates[]` صارت `destinations.<id>` و`storeLabel` | `src/content/go-redesign.ts`، و`src/components/header.ts`، و`src/components/footer.ts` |
+| روابط التواصل | في مكان واحد. أُضيف Instagram وSnapchat، وأُزيلت معاملات التتبع من رابط TikTok | `src/config/site.ts`، وأيقونات `instagram` و`snapchat` و`leaf` في `src/components/icons.ts` |
+| الإظهار | إعدادات مركزية قابلة للعكس | `src/config/visibility.ts`، و`initializeSabtiya` في `sabtiya.ts`، و`renderFooter`، و`renderContactPage` |
+| اختيار الفرع | `/menu/` و`/menu/en/` تعرض «اختر فرعك»، ورابط «تغيير الفرع» في صفحات الفروع | `resolveMenuRoute` و`initializeApp` في `app.ts`. و`renderMenuSelectorPage` و`createBranchSelector` و`selectorHref` و`createHero` في `menu-page.ts` |
+| الترويسة | المنيو العام يستخدم الترويسة الأصلية وقائمة الجوال الأصلية. صُحّح هامش شريط الترحيب | `createHeader` و`createPageShell` في `menu-page.ts`، و`renderHeader({activeId})`، و`src/styles/chrome.css`. وحُذفت التجاوزات من `src/menu/styles/*.css` |
+| القسم المختار | خلفية زيتية ونص أبيض، مثل الحرم | `src/menu/styles/layout.css` |
+| التذييل | أُخفيت التحميلات وزر اللغة، والحقوق في الوسط، والارتفاع أقل بـ 56–68% | `src/styles/chrome.css`، و`renderFooter`، و`src/styles/go-pages.css` (`contact-grid--no-downloads`) |
+| بطاقة المتجر | عنوان «متجر سويق» بلون أخضر داكن | `createStoreSection` و`.store-card__eyebrow` |
+
+### مقتطفات الكود
+
+```ts
+// src/pages/home.ts — الترتيب بالمعرّف، لا بموضع المصفوفة
+export const homeDestinationOrder = ["about", "menu", "branches", "store"] as const;
+return homeDestinationOrder.map((id) => ({ id, ...targets[id], ...ui.destinations[id] }));
+```
+
+```ts
+// قبل (header.ts وfooter.ts): ${ui.gates[2].title}
+// بعد:                          ${ui.storeLabel}
+```
+
+```ts
+// src/menu/scripts/app.ts — لا يُختار فرع افتراضي أبداً
+if (!params.has("branch")) return { kind: "selector", invalidBranch: false };
+const branch = validBranch(params.get("branch"));
+return branch ? { kind: "menu", branch } : { kind: "selector", invalidBranch: true };
+```
+
+```ts
+// src/components/sabtiya.ts — لا يُدرج المكوّن حين يكون مخفياً، في أي تاريخ
+export const initializeSabtiya = (visibility: SiteVisibility = siteVisibility): void => {
+  if (!visibility.homeSabtiyaAnnouncement) return;
+```
+
+### قياس ارتفاع التذييل (بالبكسل، Chrome، نفس المقاسات)
+
+| الصفحة والمقاس | قبل | بعد | الانخفاض |
+| --- | --- | --- | --- |
+| الرئيسية العربية 390×844 | 804 | 350 | 56% |
+| الرئيسية العربية 768×1024 و820×1180 | 454 | 200 | 56% |
+| الرئيسية العربية 1024×1366 و1440×900 | 454 | 192 | 58% |
+| الرئيسية الإنجليزية 390×844 | 836 | 365 | 56% |
+| الرئيسية الإنجليزية 1440×900 | 454 | 200 | 56% |
+| منيو المقصد 390×844 | 950 | 352 | 63% |
+| منيو المقصد 1440×900 | 554 | 194 | 65% |
+| منيو البستان الإنجليزي 390×844 | 986 | 368 | 63% |
+| منيو البستان الإنجليزي 820×1180 | 606 | 240 | 60% |
+| التواصل، والحرم العربي 390×844 | 804 | 350 | 56% |
+| الحرم بالأوردو 390×844 (`.haram-footer`) | 211 | 211 | لم يتغير. كان مضغوطاً، وبلا تحميلات أو زر لغة |
+
+القيم الأولى من `main` قبل الإصدار، ومحفوظة في `tests/fixtures/site-consistency-footer-before.json`. يرفض اختبار المتصفح أي ارتفاع يزيد عن 60% من الأصل. كل روابط التذييل ما زالت بارتفاع 44 بكسل على الأقل.
+
+### صور قبل وبعد
+
+في `docs/site-consistency-evidence/`:
+- الرئيسية على الجوال: `before-home-m390.png` و`after-home-m390.png`.
+- منيو المقصد على الجوال: `before-maqsed-m390.png` و`after-maqsed-m390.png`.
+- التذييل: `before-home-footer-d1440.png` و`after-home-footer-d1440.png`، و`before-maqsed-footer-m390.png` و`after-maqsed-footer-m390.png`.
+- الرئيسية الإنجليزية: `before-homeEn-d1440.png` و`after-homeEn-d1440.png`.
+- صفحة اختيار الفرع: `after-menu-selector-m390.png` و`after-menu-selector-en-d1440.png`.
+
+وفي CI تُحفظ صور الاختبار في artifact باسم `site-consistency-results`.
+
+### الحفاظ على الكتالوج والإصلاحات السابقة
+
+- **ملفات البيانات:** لم يتغير أي ملف بيانات (`products.ts`، و`extras.ts`، و`haram/data.ts`، و`locales.ts`، و`catalog-images.ts`، و`catalog.ts`، و`ids.ts`)، وما زالت مطابقة لبصماتها.
+- **العرض:** قارن `tests/menu-repair-browser.mjs` المسارات الـ28 بلقطة ما قبل الإصلاح، وجاءت متطابقة في المنتجات والأسماء والأسعار والصور والإضافات. وتحقق أيضاً من:
+  - تنسيق الإضافة 2 ر.س.
+  - إشعار الضريبة.
+  - البطاقات النصية.
+  - الترتيب.
+  - عودة الآيباد إلى لغة الفرع نفسه.
+  - تحويل 404 الكشك.
+  - خطوط الآيباد وعزل تنسيقه.
+  - العودة بعد 180 ثانية.
+  - تتبع الأقسام وموضع الهبوط تحت الترويسة الجديدة.
+- **التغيير المقصود الوحيد في المسارات:** صفحة الدخول بلا فرع صارت صفحة اختيار.
+
+### الاختبارات
+
+| الفحص | النتيجة |
+| --- | --- |
+| `pnpm run build` | نجح، 104 من 104 اختبارات Node، وفيها `tests/site-consistency.test.ts` الجديد |
+| `tests/site-consistency-browser.mjs` (جديد، 5 مقاسات) | 73 فحصاً، و16 صورة |
+| `tests/menu-repair-browser.mjs` | نجح: 107 فحوص، بلا تعديل على توقعاته إلا مسار تبديل الفرع (صار عبر «تغيير الفرع» وصفحة الاختيار بدل أزرار الفروع) |
+| `tests/saweeg-global-browser.mjs` | 231 ملف إنتاج مطابقة بايتاً ببايت لبناء الأساس مع التغييرات المعتمدة فقط |
+
+**ما يغطيه الاختبار الجديد:**
+- **الرئيسية:** البطاقات الأربع والخمس وروابطها وترتيبها، وتطابق تصميم البطاقات، وغياب الإعلانات بلا فراغ، واختبار السبتية في سبوت قادمة بساعة وهمية.
+- **صفحة اختيار الفرع:** ثلاثة خيارات فقط، وبلا منتجات، وتنبيه الفرع غير الصالح، وعدم تخطيها بالتخزين المحلي، وعمل التحويل الإنجليزي القديم.
+- **الترويسة:** مطابقة الرئيسية في الشريط والترويسة والحاوية والشعار وزر اللغة، وفتح قائمة الجوال وإغلاقها.
+- **الأقسام:** القسم المختار بلون زيتي ونص أبيض، وهبوط كل قسم تحت الشريط.
+- **التذييل والمتجر:** التذييل وتوسيط الحقوق، وتباين عنوان بطاقة المتجر (4.5:1 على الأقل).
+- **الحرم وصفحة التواصل:** ترويسة الحرم في 4 لغات، وصفحة التواصل بلا صف فارغ، وملفات PDF ما زالت منشورة.
+- **الآيباد:** بلا ترويسة أو تذييل عامين.
+
+ملاحظة: ملف `tests/visual-redesign-browser.mjs` فارغ منذ 7 ديسمبر، ولم يُحسب نجاحه دليلاً على أي شيء.
+
+### بصمات الحماية المعدّلة عمداً
+
+- **`approvedSiteConsistencyTransition`** في `tests/helpers/approved-haram-update.mjs`: قيمة قبل وبعد لكل ملف مصدر محمي تغيّر، بلا استثناءات عامة.
+- **`approvedMenuDataHashes`:** حُدّثت بصمة `menu-page.ts` فقط.
+- **عدد ملفات الإنتاج:** نقص ملفاً واحداً، لأن Vite دمج حزمة `header-controller` في حزمة CSS المشتركة. مسجل في `approvedSiteConsistencyChunkDelta` داخل `scripts/build-global-v1.mjs` و`tests/saweeg-global-v1.test.ts`.
+- **سير العمل في CI:** خطوتان مضافتان تتحقق منهما `tests/saweeg-global-foundation.test.ts`.
+
+**الاختبارات التي غُيّرت توقعاتها:**
+- `go-redesign-v2.test.ts`: الرئيسية، والتذييل، والتواصل، والتوجيه.
+- `haram-store-card.test.ts` و`sabtiya.test.ts`: الإخفاء والاسترجاع.
+- `verify-unified-build.mjs`: صار يتبع إعدادات الإظهار.
+
+### أدلة الإصدار
+
+تُضاف أدلة النشر (رقم الدمج، وتشغيل النشر، والفحص الحي) بعد اكتمال النشر.
+
+### القيود
+
+- **لم يُختبر على جهاز فعلي:** لا آيباد ولا Safari ولا قارئات شاشة.
+- **الخطوط في الاختبار المحلي:** بيئة الاختبار المحلية لا تصل إلى Google Fonts، فقيست الترويسات بالخطوط البديلة وكانت متطابقة. وفي CI تُحمَّل الخطوط الحقيقية.
+- **ملفات PDF:** ما زالت تُفتح بروابطها المباشرة. الإخفاء يخص واجهة الموقع فقط.
