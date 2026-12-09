@@ -100,7 +100,10 @@ test('Only approved Global routes/assets are emitted; all original image bytes a
   }
   const goFiles=walk('dist').filter(file=>!file.startsWith('global/'));
   const approvedGoPages=['branches/index.html','en/branches/index.html','contact/index.html','en/contact/index.html'];
-  assert.equal(goFiles.length,183+approvedGoPages.length+22);
+  // Menu technical repair: the kiosk's self-hosted WOFF2 fonts are the only additional production files.
+  const approvedKioskFonts=fs.readdirSync('src/menu/assets/fonts').filter(file=>file.endsWith('.woff2'));
+  assert.equal(goFiles.length,183+approvedGoPages.length+22+approvedKioskFonts.length);
+  assert.equal(goFiles.filter(file=>file.endsWith('.woff2')).length,approvedKioskFonts.length);
   for(const page of approvedGoPages)assert(goFiles.includes(page),page);
   assert(!/from\s+["'][^"']*review/.test(fs.readFileSync('src/saweeg-global/main.ts','utf8')));
 });

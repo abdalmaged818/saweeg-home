@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import vm from "node:vm";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist", "menu", "ipad");
@@ -27,4 +28,14 @@ for (const [branch, locales] of routes) {
   checked++;
  }
 }
-console.log(JSON.stringify({ branchSelectors: routes.length, localizedMenus: checked, result: "passed" }));
+// The deployed root 404 must carry exactly one current, executable kiosk fallback (SAW-07).
+const notFound = fs.readFileSync(path.join(root, "dist", "404.html"), "utf8");
+const fallbacks = [...notFound.matchAll(/<script id="ipad-branch-route-fallback">([\s\S]*?)<\/script>/g)];
+if (fallbacks.length !== 1) throw new Error("dist/404.html must contain exactly one iPad route fallback, found " + fallbacks.length);
+if (notFound.indexOf("ipad-branch-route-fallback") > notFound.indexOf("</head>")) throw new Error("iPad route fallback must run in <head>.");
+const destination = (pathname) => { let target = null; vm.runInNewContext(fallbacks[0][1], { location: { pathname, replace: (url) => { target = url; } }, document: { documentElement: { style: {} } } }); return target; };
+for (const [pathname, expected] of [["/menu/ipad/maqsed/fr/", "/menu/ipad/maqsed/"], ["/menu/ipad/bustan/xx/", "/menu/ipad/bustan/"], ["/menu/ipad/haram/de/", "/menu/ipad/haram/"], ["/menu/ipad/haram/", null], ["/menu/ipad/foo/", null], ["/missing/", null]]) {
+ if (destination(pathname) !== expected) throw new Error("Built 404 fallback routes " + pathname + " to " + destination(pathname));
+}
+if (!/<title>الصفحة غير موجودة \| سويق<\/title>/.test(notFound)) throw new Error("Root 404 must use its own title.");
+console.log(JSON.stringify({ branchSelectors: routes.length, localizedMenus: checked, notFoundFallback: "passed", result: "passed" }));

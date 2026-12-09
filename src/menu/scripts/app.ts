@@ -2,11 +2,14 @@ import { menuBasePath } from "../config/site";
 import { bindReturnNavigation } from "../../components/return-navigation.ts";
 import { getMessages } from "../i18n";
 import {
+  menuFragments,
+  renderCategoryNavigation,
   renderExtras,
   renderMenuPage,
   renderMenuSections,
   type MenuPageOptions
 } from "../templates/menu-page";
+import { bindSectionNavigation, stickBelow, type SectionNavigation } from "./section-navigation";
 import type { AppState, BranchId, Language } from "../types/menu";
 import { bindBranchSwitcher } from "./branch-switcher";
 import { attachImageFallbacks } from "./image-fallback";
@@ -55,11 +58,21 @@ const syncUrl = (
   );
 };
 
+/**
+ * /menu/?branch=haram and /menu/en/?branch=haram (SAW-13): keep the page language (English goes to
+ * /menu/haram/en/, Arabic to the Haram language selector as before), keep other query parameters,
+ * and keep a fragment only when it names an Al-Haram menu section, so no broken anchor is created.
+ */
+export const haramRedirectFor = (current: { search: string; hash: string }, pageLanguage: string): string => {
+  const query = new URLSearchParams(current.search);
+  query.delete("branch");
+  const hash = /^#haram-category-(iceCream|desserts|drinks|powders|boxes)$/.test(current.hash) ? current.hash : "";
+  return `${menuBasePath}haram/${pageLanguage === "en" ? "en/" : ""}${query.size ? `?${query}` : ""}${hash}`;
+};
+
 export const initializeApp = (options: MenuPageOptions & { fixedBranch?: BranchId } = {}): void => {
   if (!options.fixedBranch && new URLSearchParams(location.search).get("branch") === "haram") {
-    const query = new URLSearchParams(location.search);
-    query.delete("branch");
-    location.replace(`${menuBasePath}haram/${query.size ? `?${query}` : ""}${location.hash}`);
+    location.replace(haramRedirectFor(location, document.documentElement.lang));
     return;
   }
   const root = document.querySelector<HTMLElement>("#app");
@@ -89,11 +102,29 @@ export const initializeApp = (options: MenuPageOptions & { fixedBranch?: BranchI
     refreshLanguageLinks(root, state);
   };
 
+  const stickyBottom = stickBelow(refs.categoryNavigation, root.querySelector<HTMLElement>(".site-header"));
+  let navigation: SectionNavigation | undefined;
+  const bindNavigation = (): void => {
+    navigation?.destroy();
+    const fragments = menuFragments(state, options.products);
+    navigation = bindSectionNavigation({
+      bar: refs.categoryNavigation,
+      controls: [...refs.categoryNavigation.querySelectorAll<HTMLElement>("[data-section-link]")],
+      sections: fragments.map((fragment) => root.querySelector<HTMLElement>(`[data-menu-section="${fragment}"]`)!),
+      stickyBottom,
+      fragments
+    });
+  };
+  const fragmentIndex = (): number => menuFragments(state, options.products).indexOf(decodeURIComponent(location.hash.slice(1)));
+
+  // Rebuilds products only for a branch change; category navigation never calls this (SAW-02).
   const refreshContent = (): void => {
+    renderCategoryNavigation(refs.categoryNavigation, state, options.products);
     renderMenuSections(refs.menuSections, state, options.products);
     renderExtras(refs.extrasList, state, options.extras);
     attachImageFallbacks(refs.menuSections);
     refreshSelectionUi();
+    bindNavigation();
   };
 
   const changeBranch = (branch: BranchId): void => {
@@ -111,15 +142,23 @@ export const initializeApp = (options: MenuPageOptions & { fixedBranch?: BranchI
   }
 
   window.addEventListener("popstate", () => {
-    if (!options.fixedBranch) {
-      const params = new URLSearchParams(window.location.search);
-      state.branch = validBranch(params.get("branch")) ?? "maqsed";
+    const branch = options.fixedBranch ?? validBranch(new URLSearchParams(window.location.search).get("branch")) ?? "maqsed";
+    if (branch !== state.branch) {
+      state.branch = branch;
+      refreshContent();
+      return;
     }
-    refreshContent();
+    // Same branch: a fragment-only history step scrolls to that section without rebuilding.
+    const index = fragmentIndex();
+    if (index >= 0) navigation?.select(index);
   });
 
   syncUrl(state, "replace", options.fixedBranch);
   bindReturnNavigation(root);
   refreshSelectionUi();
   attachImageFallbacks(root);
+  bindNavigation();
+  // Direct links such as /menu/?branch=maqsed#category-ready keep working.
+  const initial = fragmentIndex();
+  if (initial >= 0) requestAnimationFrame(() => navigation?.select(initial, false));
 };

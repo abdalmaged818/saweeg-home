@@ -109,8 +109,15 @@ test("optional nuts additions use localized labels and SAR formatting only on el
     assert.equal(addition.label, labels[locale as keyof typeof labels]);
     assert(addition.price.startsWith("+"), locale);
   }
-  assert.match(getIceCreamNutsAddition("mixed-ice-cream-biscuit", "en")!.price, /^\+2\sSAR$/);
-  assert.match(getIceCreamNutsAddition("mixed-ice-cream-biscuit", "ar")!.price, /ر\.س/);
+  // Menu technical repair (SAW-06): the addition follows each locale's base-price formatter;
+  // the previous "+2 SAR" English expectation contradicted the "SAR 14" base price.
+  const expected = { ar: "+2 ر.س", en: "+SAR 2", ur: "+2 سعودی ریال", id: "+SAR 2", bn: "+SAR 2", tr: "+SAR 2", fa: "+2 ریال سعودی", fr: "+2 SAR", ms: "+SAR 2", ru: "+2 SAR" };
+  for (const [locale, price] of Object.entries(expected)) {
+    const addition = getIceCreamNutsAddition("mixed-ice-cream-biscuit", locale)!;
+    assert.equal(addition.price, price, locale);
+    assert.equal(addition.before + addition.amount + addition.after, price, locale);
+    assert(!price.endsWith("."), locale);
+  }
   for (const id of iceCreamNutsAddition.productIds) assert(hasIceCreamNutsAddition(id));
   for (const id of ["cold-talbinah", "hot-talbinah", "talbinah-matcha", "talbinah-cheesecake"]) assert.equal(getIceCreamNutsAddition(id, "ar"), undefined, id);
 });

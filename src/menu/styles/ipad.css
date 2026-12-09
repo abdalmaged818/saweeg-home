@@ -24,7 +24,10 @@
   --sm-font-bengali: "Noto Sans Bengali", "Inter", system-ui, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html:has(.sm-menu), html:has(.sm-welcome) { min-height: 100%; background: var(--sm-ivory); font-family: var(--sm-font-latin); scroll-behavior: smooth; }
+/* Scrolling is driven by section-navigation.ts with an explicit behaviour; no global smooth scroll or scroll padding. */
+html:has(.sm-menu), html:has(.sm-welcome) { min-height: 100%; background: var(--sm-ivory); scroll-padding-top: 0; }
+/* Default family at zero specificity, so the [data-script] font of each language always wins (SAW-08). */
+:where(html) { font-family: var(--sm-font-latin); }
 body:has(.sm-menu), body:has(.sm-welcome) { margin: 0; min-height: 100vh; min-height: 100dvh; color: var(--sm-ink); background: var(--sm-ivory); font-size: 16px; line-height: 1.5; overflow-x: hidden; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
@@ -86,13 +89,17 @@ html[data-script="urdu"] .sm-chip, html[data-script="urdu"] .sm-lang-card { line
 .sm-detail { color: var(--sm-muted); font-size: 13px; line-height: 1.45; }
 .sm-price { margin-top: auto; padding-top: 10px; display: flex; align-items: baseline; gap: .3em; color: var(--sm-green); font-size: 18px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
 .sm-price__unit { color: var(--sm-muted); font-size: 13px; font-weight: 500; }
-.sm-card--text { min-height: 64px; padding: 10px 12px; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; background: var(--sm-soft); }
+/* Text-only cards (SAW-05): sized to their content instead of stretching to an adjacent photo card,
+   no empty media frame, and a vertical name → price → addition order that survives long translations. */
+.sm-grid > .sm-grid__item--text { align-self: start; }
+.sm-card--text { padding: 12px 14px 14px; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 6px; background: var(--sm-soft); }
 .sm-card--text .sm-card__text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.sm-card--text .sm-name { font-size: 14px; line-height: 1.35; }
-.sm-card--text .sm-detail { font-size: 12px; }
-.sm-card--text .sm-price { margin-top: 0; padding-top: 0; flex: none; }
+.sm-card--text .sm-name { font-size: 15px; line-height: 1.4; }
+.sm-card--text .sm-detail { font-size: 13px; }
+.sm-card--text .sm-price { margin-top: 0; padding-top: 2px; font-size: 17px; }
+.sm-card .menu-addition { margin: 0; }
 .sm-footnote { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--sm-line); color: var(--sm-muted); font-size: 13px; text-align: center; }
 @media (max-width: 760px) { :root { --sm-gutter: 20px; --sm-gap: 14px; } }
 @media (min-width: 960px) { :root { --sm-max: 1000px; } .sm-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
-@media (max-width: 520px) { :root { --sm-gutter: 16px; --sm-gap: 12px; } .sm-lang-grid--pair .sm-lang-card { min-height: 64px; } .sm-card--text { min-height: 60px; padding-inline: 10px; } .sm-card--text .sm-name { font-size: 13px; } .sm-card--text .sm-price { font-size: 15px; } }
+@media (max-width: 520px) { :root { --sm-gutter: 16px; --sm-gap: 12px; } .sm-lang-grid--pair .sm-lang-card { min-height: 64px; } .sm-card--text { padding-inline: 12px; } .sm-card--text .sm-name { font-size: 14px; } .sm-card--text .sm-price { font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }

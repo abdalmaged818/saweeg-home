@@ -19,7 +19,11 @@ verifyWave2();
 const walk=(dir,relative='')=>fs.readdirSync(path.join(dir,relative),{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(dir,path.join(relative,e.name)):[path.join(relative,e.name)]).sort();
 const hash=file=>createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const approvedGoPages=['branches/index.html','en/branches/index.html','contact/index.html','en/contact/index.html'];
-const approvedIpadOutputCount=22;const previous=walk('dist');assert.equal(previous.length,183+approvedGoPages.length+approvedIpadOutputCount,'Existing production file set changed beyond approved Go and iPad outputs');
+const approvedIpadOutputCount=22;
+// Menu technical repair: the kiosk's self-hosted WOFF2 fonts are the only new production files.
+const approvedKioskFonts=fs.readdirSync('src/menu/assets/fonts').filter(file=>file.endsWith('.woff2'));
+const previous=walk('dist');assert.equal(previous.length,183+approvedGoPages.length+approvedIpadOutputCount+approvedKioskFonts.length,'Existing production file set changed beyond approved Go, iPad and kiosk font outputs');
+assert.equal(previous.filter(file=>file.endsWith('.woff2')).length,approvedKioskFonts.length,'Only the approved kiosk fonts may be emitted as WOFF2');
 for(const page of approvedGoPages)assert(previous.includes(page),page);
 const protectedFiles=Object.fromEntries(previous.map(file=>[file,hash(path.join('dist',file))]));
 const result=await build({configFile:false,base:'/',publicDir:false,build:{outDir:'dist',emptyOutDir:false,copyPublicDir:false,cssCodeSplit:false,target:'es2022',sourcemap:false,

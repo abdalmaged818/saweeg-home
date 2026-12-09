@@ -12,7 +12,8 @@ import { canonicalImageFor } from "../data/catalog-images";
 import { extras } from "../data/extras";
 import { products as defaultProducts } from "../data/products";
 import { getMessages } from "../i18n";
-import { getIceCreamNutsAddition } from "../i18n/ice-cream-additions.ts";
+import { createAdditionLine } from "../scripts/addition-line.ts";
+import { sharedVatNotice } from "../i18n/vat-notice.ts";
 import type {
   AppState,
   Branch,
@@ -38,6 +39,7 @@ export interface MenuPageOptions {
 
 export interface MenuPageRefs {
   root: HTMLElement;
+  categoryNavigation: HTMLElement;
   menuSections: HTMLElement;
   extrasList: HTMLElement;
   mobileMenu: HTMLElement;
@@ -316,11 +318,14 @@ const createExtrasSection = (state: AppState): HTMLElement => {
   const messages = getMessages(state.language);
   const section = createElement("section", "menu-category menu-category--extras");
   section.id = "extras";
+  section.dataset.menuSection = "extras";
   section.setAttribute("aria-labelledby", "extras-title");
   const inner = createElement("div", "container");
   const list = createElement("div", "extras-card");
   list.dataset.extrasList = "";
-  inner.append(createSectionHeading(messages.extrasTitle, "extras-title"), list);
+  // Shown once per menu page, after the last section, without changing any price (SAW-12).
+  const vat = createElement("p", "menu-vat-notice", sharedVatNotice[state.language]);
+  inner.append(createSectionHeading(messages.extrasTitle, "extras-title"), list, vat);
   section.append(inner);
   return section;
 };
@@ -451,15 +456,8 @@ const createProductCard = (
     messages.priceLabel(product.price)
   );
   content.append(copy, price);
-  const addition = getIceCreamNutsAddition(product.id, language);
-  if (addition) {
-    const additionLine = createElement("p", "menu-addition");
-    additionLine.append(
-      createElement("span", undefined, addition.label),
-      createElement("bdi", "menu-addition__price", addition.price)
-    );
-    content.append(additionLine);
-  }
+  const additionLine = createAdditionLine(product.id, language, language === "ar" ? "rtl" : "ltr", messages.priceLabel);
+  if (additionLine) content.append(additionLine);
   article.append(content);
   return article;
 };
@@ -486,15 +484,8 @@ const createCompactProductCard = (
     messages.priceLabel(product.price)
   );
   article.append(copy, price);
-    const addition = getIceCreamNutsAddition(product.id, language);
-  if (addition) {
-    const additionLine = createElement("p", "menu-addition");
-    additionLine.append(
-      createElement("span", undefined, addition.label),
-      createElement("bdi", "menu-addition__price", addition.price)
-    );
-    article.append(additionLine);
-  }
+  const additionLine = createAdditionLine(product.id, language, language === "ar" ? "rtl" : "ltr", messages.priceLabel);
+  if (additionLine) article.append(additionLine);
   return article;
 };
 
@@ -514,74 +505,75 @@ const createExtraRow = (extra: Extra, language: Language): HTMLElement => {
   return row;
 };
 
+const availableCategories = (state: AppState, productData: Product[]) =>
+  categories.filter((category) => category.id !== "drinks" &&
+    productData.some((product) => product.category === category.id && product.branches.includes(state.branch)));
+
+/** Fragment ids of the category bar, in order; the last one is the drinks/extras section. */
+export const menuFragments = (state: AppState, productData: Product[] = defaultProducts): string[] =>
+  [...availableCategories(state, productData).map((category) => `category-${category.id}`), "extras"];
+
+/**
+ * Category bar (SAW-02, SAW-03). Rendered on its own so that same-menu navigation never rebuilds
+ * products or images; it is replaced only when the branch changes.
+ */
+export const renderCategoryNavigation = (
+  navigation: HTMLElement,
+  state: AppState,
+  productData: Product[] = defaultProducts
+): void => {
+  const messages = getMessages(state.language);
+  navigation.setAttribute("aria-label", messages.menuSectionTitle);
+  const labels = [...availableCategories(state, productData).map((category) => localName(category, state.language)), messages.extrasTitle];
+  const links = menuFragments(state, productData).map((fragment, index) => {
+    const link = createElement("a", undefined, labels[index]);
+    link.href = `#${fragment}`;
+    link.dataset.sectionLink = fragment;
+    link.setAttribute("aria-current", String(index === 0));
+    return link;
+  });
+  navigation.replaceChildren(...links);
+};
+
+/** Groups consecutive products of the same display mode, keeping the approved catalog order (SAW-12). */
+const productRuns = (items: Product[]): Product[][] => {
+  const runs: Product[][] = [];
+  for (const product of items) {
+    const last = runs[runs.length - 1];
+    if (last && last[0].displayMode === product.displayMode) last.push(product);
+    else runs.push([product]);
+  }
+  return runs;
+};
+
 export const renderMenuSections = (
   container: HTMLElement,
   state: AppState,
   productData: Product[] = defaultProducts
 ): void => {
   const fragment = document.createDocumentFragment();
-  const navigation = createElement("nav", "category-navigation");
-  navigation.setAttribute("aria-label", getMessages(state.language).menuSectionTitle);
-  const available = categories.filter(category => category.id !== "drinks" &&
-    productData.some(product => product.category === category.id && product.branches.includes(state.branch)));
-  for (const category of available) {
-    const link = createElement("a", undefined, localName(category, state.language));
-    link.href = `#category-${category.id}`;
-    navigation.append(link);
-  }
-  const extraLink = createElement("a", undefined, getMessages(state.language).extrasTitle);
-  extraLink.href = "#extras";
-  navigation.append(extraLink);
-  navigation.querySelectorAll("a").forEach((link, index) => {
-    link.setAttribute("aria-current", String(index === 0));
-    link.addEventListener("click", () => navigation.querySelectorAll("a").forEach(
-      current => current.setAttribute("aria-current", String(current === link))));
-  });
-  fragment.append(navigation);
-  categories
-    .filter((category) => category.id !== "drinks")
-    .forEach((category) => {
-      const categoryProducts = productData.filter(
-        (product) =>
-          product.branches.includes(state.branch) &&
-          product.category === category.id
-      );
-      if (categoryProducts.length === 0) {
-        return;
-      }
-      const section = createElement("section", "menu-category");
-      const titleId = `category-${category.id}`;
-      section.setAttribute("aria-labelledby", titleId);
-      const imageProducts = categoryProducts.filter(
-        (product): product is ImageProduct => product.displayMode === "image"
-      );
-      const compactProducts = categoryProducts.filter(
-        (product): product is CompactProduct => product.displayMode === "compact"
-      );
-      const heading = createSectionHeading(
-        localName(category, state.language),
-        titleId
-      );
-      section.append(heading);
-
-      if (imageProducts.length > 0) {
+  for (const category of availableCategories(state, productData)) {
+    const categoryProducts = productData.filter(
+      (product) => product.branches.includes(state.branch) && product.category === category.id
+    );
+    const section = createElement("section", "menu-category");
+    const titleId = `category-${category.id}`;
+    section.setAttribute("aria-labelledby", titleId);
+    section.dataset.menuSection = titleId;
+    section.append(createSectionHeading(localName(category, state.language), titleId));
+    for (const run of productRuns(categoryProducts)) {
+      if (run[0].displayMode === "image") {
         const imageGrid = createElement("div", "product-grid products-grid");
-        imageProducts.forEach((product) =>
-          imageGrid.append(createProductCard(product, state.language))
-        );
+        (run as ImageProduct[]).forEach((product) => imageGrid.append(createProductCard(product, state.language)));
         section.append(imageGrid);
-      }
-
-      if (compactProducts.length > 0) {
+      } else {
         const compactGrid = createElement("div", "compact-products-grid");
-        compactProducts.forEach((product) =>
-          compactGrid.append(createCompactProductCard(product, state.language))
-        );
+        (run as CompactProduct[]).forEach((product) => compactGrid.append(createCompactProductCard(product, state.language)));
         section.append(compactGrid);
       }
-
-      fragment.append(section);
-    });
+    }
+    fragment.append(section);
+  }
   container.replaceChildren(fragment);
 };
 
@@ -617,11 +609,15 @@ export const renderMenuPage = (
   main.id = "main-content";
   const menuSection = createMenuSection(state);
   const extrasSection = createExtrasSection(state);
+  // The sticky bar's containing block spans every product section and drinks/extras (SAW-03).
+  const browse = createElement("div", "menu-browse");
+  const categoryNavigation = createElement("nav", "container category-navigation");
+  categoryNavigation.dataset.categoryNavigation = "";
+  browse.append(categoryNavigation, menuSection, extrasSection);
   main.append(
     createHero(state, options.hero, options.showBranchSection !== false),
     ...(options.showBranchSection === false ? [] : [createBranchSection(state)]),
-    menuSection,
-    extrasSection,
+    browse,
     createStoreSection(state),
     createContactSection(state),
     createBackNavigation(state)
@@ -644,11 +640,13 @@ export const renderMenuPage = (
     throw new Error("Menu page could not be initialized.");
   }
 
+  renderCategoryNavigation(categoryNavigation, state, options.products);
   renderMenuSections(menuSections, state, options.products);
   renderExtras(extrasList, state, options.extras);
 
   return {
     root,
+    categoryNavigation,
     menuSections,
     extrasList,
     mobileMenu,
