@@ -11,48 +11,10 @@
   padding-block: 3rem;
 }
 
-.site-header {
-  position: sticky;
-  inset-block-start: max(8px, env(safe-area-inset-top, 0px));
-  z-index: 80;
-  height: 72px;
-  padding-block: 0 8px;
-  pointer-events: none;
-}
-
-.header-shell {
-  min-height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--color-header-surface);
-  box-shadow: var(--shadow-header);
-  padding: 6px 12px;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  pointer-events: auto;
-}
-
 .header-actions {
   display: flex;
   align-items: center;
   gap: 8px;
-}
-
-.mobile-menu {
-  position: absolute;
-  inset-block-start: 100%;
-  inset-inline: 0;
-  z-index: 79;
-  pointer-events: none;
-}
-
-.mobile-menu:not([hidden]) {
-  display: flex;
-  justify-content: flex-end;
 }
 
 .menu-back-navigation {
@@ -157,21 +119,9 @@
   padding: clamp(22px, 3vw, 36px);
 }
 
-.site-footer {
-  background: var(--green-dark);
-  color: var(--brand-beige);
-  padding-block: 2.35rem calc(1.6rem + env(safe-area-inset-bottom, 0px));
-}
-
 .footer-grid {
   display: grid;
   gap: 1.8rem;
-}
-
-.footer-nav {
-  display: grid;
-  align-content: start;
-  gap: 0.3rem;
 }
 
 .not-found-page {
@@ -196,11 +146,18 @@
 
 .category-navigation a { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); font-size: 0.9375rem; }
 
-.category-navigation a[aria-current="true"] { background: var(--surface-soft); color: var(--color-olive); font-weight: 600; }
+/* Selected category: the same clear olive/white state as the Al-Haram menus (authoritative tokens). */
+.category-navigation a[aria-current="true"] { border-color: var(--color-olive); background: var(--color-olive); color: var(--color-white); font-weight: 600; }
+.category-navigation a:focus-visible { outline: 2px solid var(--color-primary-dark); outline-offset: 2px; }
 
-.menu-footer-context-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 16px; }
-
-.menu-footer-context-links a { padding-inline: 0; color: var(--color-on-olive-secondary); }
+/* Header and footer come from the shared chrome (src/styles/chrome.css); the menu keeps no overrides. */
+.hero .branch-change-link { display: inline-flex; align-items: center; min-height: 44px; margin-block-start: 0.35rem; color: var(--color-olive); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.branch-selector-page { padding-block: 2rem 1rem; }
+.branch-selector-page__heading { text-align: center; margin-block-end: 1.5rem; }
+.branch-selector-page__heading h1 { margin: 0; color: var(--color-primary-dark); font-size: clamp(30px, 4.5vw, 44px); line-height: 1.3; }
+.branch-selector-page__heading p { margin: 0.6rem 0 0; color: var(--text-soft); font-size: 17px; }
+.branch-selector-page__heading .branch-selector-page__notice { display: inline-block; margin-block-start: 1rem; padding: 8px 14px; border: 1px solid var(--color-gold-border); border-radius: 10px; background: var(--color-ordering-card); color: var(--color-gold-text); font-size: 15px; }
+@media (min-width: 768px) { .branch-selector-page { padding-block: 3rem 1.5rem; } .branch-selector-page__heading { margin-block-end: 2.5rem; } }
 
 @media (min-width: 640px) { .compact-products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
