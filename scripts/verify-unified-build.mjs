@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { canonicalProductImages } from "../src/menu/data/catalog-images.ts";
 import { execFileSync } from "node:child_process";
+import { siteVisibility } from "../src/config/visibility.ts";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distRoot = path.join(projectRoot, "dist");
@@ -11,18 +12,24 @@ execFileSync(process.execPath,["--experimental-strip-types","scripts/global-wave
 execFileSync(process.execPath,["--experimental-strip-types","scripts/global-wave2.mjs"],{cwd:projectRoot,stdio:"inherit"});
 execFileSync(process.execPath, ["--experimental-strip-types", "--test-concurrency=1", "--test",
   "tests/go-redesign-v2.test.ts", "tests/sabtiya.test.ts", "tests/menu-official-data.test.ts", "tests/haram-store-card.test.ts",
-  "tests/brand-color-tokens.test.mjs", "tests/product-image-catalog.test.ts", "tests/menu-localization.test.ts", "tests/visual-redesign.test.ts", "tests/saweeg-global-foundation.test.ts", "tests/saweeg-global-wave1.test.ts", "tests/saweeg-global-v1.test.ts", "tests/saweeg-global-wave2.test.ts", "tests/menu-kiosk-404.test.ts", "tests/menu-navigation.test.ts", "tests/menu-repair-preservation.test.ts"], { cwd: projectRoot, stdio: "inherit" });
+  "tests/brand-color-tokens.test.mjs", "tests/product-image-catalog.test.ts", "tests/menu-localization.test.ts", "tests/visual-redesign.test.ts", "tests/saweeg-global-foundation.test.ts", "tests/saweeg-global-wave1.test.ts", "tests/saweeg-global-v1.test.ts", "tests/saweeg-global-wave2.test.ts", "tests/menu-kiosk-404.test.ts", "tests/menu-navigation.test.ts", "tests/menu-repair-preservation.test.ts", "tests/site-consistency.test.ts"], { cwd: projectRoot, stdio: "inherit" });
 const sabtiyaHome = fs.readFileSync(path.join(distRoot, "index.html"), "utf8");
 const sabtiyaEnglishHome = fs.readFileSync(path.join(distRoot, "en/index.html"), "utf8");
-if ((sabtiyaHome.match(/class="swg-haram announcement-card"/g) ?? []).length !== 1 ||
-    sabtiyaEnglishHome.includes('class="swg-haram announcement-card"') ||
-    sabtiyaHome.indexOf('class="swg-haram announcement-card"') > sabtiyaHome.indexOf('id="sabtiya-slot"')) {
-  throw new Error("Haram introduction must exist once, on Arabic home only, before Sabtiya.");
-}
-for (const value of ["جديدنا", "جرعة سلام من جوار خير الأنام", "باب السلام ٣١٤",
-  "نستقبلكم على مدار الساعة", "https://maps.app.goo.gl/t7VQtDZSWHREcnXL6?g_st=ic",
-  "saweeg-haram-storefront-2026-10.webp"]) {
-  if (!sabtiyaHome.includes(value)) throw new Error("Missing Haram introduction content: " + value);
+// Homepage announcements follow src/config/visibility.ts. When enabled they keep the approved
+// Arabic-only order and content; when hidden they leave no markup, slot or empty container.
+if (siteVisibility.homeHaramAnnouncement) {
+  if ((sabtiyaHome.match(/class="swg-haram announcement-card"/g) ?? []).length !== 1 ||
+      sabtiyaEnglishHome.includes('class="swg-haram announcement-card"') ||
+      sabtiyaHome.indexOf('class="swg-haram announcement-card"') > sabtiyaHome.indexOf('id="sabtiya-slot"')) {
+    throw new Error("Haram introduction must exist once, on Arabic home only, before Sabtiya.");
+  }
+  for (const value of ["جديدنا", "جرعة سلام من جوار خير الأنام", "باب السلام ٣١٤",
+    "نستقبلكم على مدار الساعة", "https://maps.app.goo.gl/t7VQtDZSWHREcnXL6?g_st=ic",
+    "saweeg-haram-storefront-2026-10.webp"]) {
+    if (!sabtiyaHome.includes(value)) throw new Error("Missing Haram introduction content: " + value);
+  }
+} else if (/swg-haram|home-announcements/.test(sabtiyaHome + sabtiyaEnglishHome)) {
+  throw new Error("Hidden Haram announcement must not render on the homepage.");
 }
 if (/swg-preview|media-mark|PUT-REAL-PHOTO|COMPONENT START|Salla insertion/.test(sabtiyaHome)) {
   throw new Error("Preview/placeholder guidance must never reach generated home.");
@@ -30,8 +37,10 @@ if (/swg-preview|media-mark|PUT-REAL-PHOTO|COMPONENT START|Salla insertion/.test
 if (!fs.existsSync(path.join(distRoot, "assets/images/saweeg-haram-storefront-2026-10.webp"))) {
   throw new Error("Missing approved Haram storefront photograph.");
 }
-if (!sabtiyaHome.includes('id="sabtiya-slot"') || sabtiyaEnglishHome.includes('id="sabtiya-slot"')) {
-  throw new Error("Sabtiya mount must exist only on the Arabic homepage.");
+if (siteVisibility.homeSabtiyaAnnouncement
+  ? (!sabtiyaHome.includes('id="sabtiya-slot"') || sabtiyaEnglishHome.includes('id="sabtiya-slot"'))
+  : (sabtiyaHome + sabtiyaEnglishHome).includes('id="sabtiya-slot"')) {
+  throw new Error("Sabtiya mount must follow its visibility setting (Arabic homepage only when enabled).");
 }
 
 const expectedFiles = [
@@ -160,9 +169,11 @@ for (const [html, label] of [[homeAr, "Arabic homepage"], [homeEn, "English home
     ["/assets/documents/saweeg-official-profile-2026.pdf", "saweeg-official-profile-2026.pdf"],
     ["/assets/documents/saweeg-hotels-hospitality-profile-2026.pdf", "saweeg-hotels-hospitality-profile-2026.pdf"]
   ]) {
-    if (!html.includes(`href="${path}" download="${download}"`)) {
-      failures.push(`Missing profile download in ${label}: ${path}`);
-    }
+    // Downloads follow src/config/visibility.ts; the PDFs themselves are always checked in dist.
+    const linked = html.includes(`href="${path}" download="${download}"`);
+    if (siteVisibility.profileDownloads && !linked) failures.push(`Missing profile download in ${label}: ${path}`);
+    if (!siteVisibility.profileDownloads && html.includes(path)) failures.push(`Hidden profile download still linked in ${label}: ${path}`);
+    if (!fs.existsSync(`${distRoot}${path}`)) failures.push(`Missing published profile PDF: ${path}`);
   }
 }
 
