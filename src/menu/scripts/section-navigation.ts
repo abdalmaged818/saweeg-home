@@ -45,8 +45,8 @@ export const activationBand = (visibleHeight: number): number => Math.max(24, Ma
  * scrollY and maxScroll: current and greatest vertical scroll position.
  *
  * A section becomes active when its top is within the activation band below the line. Sections
- * near the end that the page can never scroll up to the line share the last half-screen of
- * scrolling, in order, and each also needs its heading on screen; so a short final section is
+ * near the end that the page can never scroll up to the line share the rest of the scroll range
+ * after the last reachable section's landing point (at most the last half-screen), in order, and each also needs its heading on screen; so a short final section is
  * selected before the absolute bottom and every section can still become active.
  */
 export const pickActiveSection = (tops: number[], line: number, viewport: number, scrollY: number, maxScroll: number): number => {
@@ -57,7 +57,10 @@ export const pickActiveSection = (tops: number[], line: number, viewport: number
   const firstUnreachable = at.findIndex((position) => position > maxScroll);
   if (firstUnreachable >= 0) {
     const count = tops.length - firstUnreachable;
-    const start = Math.max(firstUnreachable > 0 ? at[firstUnreachable - 1] : 0, maxScroll - visible / 2, 0);
+    // The zone starts where the last reachable section actually lands (its top on the line), so a small
+    // manual scroll right after clicking that section cannot select the next, unreachable one.
+    const landing = firstUnreachable > 0 ? Math.min(at[firstUnreachable - 1] + band, maxScroll) : 0;
+    const start = Math.max(landing, maxScroll - visible / 2, 0);
     for (let j = 0; j < count; j++) at[firstUnreachable + j] = start + (maxScroll - start) * (j + 1) / (count + 1);
   }
   let active = 0;
