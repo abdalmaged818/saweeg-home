@@ -7,37 +7,32 @@ import {
   renderExtras,
   renderMenuPage,
   renderMenuSections,
+  renderMenuSelectorPage,
   type MenuPageOptions
 } from "../templates/menu-page";
+import { bindSharedHeader } from "../../components/header-controller.ts";
 import { bindSectionNavigation, stickBelow, type SectionNavigation } from "./section-navigation";
 import type { AppState, BranchId, Language } from "../types/menu";
-import { bindBranchSwitcher } from "./branch-switcher";
 import { attachImageFallbacks } from "./image-fallback";
 import { refreshLanguageLinks } from "./language-switcher";
-import { bindMobileMenu } from "./mobile-menu";
-
-const storageKey = "saweeg:selected-branch";
 
 const validBranch = (value: string | null): BranchId | null =>
   value === "maqsed" || value === "bustan" ? value : null;
 
-const storeBranch = (branch: BranchId): void => {
-  try {
-    localStorage.setItem(storageKey, branch);
-  } catch {
-    // URL state remains authoritative when storage is unavailable.
-  }
-};
-
-const getInitialState = (fixedBranch?: BranchId): AppState => {
-  const params = new URLSearchParams(window.location.search);
-  const language: Language =
-    document.documentElement.lang === "en" ? "en" : "ar";
-
-  return {
-    language,
-    branch: fixedBranch ?? validBranch(params.get("branch")) ?? "maqsed"
-  };
+/**
+ * Route decision for /menu/ and /menu/en/:
+ * - no "branch" parameter (tracking parameters alone included): the branch selector;
+ * - a valid public branch: that branch's menu (refresh and deep links keep working);
+ * - any other value: the selector with a notice, never an unrelated branch.
+ * Stored preferences are not consulted, so they cannot bypass the selector.
+ */
+export const resolveMenuRoute = (search: string, fixedBranch?: BranchId):
+  { kind: "menu"; branch: BranchId } | { kind: "selector"; invalidBranch: boolean } => {
+  if (fixedBranch) return { kind: "menu", branch: fixedBranch };
+  const params = new URLSearchParams(search);
+  if (!params.has("branch")) return { kind: "selector", invalidBranch: false };
+  const branch = validBranch(params.get("branch"));
+  return branch ? { kind: "menu", branch } : { kind: "selector", invalidBranch: true };
 };
 
 const syncUrl = (
@@ -80,9 +75,19 @@ export const initializeApp = (options: MenuPageOptions & { fixedBranch?: BranchI
     throw new Error("Application root is missing.");
   }
 
-  const state = getInitialState(options.fixedBranch);
+  const language: Language = document.documentElement.lang === "en" ? "en" : "ar";
+  const route = resolveMenuRoute(location.search, options.fixedBranch);
+  if (route.kind === "selector") {
+    renderMenuSelectorPage(root, { language, invalidBranch: route.invalidBranch, query: location.search });
+    bindSharedHeader(root);
+    bindReturnNavigation(root);
+    attachImageFallbacks(root);
+    return;
+  }
+
+  const state: AppState = { language, branch: route.branch };
   const refs = renderMenuPage(root, state, options);
-  bindMobileMenu(refs.mobileMenuButton, refs.mobileMenu, state.language);
+  bindSharedHeader(root);
 
   const refreshSelectionUi = (): void => {
     const messages = getMessages(state.language);
@@ -127,24 +132,15 @@ export const initializeApp = (options: MenuPageOptions & { fixedBranch?: BranchI
     bindNavigation();
   };
 
-  const changeBranch = (branch: BranchId): void => {
-    if (state.branch === branch) {
+  window.addEventListener("popstate", () => {
+    const next = resolveMenuRoute(window.location.search, options.fixedBranch);
+    // History entries without a valid branch belong to the selector: re-route, never guess a branch.
+    if (next.kind === "selector") {
+      location.reload();
       return;
     }
-    state.branch = branch;
-    storeBranch(branch);
-    syncUrl(state, "push", options.fixedBranch);
-    refreshContent();
-  };
-
-  if (!options.fixedBranch) {
-    bindBranchSwitcher(root, changeBranch);
-  }
-
-  window.addEventListener("popstate", () => {
-    const branch = options.fixedBranch ?? validBranch(new URLSearchParams(window.location.search).get("branch")) ?? "maqsed";
-    if (branch !== state.branch) {
-      state.branch = branch;
+    if (next.branch !== state.branch) {
+      state.branch = next.branch;
       refreshContent();
       return;
     }
