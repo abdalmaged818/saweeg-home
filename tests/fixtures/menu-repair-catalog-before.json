@@ -1,0 +1,5726 @@
+{
+ "capturedFrom": "main a1f0180 (production before the menu technical repair)",
+ "capturedWith": "tests/helpers/menu-catalog-capture.mjs in Chromium",
+ "routes": {
+  "/menu/?branch=maqsed": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream",
+     "name": "آيس كريم تلبينة",
+     "price": "14 ر.س",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "تلبينة باردة",
+     "price": "15 ر.س",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "تلبينة حارة",
+     "price": "15 ر.س",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "ماتشا تلبينة",
+     "price": "22 ر.س",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "تلبينة حارة – 1 لتر",
+     "price": "49 ر.س",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "mango-ice-cream-cup",
+     "name": "آيس كريم مانجا – كوب",
+     "price": "14 ر.س",
+     "image": null
+    },
+    {
+     "id": "mango-ice-cream-biscuit",
+     "name": "آيس كريم مانجا – بسكوت",
+     "price": "10 ر.س",
+     "image": null
+    },
+    {
+     "id": "mixed-mango-ice-cream-cup",
+     "name": "آيس كريم مكس (تلبينة + مانجا) – كوب",
+     "price": "14 ر.س",
+     "image": null
+    },
+    {
+     "id": "mixed-mango-ice-cream-biscuit",
+     "name": "آيس كريم مكس (تلبينة + مانجا) – بسكوت",
+     "price": "10 ر.س",
+     "image": null
+    },
+    {
+     "id": "talbinah-lotus-cheesecake",
+     "name": "تشيز كيك تلبينة",
+     "price": "19 ر.س",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "تمر بالسويق",
+     "price": "19 ر.س",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "الدمكة",
+     "price": "19 ر.س",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "maamoul-box",
+     "name": "بوكس معمول",
+     "price": "78 ر.س",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "safawi-dates-gift-box",
+     "name": "بوكس تمر صفاوي محشي مكسرات",
+     "price": "78 ر.س",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "date-pecan-tart-box",
+     "name": "بوكس تارت التمر والبيكان",
+     "price": "51 ر.س",
+     "image": "date-pecan-tart-box.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "بوكس بسبوسة بيكان",
+     "price": "51 ر.س",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "talbinah-sachet-box",
+     "name": "بوكس أظرف التلبينة",
+     "price": "68 ر.س",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "بوكس أظرف الجابرة",
+     "price": "68 ر.س",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "بوكس الإهداء",
+     "price": "42 ر.س",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "talbinah-powder",
+     "name": "بودرة تلبينة نبوية",
+     "price": "25 ر.س",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder",
+     "name": "بودرة سويق",
+     "price": "25 ر.س",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "talbinah-sachets",
+     "name": "أظرف التلبينة",
+     "price": "6 ر.س",
+     "image": "talbinah-sachets.webp"
+    },
+    {
+     "id": "mixed-caramelized-nuts-sachet",
+     "name": "ظرف مكسرات مكرملة مكس",
+     "price": "12 ر.س",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    }
+   ],
+   "extras": [
+    {
+     "name": "كوب قهوة سعودية",
+     "price": "6 ر.س"
+    },
+    {
+     "name": "دلة قهوة سعودية مع حلى",
+     "price": "39 ر.س"
+    },
+    {
+     "name": "ماء",
+     "price": "1 ر.س"
+    },
+    {
+     "name": "معمول",
+     "price": "21 ر.س"
+    },
+    {
+     "name": "تارت",
+     "price": "11 ر.س"
+    },
+    {
+     "name": "بسبوسة",
+     "price": "11 ر.س"
+    }
+   ]
+  },
+  "/menu/?branch=bustan": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream",
+     "name": "آيس كريم تلبينة",
+     "price": "14 ر.س",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "آيس كريم تلبينة شوكلت – كوب",
+     "price": "14 ر.س",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "آيس كريم مكس (تلبينة + شوكولاتة) – كوب",
+     "price": "14 ر.س",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "تلبينة باردة",
+     "price": "15 ر.س",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "تلبينة حارة",
+     "price": "15 ر.س",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "ماتشا تلبينة",
+     "price": "22 ر.س",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "talbinah-lotus-cheesecake",
+     "name": "تشيز كيك تلبينة",
+     "price": "19 ر.س",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "تمر بالسويق",
+     "price": "19 ر.س",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "الدمكة",
+     "price": "19 ر.س",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "كريب مديني أجبان",
+     "price": "9 ر.س",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "كريب مديني سجنتشر",
+     "price": "9 ر.س",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "maamoul-box",
+     "name": "بوكس معمول",
+     "price": "78 ر.س",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "safawi-dates-gift-box",
+     "name": "بوكس تمر صفاوي محشي مكسرات",
+     "price": "78 ر.س",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "date-pecan-tart-box",
+     "name": "بوكس تارت التمر والبيكان",
+     "price": "51 ر.س",
+     "image": "date-pecan-tart-box.webp"
+    },
+    {
+     "id": "talbinah-sachet-box",
+     "name": "بوكس أظرف التلبينة",
+     "price": "68 ر.س",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "بوكس أظرف الجابرة",
+     "price": "68 ر.س",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "بوكس الإهداء",
+     "price": "42 ر.س",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "talbinah-powder",
+     "name": "بودرة تلبينة نبوية",
+     "price": "25 ر.س",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder",
+     "name": "بودرة سويق",
+     "price": "25 ر.س",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "talbinah-sachets",
+     "name": "أظرف التلبينة",
+     "price": "6 ر.س",
+     "image": "talbinah-sachets.webp"
+    },
+    {
+     "id": "mixed-caramelized-nuts-sachet",
+     "name": "ظرف مكسرات مكرملة مكس",
+     "price": "12 ر.س",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    }
+   ],
+   "extras": [
+    {
+     "name": "كوب قهوة سعودية",
+     "price": "6 ر.س"
+    },
+    {
+     "name": "دلة قهوة سعودية",
+     "price": "21 ر.س"
+    },
+    {
+     "name": "دلة قهوة سعودية مع حلى",
+     "price": "39 ر.س"
+    },
+    {
+     "name": "ماء",
+     "price": "1 ر.س"
+    },
+    {
+     "name": "معمول",
+     "price": "21 ر.س"
+    },
+    {
+     "name": "تارت",
+     "price": "11 ر.س"
+    },
+    {
+     "name": "بسبوسة",
+     "price": "11 ر.س"
+    },
+    {
+     "name": "قهوة اليوم",
+     "price": "10 ر.س"
+    },
+    {
+     "name": "شاهي",
+     "price": "5 ر.س"
+    },
+    {
+     "name": "شاهي",
+     "price": "25 ر.س"
+    }
+   ]
+  },
+  "/menu/en/?branch=maqsed": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream",
+     "name": "Talbinah Ice Cream",
+     "price": "SAR 14",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "Cold Talbinah",
+     "price": "SAR 15",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "Hot Talbinah",
+     "price": "SAR 15",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "Talbinah Matcha",
+     "price": "SAR 22",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "Hot Talbinah – 1 Liter",
+     "price": "SAR 49",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "mango-ice-cream-cup",
+     "name": "Mango Ice Cream – Cup",
+     "price": "SAR 14",
+     "image": null
+    },
+    {
+     "id": "mango-ice-cream-biscuit",
+     "name": "Mango Ice Cream – Biscuit",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "mixed-mango-ice-cream-cup",
+     "name": "Mixed Ice Cream (Talbinah + Mango) – Cup",
+     "price": "SAR 14",
+     "image": null
+    },
+    {
+     "id": "mixed-mango-ice-cream-biscuit",
+     "name": "Mixed Ice Cream (Talbinah + Mango) – Biscuit",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "talbinah-lotus-cheesecake",
+     "name": "Talbinah Cheesecake",
+     "price": "SAR 19",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "Dates with Saweeg (Millet)",
+     "price": "SAR 19",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "Damkah",
+     "price": "SAR 19",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "maamoul-box",
+     "name": "Maamoul Box",
+     "price": "SAR 78",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "safawi-dates-gift-box",
+     "name": "Safawi Dates Stuffed with Mixed Nuts Gift Box",
+     "price": "SAR 78",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "date-pecan-tart-box",
+     "name": "Date Pecan Tart Box",
+     "price": "SAR 51",
+     "image": "date-pecan-tart-box.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "Pecan Basbousa Box",
+     "price": "SAR 51",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "talbinah-sachet-box",
+     "name": "Talbinah Sachet Box",
+     "price": "SAR 68",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "Al Jabirah Sachet Box",
+     "price": "SAR 68",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "Gift Box",
+     "price": "SAR 42",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "talbinah-powder",
+     "name": "Talbinah Powder Pack",
+     "price": "SAR 25",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder",
+     "name": "Saweeg Powder Pack",
+     "price": "SAR 25",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "talbinah-sachets",
+     "name": "Talbinah Sachets",
+     "price": "SAR 6",
+     "image": "talbinah-sachets.webp"
+    },
+    {
+     "id": "mixed-caramelized-nuts-sachet",
+     "name": "Mixed Nuts Pack",
+     "price": "SAR 12",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    }
+   ],
+   "extras": [
+    {
+     "name": "Saudi Coffee",
+     "price": "SAR 6"
+    },
+    {
+     "name": "Saudi Coffee",
+     "price": "SAR 39"
+    },
+    {
+     "name": "Water",
+     "price": "SAR 1"
+    },
+    {
+     "name": "Maamoul",
+     "price": "SAR 21"
+    },
+    {
+     "name": "Tart",
+     "price": "SAR 11"
+    },
+    {
+     "name": "Basbousa",
+     "price": "SAR 11"
+    }
+   ]
+  },
+  "/menu/en/?branch=bustan": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream",
+     "name": "Talbinah Ice Cream",
+     "price": "SAR 14",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "Talbinah Chocolate Ice Cream – Cup",
+     "price": "SAR 14",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "Mixed Ice Cream (Talbinah + Chocolate) – Cup",
+     "price": "SAR 14",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "Cold Talbinah",
+     "price": "SAR 15",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "Hot Talbinah",
+     "price": "SAR 15",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "Talbinah Matcha",
+     "price": "SAR 22",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "talbinah-lotus-cheesecake",
+     "name": "Talbinah Cheesecake",
+     "price": "SAR 19",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "Dates with Saweeg (Millet)",
+     "price": "SAR 19",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "Damkah",
+     "price": "SAR 19",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "Madini Crepe Cheese",
+     "price": "SAR 9",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "Madini Crepe Signature",
+     "price": "SAR 9",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "maamoul-box",
+     "name": "Maamoul Box",
+     "price": "SAR 78",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "safawi-dates-gift-box",
+     "name": "Safawi Dates Stuffed with Mixed Nuts Gift Box",
+     "price": "SAR 78",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "date-pecan-tart-box",
+     "name": "Date Pecan Tart Box",
+     "price": "SAR 51",
+     "image": "date-pecan-tart-box.webp"
+    },
+    {
+     "id": "talbinah-sachet-box",
+     "name": "Talbinah Sachet Box",
+     "price": "SAR 68",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "Al Jabirah Sachet Box",
+     "price": "SAR 68",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "Gift Box",
+     "price": "SAR 42",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "talbinah-powder",
+     "name": "Talbinah Powder Pack",
+     "price": "SAR 25",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder",
+     "name": "Saweeg Powder Pack",
+     "price": "SAR 25",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "talbinah-sachets",
+     "name": "Talbinah Sachets",
+     "price": "SAR 6",
+     "image": "talbinah-sachets.webp"
+    },
+    {
+     "id": "mixed-caramelized-nuts-sachet",
+     "name": "Mixed Nuts Pack",
+     "price": "SAR 12",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    }
+   ],
+   "extras": [
+    {
+     "name": "Saudi Coffee",
+     "price": "SAR 6"
+    },
+    {
+     "name": "Saudi Coffee",
+     "price": "SAR 21"
+    },
+    {
+     "name": "Saudi Coffee",
+     "price": "SAR 39"
+    },
+    {
+     "name": "Water",
+     "price": "SAR 1"
+    },
+    {
+     "name": "Maamoul",
+     "price": "SAR 21"
+    },
+    {
+     "name": "Tart",
+     "price": "SAR 11"
+    },
+    {
+     "name": "Basbousa",
+     "price": "SAR 11"
+    },
+    {
+     "name": "Coffee of the Day",
+     "price": "SAR 10"
+    },
+    {
+     "name": "Tea",
+     "price": "SAR 5"
+    },
+    {
+     "name": "Tea",
+     "price": "SAR 25"
+    }
+   ]
+  },
+  "/menu/haram/ar/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream-cup",
+     "name": "آيس كريم تلبينة — كوب",
+     "price": "14 ر.س",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "آيس كريم تلبينة شوكلت — كوب",
+     "price": "14 ر.س",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "آيس كريم مكس — كوب",
+     "price": "14 ر.س",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "lotus-cheesecake",
+     "name": "تشيز كيك تلبينة",
+     "price": "19 ر.س",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "دمكة",
+     "price": "19 ر.س",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "تمر سويق",
+     "price": "19 ر.س",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa",
+     "name": "بسبوسة بيكان",
+     "price": "11 ر.س",
+     "image": null
+    },
+    {
+     "id": "date-tart",
+     "name": "تارت تمر",
+     "price": "11 ر.س",
+     "image": null
+    },
+    {
+     "id": "saweeg-maamoul",
+     "name": "معمول سويق",
+     "price": "21 ر.س",
+     "image": null
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "كريب مديني أجبان",
+     "price": "9 ر.س",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "كريب مديني سجنتشر",
+     "price": "9 ر.س",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "تلبينة باردة",
+     "price": "15 ر.س",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "تلبينة حارة",
+     "price": "15 ر.س",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "تلبينة حارة (1 لتر)",
+     "price": "49 ر.س",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "saudi-coffee",
+     "name": "قهوة سعودية",
+     "price": "6 ر.س",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-plain",
+     "name": "قهوة تركية سادة",
+     "price": "12 ر.س",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-with-milk",
+     "name": "قهوة تركية بالحليب",
+     "price": "12 ر.س",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-hot",
+     "name": "قهوة اليوم الحارة",
+     "price": "10 ر.س",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-cold",
+     "name": "قهوة اليوم الباردة",
+     "price": "10 ر.س",
+     "image": null
+    },
+    {
+     "id": "tea",
+     "name": "شاهي",
+     "price": "5 ر.س",
+     "image": null
+    },
+    {
+     "id": "tea-thermos",
+     "name": "ثلاجة شاهي",
+     "price": "25 ر.س",
+     "image": null
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "ماتشا تلبينة",
+     "price": "22 ر.س",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "bottled-water",
+     "name": "مياه معبأة",
+     "price": "1 ر.س",
+     "image": null
+    },
+    {
+     "id": "talbinah-powder-sachet",
+     "name": "ظرف بودرة تلبينة",
+     "price": "25 ر.س",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder-sachet",
+     "name": "ظرف بودرة سويق",
+     "price": "25 ر.س",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "mixed-nuts-sachet",
+     "name": "ظرف مكسرات مكس",
+     "price": "12 ر.س",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "al-jabirah-sachet",
+     "name": "ظرف الجابرة",
+     "price": "6 ر.س",
+     "image": "haram-al-jabirah-sachet.webp"
+    },
+    {
+     "id": "safawi-dates-nuts-box",
+     "name": "بوكس تمر صفاوي محشي بالمكسرات",
+     "price": "78 ر.س",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "ajwa-dates-nuts-box",
+     "name": "بوكس تمر عجوة محشي بالمكسرات",
+     "price": "85 ر.س",
+     "image": null
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "بوكس أظرف الجابرة",
+     "price": "68 ر.س",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "بوكس الإهداء",
+     "price": "42 ر.س",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "saweeg-maamoul-box",
+     "name": "بوكس معمول سويق",
+     "price": "78 ر.س",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "بوكس بسبوسة بيكان",
+     "price": "51 ر.س",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "sachet-box",
+     "name": "بوكس الأظرف",
+     "price": "68 ر.س",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "date-tart-box",
+     "name": "بوكس تارت تمر",
+     "price": "51 ر.س",
+     "image": null
+    }
+   ],
+   "extras": []
+  },
+  "/menu/haram/en/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream-cup",
+     "name": "Talbinah Ice Cream — Cup",
+     "price": "SAR 14",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "Talbinah Chocolate Ice Cream — Cup",
+     "price": "SAR 14",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "Mixed Ice Cream — Cup",
+     "price": "SAR 14",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "lotus-cheesecake",
+     "name": "Talbinah Cheesecake",
+     "price": "SAR 19",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "Damkah",
+     "price": "SAR 19",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "Saweeg Dates",
+     "price": "SAR 19",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa",
+     "name": "Pecan Basbousa",
+     "price": "SAR 11",
+     "image": null
+    },
+    {
+     "id": "date-tart",
+     "name": "Date Tart",
+     "price": "SAR 11",
+     "image": null
+    },
+    {
+     "id": "saweeg-maamoul",
+     "name": "Saweeg Maamoul",
+     "price": "SAR 21",
+     "image": null
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "Madini Crepe Cheese",
+     "price": "SAR 9",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "Madini Crepe Signature",
+     "price": "SAR 9",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "Cold Talbinah",
+     "price": "SAR 15",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "Hot Talbinah",
+     "price": "SAR 15",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "Hot Talbinah (1 Litre)",
+     "price": "SAR 49",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "saudi-coffee",
+     "name": "Saudi Coffee",
+     "price": "SAR 6",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-plain",
+     "name": "Turkish Coffee — Plain",
+     "price": "SAR 12",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-with-milk",
+     "name": "Turkish Coffee — With Milk",
+     "price": "SAR 12",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-hot",
+     "name": "Hot Coffee of the Day",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-cold",
+     "name": "Iced Coffee of the Day",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "tea",
+     "name": "Tea",
+     "price": "SAR 5",
+     "image": null
+    },
+    {
+     "id": "tea-thermos",
+     "name": "Tea Thermos",
+     "price": "SAR 25",
+     "image": null
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "Talbinah Matcha",
+     "price": "SAR 22",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "bottled-water",
+     "name": "Bottled Water",
+     "price": "SAR 1",
+     "image": null
+    },
+    {
+     "id": "talbinah-powder-sachet",
+     "name": "Talbinah Powder Pack",
+     "price": "SAR 25",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder-sachet",
+     "name": "Saweeg Powder Pack",
+     "price": "SAR 25",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "mixed-nuts-sachet",
+     "name": "Mixed Nuts Pack",
+     "price": "SAR 12",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "al-jabirah-sachet",
+     "name": "Al Jabirah Sachet",
+     "price": "SAR 6",
+     "image": "haram-al-jabirah-sachet.webp"
+    },
+    {
+     "id": "safawi-dates-nuts-box",
+     "name": "Safawi Dates Stuffed with Nuts Box",
+     "price": "SAR 78",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "ajwa-dates-nuts-box",
+     "name": "Ajwa Dates Stuffed with Nuts Box",
+     "price": "SAR 85",
+     "image": null
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "Al Jabirah Sachet Box",
+     "price": "SAR 68",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "Gift Box",
+     "price": "SAR 42",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "saweeg-maamoul-box",
+     "name": "Saweeg Maamoul Box",
+     "price": "SAR 78",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "Pecan Basbousa Box",
+     "price": "SAR 51",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "sachet-box",
+     "name": "Sachet Box",
+     "price": "SAR 68",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "date-tart-box",
+     "name": "Date Tart Box",
+     "price": "SAR 51",
+     "image": null
+    }
+   ],
+   "extras": []
+  },
+  "/menu/haram/ur/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream-cup",
+     "name": "تلبینہ آئس کریم — کپ",
+     "price": "14 سعودی ریال",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "تلبینہ چاکلیٹ آئس کریم — کپ",
+     "price": "14 سعودی ریال",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "مکس آئس کریم — کپ",
+     "price": "14 سعودی ریال",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "lotus-cheesecake",
+     "name": "تلبینہ چیز کیک",
+     "price": "19 سعودی ریال",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "دمکہ",
+     "price": "19 سعودی ریال",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "سویق کھجور",
+     "price": "19 سعودی ریال",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa",
+     "name": "پیکان بسبوسہ",
+     "price": "11 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "date-tart",
+     "name": "کھجور ٹارٹ",
+     "price": "11 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "saweeg-maamoul",
+     "name": "سویق معمول",
+     "price": "21 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "مدینی کریپ پنیر",
+     "price": "9 سعودی ریال",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "مدینی کریپ سگنیچر",
+     "price": "9 سعودی ریال",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "ٹھنڈا تلبینہ",
+     "price": "15 سعودی ریال",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "گرم تلبینہ",
+     "price": "15 سعودی ریال",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "گرم تلبینہ (1 لیٹر)",
+     "price": "49 سعودی ریال",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "saudi-coffee",
+     "name": "سعودی کافی",
+     "price": "6 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-plain",
+     "name": "ترکی کافی — سادہ",
+     "price": "12 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-with-milk",
+     "name": "ترکی کافی — دودھ کے ساتھ",
+     "price": "12 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-hot",
+     "name": "آج کی گرم کافی",
+     "price": "10 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-cold",
+     "name": "آج کی ٹھنڈی کافی",
+     "price": "10 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "tea",
+     "name": "چائے",
+     "price": "5 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "tea-thermos",
+     "name": "چائے کا تھرمس",
+     "price": "25 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "تلبینہ ماچا",
+     "price": "22 سعودی ریال",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "bottled-water",
+     "name": "بوتل بند پانی",
+     "price": "1 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "talbinah-powder-sachet",
+     "name": "تلبینہ پاؤڈر پیک",
+     "price": "25 سعودی ریال",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder-sachet",
+     "name": "سویق پاؤڈر پیک",
+     "price": "25 سعودی ریال",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "mixed-nuts-sachet",
+     "name": "مکس خشک میوہ پیک",
+     "price": "12 سعودی ریال",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "al-jabirah-sachet",
+     "name": "الجبیرہ ساشے",
+     "price": "6 سعودی ریال",
+     "image": "haram-al-jabirah-sachet.webp"
+    },
+    {
+     "id": "safawi-dates-nuts-box",
+     "name": "خشک میوہ سے بھرا صفاوی کھجور باکس",
+     "price": "78 سعودی ریال",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "ajwa-dates-nuts-box",
+     "name": "خشک میوہ سے بھرا عجوة کھجور باکس",
+     "price": "85 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "الجبیرہ ساشوں کا باکس",
+     "price": "68 سعودی ریال",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "تحفہ باکس",
+     "price": "42 سعودی ریال",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "saweeg-maamoul-box",
+     "name": "سویق معمول باکس",
+     "price": "78 سعودی ریال",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "پیکان بسبوسہ باکس",
+     "price": "51 سعودی ریال",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "sachet-box",
+     "name": "ساشے باکس",
+     "price": "68 سعودی ریال",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "date-tart-box",
+     "name": "کھجور ٹارٹ باکس",
+     "price": "51 سعودی ریال",
+     "image": null
+    }
+   ],
+   "extras": []
+  },
+  "/menu/haram/id/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream-cup",
+     "name": "Es Krim Talbinah — Cup",
+     "price": "SAR 14",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "Es Krim Talbinah Cokelat — Cup",
+     "price": "SAR 14",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "Es Krim Campur — Cup",
+     "price": "SAR 14",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "lotus-cheesecake",
+     "name": "Cheesecake Talbinah",
+     "price": "SAR 19",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "Damkah",
+     "price": "SAR 19",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "Kurma Saweeg",
+     "price": "SAR 19",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa",
+     "name": "Basbousa Pecan",
+     "price": "SAR 11",
+     "image": null
+    },
+    {
+     "id": "date-tart",
+     "name": "Tart Kurma",
+     "price": "SAR 11",
+     "image": null
+    },
+    {
+     "id": "saweeg-maamoul",
+     "name": "Maamoul Saweeg",
+     "price": "SAR 21",
+     "image": null
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "Crepe Madinah Keju",
+     "price": "SAR 9",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "Crepe Madinah Signature",
+     "price": "SAR 9",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "Talbinah Dingin",
+     "price": "SAR 15",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "Talbinah Panas",
+     "price": "SAR 15",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "Talbinah Panas (1 Liter)",
+     "price": "SAR 49",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "saudi-coffee",
+     "name": "Kopi Saudi",
+     "price": "SAR 6",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-plain",
+     "name": "Kopi Turki — Tanpa Susu",
+     "price": "SAR 12",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-with-milk",
+     "name": "Kopi Turki — Dengan Susu",
+     "price": "SAR 12",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-hot",
+     "name": "Kopi Hari Ini Panas",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-cold",
+     "name": "Kopi Hari Ini Dingin",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "tea",
+     "name": "Teh",
+     "price": "SAR 5",
+     "image": null
+    },
+    {
+     "id": "tea-thermos",
+     "name": "Termos Teh",
+     "price": "SAR 25",
+     "image": null
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "Matcha Talbinah",
+     "price": "SAR 22",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "bottled-water",
+     "name": "Air Minum Kemasan",
+     "price": "SAR 1",
+     "image": null
+    },
+    {
+     "id": "talbinah-powder-sachet",
+     "name": "Kemasan Bubuk Talbinah",
+     "price": "SAR 25",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder-sachet",
+     "name": "Kemasan Bubuk Saweeg",
+     "price": "SAR 25",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "mixed-nuts-sachet",
+     "name": "Kemasan Kacang Campur",
+     "price": "SAR 12",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "al-jabirah-sachet",
+     "name": "Saset Al Jabirah",
+     "price": "SAR 6",
+     "image": "haram-al-jabirah-sachet.webp"
+    },
+    {
+     "id": "safawi-dates-nuts-box",
+     "name": "Kotak Kurma Safawi Isi Kacang",
+     "price": "SAR 78",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "ajwa-dates-nuts-box",
+     "name": "Kotak Kurma Ajwa Isi Kacang",
+     "price": "SAR 85",
+     "image": null
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "Kotak Saset Al Jabirah",
+     "price": "SAR 68",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "Kotak Hadiah",
+     "price": "SAR 42",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "saweeg-maamoul-box",
+     "name": "Kotak Maamoul Saweeg",
+     "price": "SAR 78",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "Kotak Basbousa Pecan",
+     "price": "SAR 51",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "sachet-box",
+     "name": "Kotak Saset",
+     "price": "SAR 68",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "date-tart-box",
+     "name": "Kotak Tart Kurma",
+     "price": "SAR 51",
+     "image": null
+    }
+   ],
+   "extras": []
+  },
+  "/menu/haram/bn/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream-cup",
+     "name": "তালবিনা আইসক্রিম — কাপ",
+     "price": "SAR 14",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "তালবিনা চকলেট আইসক্রিম — কাপ",
+     "price": "SAR 14",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "মিক্স আইসক্রিম — কাপ",
+     "price": "SAR 14",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "lotus-cheesecake",
+     "name": "তালবিনা চিজকেক",
+     "price": "SAR 19",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "দামকা",
+     "price": "SAR 19",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "Saweeg খেজুর",
+     "price": "SAR 19",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa",
+     "name": "পেকান বাদামের বাসবুসা",
+     "price": "SAR 11",
+     "image": null
+    },
+    {
+     "id": "date-tart",
+     "name": "খেজুরের টার্ট",
+     "price": "SAR 11",
+     "image": null
+    },
+    {
+     "id": "saweeg-maamoul",
+     "name": "Saweeg মামুল",
+     "price": "SAR 21",
+     "image": null
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "মদিনি চিজ ক্রেপ",
+     "price": "SAR 9",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "মদিনি সিগনেচার ক্রেপ",
+     "price": "SAR 9",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "ঠান্ডা তালবিনা",
+     "price": "SAR 15",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "গরম তালবিনা",
+     "price": "SAR 15",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "গরম তালবিনা (1 লিটার)",
+     "price": "SAR 49",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "saudi-coffee",
+     "name": "সৌদি কফি",
+     "price": "SAR 6",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-plain",
+     "name": "তুর্কি কফি — সাদা",
+     "price": "SAR 12",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-with-milk",
+     "name": "তুর্কি কফি — দুধসহ",
+     "price": "SAR 12",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-hot",
+     "name": "আজকের গরম কফি",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-cold",
+     "name": "আজকের ঠান্ডা কফি",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "tea",
+     "name": "চা",
+     "price": "SAR 5",
+     "image": null
+    },
+    {
+     "id": "tea-thermos",
+     "name": "চায়ের ফ্লাস্ক",
+     "price": "SAR 25",
+     "image": null
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "তালবিনা ম্যাচা",
+     "price": "SAR 22",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "bottled-water",
+     "name": "বোতলজাত পানি",
+     "price": "SAR 1",
+     "image": null
+    },
+    {
+     "id": "talbinah-powder-sachet",
+     "name": "তালবিনা পাউডারের প্যাকেট",
+     "price": "SAR 25",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder-sachet",
+     "name": "Saweeg পাউডারের প্যাকেট",
+     "price": "SAR 25",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "mixed-nuts-sachet",
+     "name": "মিশ্র বাদামের প্যাকেট",
+     "price": "SAR 12",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "al-jabirah-sachet",
+     "name": "আল জাবিরাহ স্যাশে",
+     "price": "SAR 6",
+     "image": "haram-al-jabirah-sachet.webp"
+    },
+    {
+     "id": "safawi-dates-nuts-box",
+     "name": "বাদামভরা সাফাওয়ি খেজুরের বক্স",
+     "price": "SAR 78",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "ajwa-dates-nuts-box",
+     "name": "বাদামভরা আজওয়া খেজুরের বক্স",
+     "price": "SAR 85",
+     "image": null
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "আল জাবিরাহ স্যাশের বক্স",
+     "price": "SAR 68",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "উপহার বক্স",
+     "price": "SAR 42",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "saweeg-maamoul-box",
+     "name": "Saweeg মামুল বক্স",
+     "price": "SAR 78",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "পেকান বাদামের বাসবুসা বক্স",
+     "price": "SAR 51",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "sachet-box",
+     "name": "স্যাশের বক্স",
+     "price": "SAR 68",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "date-tart-box",
+     "name": "খেজুরের টার্ট বক্স",
+     "price": "SAR 51",
+     "image": null
+    }
+   ],
+   "extras": []
+  },
+  "/menu/haram/tr/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream-cup",
+     "name": "Talbinah Dondurma — Kap",
+     "price": "SAR 14",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "Talbinah Çikolatalı Dondurma — Kap",
+     "price": "SAR 14",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "Karışık Dondurma — Kap",
+     "price": "SAR 14",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "lotus-cheesecake",
+     "name": "Talbinah Cheesecake",
+     "price": "SAR 19",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "Damkah",
+     "price": "SAR 19",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "Saweeg Hurma",
+     "price": "SAR 19",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa",
+     "name": "Pekanlı Basbousa",
+     "price": "SAR 11",
+     "image": null
+    },
+    {
+     "id": "date-tart",
+     "name": "Hurmali Tart",
+     "price": "SAR 11",
+     "image": null
+    },
+    {
+     "id": "saweeg-maamoul",
+     "name": "Saweeg Maamoul",
+     "price": "SAR 21",
+     "image": null
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "Medine Peynirli Krep",
+     "price": "SAR 9",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "Medine Signature Krep",
+     "price": "SAR 9",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "Soğuk Talbinah",
+     "price": "SAR 15",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "Sıcak Talbinah",
+     "price": "SAR 15",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "Sıcak Talbinah (1 Litre)",
+     "price": "SAR 49",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "saudi-coffee",
+     "name": "Suudi Kahvesi",
+     "price": "SAR 6",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-plain",
+     "name": "Türk Kahvesi — Sade",
+     "price": "SAR 12",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-with-milk",
+     "name": "Türk Kahvesi — Sütlü",
+     "price": "SAR 12",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-hot",
+     "name": "Günün Sıcak Kahvesi",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-cold",
+     "name": "Günün Soğuk Kahvesi",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "tea",
+     "name": "Çay",
+     "price": "SAR 5",
+     "image": null
+    },
+    {
+     "id": "tea-thermos",
+     "name": "Termos Çay",
+     "price": "SAR 25",
+     "image": null
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "Talbinah Matcha",
+     "price": "SAR 22",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "bottled-water",
+     "name": "Şişe Su",
+     "price": "SAR 1",
+     "image": null
+    },
+    {
+     "id": "talbinah-powder-sachet",
+     "name": "Talbina Tozu Paketi",
+     "price": "SAR 25",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder-sachet",
+     "name": "Saweeg Tozu Paketi",
+     "price": "SAR 25",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "mixed-nuts-sachet",
+     "name": "Karışık Kuruyemiş Paketi",
+     "price": "SAR 12",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "al-jabirah-sachet",
+     "name": "Al Jabirah Saşesi",
+     "price": "SAR 6",
+     "image": "haram-al-jabirah-sachet.webp"
+    },
+    {
+     "id": "safawi-dates-nuts-box",
+     "name": "Kuruyemiş Dolgulu Safawi Hurma Kutusu",
+     "price": "SAR 78",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "ajwa-dates-nuts-box",
+     "name": "Kuruyemiş Dolgulu Ajwa Hurma Kutusu",
+     "price": "SAR 85",
+     "image": null
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "Al Jabirah Saşe Kutusu",
+     "price": "SAR 68",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "Hediye Kutusu",
+     "price": "SAR 42",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "saweeg-maamoul-box",
+     "name": "Saweeg Maamoul Kutusu",
+     "price": "SAR 78",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "Pekanlı Basbousa Kutusu",
+     "price": "SAR 51",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "sachet-box",
+     "name": "Saşe Kutusu",
+     "price": "SAR 68",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "date-tart-box",
+     "name": "Hurmali Tart Kutusu",
+     "price": "SAR 51",
+     "image": null
+    }
+   ],
+   "extras": []
+  },
+  "/menu/haram/fa/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream-cup",
+     "name": "بستنی تلبینه — لیوانی",
+     "price": "14 ریال سعودی",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "بستنی تلبینه شکلاتی — لیوانی",
+     "price": "14 ریال سعودی",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "بستنی میکس — لیوانی",
+     "price": "14 ریال سعودی",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "lotus-cheesecake",
+     "name": "چیزکیک تلبینه",
+     "price": "19 ریال سعودی",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "دمکه",
+     "price": "19 ریال سعودی",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "خرمای سوییق",
+     "price": "19 ریال سعودی",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa",
+     "name": "بسبوسه پکان",
+     "price": "11 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "date-tart",
+     "name": "تارت خرما",
+     "price": "11 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "saweeg-maamoul",
+     "name": "معمول سوییق",
+     "price": "21 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "کرپ مدینه پنیری",
+     "price": "9 ریال سعودی",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "کرپ مدینه سیگنیچر",
+     "price": "9 ریال سعودی",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "تلبینه سرد",
+     "price": "15 ریال سعودی",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "تلبینه گرم",
+     "price": "15 ریال سعودی",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "تلبینه گرم (۱ لیتر)",
+     "price": "49 ریال سعودی",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "saudi-coffee",
+     "name": "قهوه سعودی",
+     "price": "6 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-plain",
+     "name": "قهوه ترک — ساده",
+     "price": "12 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-with-milk",
+     "name": "قهوه ترک — با شیر",
+     "price": "12 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-hot",
+     "name": "قهوه داغ روز",
+     "price": "10 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-cold",
+     "name": "قهوه سرد روز",
+     "price": "10 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "tea",
+     "name": "چای",
+     "price": "5 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "tea-thermos",
+     "name": "فلاسک چای",
+     "price": "25 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "ماچا تلبینه",
+     "price": "22 ریال سعودی",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "bottled-water",
+     "name": "آب بطری",
+     "price": "1 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "talbinah-powder-sachet",
+     "name": "بسته پودر تلبینه",
+     "price": "25 ریال سعودی",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder-sachet",
+     "name": "بسته پودر سوییق",
+     "price": "25 ریال سعودی",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "mixed-nuts-sachet",
+     "name": "بسته آجیل مخلوط",
+     "price": "12 ریال سعودی",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "al-jabirah-sachet",
+     "name": "ساشه الجابره",
+     "price": "6 ریال سعودی",
+     "image": "haram-al-jabirah-sachet.webp"
+    },
+    {
+     "id": "safawi-dates-nuts-box",
+     "name": "باکس خرمای صفاوی پرشده با آجیل",
+     "price": "78 ریال سعودی",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "ajwa-dates-nuts-box",
+     "name": "باکس خرمای عجوه پرشده با آجیل",
+     "price": "85 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "باکس ساشه‌های الجابره",
+     "price": "68 ریال سعودی",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "باکس هدیه",
+     "price": "42 ریال سعودی",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "saweeg-maamoul-box",
+     "name": "باکس معمول سوییق",
+     "price": "78 ریال سعودی",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "باکس بسبوسه پکان",
+     "price": "51 ریال سعودی",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "sachet-box",
+     "name": "باکس ساشه",
+     "price": "68 ریال سعودی",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "date-tart-box",
+     "name": "باکس تارت خرما",
+     "price": "51 ریال سعودی",
+     "image": null
+    }
+   ],
+   "extras": []
+  },
+  "/menu/haram/fr/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream-cup",
+     "name": "Glace à la talbinah — Pot",
+     "price": "14 SAR",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "Glace à la talbinah au chocolat — Pot",
+     "price": "14 SAR",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "Glace mixte — Pot",
+     "price": "14 SAR",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "lotus-cheesecake",
+     "name": "Cheesecake à la talbinah",
+     "price": "19 SAR",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "Damkah",
+     "price": "19 SAR",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "Dattes Saweeg",
+     "price": "19 SAR",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa",
+     "name": "Basbousa aux noix de pécan",
+     "price": "11 SAR",
+     "image": null
+    },
+    {
+     "id": "date-tart",
+     "name": "Tarte aux dattes",
+     "price": "11 SAR",
+     "image": null
+    },
+    {
+     "id": "saweeg-maamoul",
+     "name": "Maamoul Saweeg",
+     "price": "21 SAR",
+     "image": null
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "Crêpe médinoise au fromage",
+     "price": "9 SAR",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "Crêpe médinoise Signature",
+     "price": "9 SAR",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "Talbinah froide",
+     "price": "15 SAR",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "Talbinah chaude",
+     "price": "15 SAR",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "Talbinah chaude (1 litre)",
+     "price": "49 SAR",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "saudi-coffee",
+     "name": "Café saoudien",
+     "price": "6 SAR",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-plain",
+     "name": "Café turc — Nature",
+     "price": "12 SAR",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-with-milk",
+     "name": "Café turc — Au lait",
+     "price": "12 SAR",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-hot",
+     "name": "Café du jour chaud",
+     "price": "10 SAR",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-cold",
+     "name": "Café du jour froid",
+     "price": "10 SAR",
+     "image": null
+    },
+    {
+     "id": "tea",
+     "name": "Thé",
+     "price": "5 SAR",
+     "image": null
+    },
+    {
+     "id": "tea-thermos",
+     "name": "Thermos de thé",
+     "price": "25 SAR",
+     "image": null
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "Matcha à la talbinah",
+     "price": "22 SAR",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "bottled-water",
+     "name": "Eau en bouteille",
+     "price": "1 SAR",
+     "image": null
+    },
+    {
+     "id": "talbinah-powder-sachet",
+     "name": "Paquet de poudre de talbinah",
+     "price": "25 SAR",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder-sachet",
+     "name": "Paquet de poudre Saweeg",
+     "price": "25 SAR",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "mixed-nuts-sachet",
+     "name": "Paquet de fruits à coque mélangés",
+     "price": "12 SAR",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "al-jabirah-sachet",
+     "name": "Sachet Al Jabirah",
+     "price": "6 SAR",
+     "image": "haram-al-jabirah-sachet.webp"
+    },
+    {
+     "id": "safawi-dates-nuts-box",
+     "name": "Boîte de dattes Safawi farcies aux noix",
+     "price": "78 SAR",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "ajwa-dates-nuts-box",
+     "name": "Boîte de dattes Ajwa farcies aux noix",
+     "price": "85 SAR",
+     "image": null
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "Boîte de sachets Al Jabirah",
+     "price": "68 SAR",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "Boîte cadeau",
+     "price": "42 SAR",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "saweeg-maamoul-box",
+     "name": "Boîte de Maamoul Saweeg",
+     "price": "78 SAR",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "Boîte de Basbousa aux noix de pécan",
+     "price": "51 SAR",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "sachet-box",
+     "name": "Boîte de sachets",
+     "price": "68 SAR",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "date-tart-box",
+     "name": "Boîte de tarte aux dattes",
+     "price": "51 SAR",
+     "image": null
+    }
+   ],
+   "extras": []
+  },
+  "/menu/haram/ms/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream-cup",
+     "name": "Ais Krim Talbinah — Cawan",
+     "price": "SAR 14",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "Ais Krim Talbinah Coklat — Cawan",
+     "price": "SAR 14",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "Ais Krim Campuran — Cawan",
+     "price": "SAR 14",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "lotus-cheesecake",
+     "name": "Kek Keju Talbinah",
+     "price": "SAR 19",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "Damkah",
+     "price": "SAR 19",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "Kurma Saweeg",
+     "price": "SAR 19",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa",
+     "name": "Basbousa Pecan",
+     "price": "SAR 11",
+     "image": null
+    },
+    {
+     "id": "date-tart",
+     "name": "Tart Kurma",
+     "price": "SAR 11",
+     "image": null
+    },
+    {
+     "id": "saweeg-maamoul",
+     "name": "Maamoul Saweeg",
+     "price": "SAR 21",
+     "image": null
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "Krep Madinah Keju",
+     "price": "SAR 9",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "Krep Madinah Signature",
+     "price": "SAR 9",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "Talbinah Sejuk",
+     "price": "SAR 15",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "Talbinah Panas",
+     "price": "SAR 15",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "Talbinah Panas (1 Liter)",
+     "price": "SAR 49",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "saudi-coffee",
+     "name": "Kopi Saudi",
+     "price": "SAR 6",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-plain",
+     "name": "Kopi Turki — Kosong",
+     "price": "SAR 12",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-with-milk",
+     "name": "Kopi Turki — Dengan Susu",
+     "price": "SAR 12",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-hot",
+     "name": "Kopi Hari Ini Panas",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-cold",
+     "name": "Kopi Hari Ini Sejuk",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "tea",
+     "name": "Teh",
+     "price": "SAR 5",
+     "image": null
+    },
+    {
+     "id": "tea-thermos",
+     "name": "Termos Teh",
+     "price": "SAR 25",
+     "image": null
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "Matcha Talbinah",
+     "price": "SAR 22",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "bottled-water",
+     "name": "Air Botol",
+     "price": "SAR 1",
+     "image": null
+    },
+    {
+     "id": "talbinah-powder-sachet",
+     "name": "Pek Serbuk Talbinah",
+     "price": "SAR 25",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder-sachet",
+     "name": "Pek Serbuk Saweeg",
+     "price": "SAR 25",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "mixed-nuts-sachet",
+     "name": "Pek Kacang Campuran",
+     "price": "SAR 12",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "al-jabirah-sachet",
+     "name": "Paket Al Jabirah",
+     "price": "SAR 6",
+     "image": "haram-al-jabirah-sachet.webp"
+    },
+    {
+     "id": "safawi-dates-nuts-box",
+     "name": "Kotak Kurma Safawi Berinti Kacang",
+     "price": "SAR 78",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "ajwa-dates-nuts-box",
+     "name": "Kotak Kurma Ajwa Berinti Kacang",
+     "price": "SAR 85",
+     "image": null
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "Kotak Saset Al Jabirah",
+     "price": "SAR 68",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "Kotak Hadiah",
+     "price": "SAR 42",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "saweeg-maamoul-box",
+     "name": "Kotak Maamoul Saweeg",
+     "price": "SAR 78",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "Kotak Basbousa Pecan",
+     "price": "SAR 51",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "sachet-box",
+     "name": "Kotak Paket",
+     "price": "SAR 68",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "date-tart-box",
+     "name": "Kotak Tart Kurma",
+     "price": "SAR 51",
+     "image": null
+    }
+   ],
+   "extras": []
+  },
+  "/menu/haram/ru/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream-cup",
+     "name": "Мороженое из тальбины — стаканчик",
+     "price": "14 SAR",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "Шоколадное мороженое из тальбины — стаканчик",
+     "price": "14 SAR",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "Мороженое микс — стаканчик",
+     "price": "14 SAR",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "lotus-cheesecake",
+     "name": "Чизкейк из тальбины",
+     "price": "19 SAR",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "Дамка",
+     "price": "19 SAR",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "Финики Saweeg",
+     "price": "19 SAR",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa",
+     "name": "Басбуса с пеканом",
+     "price": "11 SAR",
+     "image": null
+    },
+    {
+     "id": "date-tart",
+     "name": "Тарт с финиками",
+     "price": "11 SAR",
+     "image": null
+    },
+    {
+     "id": "saweeg-maamoul",
+     "name": "Маамуль Saweeg",
+     "price": "21 SAR",
+     "image": null
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "Мединский креп с сыром",
+     "price": "9 SAR",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "Мединский креп Signature",
+     "price": "9 SAR",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "Холодная тальбина",
+     "price": "15 SAR",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "Горячая тальбина",
+     "price": "15 SAR",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "Горячая тальбина (1 литр)",
+     "price": "49 SAR",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "saudi-coffee",
+     "name": "Саудовский кофе",
+     "price": "6 SAR",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-plain",
+     "name": "Турецкий кофе — Чёрный",
+     "price": "12 SAR",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-with-milk",
+     "name": "Турецкий кофе — С молоком",
+     "price": "12 SAR",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-hot",
+     "name": "Горячий кофе дня",
+     "price": "10 SAR",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-cold",
+     "name": "Холодный кофе дня",
+     "price": "10 SAR",
+     "image": null
+    },
+    {
+     "id": "tea",
+     "name": "Чай",
+     "price": "5 SAR",
+     "image": null
+    },
+    {
+     "id": "tea-thermos",
+     "name": "Термос чая",
+     "price": "25 SAR",
+     "image": null
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "Матча с тальбиной",
+     "price": "22 SAR",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "bottled-water",
+     "name": "Бутилированная вода",
+     "price": "1 SAR",
+     "image": null
+    },
+    {
+     "id": "talbinah-powder-sachet",
+     "name": "Упаковка порошка тальбины",
+     "price": "25 SAR",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder-sachet",
+     "name": "Упаковка порошка Saweeg",
+     "price": "25 SAR",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "mixed-nuts-sachet",
+     "name": "Упаковка ореховой смеси",
+     "price": "12 SAR",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "al-jabirah-sachet",
+     "name": "Саше Al Jabirah",
+     "price": "6 SAR",
+     "image": "haram-al-jabirah-sachet.webp"
+    },
+    {
+     "id": "safawi-dates-nuts-box",
+     "name": "Набор фиников Сафави с орехами",
+     "price": "78 SAR",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "ajwa-dates-nuts-box",
+     "name": "Набор фиников Аджва с орехами",
+     "price": "85 SAR",
+     "image": null
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "Коробка саше Al Jabirah",
+     "price": "68 SAR",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "Подарочный набор",
+     "price": "42 SAR",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "saweeg-maamoul-box",
+     "name": "Набор маамуль Saweeg",
+     "price": "78 SAR",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "Набор басбусы с пеканом",
+     "price": "51 SAR",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "sachet-box",
+     "name": "Набор саше",
+     "price": "68 SAR",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "date-tart-box",
+     "name": "Набор тартов с финиками",
+     "price": "51 SAR",
+     "image": null
+    }
+   ],
+   "extras": []
+  },
+  "/menu/ipad/maqsed/ar/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream",
+     "name": "آيس كريم تلبينة",
+     "price": "14 ر.س",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "mango-ice-cream-cup",
+     "name": "آيس كريم مانجا – كوب",
+     "price": "14 ر.س",
+     "image": null
+    },
+    {
+     "id": "mango-ice-cream-biscuit",
+     "name": "آيس كريم مانجا – بسكوت",
+     "price": "10 ر.س",
+     "image": null
+    },
+    {
+     "id": "mixed-mango-ice-cream-cup",
+     "name": "آيس كريم مكس (تلبينة + مانجا) – كوب",
+     "price": "14 ر.س",
+     "image": null
+    },
+    {
+     "id": "mixed-mango-ice-cream-biscuit",
+     "name": "آيس كريم مكس (تلبينة + مانجا) – بسكوت",
+     "price": "10 ر.س",
+     "image": null
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "تلبينة باردة",
+     "price": "15 ر.س",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "تلبينة حارة",
+     "price": "15 ر.س",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "ماتشا تلبينة",
+     "price": "22 ر.س",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "تلبينة حارة – 1 لتر",
+     "price": "49 ر.س",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "talbinah-lotus-cheesecake",
+     "name": "تشيز كيك تلبينة",
+     "price": "19 ر.س",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "تمر بالسويق",
+     "price": "19 ر.س",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "الدمكة",
+     "price": "19 ر.س",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "maamoul-box",
+     "name": "بوكس معمول",
+     "price": "78 ر.س",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "safawi-dates-gift-box",
+     "name": "بوكس تمر صفاوي محشي مكسرات",
+     "price": "78 ر.س",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "date-pecan-tart-box",
+     "name": "بوكس تارت التمر والبيكان",
+     "price": "51 ر.س",
+     "image": "date-pecan-tart-box.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "بوكس بسبوسة بيكان",
+     "price": "51 ر.س",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "talbinah-sachet-box",
+     "name": "بوكس أظرف التلبينة",
+     "price": "68 ر.س",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "بوكس أظرف الجابرة",
+     "price": "68 ر.س",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "بوكس الإهداء",
+     "price": "42 ر.س",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "talbinah-powder",
+     "name": "بودرة تلبينة نبوية",
+     "price": "25 ر.س",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder",
+     "name": "بودرة سويق",
+     "price": "25 ر.س",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "talbinah-sachets",
+     "name": "أظرف التلبينة",
+     "price": "6 ر.س",
+     "image": "talbinah-sachets.webp"
+    },
+    {
+     "id": "mixed-caramelized-nuts-sachet",
+     "name": "ظرف مكسرات مكرملة مكس",
+     "price": "12 ر.س",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "saudi-coffee-cup",
+     "name": "كوب قهوة سعودية",
+     "price": "6 ر.س",
+     "image": null
+    },
+    {
+     "id": "saudi-coffee-dallah-with-sweets",
+     "name": "دلة قهوة سعودية مع حلى",
+     "price": "39 ر.س",
+     "image": null
+    },
+    {
+     "id": "water",
+     "name": "ماء",
+     "price": "1 ر.س",
+     "image": null
+    },
+    {
+     "id": "maamoul",
+     "name": "معمول",
+     "price": "21 ر.س",
+     "image": null
+    },
+    {
+     "id": "tart",
+     "name": "تارت",
+     "price": "11 ر.س",
+     "image": null
+    },
+    {
+     "id": "basbousa",
+     "name": "بسبوسة",
+     "price": "11 ر.س",
+     "image": null
+    }
+   ],
+   "extras": []
+  },
+  "/menu/ipad/maqsed/en/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream",
+     "name": "Talbinah Ice Cream",
+     "price": "SAR 14",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "mango-ice-cream-cup",
+     "name": "Mango Ice Cream – Cup",
+     "price": "SAR 14",
+     "image": null
+    },
+    {
+     "id": "mango-ice-cream-biscuit",
+     "name": "Mango Ice Cream – Biscuit",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "mixed-mango-ice-cream-cup",
+     "name": "Mixed Ice Cream (Talbinah + Mango) – Cup",
+     "price": "SAR 14",
+     "image": null
+    },
+    {
+     "id": "mixed-mango-ice-cream-biscuit",
+     "name": "Mixed Ice Cream (Talbinah + Mango) – Biscuit",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "Cold Talbinah",
+     "price": "SAR 15",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "Hot Talbinah",
+     "price": "SAR 15",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "Talbinah Matcha",
+     "price": "SAR 22",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "Hot Talbinah – 1 Liter",
+     "price": "SAR 49",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "talbinah-lotus-cheesecake",
+     "name": "Talbinah Cheesecake",
+     "price": "SAR 19",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "Dates with Saweeg (Millet)",
+     "price": "SAR 19",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "Damkah",
+     "price": "SAR 19",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "maamoul-box",
+     "name": "Maamoul Box",
+     "price": "SAR 78",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "safawi-dates-gift-box",
+     "name": "Safawi Dates Stuffed with Mixed Nuts Gift Box",
+     "price": "SAR 78",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "date-pecan-tart-box",
+     "name": "Date Pecan Tart Box",
+     "price": "SAR 51",
+     "image": "date-pecan-tart-box.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "Pecan Basbousa Box",
+     "price": "SAR 51",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "talbinah-sachet-box",
+     "name": "Talbinah Sachet Box",
+     "price": "SAR 68",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "Al Jabirah Sachet Box",
+     "price": "SAR 68",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "Gift Box",
+     "price": "SAR 42",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "talbinah-powder",
+     "name": "Talbinah Powder Pack",
+     "price": "SAR 25",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder",
+     "name": "Saweeg Powder Pack",
+     "price": "SAR 25",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "talbinah-sachets",
+     "name": "Talbinah Sachets",
+     "price": "SAR 6",
+     "image": "talbinah-sachets.webp"
+    },
+    {
+     "id": "mixed-caramelized-nuts-sachet",
+     "name": "Mixed Nuts Pack",
+     "price": "SAR 12",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "saudi-coffee-cup",
+     "name": "Saudi Coffee",
+     "price": "SAR 6",
+     "image": null
+    },
+    {
+     "id": "saudi-coffee-dallah-with-sweets",
+     "name": "Saudi Coffee",
+     "price": "SAR 39",
+     "image": null
+    },
+    {
+     "id": "water",
+     "name": "Water",
+     "price": "SAR 1",
+     "image": null
+    },
+    {
+     "id": "maamoul",
+     "name": "Maamoul",
+     "price": "SAR 21",
+     "image": null
+    },
+    {
+     "id": "tart",
+     "name": "Tart",
+     "price": "SAR 11",
+     "image": null
+    },
+    {
+     "id": "basbousa",
+     "name": "Basbousa",
+     "price": "SAR 11",
+     "image": null
+    }
+   ],
+   "extras": []
+  },
+  "/menu/ipad/bustan/ar/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream",
+     "name": "آيس كريم تلبينة",
+     "price": "14 ر.س",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "آيس كريم تلبينة شوكلت – كوب",
+     "price": "14 ر.س",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "آيس كريم مكس (تلبينة + شوكولاتة) – كوب",
+     "price": "14 ر.س",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "تلبينة باردة",
+     "price": "15 ر.س",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "تلبينة حارة",
+     "price": "15 ر.س",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "ماتشا تلبينة",
+     "price": "22 ر.س",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "talbinah-lotus-cheesecake",
+     "name": "تشيز كيك تلبينة",
+     "price": "19 ر.س",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "تمر بالسويق",
+     "price": "19 ر.س",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "الدمكة",
+     "price": "19 ر.س",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "كريب مديني أجبان",
+     "price": "9 ر.س",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "كريب مديني سجنتشر",
+     "price": "9 ر.س",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "maamoul-box",
+     "name": "بوكس معمول",
+     "price": "78 ر.س",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "safawi-dates-gift-box",
+     "name": "بوكس تمر صفاوي محشي مكسرات",
+     "price": "78 ر.س",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "date-pecan-tart-box",
+     "name": "بوكس تارت التمر والبيكان",
+     "price": "51 ر.س",
+     "image": "date-pecan-tart-box.webp"
+    },
+    {
+     "id": "talbinah-sachet-box",
+     "name": "بوكس أظرف التلبينة",
+     "price": "68 ر.س",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "بوكس أظرف الجابرة",
+     "price": "68 ر.س",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "بوكس الإهداء",
+     "price": "42 ر.س",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "talbinah-powder",
+     "name": "بودرة تلبينة نبوية",
+     "price": "25 ر.س",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder",
+     "name": "بودرة سويق",
+     "price": "25 ر.س",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "talbinah-sachets",
+     "name": "أظرف التلبينة",
+     "price": "6 ر.س",
+     "image": "talbinah-sachets.webp"
+    },
+    {
+     "id": "mixed-caramelized-nuts-sachet",
+     "name": "ظرف مكسرات مكرملة مكس",
+     "price": "12 ر.س",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "saudi-coffee-cup",
+     "name": "كوب قهوة سعودية",
+     "price": "6 ر.س",
+     "image": null
+    },
+    {
+     "id": "saudi-coffee-dallah",
+     "name": "دلة قهوة سعودية",
+     "price": "21 ر.س",
+     "image": null
+    },
+    {
+     "id": "saudi-coffee-dallah-with-sweets",
+     "name": "دلة قهوة سعودية مع حلى",
+     "price": "39 ر.س",
+     "image": null
+    },
+    {
+     "id": "water",
+     "name": "ماء",
+     "price": "1 ر.س",
+     "image": null
+    },
+    {
+     "id": "maamoul",
+     "name": "معمول",
+     "price": "21 ر.س",
+     "image": null
+    },
+    {
+     "id": "tart",
+     "name": "تارت",
+     "price": "11 ر.س",
+     "image": null
+    },
+    {
+     "id": "basbousa",
+     "name": "بسبوسة",
+     "price": "11 ر.س",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-bustan",
+     "name": "قهوة اليوم",
+     "price": "10 ر.س",
+     "image": null
+    },
+    {
+     "id": "tea",
+     "name": "شاهي",
+     "price": "5 ر.س",
+     "image": null
+    },
+    {
+     "id": "tea-flask",
+     "name": "شاهي",
+     "price": "25 ر.س",
+     "image": null
+    }
+   ],
+   "extras": []
+  },
+  "/menu/ipad/bustan/en/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream",
+     "name": "Talbinah Ice Cream",
+     "price": "SAR 14",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "Talbinah Chocolate Ice Cream – Cup",
+     "price": "SAR 14",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "Mixed Ice Cream (Talbinah + Chocolate) – Cup",
+     "price": "SAR 14",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "Cold Talbinah",
+     "price": "SAR 15",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "Hot Talbinah",
+     "price": "SAR 15",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "Talbinah Matcha",
+     "price": "SAR 22",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "talbinah-lotus-cheesecake",
+     "name": "Talbinah Cheesecake",
+     "price": "SAR 19",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "Dates with Saweeg (Millet)",
+     "price": "SAR 19",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "Damkah",
+     "price": "SAR 19",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "Madini Crepe Cheese",
+     "price": "SAR 9",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "Madini Crepe Signature",
+     "price": "SAR 9",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "maamoul-box",
+     "name": "Maamoul Box",
+     "price": "SAR 78",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "safawi-dates-gift-box",
+     "name": "Safawi Dates Stuffed with Mixed Nuts Gift Box",
+     "price": "SAR 78",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "date-pecan-tart-box",
+     "name": "Date Pecan Tart Box",
+     "price": "SAR 51",
+     "image": "date-pecan-tart-box.webp"
+    },
+    {
+     "id": "talbinah-sachet-box",
+     "name": "Talbinah Sachet Box",
+     "price": "SAR 68",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "Al Jabirah Sachet Box",
+     "price": "SAR 68",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "Gift Box",
+     "price": "SAR 42",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "talbinah-powder",
+     "name": "Talbinah Powder Pack",
+     "price": "SAR 25",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder",
+     "name": "Saweeg Powder Pack",
+     "price": "SAR 25",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "talbinah-sachets",
+     "name": "Talbinah Sachets",
+     "price": "SAR 6",
+     "image": "talbinah-sachets.webp"
+    },
+    {
+     "id": "mixed-caramelized-nuts-sachet",
+     "name": "Mixed Nuts Pack",
+     "price": "SAR 12",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "saudi-coffee-cup",
+     "name": "Saudi Coffee",
+     "price": "SAR 6",
+     "image": null
+    },
+    {
+     "id": "saudi-coffee-dallah",
+     "name": "Saudi Coffee",
+     "price": "SAR 21",
+     "image": null
+    },
+    {
+     "id": "saudi-coffee-dallah-with-sweets",
+     "name": "Saudi Coffee",
+     "price": "SAR 39",
+     "image": null
+    },
+    {
+     "id": "water",
+     "name": "Water",
+     "price": "SAR 1",
+     "image": null
+    },
+    {
+     "id": "maamoul",
+     "name": "Maamoul",
+     "price": "SAR 21",
+     "image": null
+    },
+    {
+     "id": "tart",
+     "name": "Tart",
+     "price": "SAR 11",
+     "image": null
+    },
+    {
+     "id": "basbousa",
+     "name": "Basbousa",
+     "price": "SAR 11",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-bustan",
+     "name": "Coffee of the Day",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "tea",
+     "name": "Tea",
+     "price": "SAR 5",
+     "image": null
+    },
+    {
+     "id": "tea-flask",
+     "name": "Tea",
+     "price": "SAR 25",
+     "image": null
+    }
+   ],
+   "extras": []
+  },
+  "/menu/ipad/haram/ar/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream-cup",
+     "name": "آيس كريم تلبينة — كوب",
+     "price": "14 ر.س",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "آيس كريم تلبينة شوكلت — كوب",
+     "price": "14 ر.س",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "آيس كريم مكس — كوب",
+     "price": "14 ر.س",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "lotus-cheesecake",
+     "name": "تشيز كيك تلبينة",
+     "price": "19 ر.س",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "دمكة",
+     "price": "19 ر.س",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "تمر سويق",
+     "price": "19 ر.س",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa",
+     "name": "بسبوسة بيكان",
+     "price": "11 ر.س",
+     "image": null
+    },
+    {
+     "id": "date-tart",
+     "name": "تارت تمر",
+     "price": "11 ر.س",
+     "image": null
+    },
+    {
+     "id": "saweeg-maamoul",
+     "name": "معمول سويق",
+     "price": "21 ر.س",
+     "image": null
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "كريب مديني أجبان",
+     "price": "9 ر.س",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "كريب مديني سجنتشر",
+     "price": "9 ر.س",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "تلبينة باردة",
+     "price": "15 ر.س",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "تلبينة حارة",
+     "price": "15 ر.س",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "تلبينة حارة (1 لتر)",
+     "price": "49 ر.س",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "saudi-coffee",
+     "name": "قهوة سعودية",
+     "price": "6 ر.س",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-plain",
+     "name": "قهوة تركية سادة",
+     "price": "12 ر.س",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-with-milk",
+     "name": "قهوة تركية بالحليب",
+     "price": "12 ر.س",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-hot",
+     "name": "قهوة اليوم الحارة",
+     "price": "10 ر.س",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-cold",
+     "name": "قهوة اليوم الباردة",
+     "price": "10 ر.س",
+     "image": null
+    },
+    {
+     "id": "tea",
+     "name": "شاهي",
+     "price": "5 ر.س",
+     "image": null
+    },
+    {
+     "id": "tea-thermos",
+     "name": "ثلاجة شاهي",
+     "price": "25 ر.س",
+     "image": null
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "ماتشا تلبينة",
+     "price": "22 ر.س",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "bottled-water",
+     "name": "مياه معبأة",
+     "price": "1 ر.س",
+     "image": null
+    },
+    {
+     "id": "talbinah-powder-sachet",
+     "name": "ظرف بودرة تلبينة",
+     "price": "25 ر.س",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder-sachet",
+     "name": "ظرف بودرة سويق",
+     "price": "25 ر.س",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "mixed-nuts-sachet",
+     "name": "ظرف مكسرات مكس",
+     "price": "12 ر.س",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "al-jabirah-sachet",
+     "name": "ظرف الجابرة",
+     "price": "6 ر.س",
+     "image": "haram-al-jabirah-sachet.webp"
+    },
+    {
+     "id": "safawi-dates-nuts-box",
+     "name": "بوكس تمر صفاوي محشي بالمكسرات",
+     "price": "78 ر.س",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "ajwa-dates-nuts-box",
+     "name": "بوكس تمر عجوة محشي بالمكسرات",
+     "price": "85 ر.س",
+     "image": null
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "بوكس أظرف الجابرة",
+     "price": "68 ر.س",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "بوكس الإهداء",
+     "price": "42 ر.س",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "saweeg-maamoul-box",
+     "name": "بوكس معمول سويق",
+     "price": "78 ر.س",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "بوكس بسبوسة بيكان",
+     "price": "51 ر.س",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "sachet-box",
+     "name": "بوكس الأظرف",
+     "price": "68 ر.س",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "date-tart-box",
+     "name": "بوكس تارت تمر",
+     "price": "51 ر.س",
+     "image": null
+    }
+   ],
+   "extras": []
+  },
+  "/menu/ipad/haram/en/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream-cup",
+     "name": "Talbinah Ice Cream — Cup",
+     "price": "SAR 14",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "Talbinah Chocolate Ice Cream — Cup",
+     "price": "SAR 14",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "Mixed Ice Cream — Cup",
+     "price": "SAR 14",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "lotus-cheesecake",
+     "name": "Talbinah Cheesecake",
+     "price": "SAR 19",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "Damkah",
+     "price": "SAR 19",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "Saweeg Dates",
+     "price": "SAR 19",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa",
+     "name": "Pecan Basbousa",
+     "price": "SAR 11",
+     "image": null
+    },
+    {
+     "id": "date-tart",
+     "name": "Date Tart",
+     "price": "SAR 11",
+     "image": null
+    },
+    {
+     "id": "saweeg-maamoul",
+     "name": "Saweeg Maamoul",
+     "price": "SAR 21",
+     "image": null
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "Madini Crepe Cheese",
+     "price": "SAR 9",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "Madini Crepe Signature",
+     "price": "SAR 9",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "Cold Talbinah",
+     "price": "SAR 15",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "Hot Talbinah",
+     "price": "SAR 15",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "Hot Talbinah (1 Litre)",
+     "price": "SAR 49",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "saudi-coffee",
+     "name": "Saudi Coffee",
+     "price": "SAR 6",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-plain",
+     "name": "Turkish Coffee — Plain",
+     "price": "SAR 12",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-with-milk",
+     "name": "Turkish Coffee — With Milk",
+     "price": "SAR 12",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-hot",
+     "name": "Hot Coffee of the Day",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-cold",
+     "name": "Iced Coffee of the Day",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "tea",
+     "name": "Tea",
+     "price": "SAR 5",
+     "image": null
+    },
+    {
+     "id": "tea-thermos",
+     "name": "Tea Thermos",
+     "price": "SAR 25",
+     "image": null
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "Talbinah Matcha",
+     "price": "SAR 22",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "bottled-water",
+     "name": "Bottled Water",
+     "price": "SAR 1",
+     "image": null
+    },
+    {
+     "id": "talbinah-powder-sachet",
+     "name": "Talbinah Powder Pack",
+     "price": "SAR 25",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder-sachet",
+     "name": "Saweeg Powder Pack",
+     "price": "SAR 25",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "mixed-nuts-sachet",
+     "name": "Mixed Nuts Pack",
+     "price": "SAR 12",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "al-jabirah-sachet",
+     "name": "Al Jabirah Sachet",
+     "price": "SAR 6",
+     "image": "haram-al-jabirah-sachet.webp"
+    },
+    {
+     "id": "safawi-dates-nuts-box",
+     "name": "Safawi Dates Stuffed with Nuts Box",
+     "price": "SAR 78",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "ajwa-dates-nuts-box",
+     "name": "Ajwa Dates Stuffed with Nuts Box",
+     "price": "SAR 85",
+     "image": null
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "Al Jabirah Sachet Box",
+     "price": "SAR 68",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "Gift Box",
+     "price": "SAR 42",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "saweeg-maamoul-box",
+     "name": "Saweeg Maamoul Box",
+     "price": "SAR 78",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "Pecan Basbousa Box",
+     "price": "SAR 51",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "sachet-box",
+     "name": "Sachet Box",
+     "price": "SAR 68",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "date-tart-box",
+     "name": "Date Tart Box",
+     "price": "SAR 51",
+     "image": null
+    }
+   ],
+   "extras": []
+  },
+  "/menu/ipad/haram/ur/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream-cup",
+     "name": "تلبینہ آئس کریم — کپ",
+     "price": "14 سعودی ریال",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "تلبینہ چاکلیٹ آئس کریم — کپ",
+     "price": "14 سعودی ریال",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "مکس آئس کریم — کپ",
+     "price": "14 سعودی ریال",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "lotus-cheesecake",
+     "name": "تلبینہ چیز کیک",
+     "price": "19 سعودی ریال",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "دمکہ",
+     "price": "19 سعودی ریال",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "سویق کھجور",
+     "price": "19 سعودی ریال",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa",
+     "name": "پیکان بسبوسہ",
+     "price": "11 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "date-tart",
+     "name": "کھجور ٹارٹ",
+     "price": "11 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "saweeg-maamoul",
+     "name": "سویق معمول",
+     "price": "21 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "مدینی کریپ پنیر",
+     "price": "9 سعودی ریال",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "مدینی کریپ سگنیچر",
+     "price": "9 سعودی ریال",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "ٹھنڈا تلبینہ",
+     "price": "15 سعودی ریال",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "گرم تلبینہ",
+     "price": "15 سعودی ریال",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "گرم تلبینہ (1 لیٹر)",
+     "price": "49 سعودی ریال",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "saudi-coffee",
+     "name": "سعودی کافی",
+     "price": "6 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-plain",
+     "name": "ترکی کافی — سادہ",
+     "price": "12 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-with-milk",
+     "name": "ترکی کافی — دودھ کے ساتھ",
+     "price": "12 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-hot",
+     "name": "آج کی گرم کافی",
+     "price": "10 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-cold",
+     "name": "آج کی ٹھنڈی کافی",
+     "price": "10 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "tea",
+     "name": "چائے",
+     "price": "5 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "tea-thermos",
+     "name": "چائے کا تھرمس",
+     "price": "25 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "تلبینہ ماچا",
+     "price": "22 سعودی ریال",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "bottled-water",
+     "name": "بوتل بند پانی",
+     "price": "1 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "talbinah-powder-sachet",
+     "name": "تلبینہ پاؤڈر پیک",
+     "price": "25 سعودی ریال",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder-sachet",
+     "name": "سویق پاؤڈر پیک",
+     "price": "25 سعودی ریال",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "mixed-nuts-sachet",
+     "name": "مکس خشک میوہ پیک",
+     "price": "12 سعودی ریال",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "al-jabirah-sachet",
+     "name": "الجبیرہ ساشے",
+     "price": "6 سعودی ریال",
+     "image": "haram-al-jabirah-sachet.webp"
+    },
+    {
+     "id": "safawi-dates-nuts-box",
+     "name": "خشک میوہ سے بھرا صفاوی کھجور باکس",
+     "price": "78 سعودی ریال",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "ajwa-dates-nuts-box",
+     "name": "خشک میوہ سے بھرا عجوة کھجور باکس",
+     "price": "85 سعودی ریال",
+     "image": null
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "الجبیرہ ساشوں کا باکس",
+     "price": "68 سعودی ریال",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "تحفہ باکس",
+     "price": "42 سعودی ریال",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "saweeg-maamoul-box",
+     "name": "سویق معمول باکس",
+     "price": "78 سعودی ریال",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "پیکان بسبوسہ باکس",
+     "price": "51 سعودی ریال",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "sachet-box",
+     "name": "ساشے باکس",
+     "price": "68 سعودی ریال",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "date-tart-box",
+     "name": "کھجور ٹارٹ باکس",
+     "price": "51 سعودی ریال",
+     "image": null
+    }
+   ],
+   "extras": []
+  },
+  "/menu/ipad/haram/id/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream-cup",
+     "name": "Es Krim Talbinah — Cup",
+     "price": "SAR 14",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "Es Krim Talbinah Cokelat — Cup",
+     "price": "SAR 14",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "Es Krim Campur — Cup",
+     "price": "SAR 14",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "lotus-cheesecake",
+     "name": "Cheesecake Talbinah",
+     "price": "SAR 19",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "Damkah",
+     "price": "SAR 19",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "Kurma Saweeg",
+     "price": "SAR 19",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa",
+     "name": "Basbousa Pecan",
+     "price": "SAR 11",
+     "image": null
+    },
+    {
+     "id": "date-tart",
+     "name": "Tart Kurma",
+     "price": "SAR 11",
+     "image": null
+    },
+    {
+     "id": "saweeg-maamoul",
+     "name": "Maamoul Saweeg",
+     "price": "SAR 21",
+     "image": null
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "Crepe Madinah Keju",
+     "price": "SAR 9",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "Crepe Madinah Signature",
+     "price": "SAR 9",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "Talbinah Dingin",
+     "price": "SAR 15",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "Talbinah Panas",
+     "price": "SAR 15",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "Talbinah Panas (1 Liter)",
+     "price": "SAR 49",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "saudi-coffee",
+     "name": "Kopi Saudi",
+     "price": "SAR 6",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-plain",
+     "name": "Kopi Turki — Tanpa Susu",
+     "price": "SAR 12",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-with-milk",
+     "name": "Kopi Turki — Dengan Susu",
+     "price": "SAR 12",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-hot",
+     "name": "Kopi Hari Ini Panas",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-cold",
+     "name": "Kopi Hari Ini Dingin",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "tea",
+     "name": "Teh",
+     "price": "SAR 5",
+     "image": null
+    },
+    {
+     "id": "tea-thermos",
+     "name": "Termos Teh",
+     "price": "SAR 25",
+     "image": null
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "Matcha Talbinah",
+     "price": "SAR 22",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "bottled-water",
+     "name": "Air Minum Kemasan",
+     "price": "SAR 1",
+     "image": null
+    },
+    {
+     "id": "talbinah-powder-sachet",
+     "name": "Kemasan Bubuk Talbinah",
+     "price": "SAR 25",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder-sachet",
+     "name": "Kemasan Bubuk Saweeg",
+     "price": "SAR 25",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "mixed-nuts-sachet",
+     "name": "Kemasan Kacang Campur",
+     "price": "SAR 12",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "al-jabirah-sachet",
+     "name": "Saset Al Jabirah",
+     "price": "SAR 6",
+     "image": "haram-al-jabirah-sachet.webp"
+    },
+    {
+     "id": "safawi-dates-nuts-box",
+     "name": "Kotak Kurma Safawi Isi Kacang",
+     "price": "SAR 78",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "ajwa-dates-nuts-box",
+     "name": "Kotak Kurma Ajwa Isi Kacang",
+     "price": "SAR 85",
+     "image": null
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "Kotak Saset Al Jabirah",
+     "price": "SAR 68",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "Kotak Hadiah",
+     "price": "SAR 42",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "saweeg-maamoul-box",
+     "name": "Kotak Maamoul Saweeg",
+     "price": "SAR 78",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "Kotak Basbousa Pecan",
+     "price": "SAR 51",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "sachet-box",
+     "name": "Kotak Saset",
+     "price": "SAR 68",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "date-tart-box",
+     "name": "Kotak Tart Kurma",
+     "price": "SAR 51",
+     "image": null
+    }
+   ],
+   "extras": []
+  },
+  "/menu/ipad/haram/bn/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream-cup",
+     "name": "তালবিনা আইসক্রিম — কাপ",
+     "price": "SAR 14",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "তালবিনা চকলেট আইসক্রিম — কাপ",
+     "price": "SAR 14",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "মিক্স আইসক্রিম — কাপ",
+     "price": "SAR 14",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "lotus-cheesecake",
+     "name": "তালবিনা চিজকেক",
+     "price": "SAR 19",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "দামকা",
+     "price": "SAR 19",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "Saweeg খেজুর",
+     "price": "SAR 19",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa",
+     "name": "পেকান বাদামের বাসবুসা",
+     "price": "SAR 11",
+     "image": null
+    },
+    {
+     "id": "date-tart",
+     "name": "খেজুরের টার্ট",
+     "price": "SAR 11",
+     "image": null
+    },
+    {
+     "id": "saweeg-maamoul",
+     "name": "Saweeg মামুল",
+     "price": "SAR 21",
+     "image": null
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "মদিনি চিজ ক্রেপ",
+     "price": "SAR 9",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "মদিনি সিগনেচার ক্রেপ",
+     "price": "SAR 9",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "ঠান্ডা তালবিনা",
+     "price": "SAR 15",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "গরম তালবিনা",
+     "price": "SAR 15",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "গরম তালবিনা (1 লিটার)",
+     "price": "SAR 49",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "saudi-coffee",
+     "name": "সৌদি কফি",
+     "price": "SAR 6",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-plain",
+     "name": "তুর্কি কফি — সাদা",
+     "price": "SAR 12",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-with-milk",
+     "name": "তুর্কি কফি — দুধসহ",
+     "price": "SAR 12",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-hot",
+     "name": "আজকের গরম কফি",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-cold",
+     "name": "আজকের ঠান্ডা কফি",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "tea",
+     "name": "চা",
+     "price": "SAR 5",
+     "image": null
+    },
+    {
+     "id": "tea-thermos",
+     "name": "চায়ের ফ্লাস্ক",
+     "price": "SAR 25",
+     "image": null
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "তালবিনা ম্যাচা",
+     "price": "SAR 22",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "bottled-water",
+     "name": "বোতলজাত পানি",
+     "price": "SAR 1",
+     "image": null
+    },
+    {
+     "id": "talbinah-powder-sachet",
+     "name": "তালবিনা পাউডারের প্যাকেট",
+     "price": "SAR 25",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder-sachet",
+     "name": "Saweeg পাউডারের প্যাকেট",
+     "price": "SAR 25",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "mixed-nuts-sachet",
+     "name": "মিশ্র বাদামের প্যাকেট",
+     "price": "SAR 12",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "al-jabirah-sachet",
+     "name": "আল জাবিরাহ স্যাশে",
+     "price": "SAR 6",
+     "image": "haram-al-jabirah-sachet.webp"
+    },
+    {
+     "id": "safawi-dates-nuts-box",
+     "name": "বাদামভরা সাফাওয়ি খেজুরের বক্স",
+     "price": "SAR 78",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "ajwa-dates-nuts-box",
+     "name": "বাদামভরা আজওয়া খেজুরের বক্স",
+     "price": "SAR 85",
+     "image": null
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "আল জাবিরাহ স্যাশের বক্স",
+     "price": "SAR 68",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "উপহার বক্স",
+     "price": "SAR 42",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "saweeg-maamoul-box",
+     "name": "Saweeg মামুল বক্স",
+     "price": "SAR 78",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "পেকান বাদামের বাসবুসা বক্স",
+     "price": "SAR 51",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "sachet-box",
+     "name": "স্যাশের বক্স",
+     "price": "SAR 68",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "date-tart-box",
+     "name": "খেজুরের টার্ট বক্স",
+     "price": "SAR 51",
+     "image": null
+    }
+   ],
+   "extras": []
+  },
+  "/menu/ipad/haram/tr/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream-cup",
+     "name": "Talbinah Dondurma — Kap",
+     "price": "SAR 14",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "Talbinah Çikolatalı Dondurma — Kap",
+     "price": "SAR 14",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "Karışık Dondurma — Kap",
+     "price": "SAR 14",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "lotus-cheesecake",
+     "name": "Talbinah Cheesecake",
+     "price": "SAR 19",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "Damkah",
+     "price": "SAR 19",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "Saweeg Hurma",
+     "price": "SAR 19",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa",
+     "name": "Pekanlı Basbousa",
+     "price": "SAR 11",
+     "image": null
+    },
+    {
+     "id": "date-tart",
+     "name": "Hurmali Tart",
+     "price": "SAR 11",
+     "image": null
+    },
+    {
+     "id": "saweeg-maamoul",
+     "name": "Saweeg Maamoul",
+     "price": "SAR 21",
+     "image": null
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "Medine Peynirli Krep",
+     "price": "SAR 9",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "Medine Signature Krep",
+     "price": "SAR 9",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "Soğuk Talbinah",
+     "price": "SAR 15",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "Sıcak Talbinah",
+     "price": "SAR 15",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "Sıcak Talbinah (1 Litre)",
+     "price": "SAR 49",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "saudi-coffee",
+     "name": "Suudi Kahvesi",
+     "price": "SAR 6",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-plain",
+     "name": "Türk Kahvesi — Sade",
+     "price": "SAR 12",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-with-milk",
+     "name": "Türk Kahvesi — Sütlü",
+     "price": "SAR 12",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-hot",
+     "name": "Günün Sıcak Kahvesi",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-cold",
+     "name": "Günün Soğuk Kahvesi",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "tea",
+     "name": "Çay",
+     "price": "SAR 5",
+     "image": null
+    },
+    {
+     "id": "tea-thermos",
+     "name": "Termos Çay",
+     "price": "SAR 25",
+     "image": null
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "Talbinah Matcha",
+     "price": "SAR 22",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "bottled-water",
+     "name": "Şişe Su",
+     "price": "SAR 1",
+     "image": null
+    },
+    {
+     "id": "talbinah-powder-sachet",
+     "name": "Talbina Tozu Paketi",
+     "price": "SAR 25",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder-sachet",
+     "name": "Saweeg Tozu Paketi",
+     "price": "SAR 25",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "mixed-nuts-sachet",
+     "name": "Karışık Kuruyemiş Paketi",
+     "price": "SAR 12",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "al-jabirah-sachet",
+     "name": "Al Jabirah Saşesi",
+     "price": "SAR 6",
+     "image": "haram-al-jabirah-sachet.webp"
+    },
+    {
+     "id": "safawi-dates-nuts-box",
+     "name": "Kuruyemiş Dolgulu Safawi Hurma Kutusu",
+     "price": "SAR 78",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "ajwa-dates-nuts-box",
+     "name": "Kuruyemiş Dolgulu Ajwa Hurma Kutusu",
+     "price": "SAR 85",
+     "image": null
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "Al Jabirah Saşe Kutusu",
+     "price": "SAR 68",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "Hediye Kutusu",
+     "price": "SAR 42",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "saweeg-maamoul-box",
+     "name": "Saweeg Maamoul Kutusu",
+     "price": "SAR 78",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "Pekanlı Basbousa Kutusu",
+     "price": "SAR 51",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "sachet-box",
+     "name": "Saşe Kutusu",
+     "price": "SAR 68",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "date-tart-box",
+     "name": "Hurmali Tart Kutusu",
+     "price": "SAR 51",
+     "image": null
+    }
+   ],
+   "extras": []
+  },
+  "/menu/ipad/haram/fa/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream-cup",
+     "name": "بستنی تلبینه — لیوانی",
+     "price": "14 ریال سعودی",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "بستنی تلبینه شکلاتی — لیوانی",
+     "price": "14 ریال سعودی",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "بستنی میکس — لیوانی",
+     "price": "14 ریال سعودی",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "lotus-cheesecake",
+     "name": "چیزکیک تلبینه",
+     "price": "19 ریال سعودی",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "دمکه",
+     "price": "19 ریال سعودی",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "خرمای سوییق",
+     "price": "19 ریال سعودی",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa",
+     "name": "بسبوسه پکان",
+     "price": "11 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "date-tart",
+     "name": "تارت خرما",
+     "price": "11 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "saweeg-maamoul",
+     "name": "معمول سوییق",
+     "price": "21 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "کرپ مدینه پنیری",
+     "price": "9 ریال سعودی",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "کرپ مدینه سیگنیچر",
+     "price": "9 ریال سعودی",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "تلبینه سرد",
+     "price": "15 ریال سعودی",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "تلبینه گرم",
+     "price": "15 ریال سعودی",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "تلبینه گرم (۱ لیتر)",
+     "price": "49 ریال سعودی",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "saudi-coffee",
+     "name": "قهوه سعودی",
+     "price": "6 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-plain",
+     "name": "قهوه ترک — ساده",
+     "price": "12 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-with-milk",
+     "name": "قهوه ترک — با شیر",
+     "price": "12 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-hot",
+     "name": "قهوه داغ روز",
+     "price": "10 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-cold",
+     "name": "قهوه سرد روز",
+     "price": "10 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "tea",
+     "name": "چای",
+     "price": "5 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "tea-thermos",
+     "name": "فلاسک چای",
+     "price": "25 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "ماچا تلبینه",
+     "price": "22 ریال سعودی",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "bottled-water",
+     "name": "آب بطری",
+     "price": "1 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "talbinah-powder-sachet",
+     "name": "بسته پودر تلبینه",
+     "price": "25 ریال سعودی",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder-sachet",
+     "name": "بسته پودر سوییق",
+     "price": "25 ریال سعودی",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "mixed-nuts-sachet",
+     "name": "بسته آجیل مخلوط",
+     "price": "12 ریال سعودی",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "al-jabirah-sachet",
+     "name": "ساشه الجابره",
+     "price": "6 ریال سعودی",
+     "image": "haram-al-jabirah-sachet.webp"
+    },
+    {
+     "id": "safawi-dates-nuts-box",
+     "name": "باکس خرمای صفاوی پرشده با آجیل",
+     "price": "78 ریال سعودی",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "ajwa-dates-nuts-box",
+     "name": "باکس خرمای عجوه پرشده با آجیل",
+     "price": "85 ریال سعودی",
+     "image": null
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "باکس ساشه‌های الجابره",
+     "price": "68 ریال سعودی",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "باکس هدیه",
+     "price": "42 ریال سعودی",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "saweeg-maamoul-box",
+     "name": "باکس معمول سوییق",
+     "price": "78 ریال سعودی",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "باکس بسبوسه پکان",
+     "price": "51 ریال سعودی",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "sachet-box",
+     "name": "باکس ساشه",
+     "price": "68 ریال سعودی",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "date-tart-box",
+     "name": "باکس تارت خرما",
+     "price": "51 ریال سعودی",
+     "image": null
+    }
+   ],
+   "extras": []
+  },
+  "/menu/ipad/haram/fr/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream-cup",
+     "name": "Glace à la talbinah — Pot",
+     "price": "14 SAR",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "Glace à la talbinah au chocolat — Pot",
+     "price": "14 SAR",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "Glace mixte — Pot",
+     "price": "14 SAR",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "lotus-cheesecake",
+     "name": "Cheesecake à la talbinah",
+     "price": "19 SAR",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "Damkah",
+     "price": "19 SAR",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "Dattes Saweeg",
+     "price": "19 SAR",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa",
+     "name": "Basbousa aux noix de pécan",
+     "price": "11 SAR",
+     "image": null
+    },
+    {
+     "id": "date-tart",
+     "name": "Tarte aux dattes",
+     "price": "11 SAR",
+     "image": null
+    },
+    {
+     "id": "saweeg-maamoul",
+     "name": "Maamoul Saweeg",
+     "price": "21 SAR",
+     "image": null
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "Crêpe médinoise au fromage",
+     "price": "9 SAR",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "Crêpe médinoise Signature",
+     "price": "9 SAR",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "Talbinah froide",
+     "price": "15 SAR",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "Talbinah chaude",
+     "price": "15 SAR",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "Talbinah chaude (1 litre)",
+     "price": "49 SAR",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "saudi-coffee",
+     "name": "Café saoudien",
+     "price": "6 SAR",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-plain",
+     "name": "Café turc — Nature",
+     "price": "12 SAR",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-with-milk",
+     "name": "Café turc — Au lait",
+     "price": "12 SAR",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-hot",
+     "name": "Café du jour chaud",
+     "price": "10 SAR",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-cold",
+     "name": "Café du jour froid",
+     "price": "10 SAR",
+     "image": null
+    },
+    {
+     "id": "tea",
+     "name": "Thé",
+     "price": "5 SAR",
+     "image": null
+    },
+    {
+     "id": "tea-thermos",
+     "name": "Thermos de thé",
+     "price": "25 SAR",
+     "image": null
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "Matcha à la talbinah",
+     "price": "22 SAR",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "bottled-water",
+     "name": "Eau en bouteille",
+     "price": "1 SAR",
+     "image": null
+    },
+    {
+     "id": "talbinah-powder-sachet",
+     "name": "Paquet de poudre de talbinah",
+     "price": "25 SAR",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder-sachet",
+     "name": "Paquet de poudre Saweeg",
+     "price": "25 SAR",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "mixed-nuts-sachet",
+     "name": "Paquet de fruits à coque mélangés",
+     "price": "12 SAR",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "al-jabirah-sachet",
+     "name": "Sachet Al Jabirah",
+     "price": "6 SAR",
+     "image": "haram-al-jabirah-sachet.webp"
+    },
+    {
+     "id": "safawi-dates-nuts-box",
+     "name": "Boîte de dattes Safawi farcies aux noix",
+     "price": "78 SAR",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "ajwa-dates-nuts-box",
+     "name": "Boîte de dattes Ajwa farcies aux noix",
+     "price": "85 SAR",
+     "image": null
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "Boîte de sachets Al Jabirah",
+     "price": "68 SAR",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "Boîte cadeau",
+     "price": "42 SAR",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "saweeg-maamoul-box",
+     "name": "Boîte de Maamoul Saweeg",
+     "price": "78 SAR",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "Boîte de Basbousa aux noix de pécan",
+     "price": "51 SAR",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "sachet-box",
+     "name": "Boîte de sachets",
+     "price": "68 SAR",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "date-tart-box",
+     "name": "Boîte de tarte aux dattes",
+     "price": "51 SAR",
+     "image": null
+    }
+   ],
+   "extras": []
+  },
+  "/menu/ipad/haram/ms/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream-cup",
+     "name": "Ais Krim Talbinah — Cawan",
+     "price": "SAR 14",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "Ais Krim Talbinah Coklat — Cawan",
+     "price": "SAR 14",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "Ais Krim Campuran — Cawan",
+     "price": "SAR 14",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "lotus-cheesecake",
+     "name": "Kek Keju Talbinah",
+     "price": "SAR 19",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "Damkah",
+     "price": "SAR 19",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "Kurma Saweeg",
+     "price": "SAR 19",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa",
+     "name": "Basbousa Pecan",
+     "price": "SAR 11",
+     "image": null
+    },
+    {
+     "id": "date-tart",
+     "name": "Tart Kurma",
+     "price": "SAR 11",
+     "image": null
+    },
+    {
+     "id": "saweeg-maamoul",
+     "name": "Maamoul Saweeg",
+     "price": "SAR 21",
+     "image": null
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "Krep Madinah Keju",
+     "price": "SAR 9",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "Krep Madinah Signature",
+     "price": "SAR 9",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "Talbinah Sejuk",
+     "price": "SAR 15",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "Talbinah Panas",
+     "price": "SAR 15",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "Talbinah Panas (1 Liter)",
+     "price": "SAR 49",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "saudi-coffee",
+     "name": "Kopi Saudi",
+     "price": "SAR 6",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-plain",
+     "name": "Kopi Turki — Kosong",
+     "price": "SAR 12",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-with-milk",
+     "name": "Kopi Turki — Dengan Susu",
+     "price": "SAR 12",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-hot",
+     "name": "Kopi Hari Ini Panas",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-cold",
+     "name": "Kopi Hari Ini Sejuk",
+     "price": "SAR 10",
+     "image": null
+    },
+    {
+     "id": "tea",
+     "name": "Teh",
+     "price": "SAR 5",
+     "image": null
+    },
+    {
+     "id": "tea-thermos",
+     "name": "Termos Teh",
+     "price": "SAR 25",
+     "image": null
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "Matcha Talbinah",
+     "price": "SAR 22",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "bottled-water",
+     "name": "Air Botol",
+     "price": "SAR 1",
+     "image": null
+    },
+    {
+     "id": "talbinah-powder-sachet",
+     "name": "Pek Serbuk Talbinah",
+     "price": "SAR 25",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder-sachet",
+     "name": "Pek Serbuk Saweeg",
+     "price": "SAR 25",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "mixed-nuts-sachet",
+     "name": "Pek Kacang Campuran",
+     "price": "SAR 12",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "al-jabirah-sachet",
+     "name": "Paket Al Jabirah",
+     "price": "SAR 6",
+     "image": "haram-al-jabirah-sachet.webp"
+    },
+    {
+     "id": "safawi-dates-nuts-box",
+     "name": "Kotak Kurma Safawi Berinti Kacang",
+     "price": "SAR 78",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "ajwa-dates-nuts-box",
+     "name": "Kotak Kurma Ajwa Berinti Kacang",
+     "price": "SAR 85",
+     "image": null
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "Kotak Saset Al Jabirah",
+     "price": "SAR 68",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "Kotak Hadiah",
+     "price": "SAR 42",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "saweeg-maamoul-box",
+     "name": "Kotak Maamoul Saweeg",
+     "price": "SAR 78",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "Kotak Basbousa Pecan",
+     "price": "SAR 51",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "sachet-box",
+     "name": "Kotak Paket",
+     "price": "SAR 68",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "date-tart-box",
+     "name": "Kotak Tart Kurma",
+     "price": "SAR 51",
+     "image": null
+    }
+   ],
+   "extras": []
+  },
+  "/menu/ipad/haram/ru/": {
+   "products": [
+    {
+     "id": "talbinah-ice-cream-cup",
+     "name": "Мороженое из тальбины — стаканчик",
+     "price": "14 SAR",
+     "image": "talbinah-ice-cream-2026-09.webp"
+    },
+    {
+     "id": "chocolate-ice-cream-cup",
+     "name": "Шоколадное мороженое из тальбины — стаканчик",
+     "price": "14 SAR",
+     "image": "chocolate-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "mixed-ice-cream-cup",
+     "name": "Мороженое микс — стаканчик",
+     "price": "14 SAR",
+     "image": "mixed-ice-cream-cup-2026-10-refresh.webp"
+    },
+    {
+     "id": "lotus-cheesecake",
+     "name": "Чизкейк из тальбины",
+     "price": "19 SAR",
+     "image": "talbinah-lotus-cheesecake-2026-09.webp"
+    },
+    {
+     "id": "damkah",
+     "name": "Дамка",
+     "price": "19 SAR",
+     "image": "damkah-2026-09.webp"
+    },
+    {
+     "id": "dates-with-saweeg",
+     "name": "Финики Saweeg",
+     "price": "19 SAR",
+     "image": "dates-with-saweeg-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa",
+     "name": "Басбуса с пеканом",
+     "price": "11 SAR",
+     "image": null
+    },
+    {
+     "id": "date-tart",
+     "name": "Тарт с финиками",
+     "price": "11 SAR",
+     "image": null
+    },
+    {
+     "id": "saweeg-maamoul",
+     "name": "Маамуль Saweeg",
+     "price": "21 SAR",
+     "image": null
+    },
+    {
+     "id": "madini-crepe-cheese",
+     "name": "Мединский креп с сыром",
+     "price": "9 SAR",
+     "image": "madini-crepe-cheese.webp"
+    },
+    {
+     "id": "madini-crepe-signature",
+     "name": "Мединский креп Signature",
+     "price": "9 SAR",
+     "image": "madini-crepe-signature.webp"
+    },
+    {
+     "id": "cold-talbinah",
+     "name": "Холодная тальбина",
+     "price": "15 SAR",
+     "image": "cold-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah",
+     "name": "Горячая тальбина",
+     "price": "15 SAR",
+     "image": "hot-talbinah-2026-09.webp"
+    },
+    {
+     "id": "hot-talbinah-one-liter",
+     "name": "Горячая тальбина (1 литр)",
+     "price": "49 SAR",
+     "image": "hot-talbinah-one-liter.webp"
+    },
+    {
+     "id": "saudi-coffee",
+     "name": "Саудовский кофе",
+     "price": "6 SAR",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-plain",
+     "name": "Турецкий кофе — Чёрный",
+     "price": "12 SAR",
+     "image": null
+    },
+    {
+     "id": "turkish-coffee-with-milk",
+     "name": "Турецкий кофе — С молоком",
+     "price": "12 SAR",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-hot",
+     "name": "Горячий кофе дня",
+     "price": "10 SAR",
+     "image": null
+    },
+    {
+     "id": "coffee-of-the-day-cold",
+     "name": "Холодный кофе дня",
+     "price": "10 SAR",
+     "image": null
+    },
+    {
+     "id": "tea",
+     "name": "Чай",
+     "price": "5 SAR",
+     "image": null
+    },
+    {
+     "id": "tea-thermos",
+     "name": "Термос чая",
+     "price": "25 SAR",
+     "image": null
+    },
+    {
+     "id": "talbinah-matcha",
+     "name": "Матча с тальбиной",
+     "price": "22 SAR",
+     "image": "talbinah-matcha-2026-10.webp"
+    },
+    {
+     "id": "bottled-water",
+     "name": "Бутилированная вода",
+     "price": "1 SAR",
+     "image": null
+    },
+    {
+     "id": "talbinah-powder-sachet",
+     "name": "Упаковка порошка тальбины",
+     "price": "25 SAR",
+     "image": "talbinah-powder.webp"
+    },
+    {
+     "id": "saweeg-powder-sachet",
+     "name": "Упаковка порошка Saweeg",
+     "price": "25 SAR",
+     "image": "sawiq-powder.webp"
+    },
+    {
+     "id": "mixed-nuts-sachet",
+     "name": "Упаковка ореховой смеси",
+     "price": "12 SAR",
+     "image": "mixed-caramelized-nuts-pack.webp"
+    },
+    {
+     "id": "al-jabirah-sachet",
+     "name": "Саше Al Jabirah",
+     "price": "6 SAR",
+     "image": "haram-al-jabirah-sachet.webp"
+    },
+    {
+     "id": "safawi-dates-nuts-box",
+     "name": "Набор фиников Сафави с орехами",
+     "price": "78 SAR",
+     "image": "safawi-dates-gift-box-2026-09.webp"
+    },
+    {
+     "id": "ajwa-dates-nuts-box",
+     "name": "Набор фиников Аджва с орехами",
+     "price": "85 SAR",
+     "image": null
+    },
+    {
+     "id": "al-jabirah-box",
+     "name": "Коробка саше Al Jabirah",
+     "price": "68 SAR",
+     "image": "al-jabirah-box.webp"
+    },
+    {
+     "id": "gift-box",
+     "name": "Подарочный набор",
+     "price": "42 SAR",
+     "image": "gift-box-2026-09.webp"
+    },
+    {
+     "id": "saweeg-maamoul-box",
+     "name": "Набор маамуль Saweeg",
+     "price": "78 SAR",
+     "image": "maamoul-box-2026-09.webp"
+    },
+    {
+     "id": "pecan-basbousa-box",
+     "name": "Набор басбусы с пеканом",
+     "price": "51 SAR",
+     "image": "haram-pecan-basbousa-box.webp"
+    },
+    {
+     "id": "sachet-box",
+     "name": "Набор саше",
+     "price": "68 SAR",
+     "image": "talbinah-sachet-box-2026-10.webp"
+    },
+    {
+     "id": "date-tart-box",
+     "name": "Набор тартов с финиками",
+     "price": "51 SAR",
+     "image": null
+    }
+   ],
+   "extras": []
+  }
+ }
+}
