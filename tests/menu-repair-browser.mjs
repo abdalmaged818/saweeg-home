@@ -104,7 +104,7 @@ const expectedActive = ({ tops, line, innerHeight, scrollY, maxScroll }) => {
   const visible = Math.max(1, innerHeight - line), band = Math.max(24, Math.min(64, visible * 0.08));
   const at = tops.map((top) => scrollY + top - line - band);
   const first = at.findIndex((position) => position > maxScroll);
-  if (first >= 0) { const count = tops.length - first; const start = Math.max(first > 0 ? at[first - 1] : 0, maxScroll - visible / 2, 0); for (let j = 0; j < count; j++) at[first + j] = start + (maxScroll - start) * (j + 1) / (count + 1); }
+  if (first >= 0) { const count = tops.length - first; const start = Math.max(first > 0 ? Math.min(at[first - 1] + band, maxScroll) : 0, maxScroll - visible / 2, 0); for (let j = 0; j < count; j++) at[first + j] = start + (maxScroll - start) * (j + 1) / (count + 1); }
   let active = 0; at.forEach((position, i) => { if (scrollY >= position - 0.5 && (first < 0 || i < first || tops[i] < innerHeight - 24)) active = i; }); return active;
 };
 const clickControl = (page, kind, index) => page.locator({ ipad: ".sm-cats .sm-chip", public: "[data-category-navigation] a", haram: ".haram-category-nav a" }[kind]).nth(index).click();

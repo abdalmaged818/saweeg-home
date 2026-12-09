@@ -30,8 +30,15 @@ test("public Al-Maqsad and Bustan keep every product, name, price, photo and ext
           id: (card as HTMLElement).dataset.productId!,
           name: text(card.querySelector("h3")),
           price: text(card.querySelector(".product-card__price, .compact-product-card__price")),
-          image: card.querySelector("img")?.getAttribute("src")?.split("/").pop() ?? null
+          // Photograph identity = the approved file (data-product-image). Since the image delivery release the
+          // browser may fetch a smaller variant of that same file; the original stays the largest candidate.
+          image: card.querySelector("img")?.getAttribute("data-product-image") ?? null
         }));
+        for (const image of sections.querySelectorAll("img[data-product-image]")) {
+          const file = image.getAttribute("data-product-image")!;
+          assert.ok(image.getAttribute("srcset")?.trim().endsWith(`/menu/assets/products/${file} ${image.getAttribute("width")}w`), file + ": approved original is the largest srcset candidate");
+          assert.ok((image.getAttribute("src") ?? "").includes(file.replace(/\.webp$/, "")), file + ": src is a variant of the same photograph");
+        }
         const renderedExtras = [...extraList.querySelectorAll(".extra-row")].map((row) => ({ name: text(row.querySelector(".extra-row__name")), price: text(row.querySelector(".extra-row__price")) }));
         const route = `/menu/${language === "en" ? "en/" : ""}?branch=${branch}`;
         assert.deepEqual(sorted(rendered), sorted(before[route].products), route + " products, names, prices and photos unchanged");

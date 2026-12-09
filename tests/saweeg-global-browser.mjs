@@ -1,6 +1,6 @@
 import goRedesign from "./fixtures/go-redesign-v2-source-transition.json" with {type:"json"};
 import bustanHours from "./fixtures/bustan-hours-source-transition.json" with {type:"json"};
-import { approvedHaramSourceTransition, approvedMenuDataHashes, approvedMenuRepairTransition, approvedSiteConsistencyTransition, assertProtectedSource, siteConsistencyHash } from "./helpers/approved-haram-update.mjs";
+import { approvedHaramSourceTransition, approvedMenuDataHashes, approvedMenuRepairTransition, approvedSiteConsistencyTransition, approvedIpadRedesignTransition, assertProtectedSource, siteConsistencyHash } from "./helpers/approved-haram-update.mjs";
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -41,10 +41,17 @@ async function compareProduction(){
     for (const file of Object.keys(approvedMenuRepairTransition)) if (!mirrored.includes(file) && !file.startsWith('.github/')) approvedFiles.add(file);
     // Site consistency release: its exact reviewed source transitions, checked the same way.
     for (const file of Object.keys(approvedSiteConsistencyTransition)) if (!mirrored.includes(file) && !file.startsWith('.github/')) approvedFiles.add(file);
+    // iPad redesign and image delivery release: its exact reviewed transitions (modules the repair added as new
+    // files, and the mirrored kiosk sources, are copied whole above/below and are not re-checked against a baseline).
+    const addedInRepair=['src/menu/scripts/section-navigation.ts','src/menu/ipad-copy.ts'];
+    for (const file of Object.keys(approvedIpadRedesignTransition)) if (!mirrored.includes(file) && !addedInRepair.includes(file) && !file.startsWith('.github/')) approvedFiles.add(file);
+    const responsiveImages=fs.readdirSync('public/menu/assets/products/responsive').map(file=>'public/menu/assets/products/responsive/'+file);
     const fonts=fs.readdirSync('src/menu/assets/fonts').map(file=>'src/menu/assets/fonts/'+file);
     for (const file of ['src/menu/scripts/section-navigation.ts','src/menu/scripts/addition-line.ts','src/menu/i18n/vat-notice.ts','src/menu/ipad-copy.ts','src/styles/menu-addition.css','src/menu/styles/ipad-fonts.css',...fonts,
       // Site consistency release: only the new modules its approved sources import.
-      'src/config/visibility.ts','src/components/destination-gate.ts','src/styles/destination-gates.css']) {
+      'src/config/visibility.ts','src/components/destination-gate.ts','src/styles/destination-gates.css',
+      // iPad redesign and image delivery release: the shared image helper, its generated manifest and the variants.
+      'src/menu/scripts/product-image.ts','src/menu/data/product-image-variants.ts',...responsiveImages]) {
       assert(!fs.existsSync(path.join(scratch,file)),file+' must be new in the repair');
       fs.mkdirSync(path.dirname(path.join(scratch,file)),{recursive:true});
       fs.copyFileSync(file,path.join(scratch,file));
