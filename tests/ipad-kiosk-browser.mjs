@@ -71,6 +71,19 @@ const noOverflow = (page) => page.evaluate(() => ({
 }));
 // Pixel width of the file the browser chose (naturalWidth is density-corrected for w-descriptors).
 const deliveredWidth = (currentSrc) => { const file = currentSrc.split("/").pop(); const match = file.match(/-(\d+)w\.webp$/); return match ? Number(match[1]) : productImageVariants[file]?.width ?? 0; };
+// Scrolls the whole page; at each step waits until the product photos in view have loaded or failed,
+// so lazy loading is exercised the same way in Chromium and WebKit (no fixed sleeps).
+const scrollThrough = (page, step = 0.5) => page.evaluate(async (step) => {
+  const settled = (image) => image.complete || new Promise((resolve) => { image.addEventListener("load", resolve, { once: true }); image.addEventListener("error", resolve, { once: true }); setTimeout(resolve, 5000); });
+  for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight * step) {
+    scrollTo(0, y);
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const inView = [...document.querySelectorAll("img[data-product-image]")].filter((image) => { const box = image.getBoundingClientRect(); return box.bottom > 0 && box.top < innerHeight; });
+    await Promise.all(inView.map(settled));
+  }
+  await Promise.all([...document.querySelectorAll("img[data-product-image]")].map(settled));
+  scrollTo(0, 0);
+}, step);
 const fontRequests = (requests) => requests.filter((request) => request.url.endsWith(".woff2")).map((request) => ({ file: request.url.split("/").pop(), status: request.status }));
 
 try {
@@ -191,12 +204,11 @@ try {
         for (const url of urls) if (!checkedUrls.has(url)) { const response = await page.request.get(origin + url); assert.equal(response.status(), 200, url); checkedUrls.add(url); }
       }
       // Each photograph is downloaded at most once (no second variant of the same image).
-      await page.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) { scrollTo(0, y); await new Promise((resolve) => setTimeout(resolve, 80)); } scrollTo(0, 0); });
-      await page.waitForTimeout(300);
+      await scrollThrough(page);
       const photoRequests = requests.filter((request) => request.url.includes("/assets/products/")).map((request) => request.url.split("/").pop().replace(/-\d+w\.webp$|\.webp$/, ""));
       assert.equal(new Set(photoRequests).size, photoRequests.length, route + ": no photograph downloaded twice");
       const loadedImages = (await page.evaluate(() => [...document.querySelectorAll("img[data-product-image]")].map((image) => ({ width: image.getBoundingClientRect().width, current: image.currentSrc, ok: image.complete && image.naturalWidth > 0 })))).map((image) => ({ ...image, natural: deliveredWidth(image.current) }));
-      assert(loadedImages.every((image) => image.ok), route + ": every photo decoded");
+      assert(loadedImages.every((image) => image.ok), route + ": every photo decoded; not decoded: " + JSON.stringify(loadedImages.filter((image) => !image.ok).map((image) => image.current)));
       // Not undersized for a 2x display, and not more than one candidate step above the need.
       for (const image of loadedImages) assert(image.natural >= image.width * 2 * 0.9 && image.natural <= Math.max(800, image.width * 2 * 1.6), `${route}: delivered ${image.natural}px for ${image.width.toFixed(0)}px`);
       report.images[route] = { photos: images.length, requests: photoRequests.length, delivered: [...new Set(loadedImages.map((image) => image.natural))] };
@@ -227,8 +239,7 @@ try {
   {
     const { page, context, requests } = await open("/menu/ipad/haram/ar/", devices.air);
     await page.evaluate(() => document.querySelectorAll(".sm-card").forEach((card, index) => { card.__kioskId = index; }));
-    await page.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += 400) { scrollTo(0, y); await new Promise((resolve) => setTimeout(resolve, 60)); } scrollTo(0, 0); });
-    await page.waitForTimeout(300);
+    await scrollThrough(page);
     const before = requests.filter((request) => request.url.includes("/assets/products/")).length;
     const chips = await page.locator(".sm-chip").count();
     for (let index = 0; index < chips; index++) { await page.locator(".sm-chip").nth(index).click(); await page.waitForTimeout(250); }
@@ -269,10 +280,9 @@ try {
   // 7. Public menus share the image delivery: correct sizes for their own layout, identity preserved.
   for (const [route, viewport, dpr] of [["/menu/?branch=maqsed", { width: 390, height: 844 }, 3], ["/menu/?branch=maqsed", devices.air, 2], ["/menu/en/?branch=bustan", { width: 1440, height: 900 }, 1], ["/menu/haram/bn/", { width: 390, height: 844 }, 3], ["/menu/haram/fr/", devices.air, 2]]) {
     const { page, context, requests } = await open(route, viewport, { dpr });
-    await page.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) { scrollTo(0, y); await new Promise((resolve) => setTimeout(resolve, 80)); } scrollTo(0, 0); });
-    await page.waitForTimeout(400);
+    await scrollThrough(page);
     const images = (await page.evaluate(() => [...document.querySelectorAll("img[data-product-image]")].map((image) => ({ file: image.dataset.productImage, width: image.getBoundingClientRect().width, ok: image.complete && image.naturalWidth > 0, src: image.currentSrc })))).map((image) => ({ ...image, natural: deliveredWidth(image.src), current: image.src.split("/").pop() }));
-    assert(images.length > 0 && images.every((image) => image.ok), route + ": photos decode");
+    assert(images.length > 0 && images.every((image) => image.ok), route + ": photos decode; not decoded: " + JSON.stringify(images.filter((image) => !image.ok).map((image) => image.src)));
     assert(images.every((image) => image.current.startsWith(image.file.replace(/\.webp$/, ""))), route + ": delivered file is a variant of the approved photograph");
     for (const image of images) assert(image.natural >= image.width * dpr * 0.9, `${route} @${viewport.width}: ${image.natural}px for ${image.width.toFixed(0)} CSS px`);
     const photoRequests = requests.filter((request) => request.url.includes("/assets/products/")).map((request) => request.url.split("/").pop().replace(/-\d+w\.webp$|\.webp$/, ""));
