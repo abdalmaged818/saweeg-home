@@ -503,7 +503,7 @@ const prioritiseImages = (scope: HTMLElement): void => {
   let first = true;
   for (const image of scope.querySelectorAll<HTMLImageElement>("img[data-pending-image]")) {
     const box = (image.parentElement ?? image).getBoundingClientRect();
-    const visible = box.top < window.innerHeight && box.bottom > 0;
+    const visible = box.top < window.innerHeight + firstScreenMargin && box.bottom > 0; // هامش 160 بكسل لتبديل الخط
     applyProductImage(image, image.dataset.pendingImage!, { sizes: productImageSizes.ipad,
       loading: visible ? "eager" : "lazy", fetchPriority: visible && first ? "high" : visible ? "auto" : "low" });
     if (visible) first = false;
@@ -617,12 +617,17 @@ const prioritiseImages = (scope: HTMLElement): void => {
 | `tests/menu-repair-browser.mjs` | 107 فحصاً محلياً، والكتالوج محفوظ في 28 مساراً |
 | `tests/site-consistency-browser.mjs` | 73 فحصاً محلياً |
 | `tests/saweeg-global-browser.mjs` | محلياً: 309 ملفات إنتاج مطابقة بايتاً ببايت، ثم توقف عند Google Fonts المحجوبة محلياً. النتيجة الكاملة في CI |
-| CI على آخر التزام برمجي | `78e0ffd`: build وbrowser وglobal-v1-browser كلها ناجحة. فيها اختبارات Sabtiya وGlobal كاملة، ومقارنة البايتات التاريخية، و`menu-repair-browser`، و`site-consistency-browser`، والكشك في Chromium وWebKit |
+| CI | `78e0ffd`: build وbrowser وglobal-v1-browser كلها ناجحة. فيها اختبارات Sabtiya وGlobal كاملة، ومقارنة البايتات التاريخية، و`menu-repair-browser`، و`site-consistency-browser`، والكشك في Chromium وWebKit. ثم كشف WebKit حالة تبديل الخط (أدناه)، وأُصلحت. نتيجة الالتزام الأخير في فحوص الطلب #61 |
 
 **ما كشفه CI في WebKit (أُصلح في الاختبار، لا في الواجهة):**
 
 - قرأ الاختبار لون القسم المختار في منتصف انتقاله اللوني (180 ms). صار ينتظر انتهاء الانتقال عبر `getAnimations()`.
 - لم تكتمل الصور الكسولة في `/menu/ipad/bustan/en/` بين خطوات تمرير ثابتة. صار التمرير ينتظر الصور الظاهرة في كل خطوة.
+
+**ما أصلحه WebKit في الواجهة:** في `/menu/ipad/haram/ar/` ارتفع المحتوى قليلاً بعد تحميل الخط العربي، فدخلت صورة إلى الشاشة الأولى وهي ما زالت كسولة.
+
+- **الإصلاح:** صار `prioritiseImages` يعدّ الصور ضمن 160 بكسل تحت حافة الشاشة من الشاشة الأولى (`firstScreenMargin`).
+- **الأثر على البايتات:** لا يتغير، لأن هذه الصور كانت تُحمَّل في التحميل البارد أصلاً.
 
 **ملاحظات:**
 
