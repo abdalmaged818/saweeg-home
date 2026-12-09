@@ -28,7 +28,7 @@ export const generateIpadPages = async (projectRoot: string): Promise<void> => {
  const current = await readFile(notFoundPath, "utf8");
  const marker = "ipad-branch-route-fallback";
  if (!current.includes(marker)) {
-  const fallback = '<script id="' + marker + '">const ipadRoute=location.pathname.match(/^\/menu\/ipad\/(maqsed|bustan|haram)\//);if(ipadRoute)location.replace("/menu/ipad/"+ipadRoute[1]+"/");</script>';
+  const fallback = '<script id="' + marker + '">(()=>{const p=location.pathname.split("/");const b=p[3];if(p[1]==="menu"&&p[2]==="ipad"&&["maqsed","bustan","haram"].includes(b)&&location.pathname!=="/menu/ipad/"+b+"/")location.replace("/menu/ipad/"+b+"/");})();</script>';
   await writeFile(notFoundPath, current.replace("</body>", fallback + "</body>"), "utf8");
  }
  console.log("Generated 3 iPad branch selectors and 14 localized menus.");
