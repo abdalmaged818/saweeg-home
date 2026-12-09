@@ -6,7 +6,9 @@ import { renderReturnNavigation } from "../../components/return-navigation.ts";
 import { assetUrl, siteConfig } from "../config/site";
 import { haramMenuItems } from "./data";
 import { haramLocaleContent, getHaramLocale, haramProductName } from "./locales";
-import { getIceCreamNutsAddition } from "../i18n/ice-cream-additions.ts";
+import { createAdditionLine } from "../scripts/addition-line.ts";
+import { bindSectionNavigation, stickBelow } from "../scripts/section-navigation.ts";
+import { haramVatNotice } from "../i18n/vat-notice.ts";
 import type { HaramCategoryId, HaramLocale, HaramLocaleContent, HaramMenuItem } from "./types";
 
 const selectorPath = "/menu/haram/";
@@ -138,15 +140,8 @@ const createProduct = (item: HaramMenuItem, copy: HaramLocaleContent): HTMLEleme
   const body = create("div", "haram-product__body");
   const price = create("p", "haram-product__price", copy.priceLabel(item.price));
   body.append(create("h3", "haram-product__name", name), price);
-  const addition = getIceCreamNutsAddition(item.id, copy.locale);
-  if (addition) {
-    const additionLine = create("p", "menu-addition");
-    additionLine.append(
-      create("span", undefined, addition.label),
-      create("bdi", "menu-addition__price", addition.price)
-    );
-    body.append(additionLine);
-  }
+  const additionLine = createAdditionLine(item.id, copy.locale, copy.direction, copy.priceLabel);
+  if (additionLine) body.append(additionLine);
   if (media) article.append(media);
   article.append(body);
   return article;
@@ -282,6 +277,13 @@ export const renderHaramMenu = (root: HTMLElement, locale: HaramLocale): void =>
   main.append(intro);
 
   const menu = create("div", "container haram-menu");
+  // Sticky category bar for all ten languages (SAW-04), using the translated category names.
+  const navigation = create("nav", "haram-category-nav");
+  navigation.setAttribute("aria-label", copy.menuTitle);
+  menu.append(navigation);
+  const controls: HTMLElement[] = [];
+  const sections: HTMLElement[] = [];
+  const fragments: string[] = [];
   categoryOrder.forEach((category) => {
     const items = haramMenuItems.filter((item) => item.category === category);
     const section = create("section", "haram-category");
@@ -291,11 +293,32 @@ export const renderHaramMenu = (root: HTMLElement, locale: HaramLocale): void =>
     section.setAttribute("aria-labelledby", titleId);
     section.append(heading, ...createProductRuns(items, copy));
     menu.append(section);
+    const link = create("a", undefined, copy.categories[category]);
+    link.href = `#${titleId}`;
+    navigation.append(link);
+    controls.push(link);
+    sections.push(section);
+    fragments.push(titleId);
   });
+  menu.append(create("p", "haram-vat-notice", haramVatNotice(locale)));
   const changeBottom = create("a", "text-link haram-menu__change", copy.changeLanguage);
   changeBottom.href = selectorPath;
   menu.append(changeBottom);
   main.append(menu, createStoreAndContact(copy), returnNavigation(locale));
-  page.append(createSharedHeader(copy), main, createFooter(copy));
+  const header = createSharedHeader(copy);
+  page.append(header, main, createFooter(copy));
   root.replaceChildren(page);
+  const nav = bindSectionNavigation({
+    bar: navigation,
+    controls,
+    sections,
+    fragments,
+    stickyBottom: stickBelow(navigation, header.querySelector<HTMLElement>(".site-header"))
+  });
+  const initial = fragments.indexOf(decodeURIComponent(location.hash.slice(1)));
+  if (initial >= 0) requestAnimationFrame(() => nav.select(initial, false));
+  window.addEventListener("popstate", () => {
+    const index = fragments.indexOf(decodeURIComponent(location.hash.slice(1)));
+    if (index >= 0) nav.select(index);
+  });
 };

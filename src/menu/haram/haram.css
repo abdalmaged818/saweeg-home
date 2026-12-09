@@ -336,6 +336,41 @@ html[lang="ms"] .haram { font-family: "Noto Sans", "IBM Plex Sans Arabic", sans-
 
 .haram-shared-header{ display: contents; }
 
+/* Sticky category bar (SAW-04): follows the document direction, scrolls sideways on narrow screens. */
+.haram-category-nav {
+  position: sticky;
+  top: var(--menu-sticky-top, 0px);
+  z-index: 20;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  margin-block-end: 1.5rem;
+  padding-block: 10px;
+  background: var(--page-bg);
+}
+.haram-category-nav::-webkit-scrollbar { display: none; }
+.haram-category-nav a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.haram-category-nav a[aria-current="true"] { border-color: var(--color-olive); background: var(--color-olive); color: var(--color-white); font-weight: 600; }
+html[lang="ur"] .haram-category-nav a { line-height: 2; }
+
+.haram-vat-notice { margin-block-start: clamp(2rem, 5vw, 3rem); color: var(--text-secondary); font-size: 0.8125rem; line-height: 1.6; text-align: center; }
+
 @media (min-width: 768px) {
   .haram-product__name { font-size: 16px; }
   .haram-product__price { font-size: 20px; }
