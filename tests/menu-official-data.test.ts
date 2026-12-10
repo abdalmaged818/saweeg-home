@@ -105,7 +105,9 @@ test("Shared product records outside the approved Maqsed changes remain unchange
     "mango-ice-cream-cup", "mango-ice-cream-biscuit",
     "mixed-mango-ice-cream-cup", "mixed-mango-ice-cream-biscuit", "pecan-basbousa-box"
   ]);
-  const withoutLegacyImageFields = ({ image, imageFit, imagePosition, imageScale, ...data }: Record<string, unknown>) => data;
+  // Image-readiness release: displayMode removed (presentation is derived from the central image entry);
+  // catalogId is now an explicit required reference, checked against the former key below.
+  const withoutLegacyImageFields = ({ image, imageFit, imagePosition, imageScale, displayMode, catalogId, ...data }: Record<string, unknown>) => data;
   assert.deepEqual(
     products.filter(product => !changedAvailabilityIds.has(product.id) && !addedMaqsedIds.has(product.id)).map(product => withoutLegacyImageFields({ ...product })),
     approved.filter((product: { id: string }) => !changedAvailabilityIds.has(product.id)).map(withoutLegacyImageFields)
@@ -116,8 +118,11 @@ test("Shared product records outside the approved Maqsed changes remain unchange
     assert(current && baseline, "Expected stable shared ice-cream record " + id);
     assert.equal(current.price, baseline.price);
     assert.equal(current.category, baseline.category);
-    assert.equal(current.displayMode, baseline.displayMode);
-    assert.equal(current.catalogId, baseline.catalogId);
+    assert.equal(current.catalogId, baseline.catalogId ?? baseline.id);
+  }
+  for (const product of products) {
+    const baseline = approved.find((record: { id: string }) => record.id === product.id);
+    if (baseline) assert.equal(product.catalogId, baseline.catalogId ?? baseline.id, product.id + ": image key preserved");
   }
 });
 
@@ -325,7 +330,8 @@ test("Al Haram has exactly the approved 35 priced variants without duplicates", 
 });
 
 for (const id of ["turkish-coffee-plain", "turkish-coffee-with-milk", "coffee-of-the-day-hot", "coffee-of-the-day-cold"]) {
-  assert.equal(haramMenuItems.find(item => item.id === id)?.image, undefined, id + " must use the approved text-only card");
+  // Formerly hasImage=false; now an explicit null entry in the central registry.
+  assert.equal(canonicalImageFor(haramMenuItems.find(item => item.id === id)!.catalogId), undefined, id + " must use the approved text-only card");
 }
 test("Al Haram shelf sachet prices are centralized, unique, and scoped to the approved products", () => {
   const approvedShelfPrices = {
@@ -432,7 +438,7 @@ test("approved Talbinah photos follow existing availability in every applicable 
   for (const [catalogId, file] of Object.entries(haramProductImages)) {
     const item = haramMenuItems.find((candidate) => candidate.catalogId === catalogId);
     assert(item, `Missing Al Haram ${catalogId} product`);
-    assert.equal(item.image?.file, file);
+    assert.equal(canonicalImageFor(item.catalogId)?.file, file);
     for (const locale of haramLocales) {
       assert.ok(haramLocaleContent[locale].productNames[item.id].trim(), `${locale} is missing ${item.id}`);
     }
@@ -470,7 +476,7 @@ test("Haram refinement keeps the shared site shell and compact accessible menu p
   const palette = fs.readFileSync(new URL("../src/styles/tokens.css", import.meta.url), "utf8");
   assert.match(palette, /--color-product-media:\s*#faf5ee;/i);
   assert.match(styles, /\.haram-product--text-only\s*\.haram-product__body/);
-  assert.match(renderer, /if \(!item\.image\) return undefined/);
+  assert.match(renderer, /if \(!photo\) return undefined/);
   assert.match(styles, /\.haram-language-card\[dir="rtl"\]\s+\.haram-language-card__arrow/);
   assert.match(styles, /\.haram-language-grid\s*\{[\s\S]*?grid-auto-rows:\s*var\(--haram-language-card-block-size\)/);
   assert.match(styles, /\.haram-language-card\s*\{[\s\S]*?height:\s*100%/);

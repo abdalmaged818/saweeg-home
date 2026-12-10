@@ -41,8 +41,9 @@ test('approved media geometry, equal language cards, and intentional text-only r
   const haram=read('src/menu/haram/haram.css');
   assert.match(haram,/grid-auto-rows:\s*var\(--haram-language-card-block-size\)/);
   assert.match(haram,/overflow-wrap:\s*anywhere/);
-  assert.match(read('src/menu/haram/render.ts'),/if \(!item\.image\) return undefined/);
-  assert.match(read('src/menu/templates/menu-page.ts'),/if \(imageFile\)/);
+  // Image-readiness release: text-only is decided by the central image entry (resolveProductPhoto).
+  assert.match(read('src/menu/haram/render.ts'),/if \(!photo\) return undefined/);
+  assert.match(read('src/menu/templates/menu-page.ts'),/run\.photo \? "product-grid products-grid" : "compact-products-grid"/);
   for(const file of ['src/styles/base.css','src/menu/styles/base.css']) assert.doesNotMatch(read(file),/overflow-x:\s*(hidden|clip)/);
 });
 

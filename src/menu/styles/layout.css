@@ -83,6 +83,16 @@
   gap: 0.75rem;
 }
 
+/* A photo card whose file failed to load becomes text-only; it must not stretch to the row height. */
+.product-grid > .product-card--without-image {
+  align-self: start;
+}
+
+/* Drinks/extras: text rows (.extras-card) and, when an extra has a central photograph, a photo grid. */
+.extras-runs > * + * {
+  margin-block-start: 1rem;
+}
+
 .product-grid + .compact-products-grid {
   margin-block-start: 1rem;
 }

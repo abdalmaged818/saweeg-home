@@ -106,15 +106,18 @@
 
 | ما تريد تعديله | الملف |
 | --- | --- |
-| منتجات وأسعار وتوفر المقصد والبستان | `src/menu/data/products.ts` (حقل `branches` للتوفر، و`displayMode` لنوع البطاقة) |
-| المشروبات والإضافات للمقصد والبستان | `src/menu/data/extras.ts` |
+| منتجات وأسعار وتوفر المقصد والبستان | `src/menu/data/products.ts` (حقل `branches` للتوفر، و`catalogId` مرجع الصورة الإلزامي). نوع البطاقة لم يعد حقلاً: يُشتق من الصورة (القسم 17) |
+| المشروبات والإضافات للمقصد والبستان | `src/menu/data/extras.ts` (ولكل صنف `catalogId` إلزامي) |
 | ترتيب الأقسام | `src/menu/data/categories.ts` |
 | أسماء ونصوص المنتجات (ar/en) | `src/menu/i18n/catalog.ts` و`src/menu/i18n/ids.ts` |
 | منتجات وأسعار الحرم | `src/menu/haram/data.ts`، وقائمة المعرّفات في `src/menu/haram/types.ts` |
 | ترجمات الحرم العشر، ومنسق السعر، وإشعار الضريبة | `src/menu/haram/locales.ts` |
 | أهلية إضافة المكسرات وسعرها | `src/menu/data/ice-cream-additions.ts` |
 | تسميات الإضافة | `src/menu/i18n/ice-cream-additions.ts` |
-| ربط المنتج بالصورة | `src/menu/data/catalog-images.ts` (حسب `catalogId` الثابت، لا حسب الفرع أو اللغة) |
+| ربط المنتج بالصورة | `src/menu/data/catalog-images.ts`: السجل المركزي الوحيد. كل منتج ومشروب وصنف حرم يحمل `catalogId` صريحاً يشير إلى مفتاح فيه: ملف معتمد، أو `null` لمنتج بلا صورة (القسم 17) |
+| قرار الصورة في كل العارضات | `resolveProductPhoto` في `src/menu/scripts/product-image.ts` |
+| فحص اتساق الصور وقت البناء | `scripts/verify-product-images.ts` (`pnpm images:verify:menu`، ويعمل ضمن `pnpm run build`) |
+| خريطة الصور للمالك (مشتقة، للقراءة فقط) | `docs/menu-image-map.csv`، يولّدها `pnpm images:map:menu` |
 | ملفات الصور المنشورة | `public/menu/assets/products/` (الأصل المعتمد) و`public/menu/assets/products/responsive/` (نسخ 400 و560 و800 بكسل، مولّدة) |
 | بيانات النسخ المتجاوبة | `src/menu/data/product-image-variants.ts` (مولّد، لا يُعدَّل يدوياً) |
 | تحويل الصورة إلى `src` و`srcset` و`sizes` | `src/menu/scripts/product-image.ts` (`applyProductImage` و`productImageSizes`) |
@@ -327,11 +330,11 @@ const start = Math.max(landing, maxScroll - visible / 2, 0);
 
 | الجزء | الملف | الدور |
 | --- | --- | --- |
-| المعالج | `scripts/process-menu-product-images.mjs` | يبقي الملف المعتمد بعرض 1400 بكسل (أو 1080 للآيس كريم) كما هو بايتاً ببايت. ويولّد لكل صورة نشطة 3 نسخ بعرض 400 و560 و800 بكسل، بالقص والإطار والخلفية والشفافية نفسها. |
+| المعالج | `scripts/process-menu-product-images.mjs` | يبقي الملف المعتمد بعرض 1400 بكسل (أو 1080 للآيس كريم) كما هو بايتاً ببايت. ويولّد لكل صورة نشطة 3 نسخ بعرض 400 و560 و800 بكسل، بالقص والإطار والخلفية والشفافية نفسها. ومنذ إصدار جاهزية الصور: نوع مهمة مربعة صريح `squareProductImage`، وأبعاد البيانات تُقرأ من الملف الناتج نفسه (القسم 17). |
 | النسخ المولدة | `public/menu/assets/products/responsive/*-{400,560,800}w.webp` | 78 ملفاً (26 صورة × 3 نسخ). الصور القديمة المحتفظ بها لا تُولَّد لها نسخ. |
 | البيانات | `src/menu/data/product-image-variants.ts` | يولّدها المعالج. فيها العرض والارتفاع والنسخ لكل ملف. |
 | المساعد المشترك | `src/menu/scripts/product-image.ts` | `productImageSource` و`applyProductImage` و`productImageSizes` |
-| العارضات | `menu-page.ts` و`haram/render.ts` و`ipad-main.ts` | كلها تستدعي `applyProductImage`، ولا يبني أي منها مسار صورة يدوياً. |
+| العارضات | `menu-page.ts` و`haram/render.ts` و`ipad-main.ts` | كلها تسأل `resolveProductPhoto(catalogId)` هل للمنتج صورة، ثم تستدعي `applyProductImage`. لا يبني أي منها مسار صورة يدوياً، ولا يملك أي منها علامة صورة خاصة به. |
 
 **لماذا هذه العروض:** قيست البطاقات قبل التغيير:
 
@@ -342,9 +345,10 @@ const start = Math.max(landing, maxScroll - visible / 2, 0);
 العرض 560 يغطي معظم هذه الحالات دون تكبير. والعرض 800 احتياطي للبطاقات الأعرض. والأصل يبقى أكبر الخيارات في `srcset`.
 
 ```ts
-// src/menu/scripts/product-image.ts
-export const applyProductImage = (image: HTMLImageElement, file: string, options: ProductImageOptions): void => {
+// src/menu/scripts/product-image.ts (بعد إصدار جاهزية الصور: يعيد false إذا لم توجد بيانات مولّدة للملف)
+export const applyProductImage = (image: HTMLImageElement, file: string, options: ProductImageOptions): boolean => {
   const source = productImageSource(file);
+  if (!source) return false;                  // لا أبعاد مخمّنة
   image.loading = options.loading ?? "lazy";
   image.decoding = "async";
   if (options.fetchPriority) image.fetchPriority = options.fetchPriority;
@@ -353,6 +357,7 @@ export const applyProductImage = (image: HTMLImageElement, file: string, options
   image.dataset.productImage = file;          // هوية الصورة المعتمدة
   if (source.srcset) { image.sizes = options.sizes; image.srcset = source.srcset; }
   image.src = source.src;
+  return true;
 };
 ```
 
@@ -405,14 +410,14 @@ export const applyProductImage = (image: HTMLImageElement, file: string, options
 
 | الموضوع | الملف |
 | --- | --- |
-| منتجات المقصد والبستان، والمعرّفات الثابتة، والأسعار، والتوفر، والترتيب | `src/menu/data/products.ts` (`id`، `catalogId`، `price`، `branches`، ترتيب المصفوفة) |
+| منتجات المقصد والبستان، والمعرّفات الثابتة، والأسعار، والتوفر، والترتيب | `src/menu/data/products.ts` (`id`، `catalogId` الإلزامي، `price`، `branches`، ترتيب المصفوفة) |
 | المشروبات والإضافات | `src/menu/data/extras.ts` |
 | ترتيب الأقسام | `src/menu/data/categories.ts` |
 | أسماء المقصد والبستان (ar/en)، والكمية | `src/menu/i18n/catalog.ts` و`src/menu/i18n/ids.ts` |
 | منتجات الحرم وأسعاره وترتيبه | `src/menu/haram/data.ts` و`src/menu/haram/types.ts` (`haramCategoryIds`، `haramLocales`) |
 | ترجمات الحرم العشر | `src/menu/haram/locales.ts` |
 | أشكال التقديم (كوب، بسكوت، 1 لتر…) | معرّفات منفصلة في `products.ts` و`haram/data.ts`، ولكل شكل `catalogId` خاص به |
-| ربط المنتج بالصورة | `src/menu/data/catalog-images.ts`: `catalogId` ← ملف. القيمة `null` تعني منتجاً نصياً معتمداً |
+| ربط المنتج بالصورة | `src/menu/data/catalog-images.ts`: `catalogId` ← ملف. القيمة `null` تعني منتجاً نصياً معتمداً. كل سجل في `products.ts` و`extras.ts` و`haram/data.ts` يحمل `catalogId` صريحاً، والمفتاح المجهول خطأ بناء |
 | الصور الأصلية | `assets-source/menu/product-images/` |
 | الصور المنشورة ونسخها | `public/menu/assets/products/` و`responsive/` (مولّدة) |
 | الألوان والخطوط المشتركة | `src/styles/tokens.css`، وخطوط الآيباد في `src/menu/styles/ipad-fonts.css` |
@@ -425,13 +430,19 @@ export const applyProductImage = (image: HTMLImageElement, file: string, options
 | صفحة 404 | `scripts/generate-pages.ts` (`404.html`)، وسكربت الكشك من `injectIpadRouteFallback` في `scripts/generate-ipad-pages.ts` |
 | العودة بعد الخمول (180 ثانية) | `renderMenu` في `src/menu/ipad-main.ts` |
 
-**الفرق بين البيانات المشتركة وبيانات الحرم:** المقصد والبستان يتشاركان `products.ts` و`extras.ts`، ويختلفان في `branches` فقط. الحرم له قائمة أصناف وأسعار ولغات مستقلة. أما الصورة فمشتركة بين الجميع عبر `catalogId` نفسه.
+**الفرق بين البيانات المشتركة وبيانات الحرم:**
+
+- المقصد والبستان يتشاركان `products.ts` و`extras.ts`، ويختلفان في `branches` فقط.
+- الحرم له قائمة أصناف ولغات مستقلة في `haram/data.ts` و`haram/locales.ts`.
+- **السعر والاسم ليسا مركزيين بعد:** المنتجات الـ21 المؤكد اشتراكها بين المسارين مكتوب سعرها في `products.ts` وفي `haram/data.ts`، واسمها في `i18n/catalog.ts` وفي `haram/locales.ts`. تغيير سعر منتج مشترك يحتاج تعديل الملفين (القسم 16، البند 1). توحيد السعر والنص عمل منفصل لم يُنفَّذ.
+- **الصورة مركزية:** كل سجل في المسارين يشير بـ`catalogId` إلى مفتاح واحد في `catalog-images.ts`، وكل العارضات تقرأ القرار نفسه (القسم 17). السجلات المتشابهة غير المؤكدة لها مفاتيح منفصلة عمداً.
 
 ## 15. مسار البناء والتشغيل
 
 ```text
 بيانات src/menu/data + i18n + haram
   → scripts/generate-pages.ts و scripts/generate-ipad-pages.ts   (صفحات HTML ثابتة فيها #app و data-*)
+  → scripts/verify-product-images.ts                            (كل catalogId معروف، وكل صورة مسندة لها ملف ومهمة وبيانات مطابقة)
   → tsc --noEmit ثم vite build                                   (حزم JS/CSS إلى dist/)
   → scripts/build-global-v1.mjs                                  (صفحات Global، وعدّ ملفات الإنتاج المعتمدة)
   → scripts/verify-unified-build.mjs و scripts/verify-ipad-build.mjs  (كل اختبارات Node وفحص المسارات)
@@ -448,23 +459,29 @@ export const applyProductImage = (image: HTMLImageElement, file: string, options
 
 1. **تغيير سعر:**
    - عدّل `price` في `products.ts` أو `extras.ts` أو `haram/data.ts`.
+   - **منتج مشترك بين المسارين** (مثل التلبينة الباردة): السعر مكتوب مرتين، في `products.ts` وفي `haram/data.ts`. عدّل الملفين، فلا يوجد بعد اختبار يكشف نسيان أحدهما. جدول الربط في `docs/menu-image-map.csv` (عمود `product_ids`) يبيّن السجلين.
    - هذه الملفات محمية في `approvedMenuDataHashes` داخل `tests/helpers/approved-haram-update.mjs`. حدّث بصمة الملف وحده في الطلب نفسه.
    - حدّث كذلك جدول الأسعار المعتمد في الاختبار الذي يفشل.
 2. **إضافة منتج أو إخفاؤه في فرع واحد:**
    - عدّل `branches` في المنتج.
-   - المنتج الجديد يحتاج: `id` و`catalogId` ثابتين، واسمين في `i18n/catalog.ts`، وقيمة في `catalog-images.ts` (ملف أو `null`).
-3. **استبدال صورة منتج:**
-   - ضع الأصل في `assets-source/menu/product-images/` باسم جديد مؤرخ.
-   - أضف مهمة في `imageJobs` بالقص المعتمد.
-   - شغّل `pnpm images:optimize:menu`.
-   - حدّث الملف في `catalog-images.ts`. الاسم الجديد يتجاوز ذاكرة المتصفح تلقائياً.
+   - المنتج الجديد في المقصد والبستان يحتاج: `id` و`catalogId` ثابتين، واسمين في `i18n/catalog.ts`، وقيمة في `catalog-images.ts` (ملف أو `null`).
+   - صنف جديد في الحرم يحتاج أربعة مواضع: `haramItemIds` في `haram/types.ts`، وسطراً في `haramMenuItems` في `haram/data.ts` بمعامله الرابع `catalogId`، والأسماء العشرة في `haram/locales.ts`، ومفتاحاً في `catalog-images.ts`.
+   - آيس كريم جديد يقبل إضافة المكسرات: أضف معرّفه إلى `productIds` في `src/menu/data/ice-cream-additions.ts`.
+   - بعدها شغّل `pnpm images:map:menu` ليتحدث `docs/menu-image-map.csv`.
+3. **استبدال صورة منتج أو إضافة صورة لمنتج نصي:** اتبع تسلسل الاستيراد في القسم 17. باختصار:
+   - أصل جديد باسم مؤرخ في `assets-source/menu/product-images/`.
+   - مهمة في `imageJobs`.
+   - الملف في مفتاح المنتج داخل `catalog-images.ts`، **قبل** تشغيل المعالج.
+   - `pnpm images:optimize:menu`. الاسم الجديد يتجاوز ذاكرة المتصفح تلقائياً.
 4. **توليد النسخ المتجاوبة والتحقق منها:**
    - `pnpm images:optimize:menu` يكتب الأصل والنسخ و`product-image-variants.ts`.
    - `node scripts/process-menu-product-images.mjs --verify` يتأكد أن الملفات مطابقة دون كتابة.
    - `tests/product-image-delivery.test.ts` يفحص الأبعاد والشفافية والوجود.
 5. **تحديث صورة واحدة في كل مكان:**
-   - الصورة مربوطة بـ`catalogId`، فتغيير السطر الواحد في `catalog-images.ts` يحدّثها في المنيو العام ومنيو الحرم والآيباد وكل اللغات.
-   - لا تربط الصور حسب الفرع أو اللغة.
+   - الصورة مربوطة بـ`catalogId`. تغيير قيمة المفتاح الواحد في `catalog-images.ts` يحدّثها في كل منيو يتوفر فيه المنتج: العام، والحرم، والآيباد، وكل اللغات.
+   - منذ إصدار جاهزية الصور يشمل هذا المنتجات المختصرة والمشروبات والإضافات وأصناف الحرم التي كانت `hasImage=false`. قبله لم يكن صحيحاً لهذه الحالات.
+   - السجلات المتشابهة غير المؤكدة (القسم 17) لها مفاتيح منفصلة: صورتها لا تنتقل إلى السجل الآخر حتى يقرر المالك.
+   - لا تربط الصور حسب الفرع أو اللغة، ولا تضع نسخاً من الصورة لكل فرع أو لغة.
 6. **تنسيق البطاقات:**
    - العام: `.product-card` في `src/menu/styles/components.css`.
    - الحرم: `src/menu/haram/haram.css`.
@@ -493,8 +510,133 @@ export const applyProductImage = (image: HTMLImageElement, file: string, options
   - `approvedMenuRepairTransition`
   - `approvedSiteConsistencyTransition`
   - `approvedIpadRedesignTransition`
+  - `approvedImageReadinessTransition`
 - ملفات البيانات لها بصمة واحدة في `approvedMenuDataHashes`.
 - عند تغيير مقصود:
   - أضف قائمة جديدة للإصدار، أو حدّث بصمة الملف المعني فقط.
   - اذكر السبب في تقرير الإصدار.
 - لا تضف استثناءات عامة، ولا تتخطَّ الاختبار، ولا تحذف ملفاً من الحماية.
+
+## 17. جاهزية الصور لكل المنتجات (ديسمبر 2026)
+
+**الهدف:** تُسند الصورة مرة واحدة فتظهر في كل منيو يتوفر فيه المنتج. وتُترك فارغة فيظهر في كل منيو بطاقة نصية سليمة. لا يحتاج أي تعديل لكل فرع أو لكل لغة.
+
+**ما لم يتغير:** لم تُضف أي صورة جديدة في هذا الإصدار. الأسماء والأسعار والتوفر والترتيب والكميات وإضافة المكسرات وإشعار الضريبة والصور الحالية كلها كما هي. مقارنة الكتالوج المرسوم في 28 مساراً (940 بطاقة) قبل الإصدار وبعده متطابقة تماماً.
+
+### أين تُعرَّف مراجع الصور
+
+| السجل | الملف | المرجع |
+| --- | --- | --- |
+| منتجات المقصد والبستان، ومنها أشكال التقديم والأصناف غير النشطة المحتفظ بها | `src/menu/data/products.ts` | `catalogId` إلزامي في كل سجل |
+| المشروبات والإضافات | `src/menu/data/extras.ts` | `catalogId` إلزامي (جديد) |
+| أصناف الحرم | `src/menu/haram/data.ts` | المعامل الرابع في `item(id, category, price, catalogId)` |
+| القيمة | `src/menu/data/catalog-images.ts` | `canonicalProductImages[catalogId]`: ملف معتمد أو `null` |
+
+- نوع `catalogId` هو `ProductImageKey`، فـ`tsc` يرفض المرجع الناقص أو المفتاح غير الموجود قبل البناء.
+- المفاتيح مشتقة من معرّفات المنتجات الثابتة، لا من الأسماء أو الفروع أو رموز اللغات أو مواضع البطاقات أو أسماء الملفات.
+- حُذفت الآليات القديمة التي كانت تقرر الصورة خارج السجل: `displayMode` في المنتجات، و`hasImage` وحقل `image` المحسوب مسبقاً في الحرم.
+
+### ثلاث حالات مختلفة
+
+| الحالة | المعنى | ما يحدث |
+| --- | --- | --- |
+| القيمة `null` | منتج بلا صورة عمداً | بطاقة نصية في كل منيو، بلا إطار صورة وبلا رسالة |
+| مفتاح مجهول أو مرجع ناقص | خطأ بيانات | يفشل `tsc` و`scripts/verify-product-images.ts` مع اسم المنتج والمفتاح. وفي التشغيل يرمي `canonicalImageFor` خطأ |
+| صورة مسندة لا تُحمَّل في المتصفح | خطأ تشغيل | تتحول البطاقة في مكانها إلى بطاقة نصية: يُحذف إطار الصورة، ويبقى الاسم والسعر والكمية والإضافة، ولا تتمدد خلية الشبكة |
+
+حالة رابعة يمنعها البناء: صورة مسندة بلا بيانات مولّدة. يفشل `verify-product-images.ts` ويذكر الملف والمفتاح والمنتجات. ولو وصلت إلى المتصفح، يعرض `resolveProductPhoto` بطاقة نصية ويسجل خطأ في وحدة التحكم، ولا يخمّن أبعاداً.
+
+### مسار القرار
+
+```ts
+// src/menu/scripts/product-image.ts — القرار الوحيد لكل العارضات
+export const resolveProductPhoto = (catalogId: string): ResolvedProductPhoto | undefined => {
+  const image = canonicalImageFor(catalogId);      // null → undefined، المفتاح المجهول يرمي خطأ
+  if (!image) return undefined;                    // بطاقة نصية
+  const source = productImageSource(image.file);   // أبعاد حقيقية من product-image-variants.ts
+  if (!source) { /* console.error مرة واحدة */ return undefined; }
+  return { image, source };
+};
+```
+
+| العارض | كيف يستخدم القرار |
+| --- | --- |
+| `templates/menu-page.ts` | `presentationRuns` يقسم المنتجات والمشروبات إلى مجموعات متتالية حسب وجود الصورة، مع حفظ الترتيب. الصورة → `createPhotoCard` داخل `.product-grid`. بلا صورة → البطاقة المختصرة نفسها السابقة، أو صف المشروبات في `.extras-card` |
+| `haram/render.ts` | `createProductRuns` يحل الصورة لكل صنف ثم يقسم المجموعات |
+| `ipad-main.ts` | `photo: resolveProductPhoto(…catalogId)` لأصناف الحرم والمنتجات المشتركة والمشروبات. الأبعاد من البيانات، لا 1400×1050 |
+
+### كيف تكتسب المنتجات المختصرة والمشروبات صورة
+
+- **المنتج المختصر** (مثل كوب آيس كريم المانجا): ضع ملفاً في مفتاحه. يصبح بطاقة صورة في المنيو العام والآيباد تلقائياً، ويبقى في مكانه في الترتيب مع إضافة المكسرات.
+- **المشروب أو الإضافة:** ضع ملفاً في مفتاحه. في المنيو العام يظهر بطاقةَ صورة في موضعه بين صفوف قائمة المشروبات. في الآيباد يظهر بطاقةَ صورة في قسم المشروبات.
+- **صنف حرم كان `hasImage=false`:** ضع ملفاً في مفتاحه (مثل `turkish-coffee-plain`). يظهر في لغات الحرم العشر العامة والآيباد.
+
+### إزالة صورة دون إزالة المنتج
+
+اجعل قيمة المفتاح `null` في `catalog-images.ts`، ثم شغّل `pnpm images:optimize:menu`. المعالج لا يولّد نسخاً لملف غير مسند، ويحذف مدخله من البيانات. إذا أبقيت مهمته في `imageJobs` لإعادته لاحقاً، فسجّل ملفه في `retainedLegacyImageOutputs` مع السبب، لأن الاختبار يطلب أن يكون كل ناتج مسنداً أو محتفظاً به صراحة. وإلا فاحذف المهمة. إذا نسيت إعادة التوليد، يتوقف البناء لأن البيانات تذكر ملفاً لم يعد مسنداً. يبقى المنتج وسعره وتوفره كما هي.
+
+### استيراد صورة جديدة (والصورة المربعة)
+
+التسلسل الصحيح. الترتيب مهم لأن المعالج يقرأ الإسنادات من `catalog-images.ts` ليقرر أي الملفات تحتاج نسخاً متجاوبة:
+
+1. **حدّد المنتج ومفتاح الصورة** من `docs/menu-image-map.csv` (العمود `image_key`). صورة واحدة لكل مفتاح، لا لكل فرع أو لغة. إذا كان للصف سؤال هوية مفتوح، فاحصل على قرار المالك أولاً.
+2. **ضع الأصل** في `assets-source/menu/product-images/`. اسم الوارد المقترح: `<image_key>__<وصف-عربي-اختياري>.png`، مثل `water__ماء.png`.
+3. **أضف مهمة معالجة** في `imageJobs` في `scripts/process-menu-product-images.mjs`. اسم الناتج: المفتاح وتاريخ، مثل `"water-2027-01.webp"`:
+   - **صورة مربعة:** `squareProductImage("water__ماء.png", "water-2027-01.webp")`. تحفظ الصورة كاملة على لوحة مربعة بخلفية شفافة. الضلع = الأصغر بين 1400 والضلع الأطول للأصل، فلا تكبير أبداً. للقص المربع بدل الحفظ الكامل: `{ fit: "cover" }`.
+   - صورة 4:3 بالأسلوب الرسمي: `officialProductImage(...)`.
+4. **أسند الملف** إلى المفتاح في `catalog-images.ts`: `"water": {"file":"water-2027-01.webp","fit":"contain","position":"center"}`.
+5. **ولّد:** `pnpm images:optimize:menu`. يكتب الأصل المعالج، ونسخ 400 و560 و800 الأصغر من عرض الأصل، و`product-image-variants.ts` بالأبعاد الفعلية للملف الناتج. لا تعدّل البيانات المولدة يدوياً.
+6. **تحقق:**
+   - `node scripts/process-menu-product-images.mjs --verify`.
+   - `pnpm images:verify:menu`.
+   - `pnpm images:map:menu` لتحديث خريطة الصور.
+7. **ابنِ واختبر وانشر:**
+   - `pnpm run build`.
+   - اختبارات المتصفح.
+   - Pull Request، ثم الدمج، ثم مراقبة النشر.
+
+**ملاحظات:**
+
+- إن نسيت الخطوة 3، يتوقف المعالج والبناء برسالة تذكر المفتاح والملف.
+- إن نسيت الخطوة 5، يتوقف البناء: الملف بلا بيانات، أو بيانات لملف لم يعد مسنداً.
+- الإطار في البطاقات 4:3. الصورة المربعة تُعرض كاملة داخله بـ`fit: "contain"`. البيانات والنسخ مربعة، فلا تُعامل كصورة أفقية.
+
+### الهوية: ما هو مؤكد وما ليس مؤكداً
+
+- **مؤكد:** 21 منتجاً مشتركاً بين المقصد/البستان والحرم تشير إلى المفتاح نفسه، مثل `chocolate-ice-cream-cup` في البستان والحرم. شكل التقديم المختلف له مفتاح منفصل: البسكوت `chocolate-ice-cream-biscuit`.
+- **غير مؤكد:** مفاتيح منفصلة حتى يقرر المالك. التفاصيل في عمود `identity_question` في `docs/menu-image-map.csv`:
+  - `saudi-coffee-cup` / `saudi-coffee`
+  - `water` / `bottled-water`
+  - `tea-extra` / `tea`
+  - `tea-flask` / `tea-thermos`
+  - `maamoul` / `saweeg-maamoul`
+  - `tart` / `date-tart`
+  - `basbousa` / `pecan-basbousa`
+  - `date-pecan-tart-box` / `date-tart-box`
+  - `coffee-of-the-day-bustan` / `coffee-of-the-day-hot` و`-cold`
+  - `coffee-of-the-day-maqsed`: سجل بلا فرع.
+- **لماذا `tea-extra`:** معرّف الإضافة `tea` يساوي معرّف الحرم `tea`. التطابق النصي ليس دليلاً على أنهما منتج واحد، فأُعطيت الإضافة مفتاحاً خاصاً حتى لا ترث صورة الحرم أو تكتب عليها.
+- **إذا قرر المالك أنهما منتج واحد:** يُغيَّر `catalogId` لأحد السجلين إلى مفتاح الآخر، ويُحذف المفتاح الزائد. يبقى المعرّف القديم للمنتج كما هو.
+
+### ما يوحّده هذا الإصدار وما لا يوحّده
+
+| الجانب | الحالة |
+| --- | --- |
+| هوية الصورة وقرار صورة/نص | **مركزي** لكل المنتجات والمشروبات وأصناف الحرم في كل العارضات |
+| بيانات الأبعاد والنسخ المتجاوبة | مولّدة من الملف الناتج، ومفحوصة وقت البناء |
+| السعر | **غير مركزي**: مكرر للمنتجات المشتركة في `products.ts` و`haram/data.ts` |
+| الأسماء والكميات | **غير مركزية**: `i18n/catalog.ts` و`haram/locales.ts`، و12 منتجاً مشتركاً أسماؤها مختلفة بين المسارين |
+| الأوصاف | لا يوجد حقل وصف بعد |
+
+هذا الإصدار لا يكمل بنية المنتج الموحّد كاملة. توحيد السعر والنص عمل منفصل.
+
+**الاختبارات:**
+
+- `tests/product-image-readiness.test.ts`:
+  - المراجع والمفاتيح، والفصل بين المتشابهات، ومنع تجاوز القرار المركزي.
+  - إسناد صور مؤقتة في الذاكرة إلى منتج مشترك ومنتج مختصر ومشروب وصنف حرم، ثم إزالة صورة. يتحقق من وصول الصورة إلى كل منيو ولغة مؤهلة، ومن ثبات كل ما سواها.
+  - فشل التحميل.
+  - الصورة المربعة، والبيانات الناقصة.
+  - المعالجة المربعة على ملفات مؤقتة.
+  - تزامن خريطة الصور.
+- `scripts/verify-product-images.ts`: يعمل في كل بناء.

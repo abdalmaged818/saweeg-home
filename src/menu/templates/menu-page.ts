@@ -8,8 +8,7 @@ import { createPathFor } from "../../pages/routes.ts";
 import { sharedNameFor, sharedItemText } from "../i18n/catalog.ts";
 import { assetUrl, menuBasePath, siteConfig } from "../config/site";
 import { categories } from "../data/categories";
-import { canonicalImageFor } from "../data/catalog-images";
-import { applyProductImage, productImageSizes } from "../scripts/product-image.ts";
+import { applyProductImage, productImageSizes, resolveProductPhoto, type ResolvedProductPhoto } from "../scripts/product-image.ts";
 import { extras } from "../data/extras";
 import { products as defaultProducts } from "../data/products";
 import { getMessages } from "../i18n";
@@ -18,9 +17,7 @@ import { sharedVatNotice } from "../i18n/vat-notice.ts";
 import type {
   AppState,
   Branch,
-  CompactProduct,
   Extra,
-  ImageProduct,
   Language,
   Product
 } from "../types/menu";
@@ -76,7 +73,7 @@ const hasSeparateQuantity = (item: { id: string }, language: Language): boolean 
 
 const appendProductDetails = (
   container: HTMLElement,
-  product: ImageProduct | CompactProduct,
+  product: { id: string },
   language: Language,
   classPrefix: "product-card" | "compact-product-card"
 ): void => {
@@ -233,7 +230,8 @@ const createExtrasSection = (state: AppState): HTMLElement => {
   section.dataset.menuSection = "extras";
   section.setAttribute("aria-labelledby", "extras-title");
   const inner = createElement("div", "container");
-  const list = createElement("div", "extras-card");
+  // Holds one or more runs: .extras-card (text rows) and, once an extra has a photograph, a photo grid.
+  const list = createElement("div", "extras-runs");
   list.dataset.extrasList = "";
   // Shown once per menu page, after the last section, without changing any price (SAW-12).
   const vat = createElement("p", "menu-vat-notice", sharedVatNotice[state.language]);
@@ -316,83 +314,80 @@ const createFooter = (language: Language, localeSwitchPath: string): HTMLElement
   return footer;
 };
 
-const createProductCard = (
-  product: ImageProduct,
-  language: Language
-): HTMLElement => {
+/** A card's entry: a product (data-product-id) or a drink/extra (data-extra-id). */
+type CardEntry = { kind: "product"; item: Product } | { kind: "extra"; item: Extra };
+
+const identify = (element: HTMLElement, entry: CardEntry): void => {
+  if (entry.kind === "product") element.dataset.productId = entry.item.id;
+  else element.dataset.extraId = entry.item.id;
+  element.dataset.catalogId = entry.item.catalogId;
+};
+
+/**
+ * Photograph card. Used for every product or drink/extra whose central image entry
+ * (catalog-images.ts, resolved by resolveProductPhoto) is an approved photograph. If the file fails to
+ * load, the card drops its media area and becomes a text-only card in place; the grid cell stops
+ * stretching (see .product-card--without-image in layout.css).
+ */
+const createPhotoCard = (entry: CardEntry, photo: ResolvedProductPhoto, language: Language): HTMLElement => {
   const messages = getMessages(language);
-  const canonicalImage = canonicalImageFor(product.catalogId ?? product.id);
-  const imageFile = canonicalImage?.file;
-  const article = createElement(
-    "article",
-    imageFile ? "product-card" : "product-card product-card--without-image"
-  );
-  article.dataset.productId = product.id;
-  article.dataset.displayMode = product.displayMode;
-  const name = localName(product, language);
-  if (imageFile) {
-    const media = createElement("div", "product-card__media");
-    const decorative = createElement("span", "product-card__fallback");
-    decorative.setAttribute("aria-hidden", "true");
-    const image = createElement("img", "product-card__image");
-    image.alt = messages.productImageAlt(name);
-    applyProductImage(image, imageFile, { sizes: productImageSizes.publicMenu });
-    image.dataset.fallbackKind = "product";
-    image.style.objectFit = canonicalImage!.fit;
-    image.style.objectPosition = canonicalImage!.position;
-    image.style.transformOrigin = canonicalImage!.position;
-    image.style.setProperty("--image-scale", String(1));
-    media.append(decorative, image);
-    article.append(media);
-  }
+  const article = createElement("article", "product-card");
+  identify(article, entry);
+  article.dataset.presentation = "photo";
+  const name = localName(entry.item, language);
+  const media = createElement("div", "product-card__media");
+  const decorative = createElement("span", "product-card__fallback");
+  decorative.setAttribute("aria-hidden", "true");
+  const image = createElement("img", "product-card__image");
+  image.alt = messages.productImageAlt(name);
+  applyProductImage(image, photo.image.file, { sizes: productImageSizes.publicMenu });
+  // image-fallback.ts reveals the photo once loaded (opacity transition).
+  image.dataset.fallbackKind = "product";
+  image.style.objectFit = photo.image.fit;
+  image.style.objectPosition = photo.image.position;
+  image.style.transformOrigin = photo.image.position;
+  image.style.setProperty("--image-scale", String(1));
+  image.addEventListener("error", () => {
+    media.remove();
+    article.classList.add("product-card--without-image");
+    article.dataset.presentation = "text";
+    article.dataset.imageState = "failed";
+  }, { once: true });
+  media.append(decorative, image);
+  article.append(media);
 
   const content = createElement("div", "product-card__content");
   const copy = createElement("div", "product-card__copy");
-  const title = createElement("h3", "product-card__name", name);
-  copy.append(title);
-  appendProductDetails(copy, product, language, "product-card");
-  const price = createElement(
-    "p",
-    "product-card__price",
-    messages.priceLabel(product.price)
-  );
-  content.append(copy, price);
-  const additionLine = createAdditionLine(product.id, language, language === "ar" ? "rtl" : "ltr", messages.priceLabel);
+  copy.append(createElement("h3", "product-card__name", name));
+  appendProductDetails(copy, entry.item, language, "product-card");
+  content.append(copy, createElement("p", "product-card__price", messages.priceLabel(entry.item.price)));
+  const additionLine = createAdditionLine(entry.item.id, language, language === "ar" ? "rtl" : "ltr", messages.priceLabel);
   if (additionLine) content.append(additionLine);
   article.append(content);
   return article;
 };
 
-const createCompactProductCard = (
-  product: CompactProduct,
-  language: Language
-): HTMLElement => {
+/** Text-only product card (central image entry null). Unchanged markup of the former compact card. */
+const createTextProductCard = (product: Product, language: Language): HTMLElement => {
   const messages = getMessages(language);
   const article = createElement("article", "compact-product-card");
-  article.dataset.productId = product.id;
-  article.dataset.displayMode = product.displayMode;
+  identify(article, { kind: "product", item: product });
+  article.dataset.presentation = "text";
   const copy = createElement("div", "compact-product-card__copy");
-  const title = createElement(
-    "h3",
-    "compact-product-card__name",
-    localName(product, language)
-  );
-  copy.append(title);
+  copy.append(createElement("h3", "compact-product-card__name", localName(product, language)));
   appendProductDetails(copy, product, language, "compact-product-card");
-  const price = createElement(
-    "p",
-    "compact-product-card__price",
-    messages.priceLabel(product.price)
-  );
-  article.append(copy, price);
+  article.append(copy, createElement("p", "compact-product-card__price", messages.priceLabel(product.price)));
   const additionLine = createAdditionLine(product.id, language, language === "ar" ? "rtl" : "ltr", messages.priceLabel);
   if (additionLine) article.append(additionLine);
   return article;
 };
 
+/** Text-only drink/extra row (central image entry null). Unchanged markup. */
 const createExtraRow = (extra: Extra, language: Language): HTMLElement => {
   const messages = getMessages(language);
   const row = createElement("div", "extra-row");
+  identify(row, { kind: "extra", item: extra });
+  row.dataset.presentation = "text";
   const copy = createElement("div", "extra-row__copy");
   copy.append(createElement("h3", "extra-row__name", localName(extra, language)));
   const quantity = localQuantity(extra, language);
@@ -404,6 +399,21 @@ const createExtraRow = (extra: Extra, language: Language): HTMLElement => {
     createElement("span", "extra-row__price", messages.priceLabel(extra.price))
   );
   return row;
+};
+
+/**
+ * Splits items into consecutive runs of the same presentation, keeping the approved order (SAW-12).
+ * The presentation comes only from the central image decision, never from a per-product flag.
+ */
+const presentationRuns = <T extends { catalogId: string }>(items: T[]): { photo: boolean; items: { item: T; photo?: ResolvedProductPhoto }[] }[] => {
+  const runs: { photo: boolean; items: { item: T; photo?: ResolvedProductPhoto }[] }[] = [];
+  for (const item of items) {
+    const photo = resolveProductPhoto(item.catalogId);
+    const last = runs[runs.length - 1];
+    if (last && last.photo === Boolean(photo)) last.items.push({ item, photo });
+    else runs.push({ photo: Boolean(photo), items: [{ item, photo }] });
+  }
+  return runs;
 };
 
 const availableCategories = (state: AppState, productData: Product[]) =>
@@ -436,17 +446,6 @@ export const renderCategoryNavigation = (
   navigation.replaceChildren(...links);
 };
 
-/** Groups consecutive products of the same display mode, keeping the approved catalog order (SAW-12). */
-const productRuns = (items: Product[]): Product[][] => {
-  const runs: Product[][] = [];
-  for (const product of items) {
-    const last = runs[runs.length - 1];
-    if (last && last[0].displayMode === product.displayMode) last.push(product);
-    else runs.push([product]);
-  }
-  return runs;
-};
-
 export const renderMenuSections = (
   container: HTMLElement,
   state: AppState,
@@ -462,16 +461,12 @@ export const renderMenuSections = (
     section.setAttribute("aria-labelledby", titleId);
     section.dataset.menuSection = titleId;
     section.append(createSectionHeading(localName(category, state.language), titleId));
-    for (const run of productRuns(categoryProducts)) {
-      if (run[0].displayMode === "image") {
-        const imageGrid = createElement("div", "product-grid products-grid");
-        (run as ImageProduct[]).forEach((product) => imageGrid.append(createProductCard(product, state.language)));
-        section.append(imageGrid);
-      } else {
-        const compactGrid = createElement("div", "compact-products-grid");
-        (run as CompactProduct[]).forEach((product) => compactGrid.append(createCompactProductCard(product, state.language)));
-        section.append(compactGrid);
-      }
+    for (const run of presentationRuns(categoryProducts)) {
+      const grid = createElement("div", run.photo ? "product-grid products-grid" : "compact-products-grid");
+      run.items.forEach(({ item, photo }) => grid.append(photo
+        ? createPhotoCard({ kind: "product", item }, photo, state.language)
+        : createTextProductCard(item, state.language)));
+      section.append(grid);
     }
     fragment.append(section);
   }
@@ -483,10 +478,16 @@ export const renderExtras = (
   state: AppState,
   extraData: Extra[] = extras
 ): void => {
+  // Text-only extras keep the familiar list card; an extra with a central photograph becomes a photo
+  // card in a product grid at its own position in the list.
   const fragment = document.createDocumentFragment();
-  extraData
-    .filter((extra) => extra.branches.includes(state.branch))
-    .forEach((extra) => fragment.append(createExtraRow(extra, state.language)));
+  for (const run of presentationRuns(extraData.filter((extra) => extra.branches.includes(state.branch)))) {
+    const holder = createElement("div", run.photo ? "product-grid products-grid extras-photo-grid" : "extras-card");
+    run.items.forEach(({ item, photo }) => holder.append(photo
+      ? createPhotoCard({ kind: "extra", item }, photo, state.language)
+      : createExtraRow(item, state.language)));
+    fragment.append(holder);
+  }
   container.replaceChildren(fragment);
 };
 

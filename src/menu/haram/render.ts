@@ -10,7 +10,7 @@ import { createAdditionLine } from "../scripts/addition-line.ts";
 import { bindSectionNavigation, stickBelow } from "../scripts/section-navigation.ts";
 import { haramVatNotice } from "../i18n/vat-notice.ts";
 import type { HaramCategoryId, HaramLocale, HaramLocaleContent, HaramMenuItem } from "./types";
-import { applyProductImage, productImageSizes } from "../scripts/product-image.ts";
+import { applyProductImage, productImageSizes, resolveProductPhoto, type ResolvedProductPhoto } from "../scripts/product-image.ts";
 
 const selectorPath = "/menu/haram/";
 const categoryOrder: HaramCategoryId[] = ["iceCream", "desserts", "drinks", "powders", "boxes"];
@@ -103,21 +103,25 @@ const createSharedHeader = (copy: HaramLocaleContent, isSelector = false): HTMLE
   return chrome;
 };
 
+// The photo/text decision is the central one (resolveProductPhoto on the item's catalogId); there is
+// no Al-Haram-specific image flag. A failed load turns the card into its text-only presentation.
 const createImageMedia = (
-  item: HaramMenuItem,
+  photo: ResolvedProductPhoto | undefined,
   name: string,
   copy: HaramLocaleContent,
   article: HTMLElement
 ): HTMLElement | undefined => {
-  if (!item.image) return undefined;
+  if (!photo) return undefined;
   const media = create("div", "haram-product__media");
   const image = create("img", "haram-product__image") as HTMLImageElement;
   image.alt = copy.imageAlt(name);
-  applyProductImage(image, item.image.file, { sizes: productImageSizes.publicHaram });
-  image.style.objectFit = item.image.fit;
-  image.style.objectPosition = item.image.position;
+  applyProductImage(image, photo.image.file, { sizes: productImageSizes.publicHaram });
+  image.style.objectFit = photo.image.fit;
+  image.style.objectPosition = photo.image.position;
   const removeMedia = (): void => {
     article.classList.add("haram-product--text-only");
+    article.dataset.presentation = "text";
+    article.dataset.imageState = "failed";
     media.remove();
   };
   image.addEventListener("error", removeMedia, { once: true });
@@ -125,15 +129,16 @@ const createImageMedia = (
   return media;
 };
 
-const createProduct = (item: HaramMenuItem, copy: HaramLocaleContent): HTMLElement => {
+const createProduct = (item: HaramMenuItem, photo: ResolvedProductPhoto | undefined, copy: HaramLocaleContent): HTMLElement => {
   const name = haramProductName(copy, item.id);
   const article = create(
     "article",
-    item.image ? "haram-product" : "haram-product haram-product--text-only"
+    photo ? "haram-product" : "haram-product haram-product--text-only"
   );
   article.dataset.productId = item.id;
   article.dataset.catalogId = item.catalogId;
-  const media = createImageMedia(item, name, copy, article);
+  article.dataset.presentation = photo ? "photo" : "text";
+  const media = createImageMedia(photo, name, copy, article);
   const body = create("div", "haram-product__body");
   const price = create("p", "haram-product__price", copy.priceLabel(item.price));
   body.append(create("h3", "haram-product__name", name), price);
@@ -144,23 +149,26 @@ const createProduct = (item: HaramMenuItem, copy: HaramLocaleContent): HTMLEleme
   return article;
 };
 
-const createProductRun = (items: HaramMenuItem[], copy: HaramLocaleContent): HTMLElement => {
-  const hasMedia = Boolean(items[0]?.image);
+type ResolvedItem = { item: HaramMenuItem; photo: ResolvedProductPhoto | undefined };
+
+const createProductRun = (items: ResolvedItem[], copy: HaramLocaleContent): HTMLElement => {
+  const hasMedia = Boolean(items[0]?.photo);
   const grid = create(
     "div",
     `haram-product-grid haram-product-grid--${hasMedia ? "media" : "text-only"}`
   );
-  items.forEach((item) => grid.append(createProduct(item, copy)));
+  items.forEach(({ item, photo }) => grid.append(createProduct(item, photo, copy)));
   return grid;
 };
 
-const createProductRuns = (items: HaramMenuItem[], copy: HaramLocaleContent): HTMLElement[] => {
-  const runs: HaramMenuItem[][] = [];
-  let currentRun: HaramMenuItem[] = [];
+export const createProductRuns = (menuItems: HaramMenuItem[], copy: HaramLocaleContent): HTMLElement[] => {
+  const items: ResolvedItem[] = menuItems.map((item) => ({ item, photo: resolveProductPhoto(item.catalogId) }));
+  const runs: ResolvedItem[][] = [];
+  let currentRun: ResolvedItem[] = [];
   let currentRunHasMedia: boolean | undefined;
 
   items.forEach((item) => {
-    const hasMedia = Boolean(item.image);
+    const hasMedia = Boolean(item.photo);
     if (currentRunHasMedia !== undefined && currentRunHasMedia !== hasMedia) {
       runs.push(currentRun);
       currentRun = [];

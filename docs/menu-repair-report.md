@@ -665,3 +665,132 @@ git revert -m 1 <merge-sha>   # في فرع جديد، ثم Pull Request ودم�
   - الصور المتشابهة.
   - الأصناف التي تبدو مكررة.
   - الترجمات المتخصصة.
+
+## 12. إصدار جاهزية الصور لكل المنتجات (ديسمبر 2026)
+
+- **الفرع:** `feat/central-image-readiness`.
+- **الأساس:** `main` عند `24004d5`.
+- **طلب الدمج:** يُضاف رابطه عند فتحه.
+- **الشرح التقني:** `docs/menu-technical-guide.md` القسم 17.
+- **خريطة الصور:** `docs/menu-image-map.csv`.
+- **ما لا يشمله:** لم تُضف صور جديدة. لا تصميم تفاعلي ولا أوصاف. توحيد السعر والنص لم يُنفَّذ، وهذا الإصدار لا يكمل بنية المنتج الموحّد.
+
+### ما تغيّر
+
+| الجزء | قبل | بعد | الملفات |
+| --- | --- | --- | --- |
+| مرجع الصورة | `catalogId` اختياري يرجع إلى `id`، ولا مرجع للمشروبات، و4 أصناف حرم بلا مفتاح | `catalogId` إلزامي من نوع `ProductImageKey` في كل منتج ومشروب وصنف حرم (29 + 11 + 35)، و13 مفتاحاً جديداً كلها `null` | `types/menu.ts`، `products.ts`، `extras.ts`، `haram/data.ts`، `haram/types.ts`، `catalog-images.ts`، `data/haram.ts` |
+| قرار صورة/نص | `displayMode` في المنتجات، و`hasImage=false` وحقل `image` في الحرم، والمشروبات بلا صور أبداً | قرار واحد: `resolveProductPhoto(catalogId)` في كل العارضات | `product-image.ts`، `menu-page.ts`، `haram/render.ts`، `ipad-main.ts` |
+| المشروبات في المنيو العام | صفوف نصية فقط | صف نصي عند `null`، وبطاقة صورة في موضعها عند إسناد ملف | `menu-page.ts`، `layout.css` |
+| فشل التحميل | العام: تختفي الصورة ويبقى إطار فارغ بزخرفة | البطاقة تصير نصية في مكانها، وخليتها لا تتمدد، في العارضات الثلاثة | `menu-page.ts`، `haram/render.ts`، `ipad-main.ts`، `layout.css`، `haram.css` |
+| الأبعاد | الآيباد ثابت 1400×1050، والعام يخمّن 1400×1050 عند غياب البيانات | من البيانات المولّدة دائماً. البيانات الناقصة ← بطاقة نصية وخطأ في وحدة التحكم | `product-image.ts`، `ipad-main.ts` |
+| المعالج | مهام 4:3 و1080 مربعة ثابتة | نوع `squareProductImage` صريح بلا تكبير. الأبعاد من الملف الناتج. خطأ باسم المفتاح إذا لم تكن للصورة المسندة مهمة. دالة `processImageJobs` قابلة للاستيراد في الاختبار | `process-menu-product-images.mjs`، `.d.mts` |
+| فحص البناء | — | `scripts/verify-product-images.ts` في `pnpm run build` | `package.json` |
+| خريطة الصور | — | `docs/menu-image-map.csv` مولّدة (54 مفتاحاً)، و`pnpm images:map:menu` | `scripts/generate-menu-image-map.ts` |
+
+```ts
+// src/menu/templates/menu-page.ts — نوع البطاقة يُشتق من الصورة، والترتيب محفوظ
+for (const run of presentationRuns(categoryProducts)) {
+  const grid = createElement("div", run.photo ? "product-grid products-grid" : "compact-products-grid");
+  run.items.forEach(({ item, photo }) => grid.append(photo
+    ? createPhotoCard({ kind: "product", item }, photo, state.language)
+    : createTextProductCard(item, state.language)));
+  section.append(grid);
+}
+```
+
+```ts
+// src/menu/haram/data.ts — المرجع صريح، ولا علامة صورة
+item("turkish-coffee-plain", "drinks", 12, "turkish-coffee-plain"),   // كان: item(..., undefined, false)
+```
+
+### الحفاظ على الكتالوج
+
+**الطريقة:** التقاط آلي لكل بطاقة في 28 مساراً، على بناء `main` قبل الإصدار وبناء الفرع بعده. المسارات: العام للمقصد والبستان بالعربية والإنجليزية، والحرم بلغاته العشر، وكل نسخ الآيباد. لكل بطاقة يُلتقط بالترتيب: الاسم، والسعر، والصورة، ونوع العرض، ووجود إطار الصورة، والكمية، والإضافة، والقسم.
+
+- **النتيجة:** 940 بطاقة متطابقة تماماً.
+- **أخطاء الصفحات:** لا توجد.
+- **في الاختبارات:**
+  - اختبار المطابقة الدلالية في `menu-localization.test.ts` يثبت أن نوع العرض المشتق يساوي قيمة `displayMode` السابقة لكل منتج، وأن صور الحرم لم تتغير.
+  - `product-image-catalog.test.ts` يثبت أن مفتاح كل منتج يساوي `catalogId ?? id` السابق.
+- **المعالج:** `--verify` يعيد إنتاج كل الصور الحالية ونسخها وملف البيانات بايتاً ببايت.
+
+### الانتقال بالإسناد (نسخة مؤقتة، لم تُحفظ ولم تُنشر)
+
+**الطريقة:** نسخة مؤقتة من الفرع، فيها إسنادات تجريبية، ثم بناؤها والتقاط المسارات الـ28 ومقارنتها ببناء الفرع.
+
+- **النتيجة:** صفر فروق خارج الصور.
+
+| الحالة | الإسناد المؤقت | المسارات التي تغيّرت | ما لم يتغير |
+| --- | --- | --- | --- |
+| استبدال صورة منتج مؤكد الاشتراك | `chocolate-ice-cream-cup` ← ملف آخر | 24: البستان العام والآيباد ×2، والحرم العام والآيباد ×20 | المقصد لا يعرضه. صورة البسكوت مستقلة |
+| منتج مختصر | `mango-ice-cream-cup` ← ملف | 4: المقصد العام والآيباد، عربي وإنجليزي. صار بطاقة صورة مع إضافة المكسرات | مانجا بسكوت والمكس بقيت نصية |
+| مشروب | `water` ← ملف | 8: المقصد والبستان، العام والآيباد | «مياه معبأة» في الحرم (هوية غير مؤكدة) |
+| مشروب بمعرّف مكرر | `tea-extra` ← ملف | 3: البستان فقط | «شاهي» الحرم (مفتاح `tea`) |
+| صنف حرم كان `hasImage=false` | `turkish-coffee-plain` ← ملف | 20: الحرم العام والآيباد بكل اللغات | القهوة التركية بالحليب |
+| إزالة صورة | `gift-box` ← `null` | 28: بطاقة نصية بلا إطار في كل مكان | المنتج وسعره وتوفره |
+
+**فشل التحميل:** متصفح حقيقي، كل طلبات صورة الدمكة ترجع 404، في 28 مساراً بعرضين (390 و1180):
+
+- 56 من 56: لا صورة، ولا إطار، والاسم والسعر باقيان، و`data-image-state="failed"`.
+- ارتفاع خلية الآيباد يساوي ارتفاع البطاقة (115–128 بكسل)، ولا أخطاء صفحات.
+
+### الاختبارات
+
+| الفحص | النتيجة |
+| --- | --- |
+| `pnpm run build`: توليد، و`verify-product-images.ts`، و`tsc`، وVite، و119 اختبار Node، وفحص المسارات | نجح |
+| `tests/product-image-readiness.test.ts` (جديد، 10 اختبارات) | نجح |
+| `tests/menu-repair-browser.mjs` (محلياً) | نجح: 107 فحوص. فشل تشغيل سابق مرة واحدة في توقيت شريط الأقسام في `/menu/haram/ru/` على الجوال، ولم يتكرر في 20 تكراراً موجّهاً على بناء `main` والفرع |
+| `tests/site-consistency-browser.mjs` (محلياً) | نجح: 73 فحصاً |
+| `tests/ipad-kiosk-browser.mjs` (محلياً، Chromium) | نجح: 43 فحصاً. WebKit يعمل في CI |
+| `tests/saweeg-global-browser.mjs` (محلياً) | البناء التاريخي مع الملفات المعتمدة مطابق بايتاً ببايت (309 ملفات). فشل فحص واحد بسبب طلب خطوط Google المحجوب في بيئة الاختبار المحلية. الحكم لـCI |
+
+**توقعات اختبار عُدّلت عمداً (فقط ما مسّه الإصدار):**
+
+| الملف | التعديل |
+| --- | --- |
+| `product-image-catalog.test.ts` | إضافة المفاتيح الـ13 الجديدة صراحة، كلها `null` |
+| `product-image-catalog.test.ts`، `menu-official-data.test.ts` | المقارنة بالأساس تستبعد `displayMode` و`catalogId`، ثم تُفحص قيمتهما بشكل منفصل: المفتاح يساوي السابق، والعرض المشتق يساوي العلامة السابقة |
+| `menu-official-data.test.ts`، `visual-redesign.test.ts` | استبدال أنماط الكود التي تشير إلى الآلية المحذوفة (`item.image` و`imageFile`) بأنماط القرار المركزي |
+| `tests/helpers/menu-localization-snapshot.ts` | يُسقط القيم المنقولة من القرار المركزي، فتبقى البصمة الدلالية المعتمدة كما هي |
+
+### تغييرات الحماية المعتمدة
+
+- **`approvedImageReadinessTransition`:** قائمة جديدة في `tests/helpers/approved-haram-update.mjs`، تأتي بعد قائمة الآيباد. فيها `[قبل، بعد]` لكل ملف تغيّر:
+  - `package.json`
+  - `scripts/process-menu-product-images.mjs`
+  - `src/menu/data/haram.ts`
+  - `src/menu/haram/haram.css`
+  - `src/menu/ipad-main.ts`
+  - `src/menu/scripts/product-image.ts`
+  - `src/menu/styles/layout.css`
+  - `src/menu/types/menu.ts`
+- **`approvedMenuDataHashes`:** تغيّرت بصمات `products.ts` و`extras.ts` و`catalog-images.ts` و`haram/data.ts` و`haram/types.ts` و`haram/render.ts` و`menu-page.ts`.
+- **`tests/go-redesign-v2.test.ts`:** فرع واحد يقبل القائمة الجديدة بالبصمة المتسلسلة نفسها. بلا استثناءات عامة.
+- **`scripts/verify-unified-build.mjs`:** أضيف الاختبار الجديد إلى قائمة الاختبارات.
+
+### الرجوع
+
+```bash
+git revert -m 1 <merge-sha>   # في فرع جديد، ثم Pull Request ودمج بعد نجاح الفحوص
+```
+
+الرجوع يعيد `displayMode` و`hasImage` والعرض السابق. لا توجد ملفات صور جديدة، فلا شيء آخر يُحذف.
+
+### أسئلة الهوية المفتوحة
+
+تحتاج قرار المالك. حتى ذلك الحين لكل طرف مفتاح منفصل:
+
+- `saudi-coffee-cup` / `saudi-coffee`
+- `water` / `bottled-water`
+- `tea-extra` / `tea`
+- `tea-flask` / `tea-thermos`
+- `maamoul` / `saweeg-maamoul`
+- `tart` / `date-tart`
+- `basbousa` / `pecan-basbousa`
+- `date-pecan-tart-box` / `date-tart-box`
+- `coffee-of-the-day-bustan` / `coffee-of-the-day-hot` و`-cold`
+- `coffee-of-the-day-maqsed`: سجل بلا فرع.
+
+التفاصيل في `docs/menu-image-map.csv`.

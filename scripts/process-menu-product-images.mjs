@@ -42,6 +42,22 @@ const suppliedIceCreamImage = (sourceName, outputName) => ({
   background: { r: 0, g: 0, b: 0, alpha: 0 }
 });
 
+/**
+ * Square product photograph (image-readiness release, 2026-12). Reusable for every future square photo:
+ *   squareProductImage("<image key>.png", "<image key>-YYYY-MM.webp")
+ * The whole photo is kept (fit "contain", centred) on a square canvas; transparency is preserved by
+ * default. The side is min(maxSide, usable source side): the longer source side for "contain", the
+ * shorter for "cover" - never an upscale. The manifest records the real processed size.
+ */
+export const squareProductImage = (sourceName, outputName, { maxSide = 1400, fit = "contain", background = { r: 0, g: 0, b: 0, alpha: 0 } } = {}) => ({
+  sourceName,
+  outputName,
+  square: true,
+  maxSide,
+  fit,
+  background
+});
+
 const suppliedProductImage = (sourceName, outputName, extract, fit = "contain") => ({
   sourceName,
   outputName,
@@ -52,7 +68,7 @@ const suppliedProductImage = (sourceName, outputName, extract, fit = "contain") 
   background: OFFICIAL_PRODUCT_BACKGROUND
 });
 
-const imageJobs = [
+export const imageJobs = [
   officialProductImage("talbinah-nabawi-powder.png", "talbinah-powder.webp"),
   officialProductImage("talbinah-matcha.png", "talbinah-matcha.webp"),
   officialProductImage("hot-talbinah-one-liter.png", "hot-talbinah-one-liter.webp"),
@@ -141,118 +157,159 @@ const fileExists = async (filePath) => {
   }
 };
 
-const verifyOnly = process.argv.includes("--verify");
-if (new Set(imageJobs.map(job => job.outputName)).size !== imageJobs.length) {
-  throw new Error("Duplicate image processor output filename");
-}
-if (process.argv.includes("--manifest")) {
-  console.log(JSON.stringify(imageJobs));
-  process.exit(0);
-}
-if (!verifyOnly) await fs.mkdir(responsiveDirectory, { recursive: true });
-const activeOutputs = new Set(Object.values(canonicalProductImages).flatMap(image => image ? [image.file] : []));
-const variantManifest = {};
-const composedPipelines = new Map();
-
-for (const job of imageJobs) {
-  const sourcePath = path.join(sourceDirectory, job.sourceName);
-  const outputPath = path.join(outputDirectory, job.outputName);
-  if (!(await fileExists(sourcePath))) throw new Error(`Missing source image: ${sourcePath}`);
-
-  const metadata = await sharp(sourcePath).metadata();
-  if (!metadata.width || !metadata.height) throw new Error(`Could not read image dimensions: ${sourcePath}`);
-
-  let pipeline = sharp(sourcePath).rotate().toColourspace("srgb");
-  let outputWidth = job.width;
-  let outputHeight = job.height;
-  let summary;
-  let outputBuffer;
-
-  if (job.fullFrame) {
-    pipeline = pipeline.resize({
-      width: job.width,
-      height: job.height,
-      fit: job.fit,
-      position: "centre",
-      background: job.background
-    });
-    summary = "contain, full source image";
-  } else if (job.extract) {
-    pipeline = pipeline.extract(job.extract).resize({
-      width: job.width,
-      height: job.height,
-      fit: job.fit,
-      position: "centre",
-      background: job.background ?? CANVAS_COLOR
-    });
-    summary = `${job.fit}, crop ${job.extract.left}/${job.extract.top}/${job.extract.width}/${job.extract.height}`;
-  } else {
-    const shouldSwapDimensions = metadata.orientation !== undefined && metadata.orientation >= 5 && metadata.orientation <= 8;
-    const orientedWidth = shouldSwapDimensions ? metadata.height : metadata.width;
-    const orientedHeight = shouldSwapDimensions ? metadata.width : metadata.height;
-    const cropSide = Math.min(orientedWidth, orientedHeight);
-    const cropLeft = Math.round((orientedWidth - cropSide) / 2);
-    const cropTop = Math.round((orientedHeight - cropSide) * (job.verticalCrop ?? 0.5));
-    outputWidth = Math.min(1400, cropSide);
-    outputHeight = outputWidth;
-    pipeline = pipeline.extract({ left: cropLeft, top: cropTop, width: cropSide, height: cropSide }).resize({
-      width: outputWidth,
-      height: outputHeight,
-      fit: "cover",
-      withoutEnlargement: true
-    });
-    summary = `square crop ${cropLeft}/${cropTop}/${cropSide}`;
+/** Every approved file in the central registry must have a processing job; names the image key if not. */
+export const assertJobsCoverRegistry = (jobs, registry) => {
+  const outputs = new Set(jobs.map((job) => job.outputName));
+  const missing = Object.entries(registry).filter(([, image]) => image && !outputs.has(image.file));
+  if (missing.length) {
+    throw new Error("Assigned product images without a processing job in scripts/process-menu-product-images.mjs: " +
+      missing.map(([key, image]) => `${key} -> ${image.file}`).join(", "));
   }
+};
 
-  const composedPipeline = pipeline.clone();
-  composedPipelines.set(job.outputName, () => composedPipeline.clone());
-  outputBuffer ??= await pipeline.webp({ quality: WEBP_QUALITY, effort: 6, smartSubsample: true }).toBuffer();
-  const outputMetadata = await sharp(outputBuffer).metadata();
-  if (outputMetadata.format !== "webp" || outputMetadata.width !== outputWidth || outputMetadata.height !== outputHeight) {
-    throw new Error(`Image verification failed: ${job.outputName}`);
+/**
+ * Processes jobs into outputDirectory (+ responsive/), returning the manifest entries of the files in
+ * activeOutputs. Exported so tests can run it on temporary fixtures; the CLI below runs it for the real
+ * catalogue. With verifyOnly, nothing is written and every output must already match byte for byte.
+ */
+export const processImageJobs = async ({ jobs, sourceDirectory, outputDirectory, activeOutputs, verifyOnly = false, log = console.log }) => {
+  if (new Set(jobs.map(job => job.outputName)).size !== jobs.length) {
+    throw new Error("Duplicate image processor output filename");
   }
+  const responsiveDirectory = path.join(outputDirectory, "responsive");
+  if (!verifyOnly) await fs.mkdir(responsiveDirectory, { recursive: true });
+  const variantManifest = {};
+  const composedPipelines = new Map();
+  for (const job of jobs) {
+    const sourcePath = path.join(sourceDirectory, job.sourceName);
+    const outputPath = path.join(outputDirectory, job.outputName);
+    if (!(await fileExists(sourcePath))) throw new Error(`Missing source image: ${sourcePath}`);
 
-  if (verifyOnly) {
-    const existing = await fs.readFile(outputPath);
-    if (!existing.equals(outputBuffer)) throw new Error(`Processed image differs from approved bytes: ${job.outputName}`);
-  } else {
-    await fs.writeFile(outputPath, outputBuffer);
-  }
-  const outputStats = await fs.stat(outputPath);
-  console.log(`${job.sourceName} -> ${job.outputName} (${outputWidth}x${outputHeight}, ${summary}, ${Math.round(outputStats.size / 1024)} KB)`);
+    const metadata = await sharp(sourcePath).metadata();
+    if (!metadata.width || !metadata.height) throw new Error(`Could not read image dimensions: ${sourcePath}`);
 
-  // Retained legacy outputs are not displayed, so they get no responsive variants.
-  if (!activeOutputs.has(job.outputName)) continue;
-  const composed = await composedPipelines.get(job.outputName)().raw().toBuffer({ resolveWithObject: true });
-  const variants = [];
-  for (const width of RESPONSIVE_WIDTHS.filter(candidate => candidate < outputWidth)) {
-    const height = Math.round(width * outputHeight / outputWidth);
-    const buffer = await sharp(composed.data, { raw: composed.info })
-      .resize({ width, height, fit: "fill", kernel: "lanczos3" })
-      .webp({ quality: VARIANT_QUALITY, alphaQuality: 90, effort: 6, smartSubsample: true })
-      .toBuffer();
-    const file = variantName(job.outputName, width);
-    const target = path.join(responsiveDirectory, file);
-    if (verifyOnly) {
-      const existing = await fs.readFile(target).catch(() => null);
-      if (!existing || !existing.equals(buffer)) throw new Error(`Responsive variant missing or outdated: ${file}`);
+    let pipeline = sharp(sourcePath).rotate().toColourspace("srgb");
+    let outputWidth = job.width;
+    let outputHeight = job.height;
+    let summary;
+    let outputBuffer;
+
+    if (job.fullFrame) {
+      pipeline = pipeline.resize({
+        width: job.width,
+        height: job.height,
+        fit: job.fit,
+        position: "centre",
+        background: job.background
+      });
+      summary = "contain, full source image";
+    } else if (job.square) {
+      const shouldSwapDimensions = metadata.orientation !== undefined && metadata.orientation >= 5 && metadata.orientation <= 8;
+      const orientedWidth = shouldSwapDimensions ? metadata.height : metadata.width;
+      const orientedHeight = shouldSwapDimensions ? metadata.width : metadata.height;
+      const usableSide = job.fit === "cover" ? Math.min(orientedWidth, orientedHeight) : Math.max(orientedWidth, orientedHeight);
+      outputWidth = Math.min(job.maxSide, usableSide);
+      outputHeight = outputWidth;
+      pipeline = pipeline.resize({
+        width: outputWidth,
+        height: outputHeight,
+        fit: job.fit,
+        position: "centre",
+        background: job.background
+      });
+      summary = `square ${job.fit}, source ${orientedWidth}x${orientedHeight}, no upscaling`;
+    } else if (job.extract) {
+      pipeline = pipeline.extract(job.extract).resize({
+        width: job.width,
+        height: job.height,
+        fit: job.fit,
+        position: "centre",
+        background: job.background ?? CANVAS_COLOR
+      });
+      summary = `${job.fit}, crop ${job.extract.left}/${job.extract.top}/${job.extract.width}/${job.extract.height}`;
     } else {
-      await fs.writeFile(target, buffer);
+      const shouldSwapDimensions = metadata.orientation !== undefined && metadata.orientation >= 5 && metadata.orientation <= 8;
+      const orientedWidth = shouldSwapDimensions ? metadata.height : metadata.width;
+      const orientedHeight = shouldSwapDimensions ? metadata.width : metadata.height;
+      const cropSide = Math.min(orientedWidth, orientedHeight);
+      const cropLeft = Math.round((orientedWidth - cropSide) / 2);
+      const cropTop = Math.round((orientedHeight - cropSide) * (job.verticalCrop ?? 0.5));
+      outputWidth = Math.min(1400, cropSide);
+      outputHeight = outputWidth;
+      pipeline = pipeline.extract({ left: cropLeft, top: cropTop, width: cropSide, height: cropSide }).resize({
+        width: outputWidth,
+        height: outputHeight,
+        fit: "cover",
+        withoutEnlargement: true
+      });
+      summary = `square crop ${cropLeft}/${cropTop}/${cropSide}`;
     }
-    variants.push(width);
-    console.log(`  responsive ${file} (${width}x${height}, ${Math.round(buffer.length / 1024)} KB)`);
-  }
-  variantManifest[job.outputName] = { width: outputWidth, height: outputHeight, variants };
-}
 
-const manifestSource = `// Generated by scripts/process-menu-product-images.mjs. Do not edit by hand:
+    const composedPipeline = pipeline.clone();
+    composedPipelines.set(job.outputName, () => composedPipeline.clone());
+    outputBuffer ??= await pipeline.webp({ quality: WEBP_QUALITY, effort: 6, smartSubsample: true }).toBuffer();
+    const outputMetadata = await sharp(outputBuffer).metadata();
+    if (outputMetadata.format !== "webp" || outputMetadata.width !== outputWidth || outputMetadata.height !== outputHeight) {
+      throw new Error(`Image verification failed: ${job.outputName}`);
+    }
+
+    if (verifyOnly) {
+      const existing = await fs.readFile(outputPath);
+      if (!existing.equals(outputBuffer)) throw new Error(`Processed image differs from approved bytes: ${job.outputName}`);
+    } else {
+      await fs.writeFile(outputPath, outputBuffer);
+    }
+    const outputStats = await fs.stat(outputPath);
+    log(`${job.sourceName} -> ${job.outputName} (${outputWidth}x${outputHeight}, ${summary}, ${Math.round(outputStats.size / 1024)} KB)`);
+
+    // Retained legacy outputs are not displayed, so they get no responsive variants.
+    if (!activeOutputs.has(job.outputName)) continue;
+    const composed = await composedPipelines.get(job.outputName)().raw().toBuffer({ resolveWithObject: true });
+    const variants = [];
+    for (const width of RESPONSIVE_WIDTHS.filter(candidate => candidate < outputWidth)) {
+      const height = Math.round(width * outputHeight / outputWidth);
+      const buffer = await sharp(composed.data, { raw: composed.info })
+        .resize({ width, height, fit: "fill", kernel: "lanczos3" })
+        .webp({ quality: VARIANT_QUALITY, alphaQuality: 90, effort: 6, smartSubsample: true })
+        .toBuffer();
+      const file = variantName(job.outputName, width);
+      const target = path.join(responsiveDirectory, file);
+      if (verifyOnly) {
+        const existing = await fs.readFile(target).catch(() => null);
+        if (!existing || !existing.equals(buffer)) throw new Error(`Responsive variant missing or outdated: ${file}`);
+      } else {
+        await fs.writeFile(target, buffer);
+      }
+      variants.push(width);
+      log(`  responsive ${file} (${width}x${height}, ${Math.round(buffer.length / 1024)} KB)`);
+    }
+    // Dimensions recorded from the processed file itself, never from the job's intended size.
+    variantManifest[job.outputName] = { width: outputMetadata.width, height: outputMetadata.height, variants };
+  }
+  return variantManifest;
+};
+
+const isCli = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isCli) {
+  const verifyOnly = process.argv.includes("--verify");
+  if (process.argv.includes("--manifest")) {
+    console.log(JSON.stringify(imageJobs));
+    process.exit(0);
+  }
+  // The central registry is read now, so a key assigned in catalog-images.ts is what decides which
+  // files get responsive variants and manifest entries.
+  assertJobsCoverRegistry(imageJobs, canonicalProductImages);
+  const activeOutputs = new Set(Object.values(canonicalProductImages).flatMap(image => image ? [image.file] : []));
+  const variantManifest = await processImageJobs({ jobs: imageJobs, sourceDirectory, outputDirectory, activeOutputs, verifyOnly });
+  const manifestSource = `// Generated by scripts/process-menu-product-images.mjs. Do not edit by hand:
 // run \`pnpm images:optimize:menu\` after changing product images, then \`--verify\`.
 export interface ProductImageVariantEntry { width: number; height: number; variants: readonly number[]; }
 export const productImageVariants: Readonly<Record<string, ProductImageVariantEntry>> = ${JSON.stringify(variantManifest, null, 2)};
 `;
-if (verifyOnly) {
-  const existing = await fs.readFile(variantManifestPath, "utf8").catch(() => "");
-  if (existing !== manifestSource) throw new Error("src/menu/data/product-image-variants.ts is outdated; run pnpm images:optimize:menu");
-} else {
-  await fs.writeFile(variantManifestPath, manifestSource);
+  if (verifyOnly) {
+    const existing = await fs.readFile(variantManifestPath, "utf8").catch(() => "");
+    if (existing !== manifestSource) throw new Error("src/menu/data/product-image-variants.ts is outdated; run pnpm images:optimize:menu");
+  } else {
+    await fs.writeFile(variantManifestPath, manifestSource);
+  }
 }

@@ -6,14 +6,13 @@ import "../styles/menu-addition.css";
 import "./styles/ipad-fonts.css";
 import "./styles/ipad.css";
 import { categories } from "./data/categories.ts";
-import { canonicalImageFor } from "./data/catalog-images.ts";
 import { extras } from "./data/extras.ts";
 import { products } from "./data/products.ts";
 import { sharedItemText, sharedNameFor } from "./i18n/catalog.ts";
 import { haramMenuItems } from "./haram/data.ts";
 import { getHaramLocale, haramProductName } from "./haram/locales.ts";
 import { createAdditionLine } from "./scripts/addition-line.ts";
-import { applyProductImage, productImageSizes } from "./scripts/product-image.ts";
+import { applyProductImage, productImageSizes, resolveProductPhoto, type ResolvedProductPhoto } from "./scripts/product-image.ts";
 import { bindSectionNavigation } from "./scripts/section-navigation.ts";
 import { haramVatNotice, sharedVatNotice } from "./i18n/vat-notice.ts";
 import { haramCategoryIds, haramLocales, type HaramLocale, type HaramMenuItem } from "./haram/types.ts";
@@ -145,7 +144,8 @@ interface IpadItem {
   catalogId: string;
   name: string;
   price: number;
-  image?: { file: string; fit: "cover" | "contain"; position: string };
+  /** The central image decision (resolveProductPhoto); undefined = text-only card. */
+  photo?: ResolvedProductPhoto;
   quantity?: string;
   note?: string;
 }
@@ -153,9 +153,10 @@ interface IpadCategory { id: string; name: string; items: IpadItem[]; }
 interface ItemFormat { locale: string; direction: "rtl" | "ltr"; priceLabel: (price: number) => string; imageAlt: (name: string) => string; }
 const renderItem = (item: IpadItem, format: ItemFormat): HTMLElement => {
   const { priceLabel, imageAlt } = format;
-  const card = create("article", item.image ? "sm-card" : "sm-card sm-card--text");
+  const card = create("article", item.photo ? "sm-card" : "sm-card sm-card--text");
   card.dataset.productId = item.id;
   card.dataset.catalogId = item.catalogId;
+  card.dataset.presentation = item.photo ? "photo" : "text";
   const text = create("div", "sm-card__text");
   const name = create("h3", "sm-name", item.name);
   text.append(name);
@@ -163,7 +164,7 @@ const renderItem = (item: IpadItem, format: ItemFormat): HTMLElement => {
   if (item.note) text.append(create("p", "sm-detail", item.note));
   const price = create("p", "sm-price", priceLabel(item.price));
   const additionLine = createAdditionLine(item.id, format.locale, format.direction, priceLabel);
-  if (!item.image) {
+  if (!item.photo) {
     card.append(text, price);
     if (additionLine) card.append(additionLine);
     return card;
@@ -171,12 +172,13 @@ const renderItem = (item: IpadItem, format: ItemFormat): HTMLElement => {
   const media = create("div", "sm-card__media");
   const image = create("img") as HTMLImageElement;
   // Delivery attributes (srcset, sizes, priority) are applied after layout in prioritiseImages().
-  image.dataset.pendingImage = item.image.file;
+  image.dataset.pendingImage = item.photo.image.file;
   image.alt = imageAlt(item.name);
-  image.width = 1400;
-  image.height = 1050;
+  // Intrinsic size of the approved file from the generated metadata (square or 4:3 alike).
+  image.width = item.photo.source.width;
+  image.height = item.photo.source.height;
   image.style.objectFit = "contain";
-  image.style.objectPosition = item.image.position;
+  image.style.objectPosition = item.photo.image.position;
   const body = create("div", "sm-card__body");
   body.append(text, price);
   if (additionLine) body.append(additionLine);
@@ -184,6 +186,8 @@ const renderItem = (item: IpadItem, format: ItemFormat): HTMLElement => {
     media.remove();
     body.remove();
     card.classList.add("sm-card--text");
+    card.dataset.presentation = "text";
+    card.dataset.imageState = "failed";
     card.parentElement?.classList.add("sm-grid__item--text");
     card.append(text, price);
     if (additionLine) card.append(additionLine);
@@ -229,7 +233,7 @@ const renderMenu = (locale: string): void => {
       id,
       name: harborCopy!.categories[id],
       items: haramMenuItems.filter((item) => item.category === id).map((item: HaramMenuItem) => ({
-        id: item.id, catalogId: item.catalogId, name: haramProductName(harborCopy!, item.id), price: item.price, image: item.image
+        id: item.id, catalogId: item.catalogId, name: haramProductName(harborCopy!, item.id), price: item.price, photo: resolveProductPhoto(item.catalogId)
       }))
     }))
     : [
@@ -240,10 +244,10 @@ const renderMenu = (locale: string): void => {
           const text = sharedItemText(product.id, sharedLocale);
           return {
             id: product.id,
-            catalogId: product.catalogId ?? product.id,
+            catalogId: product.catalogId,
             name: sharedNameFor(product.id, sharedLocale),
             price: product.price,
-            image: canonicalImageFor(product.catalogId ?? product.id),
+            photo: resolveProductPhoto(product.catalogId),
             quantity: text.showQuantity ? text.quantity ?? undefined : undefined,
             note: text.note ?? undefined
           };
@@ -254,9 +258,10 @@ const renderMenu = (locale: string): void => {
         name: sharedNameFor("drinks", sharedLocale),
         items: extras.filter((item) => item.branches.includes(branch)).map((item) => ({
           id: item.id,
-          catalogId: item.id,
+          catalogId: item.catalogId,
           name: sharedNameFor(item.id, sharedLocale),
           price: item.price,
+          photo: resolveProductPhoto(item.catalogId),
           quantity: sharedItemText(item.id, sharedLocale).quantity ?? undefined
         }))
       }
@@ -307,7 +312,7 @@ const renderMenu = (locale: string): void => {
     const grid = create("ul", "sm-grid");
     for (const item of category.items) {
       // Approved catalog order is kept; text-only cards size to their content (SAW-05).
-      const row = create("li", item.image ? "sm-grid__item" : "sm-grid__item sm-grid__item--text");
+      const row = create("li", item.photo ? "sm-grid__item" : "sm-grid__item sm-grid__item--text");
       row.append(renderItem(item, format));
       grid.append(row);
     }

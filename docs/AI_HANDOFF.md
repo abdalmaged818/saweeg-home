@@ -7,7 +7,7 @@
 ```text
 You are continuing work on the Saweeg website. Read before changing anything:
 1. docs/AI_HANDOFF.md (this summary)
-2. docs/menu-technical-guide.md (sections 2, 11-16: routes, iPad, platform, sources of truth, build flow, maintenance)
+2. docs/menu-technical-guide.md (sections 2, 11-17: routes, iPad, platform, sources of truth, build flow, maintenance, product images)
 3. docs/menu-repair-report.md (release history and approved protection changes, latest section last)
 
 Repository: https://github.com/abdalmaged818/saweeg-home (default branch: main)
@@ -21,16 +21,20 @@ Stack: Vite 7 + TypeScript (no UI framework), Node 24.19, pnpm 11.19, static HTM
 
 Architecture boundaries:
 - Menu data/prices/availability live only in src/menu/data/*.ts and src/menu/haram/*.ts; translations in src/menu/i18n and src/menu/haram/locales.ts.
-- Product photos are assigned by stable catalogId in src/menu/data/catalog-images.ts (null = approved text-only product). Never by branch, language, name or position.
-- One image helper for all renderers: src/menu/scripts/product-image.ts (srcset/sizes from the generated src/menu/data/product-image-variants.ts).
+- Prices and names are NOT yet centralized: the 21 products shared by Al-Maqsad/Bustan and Al-Haram have their price in both src/menu/data/products.ts and src/menu/haram/data.ts (and names in i18n/catalog.ts and haram/locales.ts). A shared price change edits both files.
+- Product photos ARE centralized: every product, serving variant, drink/extra and Al-Haram item has a required `catalogId` pointing to one key of src/menu/data/catalog-images.ts (file = photo, null = intentional text-only card). Unknown keys fail tsc and scripts/verify-product-images.ts. No per-branch, per-language, displayMode or hasImage flags exist.
+- One image decision for all renderers: resolveProductPhoto() in src/menu/scripts/product-image.ts (dimensions/srcset from the generated src/menu/data/product-image-variants.ts, never guessed). Failed loads become text-only cards in place.
+- Unconfirmed look-alike products (e.g. extras "tea" vs Al-Haram "tea", water vs bottled-water) deliberately have separate image keys; see docs/menu-image-map.csv (derived, read-only; regenerate with pnpm images:map:menu) and docs/menu-technical-guide.md section 17.
 - The iPad kiosk (src/menu/ipad-main.ts, src/menu/styles/ipad.css) is CSS-isolated from the public site: no public header/footer/navigation, no links outside its own branch. Do not import src/styles/main.css or chrome.css into it.
 - Generated files (menu/ipad/**, menu/haram/**/index.html, 404.html, product-image-variants.ts, public/menu/assets/products/responsive/*) are never edited by hand.
 
 Essential commands:
   pnpm install --frozen-lockfile
   pnpm run build                        # generate, typecheck, build, all Node tests, route checks
-  pnpm images:optimize:menu             # regenerate product images + responsive variants
+  pnpm images:optimize:menu             # regenerate product images + responsive variants (reads catalog-images.ts assignments)
   node scripts/process-menu-product-images.mjs --verify
+  pnpm images:verify:menu               # registry/files/metadata consistency (also part of build)
+  pnpm images:map:menu                  # regenerate docs/menu-image-map.csv
   PLAYWRIGHT_MODULE=/path/playwright/index.mjs node tests/ipad-kiosk-browser.mjs   (and tests/menu-repair-browser.mjs)
 
 Deployment rules: work on a feature branch, open a PR to main, wait for all checks (build, browser, global-v1-browser), merge with a merge commit, watch the "Build and deploy Saweeg gateway" run on main, verify live. Roll back with `git revert -m 1 <merge-sha>` in a new PR; never force-push main.
@@ -46,8 +50,9 @@ Verify the production revision: the latest github-pages deployment SHA (GitHub �
 
 | البند | القيمة |
 | --- | --- |
-| آخر إصدار | إعادة تصميم الآيباد وتسليم الصور. التقرير في `docs/menu-repair-report.md` القسم 11 |
-| الإصدارات السابقة | الإصلاح التقني للمنيو (القسم 1–9)، وتوحيد الموقع (القسم 10) |
+| آخر إصدار | جاهزية الصور لكل المنتجات. التقرير في `docs/menu-repair-report.md` القسم 12، والشرح في `docs/menu-technical-guide.md` القسم 17 |
+| الإصدارات السابقة | الإصلاح التقني للمنيو (القسم 1–9)، وتوحيد الموقع (القسم 10)، وإعادة تصميم الآيباد وتسليم الصور (القسم 11) |
+| استيراد الصور القادم | الخطوات في `docs/menu-technical-guide.md` القسم 17، وخريطة المفاتيح في `docs/menu-image-map.csv` |
 | خطوط الآيباد | مستضافة محلياً، ومُثبتة بملفات الخط المحمّلة فعلاً من الشبكة (`tests/ipad-kiosk-browser.mjs`) |
 | WebKit | يعمل في CI فقط (محرك WebKit عبر Playwright). ليس اختباراً على iPad فعلي |
 

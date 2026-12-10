@@ -216,6 +216,8 @@ body:has(.haram) {
 }
 
 .haram-product--text-only { box-shadow: none; }
+/* A photo card whose file failed to load becomes text-only; it must not stretch to the row height. */
+.haram-product-grid--media > .haram-product--text-only { align-self: start; }
 
 .haram-product--text-only .haram-product__body {
   min-height: 0;

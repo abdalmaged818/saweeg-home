@@ -4,8 +4,15 @@ export interface CanonicalProductImage {
   position: string;
 }
 
-// Product photographs belong to a stable variant identifier, never to a branch,
-// language, display name, or card position. Branches only supply availability and price.
+// THE central image registry (image release 2026-12). Every product and serving variant of every menu
+// (shared products, drinks/extras, Al-Haram items, retained inactive variants) carries an explicit
+// `catalogId` that must be one of these keys; TypeScript rejects a missing or unknown key at build time.
+//   { file, fit, position } -> an approved photograph, shown wherever the product is available;
+//   null                    -> intentionally no photograph: every renderer shows a text-only card.
+// Photographs belong to a stable variant key, never to a branch, language, display name or card
+// position. Branches supply availability (and, until price consolidation, their own price records).
+// Records that may describe the same product but are not confirmed keep separate keys on purpose:
+// see "Remaining identity questions" in docs/menu-technical-guide.md and docs/menu-image-map.csv.
 export const canonicalProductImages = {
   "talbinah-ice-cream-cup": {"file":"talbinah-ice-cream-2026-09.webp","fit":"cover","position":"center"},
   "chocolate-ice-cream-biscuit": {"file":"chocolate-ice-cream-biscuit-2026-10-refresh.webp","fit":"cover","position":"center"},
@@ -47,12 +54,38 @@ export const canonicalProductImages = {
   "mango-ice-cream-cup": null,
   "mango-ice-cream-biscuit": null,
   "mixed-mango-ice-cream-cup": null,
-  "mixed-mango-ice-cream-biscuit": null
+  "mixed-mango-ice-cream-biscuit": null,
+  // Al-Haram drinks that were text-only through the removed hasImage=false flag.
+  "turkish-coffee-plain": null,
+  "turkish-coffee-with-milk": null,
+  "coffee-of-the-day-hot": null,
+  "coffee-of-the-day-cold": null,
+  // Al-Maqsed/Bustan drinks and extras (extras.ts). "saudi-coffee-dallah" and
+  // "saudi-coffee-dallah-with-sweets" above are their existing keys. Kept apart from the similar
+  // Al-Haram records (saudi-coffee, bottled-water, tea, tea-thermos, saweeg-maamoul, date-tart,
+  // pecan-basbousa, coffee-of-the-day-hot/cold) until the owner confirms they are the same variant.
+  "saudi-coffee-cup": null,
+  "water": null,
+  "maamoul": null,
+  "tart": null,
+  "basbousa": null,
+  "coffee-of-the-day-maqsed": null,
+  "coffee-of-the-day-bustan": null,
+  // The extras id "tea" equals the Al-Haram id "tea"; equal strings are not proof of one product,
+  // so the extra gets its own key and cannot silently inherit or overwrite the Al-Haram photograph.
+  "tea-extra": null,
+  "tea-flask": null
 } satisfies Record<string, CanonicalProductImage | null>;
 
 export type ProductImageKey = keyof typeof canonicalProductImages;
 
-// A null entry is an approved text-only product, not a missing-map fallback.
+/**
+ * The single image decision used by every renderer (public, Al-Haram, iPad).
+ *   photograph -> the approved entry;  null entry -> undefined (intentional text-only card);
+ *   unknown key -> throws (a data error; tsc and tests/product-image-readiness.test.ts catch it first).
+ * Runtime load failures are handled separately by each renderer, which turns the card into its
+ * text-only presentation.
+ */
 export const canonicalImageFor = (catalogId: string): CanonicalProductImage | undefined => {
   if (!Object.hasOwn(canonicalProductImages, catalogId)) {
     throw new Error("Unknown product-image key: " + catalogId);

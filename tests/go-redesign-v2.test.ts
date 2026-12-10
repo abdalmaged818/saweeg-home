@@ -16,7 +16,7 @@ import { createPathFor } from "../src/pages/routes.ts";
 import { renderReturnNavigation, safeInternalPrevious } from "../src/components/return-navigation.ts";
 import { goCopy, returnCopy } from "../src/content/go-redesign.ts";
 import "./bustan-hours.test.ts";
-import {approvedMenuDataHashes,approvedSiteConsistencyTransition,siteConsistencyHash,sourceDigest} from "./helpers/approved-haram-update.mjs";
+import {approvedMenuDataHashes,approvedSiteConsistencyTransition,siteConsistencyHash,sourceDigest, approvedImageReadinessTransition } from "./helpers/approved-haram-update.mjs";
 
 const baseline = "dc961fd9810857c0f544b40698f179a90fe21a61";
 const gitFile=promisify(execFile);
@@ -71,6 +71,8 @@ test("v2 preserves all commercial data, localization, image assets, campaigns an
     else if(approvedMenuDataHashes[file]) assert.equal(sourceDigest(after),approvedMenuDataHashes[file],file+": exact approved menu data");
     // Site consistency release: centralized social links in src/config/site.ts (exact reviewed hash).
     else if((approvedSiteConsistencyTransition as Record<string,unknown>)[file]) assert.equal(sourceDigest(after),siteConsistencyHash(file,sourceDigest(before)),file+": exact approved site consistency change");
+    // Image readiness release: exact reviewed transition (chained after the earlier releases).
+    else if((approvedImageReadinessTransition as Record<string,unknown>)[file]) assert.equal(sourceDigest(after),siteConsistencyHash(file,sourceDigest(before)),file+": exact approved image readiness change");
     // Compare the complete buffers byte-for-byte, but report only the filename
     // and comparison result instead of constructing a multi-megabyte image diff.
     else assert.equal(Buffer.compare(after,before),0,file);
