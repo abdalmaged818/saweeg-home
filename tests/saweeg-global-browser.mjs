@@ -53,7 +53,8 @@ async function compareProduction(){
     for (const file of Object.keys(approvedPhotosNamesTransition)) if (!mirrored.includes(file) && !['scripts/generate-menu-image-map.ts','src/menu/data/product-image-variants.ts','scripts/build-global-v1.mjs','scripts/verify-unified-build.mjs'].includes(file)) approvedFiles.add(file);
     // Menu redesign release: its exact reviewed transitions (dependency manifests, workflows and the build
     // verifiers are not inputs of this historical build).
-    for (const file of Object.keys(approvedMenuRedesignTransition)) if (!mirrored.includes(file) && !['package.json','pnpm-lock.yaml','scripts/generate-menu-image-map.ts','scripts/verify-unified-build.mjs'].includes(file) && !file.startsWith('.github/')) approvedFiles.add(file);
+    // Files that are new since the historical baseline (ipad-copy.ts, product-image.ts) are copied whole below.
+    for (const file of Object.keys(approvedMenuRedesignTransition)) if (!mirrored.includes(file) && !addedInRepair.includes(file) && !['package.json','pnpm-lock.yaml','scripts/generate-menu-image-map.ts','scripts/verify-unified-build.mjs','src/menu/scripts/product-image.ts'].includes(file) && !file.startsWith('.github/')) approvedFiles.add(file);
     const responsiveImages=fs.readdirSync('public/menu/assets/products/responsive').map(file=>'public/menu/assets/products/responsive/'+file);
     // Approved photographs release (2026-12): the new square photographs are new files as well.
     const approvedSquarePhotographs=fs.readdirSync('public/menu/assets/products').filter(file=>file.endsWith('-2026-12.webp')).map(file=>'public/menu/assets/products/'+file);
