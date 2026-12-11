@@ -19,11 +19,14 @@ export const captureCatalog = async (page) => page.evaluate(() => {
     // delivery release (the browser may download a smaller variant of the same file).
     image: (() => { const image = card.querySelector("img"); return image ? image.dataset.productImage ?? image.getAttribute("src")?.split("/").pop() ?? null : null; })()
   }));
-  const extras = [...document.querySelectorAll(".extra-row")].map((row) => ({
-    name: text(row.querySelector(".extra-row__name")),
-    price: text(row.querySelector(".extra-row__price"))
+  // Public drinks/extras: text rows, or photo cards once an approved photograph is assigned (2026-12).
+  const extraCards = [...document.querySelectorAll("[data-extra-id]")];
+  const extras = extraCards.map((row) => ({
+    name: text(row.querySelector("h3")),
+    price: text(row.querySelector(".extra-row__price, .product-card__price"))
   }));
-  return { products, extras };
+  // Ids in page order (not part of the preservation key; the historical fixture has none).
+  return { products, extras, extraIds: extraCards.map((row) => row.dataset.extraId) };
 });
 
 /** Order-insensitive identity used for preservation: same products, names, prices and photos. */

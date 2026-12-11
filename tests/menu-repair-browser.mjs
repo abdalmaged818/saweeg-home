@@ -8,6 +8,7 @@ import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { captureCatalog, catalogRoutes, sortedCatalog } from "./helpers/menu-catalog-capture.mjs";
+import { withApprovedCatalogRoute } from "./helpers/approved-photos-names.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -179,7 +180,8 @@ try {
     for (const route of catalogRoutes) {
       const { page, context } = await open(route, viewports.ipadPortrait);
       after[route] = await captureCatalog(page);
-      assert.deepEqual(sortedCatalog(after[route]), sortedCatalog(before[route]), route + " catalogue unchanged");
+      // Approved photographs and Arabic names release (2026-12): exactly the fixture's names and photographs change.
+      assert.deepEqual(sortedCatalog(after[route]), sortedCatalog(withApprovedCatalogRoute(route, before[route], after[route].extraIds)), route + " catalogue unchanged");
       await context.close();
       pass("catalogue preserved");
     }
@@ -272,8 +274,17 @@ try {
     }
   }
 
-  // Text-only cards in every relevant viewport (SAW-05) and reduced motion.
-  for (const route of ["/menu/ipad/maqsed/ar/", "/menu/ipad/maqsed/en/", "/menu/ipad/haram/ar/", "/menu/ipad/haram/en/", "/menu/ipad/haram/ru/"]) {
+  // Text-only cards in every relevant viewport (SAW-05) and reduced motion. Since the approved photographs
+  // release (2026-12) every Al-Maqsad and Al-Haram item has a photograph; Al-Bustan's coffee of the day stays
+  // a text card until the owner decides on its hot/cold rows.
+  for (const route of ["/menu/ipad/maqsed/ar/", "/menu/ipad/haram/ar/", "/menu/ipad/haram/ru/"]) {
+    const { page, context } = await open(route, viewports.ipadPortrait);
+    const state = await page.evaluate(() => ({ text: document.querySelectorAll(".sm-card--text").length, emptyMedia: [...document.querySelectorAll(".sm-card__media")].filter((media) => !media.querySelector("img")).length }));
+    assert.deepEqual(state, { text: 0, emptyMedia: 0 }, route + ": every item shows its approved photograph");
+    await context.close();
+    pass("all photographed");
+  }
+  for (const route of ["/menu/ipad/bustan/ar/", "/menu/ipad/bustan/en/"]) {
     for (const [name, viewport] of Object.entries({ ipadMini: viewports.ipadMini, ipadPortrait: viewports.ipadPortrait, pro: { width: 1024, height: 1366 }, ipadLandscape: viewports.ipadLandscape, mobile: viewports.mobile })) {
       const { page, context } = await open(route, viewport);
       const cards = await page.evaluate(() => [...document.querySelectorAll(".sm-card--text")].map((card) => {
@@ -287,7 +298,7 @@ try {
         assert(card.slack <= 2, `${route} ${name}: ${card.id} stretched by ${card.slack}px`);
         assert.equal(card.media, 0);
       }
-      if (route === "/menu/ipad/maqsed/ar/" && (name === "ipadLandscape" || name === "ipadPortrait")) await shot(page, `ipad-maqsed-ar-text-cards-${viewport.width}x${viewport.height}`);
+      if (route === "/menu/ipad/bustan/ar/" && (name === "ipadLandscape" || name === "ipadPortrait")) await shot(page, `ipad-bustan-ar-text-cards-${viewport.width}x${viewport.height}`);
       await context.close();
       pass("text cards " + name);
     }

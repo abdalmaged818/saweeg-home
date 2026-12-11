@@ -253,8 +253,9 @@ try {
   }
 
   // 5. A failed photo falls back to a compact text card that keeps name, price and addition.
+  //    (Approved photographs release 2026-12: the talbinah cup photograph is talbinah-ice-cream-cup-2026-12.webp.)
   {
-    const { page, context } = await open("/menu/ipad/maqsed/en/", devices.air, { abortImage: /talbinah-ice-cream-2026-09/ });
+    const { page, context } = await open("/menu/ipad/maqsed/en/", devices.air, { abortImage: /talbinah-ice-cream-cup-2026-12/ });
     await page.waitForTimeout(400);
     const card = await page.evaluate(() => { const card = document.querySelector('[data-catalog-id="talbinah-ice-cream-cup"]'); return { text: card?.classList.contains("sm-card--text"), media: card?.querySelectorAll(".sm-card__media").length, name: card?.querySelector(".sm-name")?.textContent, price: card?.querySelector(".sm-price")?.textContent }; });
     assert.equal(card.text, true); assert.equal(card.media, 0); assert(card.name && card.price, "fallback keeps name and price");

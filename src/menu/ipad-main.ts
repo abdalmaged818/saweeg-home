@@ -206,10 +206,14 @@ const renderItem = (item: IpadItem, format: ItemFormat): HTMLElement => {
 // so photos within this margin below the fold also count as first screen.
 export const firstScreenMargin = 160;
 const prioritiseImages = (scope: HTMLElement): void => {
-  let first = true;
-  for (const image of scope.querySelectorAll<HTMLImageElement>("img[data-pending-image]")) {
+  // Measure every media box first, then apply attributes: applying one image must not change the layout
+  // that the next decision reads.
+  const pending = [...scope.querySelectorAll<HTMLImageElement>("img[data-pending-image]")].map((image) => {
     const box = (image.parentElement ?? image).getBoundingClientRect();
-    const visible = box.top < window.innerHeight + firstScreenMargin && box.bottom > 0;
+    return { image, visible: box.top < window.innerHeight + firstScreenMargin && box.bottom > 0 };
+  });
+  let first = true;
+  for (const { image, visible } of pending) {
     applyProductImage(image, image.dataset.pendingImage!, {
       sizes: productImageSizes.ipad,
       loading: visible ? "eager" : "lazy",
@@ -219,6 +223,20 @@ const prioritiseImages = (scope: HTMLElement): void => {
     delete image.dataset.pendingImage;
   }
 };
+
+/**
+ * Resolves once every stylesheet linked by the page has applied. Without the kiosk stylesheet the photo boxes
+ * have no square size yet, so positions measured earlier would be wrong (seen in WebKit, where a module
+ * script may run before a pending stylesheet has applied).
+ */
+const whenStylesheetsApplied = (): Promise<void> => Promise.all(
+  [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')]
+    .filter((link) => !link.sheet)
+    .map((link) => new Promise<void>((resolve) => {
+      link.addEventListener("load", () => resolve(), { once: true });
+      link.addEventListener("error", () => resolve(), { once: true });
+    }))
+).then(() => undefined);
 
 const renderMenu = (locale: string): void => {
   const harbor = branch === "haram";
@@ -325,7 +343,7 @@ const renderMenu = (locale: string): void => {
   page.append(top, content);
   root.replaceChildren(page);
   window.scrollTo(0, 0);
-  prioritiseImages(content);
+  void whenStylesheetsApplied().then(() => prioritiseImages(content));
 
   const navigation = bindSectionNavigation({
     bar: categoryNav,

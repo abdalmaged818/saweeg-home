@@ -86,3 +86,26 @@ export function withApprovedPhotosNames<T>(input: T): T {
 /** Applies the approved photographs to image rows ({ id, key, image }) of the image-catalog baselines. */
 export const withApprovedPhotoRows = <R extends { key: string; image: unknown }>(rows: R[]): R[] =>
   rows.map((row) => { const image = photo(row.key); return image ? { ...row, image: { ...image, scale: 1 } } : row; });
+
+type CatalogEntry = { id?: string; name: string | null; price: string | null; image?: string | null };
+interface RouteCapture { products: CatalogEntry[]; extras: CatalogEntry[]; extraIds?: string[] }
+const recordKeys = (approvedPhotosNames as unknown as { recordImageKeys: Record<"products" | "extras" | "haram", Record<string, string>> }).recordImageKeys;
+
+/**
+ * Applies the release to one route of tests/fixtures/menu-repair-catalog-before.json (browser capture shape).
+ * Arabic routes get the approved Arabic names; every route gets the approved photographs. Extras rows carry no
+ * id in that fixture, so they are paired with the ids captured on the page (same order, checked separately).
+ */
+export function withApprovedCatalogRoute(route: string, before: RouteCapture, extraIds: string[]): RouteCapture {
+  const haram = route.includes("/haram/");
+  const arabic = route === "/menu/?branch=maqsed" || route === "/menu/?branch=bustan" || route.endsWith("/ar/");
+  const keyFor = (id: string) => haram ? recordKeys.haram[id] : recordKeys.products[id] ?? recordKeys.extras[id];
+  const products = before.products.map((row) => {
+    const key = keyFor(row.id!);
+    if (!key) throw new Error(`${route}: no image key recorded for ${row.id}`);
+    const name = !arabic || row.name === null ? row.name : haram ? approvedHaramArabicName(row.id!, row.name) : approvedSharedArabicName(row.id!, row.name);
+    return { ...row, name, image: approvedPhotoFor(key)?.file ?? row.image ?? null };
+  });
+  const extras = before.extras.map((row, index) => ({ ...row, name: arabic && row.name !== null ? approvedSharedArabicName(extraIds[index], row.name) : row.name }));
+  return { products, extras };
+}
