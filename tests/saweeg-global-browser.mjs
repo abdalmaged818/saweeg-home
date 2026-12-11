@@ -49,15 +49,17 @@ async function compareProduction(){
     // historical build; product-image.ts was added by the iPad release and is copied whole below.
     for (const file of Object.keys(approvedImageReadinessTransition)) if (!mirrored.includes(file) && file !== 'package.json' && file !== 'src/menu/scripts/product-image.ts') approvedFiles.add(file);
     // Approved photographs and Arabic names release: its exact reviewed transitions (new modules of the readiness
-    // release are not part of this historical build).
-    for (const file of Object.keys(approvedPhotosNamesTransition)) if (!mirrored.includes(file) && !['scripts/generate-menu-image-map.ts','src/menu/data/product-image-variants.ts'].includes(file)) approvedFiles.add(file);
+    // release and the build verifiers are not inputs of this historical build).
+    for (const file of Object.keys(approvedPhotosNamesTransition)) if (!mirrored.includes(file) && !['scripts/generate-menu-image-map.ts','src/menu/data/product-image-variants.ts','scripts/build-global-v1.mjs','scripts/verify-unified-build.mjs'].includes(file)) approvedFiles.add(file);
     const responsiveImages=fs.readdirSync('public/menu/assets/products/responsive').map(file=>'public/menu/assets/products/responsive/'+file);
+    // Approved photographs release (2026-12): the new square photographs are new files as well.
+    const approvedSquarePhotographs=fs.readdirSync('public/menu/assets/products').filter(file=>file.endsWith('-2026-12.webp')).map(file=>'public/menu/assets/products/'+file);
     const fonts=fs.readdirSync('src/menu/assets/fonts').map(file=>'src/menu/assets/fonts/'+file);
     for (const file of ['src/menu/scripts/section-navigation.ts','src/menu/scripts/addition-line.ts','src/menu/i18n/vat-notice.ts','src/menu/ipad-copy.ts','src/styles/menu-addition.css','src/menu/styles/ipad-fonts.css',...fonts,
       // Site consistency release: only the new modules its approved sources import.
       'src/config/visibility.ts','src/components/destination-gate.ts','src/styles/destination-gates.css',
       // iPad redesign and image delivery release: the shared image helper, its generated manifest and the variants.
-      'src/menu/scripts/product-image.ts','src/menu/data/product-image-variants.ts',...responsiveImages]) {
+      'src/menu/scripts/product-image.ts','src/menu/data/product-image-variants.ts',...responsiveImages,...approvedSquarePhotographs]) {
       assert(!fs.existsSync(path.join(scratch,file)),file+' must be new in the repair');
       fs.mkdirSync(path.dirname(path.join(scratch,file)),{recursive:true});
       fs.copyFileSync(file,path.join(scratch,file));
