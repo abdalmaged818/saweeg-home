@@ -2,6 +2,7 @@ import { withApprovedHaramPrices } from "./helpers/approved-haram-prices.ts";
 import approvedHaramPrices from "./fixtures/approved-haram-prices.json" with { type: "json" };
 import { localizationSnapshot } from "./helpers/menu-localization-snapshot.ts";
 import {withApprovedMenuContentUpdates} from "./helpers/approved-menu-content.ts";
+import { approvedPhotosNames, withApprovedPhotoRows, withApprovedPhotosNames } from "./helpers/approved-photos-names.ts";
 import {approvedMenuDataHashes} from "./helpers/approved-haram-update.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -38,6 +39,8 @@ const expectedRows = [...baseline.sharedImages, ...baseline.haramImages.filter(r
 // Image-readiness release (2026-12): every remaining record got an explicit key. All intentionally text-only.
 const imageReadinessKeys = ["turkish-coffee-plain", "turkish-coffee-with-milk", "coffee-of-the-day-hot", "coffee-of-the-day-cold", "saudi-coffee-cup", "water", "maamoul", "tart", "basbousa", "coffee-of-the-day-maqsed", "coffee-of-the-day-bustan", "tea-extra", "tea-flask"];
 expectedRows.push(...imageReadinessKeys.map(key => ({ id: key, key, image: null })));
+// Approved photographs release (2026-12): exactly the fixture's photographs replace the recorded images.
+const approvedExpectedRows = withApprovedPhotoRows(expectedRows as Row[]);
 
 test("canonical image keys are unique, exhaustive, explicitly text-only, and never contain prices", () => {
   assert.equal(baseline.baseline, "d76a18bcbcac650289c585e5573009580dc6243e");
@@ -61,11 +64,11 @@ test("canonical image keys are unique, exhaustive, explicitly text-only, and nev
     return name.text;
   });
   assert.equal(new Set(declaredKeys).size, declaredKeys.length);
-  const expectedKeys = [...new Set(expectedRows.map(row => row.key))].sort();
+  const expectedKeys = [...new Set(approvedExpectedRows.map(row => row.key))].sort();
   assert.deepEqual(Object.keys(canonicalProductImages).sort(), expectedKeys);
   assert.deepEqual(declaredKeys.sort(), expectedKeys);
   for (const [key, image] of Object.entries(canonicalProductImages)) {
-    const expected = expectedRows.find(row => row.key === key)!;
+    const expected = approvedExpectedRows.find(row => row.key === key)!;
     if (!image) { assert.equal(expected.image, null); assert.equal(canonicalImageFor(key), undefined); }
     else { assert(expected.image); assert.deepEqual(Object.keys(image).sort(), ["file", "fit", "position"]); assert.equal(typeof image.position, "string"); }
   }
@@ -76,22 +79,22 @@ test("every approved variant resolves identically; product records cannot declar
   const shared = products.map(product => ({ id: product.id, key: product.catalogId ?? product.id, image: normalizeImage(canonicalImageFor(product.catalogId ?? product.id)) }));
   const haram = haramMenuItems.map(item => ({ id: item.id, key: item.catalogId as string, image: normalizeImage(canonicalImageFor(item.catalogId)) }));
   const maqsedAddedIds = ["mango-ice-cream-cup", "mango-ice-cream-biscuit", "mixed-mango-ice-cream-cup", "mixed-mango-ice-cream-biscuit", "pecan-basbousa-box"];
-  assert.deepEqual(shared.filter(row => !maqsedAddedIds.includes(row.id)), baseline.sharedImages);
-  assert.deepEqual(shared.filter(row => maqsedAddedIds.includes(row.id)), [
+  assert.deepEqual(shared.filter(row => !maqsedAddedIds.includes(row.id)), withApprovedPhotoRows(baseline.sharedImages));
+  assert.deepEqual(shared.filter(row => maqsedAddedIds.includes(row.id)), withApprovedPhotoRows([
     { id: "mango-ice-cream-cup", key: "mango-ice-cream-cup", image: null },
     { id: "mango-ice-cream-biscuit", key: "mango-ice-cream-biscuit", image: null },
     { id: "mixed-mango-ice-cream-cup", key: "mixed-mango-ice-cream-cup", image: null },
     { id: "mixed-mango-ice-cream-biscuit", key: "mixed-mango-ice-cream-biscuit", image: null },
     { id: "pecan-basbousa-box", key: "pecan-basbousa-box", image: { file: "haram-pecan-basbousa-box.webp", fit: "contain", position: "center", scale: 1 } }
-  ]);
+  ] as Row[]));
   const removedHaramIds = new Set(["talbinah-ice-cream-biscuit", "chocolate-ice-cream-biscuit", "mixed-ice-cream-biscuit", "saudi-coffee-dallah", "saudi-coffee-dallah-with-sweets"]);
   const addedHaramIds = ["turkish-coffee-plain", "turkish-coffee-with-milk", "coffee-of-the-day-hot", "coffee-of-the-day-cold", "madini-crepe-cheese", "madini-crepe-signature"];
-  assert.deepEqual(haram.filter(row => !addedHaramIds.includes(row.id)), baseline.haramImages.filter(row => !removedHaramIds.has(row.id)));
-  assert.deepEqual(haram.filter(row => addedHaramIds.includes(row.id)), addedHaramIds.map(id => ({
+  assert.deepEqual(haram.filter(row => !addedHaramIds.includes(row.id)), withApprovedPhotoRows(baseline.haramImages.filter(row => !removedHaramIds.has(row.id))));
+  assert.deepEqual(haram.filter(row => addedHaramIds.includes(row.id)), withApprovedPhotoRows(addedHaramIds.map(id => ({
     id,
     key: id,
     image: id === "madini-crepe-cheese" ? { file: "madini-crepe-cheese.webp", fit: "cover", position: "center", scale: 1 } : id === "madini-crepe-signature" ? { file: "madini-crepe-signature.webp", fit: "cover", position: "center", scale: 1 } : null
-  })));
+  })) as Row[]));
   for (const record of [...products, ...haramProducts]) for (const field of ["image", "imageFit", "imagePosition", "imageScale"]) assert(!Object.hasOwn(record, field), record.id + ": competing " + field);
   for (const file of ["src/menu/data/products.ts", "src/menu/data/haram.ts"]) assert.doesNotMatch(fs.readFileSync(path.join(root, file), "utf8"), /\.webp|\bimage(?:Fit|Position|Scale)?\s*:/);
 
@@ -103,7 +106,9 @@ test("every approved variant resolves identically; product records cannot declar
   assert.match(renderer, /resolveProductPhoto\(item\.catalogId\)/);
   assert.doesNotMatch(renderer, /displayMode|product\.image(?:Fit|Position|Scale)?\b/);
   const byFile = (rows: Row[]) => Object.fromEntries([...new Set(rows.flatMap(r => r.image ? [r.image.file] : []))].sort().map(file => [file, [...new Set(rows.filter(r => r.image?.file === file).map(r => r.key))].sort()]));
-  assert.deepEqual(byFile([...shared, ...haram]), byFile(expectedRows));
+  // Drinks/extras carry image references too (image-readiness release) and now receive approved photographs.
+  const extraRows = extras.map(extra => ({ id: extra.id, key: extra.catalogId as string, image: normalizeImage(canonicalImageFor(extra.catalogId)) }));
+  assert.deepEqual(byFile([...shared, ...haram, ...extraRows]), byFile(approvedExpectedRows));
   for (const item of shared) for (const other of haram.filter(r => r.key === item.key)) assert.deepEqual(item.image, other.image);
 });
 
@@ -142,13 +147,16 @@ test("complete shared-branch and independent Haram price tables equal the approv
 
 test("all non-image product data, availability, ordering, categories and translations remain unchanged", () => {
   const sharedChangedIds = new Set(["chocolate-ice-cream-cup", "chocolate-ice-cream-biscuit", "mixed-ice-cream-cup", "mixed-ice-cream-biscuit", "mango-ice-cream-cup", "mango-ice-cream-biscuit", "mixed-mango-ice-cream-cup", "mixed-mango-ice-cream-biscuit", "pecan-basbousa-box"]);
-  assert.deepEqual(products.filter(product => !sharedChangedIds.has(product.id)).map(dataOnly), baseline.sharedProducts.filter((product: {id:string}) => !sharedChangedIds.has(product.id)).map(dataOnly));
+  // Approved photographs and Arabic names release: the recorded Arabic names are updated by the fixture only.
+  const approvedBaseline = withApprovedPhotosNames(baseline);
+  assert.deepEqual(products.filter(product => !sharedChangedIds.has(product.id)).map(dataOnly), approvedBaseline.sharedProducts.filter((product: {id:string}) => !sharedChangedIds.has(product.id)).map(dataOnly));
   // The removed displayMode flag is now derived from the central entry: it must equal the approved flag.
   for (const before of baseline.sharedProducts as { id: string; catalogId?: string; displayMode: string }[]) {
     const current = products.find(product => product.id === before.id);
-    if (current) assert.equal(canonicalImageFor(current.catalogId) ? "image" : "compact", before.displayMode, before.id + ": presentation preserved");
+    // Presentation follows the photograph: a product that received an approved photograph becomes an image card.
+    if (current) assert.equal(canonicalImageFor(current.catalogId) ? "image" : "compact", approvedPhotosNames.photographs[current.catalogId] ? "image" : before.displayMode, before.id + ": presentation follows the approved photograph");
   }
-  assert.deepEqual(extras.filter(extra => extra.id !== "saudi-coffee-dallah").map(dataOnly), baseline.sharedExtras.filter((extra: {id:string}) => extra.id !== "saudi-coffee-dallah"));
+  assert.deepEqual(extras.filter(extra => extra.id !== "saudi-coffee-dallah").map(dataOnly), approvedBaseline.sharedExtras.filter((extra: {id:string}) => extra.id !== "saudi-coffee-dallah"));
   // Image references: products keep their former key (catalogId ?? id); extras got new explicit keys.
   for (const product of products) {
     const before = (baseline.sharedProducts as { id: string; catalogId?: string }[]).find(record => record.id === product.id);
@@ -167,7 +175,7 @@ test("all non-image product data, availability, ordering, categories and transla
     if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).filter(([key, item]: [string, any]) => !sharedChangedIds.has(key) && !haramChangedIds.has(key) && key !== "saudi-coffee-dallah" && !(item && typeof item === "object" && (sharedChangedIds.has(item.id) || haramChangedIds.has(item.id)))).map(([key, item]) => [key, stripApprovedMenuItems(item)]));
     return value;
   };
-  assert.deepEqual(stripApprovedMenuItems(localizationSnapshot()), stripApprovedMenuItems(withApprovedHaramPrices(withApprovedMenuContentUpdates(semanticBaseline))));
+  assert.deepEqual(stripApprovedMenuItems(localizationSnapshot()), stripApprovedMenuItems(withApprovedPhotosNames(withApprovedHaramPrices(withApprovedMenuContentUpdates(semanticBaseline)))));
   for (const [file, expected] of Object.entries(baseline.protectedFiles)) assert.equal(protectedFileHashes[file], expected, file + ": original baseline provenance");
 });
 
@@ -178,7 +186,11 @@ test("all approved source and generated product-image assets remain byte-for-byt
 
 test("processor jobs are unique, baseline-identical, and cover active or explicitly retained outputs", () => {
   const jobs = JSON.parse(execFileSync(process.execPath, ["scripts/process-menu-product-images.mjs", "--manifest"], { cwd: root, encoding: "utf8" })) as Baseline["processingJobs"];
-  assert.deepEqual(jobs, baseline.processingJobs);
+  assert.deepEqual(jobs.slice(0, baseline.processingJobs.length), baseline.processingJobs);
+  // Approved photographs release: one square job per approved photograph file, nothing else.
+  const squareJobs = jobs.slice(baseline.processingJobs.length) as (Baseline["processingJobs"][number] & { square?: boolean })[];
+  assert.deepEqual(squareJobs.map(job => job.outputName).sort(), [...new Set(Object.values(approvedPhotosNames.photographs).map(image => image.file))].sort());
+  for (const job of squareJobs) { assert.equal(job.square, true, job.outputName); assert.equal(job.sourceName, job.outputName.replace(/\.webp$/, ".png")); }
   const outputs = jobs.map(job => job.outputName);
   assert.equal(new Set(outputs).size, outputs.length);
   const active = Object.values(canonicalProductImages).flatMap(image => image ? [image.file] : []);

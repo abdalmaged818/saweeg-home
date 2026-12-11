@@ -52,7 +52,10 @@ test("intentional absence is an explicit null entry; unknown keys are rejected",
     if (image === null) assert.equal(canonicalImageFor(key), undefined, key);
     else assert.deepEqual(Object.keys(image).sort(), ["file", "fit", "position"], key);
   }
-  const explicitTextOnly = ["turkish-coffee-plain", "turkish-coffee-with-milk", "coffee-of-the-day-hot", "coffee-of-the-day-cold", "mango-ice-cream-cup", "saudi-coffee-cup", "water", "tea-extra", "tea"];
+  // After the approved photographs release (2026-12) only the coffee-of-the-day records remain text-only
+  // (Al-Bustan's single record awaits the owner's hot/cold decision; the Al-Maqsad record has no branch).
+  const explicitTextOnly = ["coffee-of-the-day-bustan", "coffee-of-the-day-maqsed"];
+  assert.deepEqual(Object.keys(registry).filter((key) => registry[key] === null).sort(), [...explicitTextOnly].sort());
   for (const key of explicitTextOnly) assert.equal(registry[key], null, key + " is explicitly text-only");
   assert.throws(() => canonicalImageFor("unknown-product"), /Unknown product-image key: unknown-product/);
   // Keys come from stable variant ids, never from display names, branches, locales or file names.
@@ -220,39 +223,42 @@ test("assigned photographs propagate to every eligible menu and language; remova
     // Current production catalogue: text-only cards never have a media area.
     for (const cards of Object.values(before)) for (const card of cards) if (!card.image) assert.equal(card.media, false, card.id);
 
+    // Temporary in-memory photographs: existing approved files assigned to different keys (never written).
+    const A = "al-jabirah-box-2026-12.webp", B = "gift-box-2026-12.webp", C = "hot-talbinah-2026-12.webp";
     // 1. Replace the photograph of a confirmed shared product (Bustan + Al-Haram), biscuit stays independent.
-    assign(renderers, { "chocolate-ice-cream-cup": photo("al-jabirah-box.webp") }, () => {
+    assign(renderers, { "chocolate-ice-cream-cup": photo(A) }, () => {
       const after = routes(renderers);
-      assertOnlyImages(before, after, (route, card) => card.id === "chocolate-ice-cream-cup" ? "al-jabirah-box.webp" : undefined);
+      assertOnlyImages(before, after, (route, card) => card.id === "chocolate-ice-cream-cup" ? A : undefined);
       assert(after["public bustan ar"].some((card) => card.id === "chocolate-ice-cream-cup"));
       assert(!after["public maqsed ar"].some((card) => card.id === "chocolate-ice-cream-cup"), "unavailable products stay unavailable");
       assert.equal(canonicalImageFor("chocolate-ice-cream-biscuit")?.file, "chocolate-ice-cream-biscuit-2026-10-refresh.webp");
     });
-    // 2. A compact product (mango cup) becomes a photo card automatically; the biscuit serving does not.
-    // 3. A drink/extra (water) gains a photo; Al-Haram bottled water (unresolved identity) does not.
-    // 4. An Al-Haram product formerly suppressed by hasImage=false.
-    assign(renderers, {
-      "mango-ice-cream-cup": photo("talbinah-sachets.webp"),
-      "water": photo("gift-box-2026-09.webp"),
-      "turkish-coffee-plain": photo("hot-talbinah-2026-09.webp")
-    }, () => {
+    // 2. Compact <-> photo card: the mango cup without a photograph is a clean text card, and with one it
+    //    becomes a photo card automatically, keeping the nuts addition; the cone serving is independent.
+    assign(renderers, { "mango-ice-cream-cup": null }, () => {
       const after = routes(renderers);
-      assertOnlyImages(before, after, (route, card) => card.id === "mango-ice-cream-cup" ? "talbinah-sachets.webp"
-        : card.id === "extra:water" ? "gift-box-2026-09.webp"
-        : card.id === "turkish-coffee-plain" ? "hot-talbinah-2026-09.webp" : undefined);
+      assertOnlyImages(before, after, (route, card) => card.id === "mango-ice-cream-cup" ? null : undefined);
+      const card = after["public maqsed ar"].find((entry) => entry.id === "mango-ice-cream-cup")!;
+      assert(card.addition, "nuts addition kept on the text card");
+    });
+    // 3. A text-only drink/extra (coffee of the day, Al-Bustan) gains a photograph in public and iPad data.
+    // 4. An Al-Haram product formerly suppressed by hasImage=false receives a different photograph.
+    // 5. The extras "water" photograph changes without touching Al-Haram bottled water (separate key).
+    assign(renderers, { "coffee-of-the-day-bustan": photo(B), "turkish-coffee-plain": photo(C), "water": photo(A) }, () => {
+      const after = routes(renderers);
+      assertOnlyImages(before, after, (route, card) => card.id === "extra:coffee-of-the-day-bustan" ? B
+        : card.id === "turkish-coffee-plain" ? C : card.id === "extra:water" ? A : undefined);
       for (const language of ["ar", "en"] as const) {
-        const maqsed = after[`public maqsed ${language}`];
-        assert.equal(maqsed.find((card) => card.id === "mango-ice-cream-cup")?.image, "talbinah-sachets.webp");
-        assert.equal(maqsed.find((card) => card.id === "mango-ice-cream-biscuit")?.image, null);
-        assert(maqsed.find((card) => card.id === "mango-ice-cream-cup")?.addition, "nuts addition kept on the photo card");
-        assert.equal(after[`public bustan ${language}`].find((card) => card.id === "extra:water")?.image, "gift-box-2026-09.webp");
+        assert.equal(after[`public bustan ${language}`].find((card) => card.id === "extra:coffee-of-the-day-bustan")?.image, B);
+        assert(!after[`public maqsed ${language}`].some((card) => card.id === "extra:coffee-of-the-day-bustan"), "Al-Maqsad has no coffee of the day");
+        assert.equal(after[`public maqsed ${language}`].find((card) => card.id === "extra:water")?.image, A);
       }
       for (const locale of haramLocales) {
-        assert.equal(after[`haram ${locale}`].find((card) => card.id === "turkish-coffee-plain")?.image, "hot-talbinah-2026-09.webp");
-        assert.equal(after[`haram ${locale}`].find((card) => card.id === "bottled-water")?.image, null);
+        assert.equal(after[`haram ${locale}`].find((card) => card.id === "turkish-coffee-plain")?.image, C);
+        assert.equal(after[`haram ${locale}`].find((card) => card.id === "bottled-water")?.image, "bottled-water-2026-12.webp");
       }
     });
-    // 5. Removing an assignment (null) removes the photograph everywhere, never the product.
+    // 6. Removing an assignment (null) removes the photograph everywhere, never the product.
     assign(renderers, { "gift-box": null }, () => {
       const after = routes(renderers);
       assertOnlyImages(before, after, (route, card) => card.id === "gift-box" ? null : undefined);

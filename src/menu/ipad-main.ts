@@ -200,7 +200,7 @@ const renderItem = (item: IpadItem, format: ItemFormat): HTMLElement => {
 /**
  * Images on the first screen load eagerly (the first one with high priority, it is the LCP candidate);
  * everything below loads lazily. Positions are measured once after layout, before any image request,
- * because each media box reserves its 4:3 space. Category clicks never call this again.
+ * because each media box reserves its square space (aspect-ratio 1 / 1). Category clicks never call this again.
  */
 // Priority is decided before the web fonts swap in; the swap can move content by a few dozen pixels,
 // so photos within this margin below the fold also count as first screen.

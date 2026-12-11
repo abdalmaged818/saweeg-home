@@ -93,7 +93,8 @@ html[data-script="urdu"] .sm-chip, .sm-lang-card__label[data-script="urdu"] { li
 .sm-grid { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; list-style: none; }
 .sm-grid > li { min-width: 0; display: flex; }
 .sm-card { min-width: 0; flex: 1; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--sm-line); border-radius: 16px; background: var(--sm-surface); box-shadow: var(--sm-shadow); }
-.sm-card__media { position: relative; flex: none; aspect-ratio: 4 / 3; overflow: hidden; background: var(--sm-media); }
+/* Square photo panel (2026-12): approved product photographs are square compositions. */
+.sm-card__media { position: relative; flex: none; aspect-ratio: 1 / 1; overflow: hidden; background: var(--sm-media); }
 .sm-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .sm-card__body { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 16px; }
 .sm-name { color: var(--sm-ink); font-size: 16px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }

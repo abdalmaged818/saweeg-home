@@ -7,7 +7,7 @@
 ```text
 You are continuing work on the Saweeg website. Read before changing anything:
 1. docs/AI_HANDOFF.md (this summary)
-2. docs/menu-technical-guide.md (sections 2, 11-17: routes, iPad, platform, sources of truth, build flow, maintenance, product images)
+2. docs/menu-technical-guide.md (sections 2, 11-18: routes, iPad, platform, sources of truth, build flow, maintenance, product images, approved photographs and Arabic names)
 3. docs/menu-repair-report.md (release history and approved protection changes, latest section last)
 
 Repository: https://github.com/abdalmaged818/saweeg-home (default branch: main)
@@ -24,6 +24,7 @@ Architecture boundaries:
 - Prices and names are NOT yet centralized: the 21 products shared by Al-Maqsad/Bustan and Al-Haram have their price in both src/menu/data/products.ts and src/menu/haram/data.ts (and names in i18n/catalog.ts and haram/locales.ts). A shared price change edits both files.
 - Product photos ARE centralized: every product, serving variant, drink/extra and Al-Haram item has a required `catalogId` pointing to one key of src/menu/data/catalog-images.ts (file = photo, null = intentional text-only card). Unknown keys fail tsc and scripts/verify-product-images.ts. No per-branch, per-language, displayMode or hasImage flags exist.
 - One image decision for all renderers: resolveProductPhoto() in src/menu/scripts/product-image.ts (dimensions/srcset from the generated src/menu/data/product-image-variants.ts, never guessed). Failed loads become text-only cards in place.
+- Approved photographs and Arabic names come from the owner's Google Sheets product database (branch tabs: column B Arabic name, column I Drive photo). Reconciliation per row: docs/menu-photo-name-reconciliation-2026-12.csv (read-only evidence). Product photos are square 1024px; image panels use aspect-ratio 1 / 1. Pending owner questions: Al-Maqsad talbinah cone (no record) and Al-Bustan hot/cold coffee of the day (one record).
 - Unconfirmed look-alike products (e.g. extras "tea" vs Al-Haram "tea", water vs bottled-water) deliberately have separate image keys; see docs/menu-image-map.csv (derived, read-only; regenerate with pnpm images:map:menu) and docs/menu-technical-guide.md section 17.
 - The iPad kiosk (src/menu/ipad-main.ts, src/menu/styles/ipad.css) is CSS-isolated from the public site: no public header/footer/navigation, no links outside its own branch. Do not import src/styles/main.css or chrome.css into it.
 - Generated files (menu/ipad/**, menu/haram/**/index.html, 404.html, product-image-variants.ts, public/menu/assets/products/responsive/*) are never edited by hand.
@@ -50,7 +51,8 @@ Verify the production revision: the latest github-pages deployment SHA (GitHub �
 
 | البند | القيمة |
 | --- | --- |
-| آخر إصدار | جاهزية الصور لكل المنتجات. التقرير في `docs/menu-repair-report.md` القسم 12، والشرح في `docs/menu-technical-guide.md` القسم 17 |
+| آخر إصدار | الصور المعتمدة والأسماء العربية من جدول قاعدة البيانات. التقرير في `docs/menu-repair-report.md` القسم 13، والشرح في `docs/menu-technical-guide.md` القسم 18، والربط صفاً بصف في `docs/menu-photo-name-reconciliation-2026-12.csv` |
+| الإصدار السابق | جاهزية الصور لكل المنتجات (القسم 12 في التقرير، والقسم 17 في الدليل) |
 | الإصدارات السابقة | الإصلاح التقني للمنيو (القسم 1–9)، وتوحيد الموقع (القسم 10)، وإعادة تصميم الآيباد وتسليم الصور (القسم 11) |
 | استيراد الصور القادم | الخطوات في `docs/menu-technical-guide.md` القسم 17، وخريطة المفاتيح في `docs/menu-image-map.csv` |
 | خطوط الآيباد | مستضافة محلياً، ومُثبتة بملفات الخط المحمّلة فعلاً من الشبكة (`tests/ipad-kiosk-browser.mjs`) |

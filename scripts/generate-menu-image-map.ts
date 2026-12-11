@@ -19,7 +19,9 @@ const target = path.join(root, "docs", "menu-image-map.csv");
 
 // Unconfirmed relationships found in the 2026-12 readiness audit. Each side keeps its own key until the
 // owner confirms (or rejects) that both records are the same product variant.
-const pair = (a: string, b: string, price: string) => ({ [a]: `Same product as Al-Haram "${b}" (both ${price} SAR)? Owner decision pending; separate keys until confirmed.`, [b]: `Same product as Al-Maqsad/Bustan "${a}" (both ${price} SAR)? Owner decision pending; separate keys until confirmed.` });
+// Since the 2026-12 photographs release both keys of each pair use the same approved photograph (the spreadsheet
+// rows link the same Drive file); whether they are one product record (one key, one price) is still open.
+const pair = (a: string, b: string, price: string) => ({ [a]: `Same product as Al-Haram "${b}" (${price} SAR here)? Shares its approved photograph; separate key and record until the owner confirms.`, [b]: `Same product as Al-Maqsad/Bustan "${a}"? Shares its approved photograph; separate key and record until the owner confirms.` });
 export const identityQuestions: Record<string, string> = {
   ...pair("saudi-coffee-cup", "saudi-coffee", "6"),
   ...pair("water", "bottled-water", "1"),
@@ -28,9 +30,9 @@ export const identityQuestions: Record<string, string> = {
   ...pair("tart", "date-tart", "11"),
   ...pair("basbousa", "pecan-basbousa", "11"),
   ...pair("date-pecan-tart-box", "date-tart-box", "51"),
-  "tea-extra": 'Extras id "tea" equals the Al-Haram id "tea" (both 5 SAR); equal ids are not proof of one product. Owner decision pending; separate key "tea-extra" until confirmed.',
+  "tea-extra": 'Extras id "tea" equals the Al-Haram id "tea" (both 5 SAR); equal ids are not proof of one product. Shares its approved photograph; separate key "tea-extra" until the owner confirms.',
   "tea": 'Al-Haram "tea" may be the Al-Bustan extra "tea" (image key "tea-extra"). Owner decision pending.',
-  "coffee-of-the-day-bustan": 'Same product as Al-Haram "coffee-of-the-day-hot" or "coffee-of-the-day-cold" (all 10 SAR)? Owner decision pending.',
+  "coffee-of-the-day-bustan": 'The Al-Bustan tab lists two rows, "قهوة اليوم - حارة" and "قهوة اليوم - باردة" (10 SAR each), but the menu has this one record. Split into hot/cold or keep one card? Owner decision pending; text-only until then.',
   "coffee-of-the-day-hot": 'May correspond to Al-Bustan "coffee-of-the-day-bustan" (10 SAR). Owner decision pending.',
   "coffee-of-the-day-cold": 'May correspond to Al-Bustan "coffee-of-the-day-bustan" (10 SAR). Owner decision pending.',
   "coffee-of-the-day-maqsed": "Retained record with no branch. Keep, reactivate or remove? Owner decision pending."

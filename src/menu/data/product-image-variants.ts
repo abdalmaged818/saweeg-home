@@ -2,88 +2,7 @@
 // run `pnpm images:optimize:menu` after changing product images, then `--verify`.
 export interface ProductImageVariantEntry { width: number; height: number; variants: readonly number[]; }
 export const productImageVariants: Readonly<Record<string, ProductImageVariantEntry>> = {
-  "talbinah-powder.webp": {
-    "width": 1400,
-    "height": 1050,
-    "variants": [
-      400,
-      560,
-      800
-    ]
-  },
-  "hot-talbinah-one-liter.webp": {
-    "width": 1400,
-    "height": 1050,
-    "variants": [
-      400,
-      560,
-      800
-    ]
-  },
-  "mixed-caramelized-nuts-pack.webp": {
-    "width": 1400,
-    "height": 1050,
-    "variants": [
-      400,
-      560,
-      800
-    ]
-  },
-  "damkah-2026-09.webp": {
-    "width": 1400,
-    "height": 1050,
-    "variants": [
-      400,
-      560,
-      800
-    ]
-  },
-  "talbinah-ice-cream-2026-09.webp": {
-    "width": 1400,
-    "height": 1050,
-    "variants": [
-      400,
-      560,
-      800
-    ]
-  },
-  "talbinah-matcha-2026-10.webp": {
-    "width": 1400,
-    "height": 1050,
-    "variants": [
-      400,
-      560,
-      800
-    ]
-  },
-  "talbinah-sachet-box-2026-10.webp": {
-    "width": 1400,
-    "height": 1050,
-    "variants": [
-      400,
-      560,
-      800
-    ]
-  },
-  "chocolate-ice-cream-cup-2026-10-refresh.webp": {
-    "width": 1080,
-    "height": 1080,
-    "variants": [
-      400,
-      560,
-      800
-    ]
-  },
   "chocolate-ice-cream-biscuit-2026-10-refresh.webp": {
-    "width": 1080,
-    "height": 1080,
-    "variants": [
-      400,
-      560,
-      800
-    ]
-  },
-  "mixed-ice-cream-cup-2026-10-refresh.webp": {
     "width": 1080,
     "height": 1080,
     "variants": [
@@ -101,135 +20,369 @@ export const productImageVariants: Readonly<Record<string, ProductImageVariantEn
       800
     ]
   },
-  "sawiq-powder.webp": {
-    "width": 1400,
-    "height": 1050,
+  "talbinah-ice-cream-cup-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
     "variants": [
       400,
       560,
       800
     ]
   },
-  "gift-box-2026-09.webp": {
-    "width": 1400,
-    "height": 1050,
+  "chocolate-ice-cream-cup-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
     "variants": [
       400,
       560,
       800
     ]
   },
-  "al-jabirah-box.webp": {
-    "width": 1400,
-    "height": 1050,
+  "mixed-ice-cream-cup-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
     "variants": [
       400,
       560,
       800
     ]
   },
-  "date-pecan-tart-box.webp": {
-    "width": 1400,
-    "height": 1050,
+  "mango-ice-cream-cup-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
     "variants": [
       400,
       560,
       800
     ]
   },
-  "maamoul-box-2026-09.webp": {
-    "width": 1400,
-    "height": 1050,
+  "mango-ice-cream-biscuit-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
     "variants": [
       400,
       560,
       800
     ]
   },
-  "cold-talbinah-2026-09.webp": {
-    "width": 1400,
-    "height": 1050,
+  "mixed-mango-ice-cream-cup-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
     "variants": [
       400,
       560,
       800
     ]
   },
-  "hot-talbinah-2026-09.webp": {
-    "width": 1400,
-    "height": 1050,
+  "mixed-mango-ice-cream-biscuit-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
     "variants": [
       400,
       560,
       800
     ]
   },
-  "talbinah-lotus-cheesecake-2026-09.webp": {
-    "width": 1400,
-    "height": 1050,
+  "lotus-cheesecake-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
     "variants": [
       400,
       560,
       800
     ]
   },
-  "dates-with-saweeg-2026-09.webp": {
-    "width": 1400,
-    "height": 1050,
+  "damkah-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
     "variants": [
       400,
       560,
       800
     ]
   },
-  "haram-al-jabirah-sachet.webp": {
-    "width": 1400,
-    "height": 1050,
+  "dates-with-saweeg-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
     "variants": [
       400,
       560,
       800
     ]
   },
-  "haram-pecan-basbousa-box.webp": {
-    "width": 1400,
-    "height": 1050,
+  "pecan-basbousa-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
     "variants": [
       400,
       560,
       800
     ]
   },
-  "madini-crepe-cheese.webp": {
-    "width": 1400,
-    "height": 1050,
+  "date-tart-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
     "variants": [
       400,
       560,
       800
     ]
   },
-  "madini-crepe-signature.webp": {
-    "width": 1400,
-    "height": 1050,
+  "saweeg-maamoul-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
     "variants": [
       400,
       560,
       800
     ]
   },
-  "safawi-dates-gift-box-2026-09.webp": {
-    "width": 1400,
-    "height": 1050,
+  "madini-crepe-cheese-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
     "variants": [
       400,
       560,
       800
     ]
   },
-  "talbinah-sachets.webp": {
-    "width": 1400,
-    "height": 1050,
+  "madini-crepe-signature-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "cold-talbinah-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "hot-talbinah-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "hot-talbinah-one-liter-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "talbinah-matcha-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "saudi-coffee-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "turkish-coffee-plain-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "turkish-coffee-with-milk-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "coffee-of-the-day-hot-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "coffee-of-the-day-cold-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "tea-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "tea-thermos-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "bottled-water-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "saudi-coffee-dallah-with-sweets-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "saudi-coffee-dallah-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "talbinah-powder-sachet-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "saweeg-powder-sachet-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "mixed-nuts-sachet-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "al-jabirah-sachet-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "safawi-dates-nuts-box-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "ajwa-dates-nuts-box-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "al-jabirah-box-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "gift-box-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "saweeg-maamoul-box-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "pecan-basbousa-box-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "sachet-box-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
+  "date-tart-box-2026-12.webp": {
+    "width": 1024,
+    "height": 1024,
     "variants": [
       400,
       560,

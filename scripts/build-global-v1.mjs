@@ -30,7 +30,12 @@ const approvedSiteConsistencyChunkDelta=-1;
 const {productImageVariants}=await import('../src/menu/data/product-image-variants.ts');
 const approvedResponsiveImages=Object.entries(productImageVariants).flatMap(([file,entry])=>entry.variants.map(width=>'menu/assets/products/responsive/'+file.replace(/\.webp$/,`-${width}w.webp`)));
 for(const file of approvedResponsiveImages)assert(fs.existsSync(path.join('dist',file)),'Missing responsive image output: '+file);
-const previous=walk('dist');assert.equal(previous.length,183+approvedGoPages.length+approvedIpadOutputCount+approvedKioskFonts.length+approvedSiteConsistencyChunkDelta+approvedResponsiveImages.length,'Existing production file set changed beyond approved Go, iPad and kiosk font outputs');
+// Approved photographs release (2026-12): the new square full-size photographs assigned in catalog-images.ts are
+// the only further new production files (the replaced originals stay published; their variants are pruned).
+const {canonicalProductImages}=await import('../src/menu/data/catalog-images.ts');
+const approvedSquarePhotographs=[...new Set(Object.values(canonicalProductImages).flatMap(image=>image&&image.file.endsWith('-2026-12.webp')?['menu/assets/products/'+image.file]:[]))];
+for(const file of approvedSquarePhotographs)assert(fs.existsSync(path.join('dist',file)),'Missing approved photograph output: '+file);
+const previous=walk('dist');assert.equal(previous.length,183+approvedGoPages.length+approvedIpadOutputCount+approvedKioskFonts.length+approvedSiteConsistencyChunkDelta+approvedResponsiveImages.length+approvedSquarePhotographs.length,'Existing production file set changed beyond approved Go, iPad and kiosk font outputs');
 assert.equal(previous.filter(file=>file.endsWith('.woff2')).length,approvedKioskFonts.length,'Only the approved kiosk fonts may be emitted as WOFF2');
 for(const page of approvedGoPages)assert(previous.includes(page),page);
 const protectedFiles=Object.fromEntries(previous.map(file=>[file,hash(path.join('dist',file))]));

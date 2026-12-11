@@ -16,7 +16,7 @@ import { createPathFor } from "../src/pages/routes.ts";
 import { renderReturnNavigation, safeInternalPrevious } from "../src/components/return-navigation.ts";
 import { goCopy, returnCopy } from "../src/content/go-redesign.ts";
 import "./bustan-hours.test.ts";
-import {approvedMenuDataHashes,approvedSiteConsistencyTransition,siteConsistencyHash,sourceDigest, approvedImageReadinessTransition } from "./helpers/approved-haram-update.mjs";
+import {approvedMenuDataHashes,approvedSiteConsistencyTransition,siteConsistencyHash,sourceDigest, approvedImageReadinessTransition, approvedPhotosNamesTransition } from "./helpers/approved-haram-update.mjs";
 
 const baseline = "dc961fd9810857c0f544b40698f179a90fe21a61";
 const gitFile=promisify(execFile);
@@ -73,6 +73,8 @@ test("v2 preserves all commercial data, localization, image assets, campaigns an
     else if((approvedSiteConsistencyTransition as Record<string,unknown>)[file]) assert.equal(sourceDigest(after),siteConsistencyHash(file,sourceDigest(before)),file+": exact approved site consistency change");
     // Image readiness release: exact reviewed transition (chained after the earlier releases).
     else if((approvedImageReadinessTransition as Record<string,unknown>)[file]) assert.equal(sourceDigest(after),siteConsistencyHash(file,sourceDigest(before)),file+": exact approved image readiness change");
+    // Approved photographs and Arabic names release: exact reviewed transition (chained after the earlier releases).
+    else if((approvedPhotosNamesTransition as Record<string,unknown>)[file]) assert.equal(sourceDigest(after),siteConsistencyHash(file,sourceDigest(before)),file+": exact approved photographs and names change");
     // Compare the complete buffers byte-for-byte, but report only the filename
     // and comparison result instead of constructing a multi-megabyte image diff.
     else assert.equal(Buffer.compare(after,before),0,file);
@@ -177,7 +179,8 @@ test("approved semantic palette, independent text selectors and all existing pro
   // Site consistency release: the card rules moved unchanged into the shared destination-gates.css.
   const pages=read("src/styles/destination-gates.css");
   assert.match(pages,/\.destination-gate \.icon-chip\{[^}]*background:var\(--color-icon-tile\);color:var\(--color-white\)/);
-  for(const file of ["src/menu/styles/components.css","src/menu/haram/haram.css"]) assert.match(read(file),/aspect-ratio:\s*4\s*\/\s*3/);
+  // Approved photographs release (2026-12): square photo panels for the square approved photographs.
+  for(const file of ["src/menu/styles/components.css","src/menu/haram/haram.css"]) assert.match(read(file),/aspect-ratio:\s*1\s*\/\s*1/);
   assert.match(read("src/styles/sabtiya.css"),/background:var\(--color-primary-dark\)/);
   assert.match(read("src/styles/sabtiya.css"),/box-shadow:var\(--focus-ring-on-dark\)/);
   const menu=read("src/menu/templates/menu-page.ts");

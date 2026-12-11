@@ -145,7 +145,50 @@ export const imageJobs = [
     "talbinah-sachet-box-12-2026-09.png",
     "talbinah-sachet-box-12-2026-09.webp"
   ),
-  officialProductImage("talbinah-sachets.png", "talbinah-sachets.webp")
+  officialProductImage("talbinah-sachets.png", "talbinah-sachets.webp"),
+  // Approved 2026-12 square photographs from the Google Sheets product database (column I Drive files),
+  // one job per Drive file; see docs/menu-photo-name-reconciliation-2026-12.csv.
+  squareProductImage("talbinah-ice-cream-cup-2026-12.png", "talbinah-ice-cream-cup-2026-12.webp"),
+  squareProductImage("chocolate-ice-cream-cup-2026-12.png", "chocolate-ice-cream-cup-2026-12.webp"),
+  squareProductImage("mixed-ice-cream-cup-2026-12.png", "mixed-ice-cream-cup-2026-12.webp"),
+  squareProductImage("mango-ice-cream-cup-2026-12.png", "mango-ice-cream-cup-2026-12.webp"),
+  squareProductImage("mango-ice-cream-biscuit-2026-12.png", "mango-ice-cream-biscuit-2026-12.webp"),
+  squareProductImage("mixed-mango-ice-cream-cup-2026-12.png", "mixed-mango-ice-cream-cup-2026-12.webp"),
+  squareProductImage("mixed-mango-ice-cream-biscuit-2026-12.png", "mixed-mango-ice-cream-biscuit-2026-12.webp"),
+  squareProductImage("lotus-cheesecake-2026-12.png", "lotus-cheesecake-2026-12.webp"),
+  squareProductImage("damkah-2026-12.png", "damkah-2026-12.webp"),
+  squareProductImage("dates-with-saweeg-2026-12.png", "dates-with-saweeg-2026-12.webp"),
+  squareProductImage("pecan-basbousa-2026-12.png", "pecan-basbousa-2026-12.webp"),
+  squareProductImage("date-tart-2026-12.png", "date-tart-2026-12.webp"),
+  squareProductImage("saweeg-maamoul-2026-12.png", "saweeg-maamoul-2026-12.webp"),
+  squareProductImage("madini-crepe-cheese-2026-12.png", "madini-crepe-cheese-2026-12.webp"),
+  squareProductImage("madini-crepe-signature-2026-12.png", "madini-crepe-signature-2026-12.webp"),
+  squareProductImage("cold-talbinah-2026-12.png", "cold-talbinah-2026-12.webp"),
+  squareProductImage("hot-talbinah-2026-12.png", "hot-talbinah-2026-12.webp"),
+  squareProductImage("hot-talbinah-one-liter-2026-12.png", "hot-talbinah-one-liter-2026-12.webp"),
+  squareProductImage("talbinah-matcha-2026-12.png", "talbinah-matcha-2026-12.webp"),
+  squareProductImage("saudi-coffee-2026-12.png", "saudi-coffee-2026-12.webp"),
+  squareProductImage("turkish-coffee-plain-2026-12.png", "turkish-coffee-plain-2026-12.webp"),
+  squareProductImage("turkish-coffee-with-milk-2026-12.png", "turkish-coffee-with-milk-2026-12.webp"),
+  squareProductImage("coffee-of-the-day-hot-2026-12.png", "coffee-of-the-day-hot-2026-12.webp"),
+  squareProductImage("coffee-of-the-day-cold-2026-12.png", "coffee-of-the-day-cold-2026-12.webp"),
+  squareProductImage("tea-2026-12.png", "tea-2026-12.webp"),
+  squareProductImage("tea-thermos-2026-12.png", "tea-thermos-2026-12.webp"),
+  squareProductImage("bottled-water-2026-12.png", "bottled-water-2026-12.webp"),
+  squareProductImage("saudi-coffee-dallah-with-sweets-2026-12.png", "saudi-coffee-dallah-with-sweets-2026-12.webp"),
+  squareProductImage("saudi-coffee-dallah-2026-12.png", "saudi-coffee-dallah-2026-12.webp"),
+  squareProductImage("talbinah-powder-sachet-2026-12.png", "talbinah-powder-sachet-2026-12.webp"),
+  squareProductImage("saweeg-powder-sachet-2026-12.png", "saweeg-powder-sachet-2026-12.webp"),
+  squareProductImage("mixed-nuts-sachet-2026-12.png", "mixed-nuts-sachet-2026-12.webp"),
+  squareProductImage("al-jabirah-sachet-2026-12.png", "al-jabirah-sachet-2026-12.webp"),
+  squareProductImage("safawi-dates-nuts-box-2026-12.png", "safawi-dates-nuts-box-2026-12.webp"),
+  squareProductImage("ajwa-dates-nuts-box-2026-12.png", "ajwa-dates-nuts-box-2026-12.webp"),
+  squareProductImage("al-jabirah-box-2026-12.png", "al-jabirah-box-2026-12.webp"),
+  squareProductImage("gift-box-2026-12.png", "gift-box-2026-12.webp"),
+  squareProductImage("saweeg-maamoul-box-2026-12.png", "saweeg-maamoul-box-2026-12.webp"),
+  squareProductImage("pecan-basbousa-box-2026-12.png", "pecan-basbousa-box-2026-12.webp"),
+  squareProductImage("sachet-box-2026-12.png", "sachet-box-2026-12.webp"),
+  squareProductImage("date-tart-box-2026-12.png", "date-tart-box-2026-12.webp")
 ];
 
 const fileExists = async (filePath) => {
@@ -311,5 +354,16 @@ export const productImageVariants: Readonly<Record<string, ProductImageVariantEn
     if (existing !== manifestSource) throw new Error("src/menu/data/product-image-variants.ts is outdated; run pnpm images:optimize:menu");
   } else {
     await fs.writeFile(variantManifestPath, manifestSource);
+  }
+  // Responsive variants are generated outputs: only those of currently assigned photographs may exist.
+  // A replaced photograph keeps its full-size original (retainedLegacyImageOutputs) but loses its variants.
+  const expectedVariants = new Set(Object.entries(variantManifest).flatMap(([file, entry]) => entry.variants.map(width => file.replace(/\.webp$/, `-${width}w.webp`))));
+  const responsiveDirectory = path.join(outputDirectory, "responsive");
+  const stale = (await fs.readdir(responsiveDirectory)).filter(file => !expectedVariants.has(file)).sort();
+  if (verifyOnly) {
+    if (stale.length) throw new Error("Stale responsive variants (no assigned photograph): " + stale.join(", ") + "; run pnpm images:optimize:menu");
+  } else {
+    for (const file of stale) await fs.rm(path.join(responsiveDirectory, file));
+    if (stale.length) console.log(`removed ${stale.length} stale responsive variants`);
   }
 }

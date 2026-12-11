@@ -12,7 +12,7 @@ execFileSync(process.execPath,["--experimental-strip-types","scripts/global-wave
 execFileSync(process.execPath,["--experimental-strip-types","scripts/global-wave2.mjs"],{cwd:projectRoot,stdio:"inherit"});
 execFileSync(process.execPath, ["--experimental-strip-types", "--test-concurrency=1", "--test",
   "tests/go-redesign-v2.test.ts", "tests/sabtiya.test.ts", "tests/menu-official-data.test.ts", "tests/haram-store-card.test.ts",
-  "tests/brand-color-tokens.test.mjs", "tests/product-image-catalog.test.ts", "tests/menu-localization.test.ts", "tests/visual-redesign.test.ts", "tests/saweeg-global-foundation.test.ts", "tests/saweeg-global-wave1.test.ts", "tests/saweeg-global-v1.test.ts", "tests/saweeg-global-wave2.test.ts", "tests/menu-kiosk-404.test.ts", "tests/menu-navigation.test.ts", "tests/menu-repair-preservation.test.ts", "tests/site-consistency.test.ts", "tests/product-image-delivery.test.ts", "tests/product-image-readiness.test.ts"], { cwd: projectRoot, stdio: "inherit" });
+  "tests/brand-color-tokens.test.mjs", "tests/product-image-catalog.test.ts", "tests/menu-localization.test.ts", "tests/visual-redesign.test.ts", "tests/saweeg-global-foundation.test.ts", "tests/saweeg-global-wave1.test.ts", "tests/saweeg-global-v1.test.ts", "tests/saweeg-global-wave2.test.ts", "tests/menu-kiosk-404.test.ts", "tests/menu-navigation.test.ts", "tests/menu-repair-preservation.test.ts", "tests/site-consistency.test.ts", "tests/product-image-delivery.test.ts", "tests/product-image-readiness.test.ts", "tests/approved-photos-names.test.ts"], { cwd: projectRoot, stdio: "inherit" });
 const sabtiyaHome = fs.readFileSync(path.join(distRoot, "index.html"), "utf8");
 const sabtiyaEnglishHome = fs.readFileSync(path.join(distRoot, "en/index.html"), "utf8");
 // Homepage announcements follow src/config/visibility.ts. When enabled they keep the approved
@@ -304,8 +304,17 @@ const requiredProductImages = new Map([
   ["talbinah-sachet-box-2026-10.webp", [1400, 1050]],
   ["talbinah-matcha-2026-10.webp", [1400, 1050]]
 ]);
-if (productImages.length !== 29) {
-  failures.push(`Expected 29 menu product images, found ${productImages.length}`);
+// Approved photographs release (2026-12): the 41 square 1024 px photographs assigned in catalog-images.ts are
+// added to the 29 earlier product images (the replaced originals stay published).
+const approvedSquarePhotographs = [...new Set(Object.values(canonicalProductImages).flatMap((image) => image && image.file.endsWith("-2026-12.webp") ? [image.file] : []))];
+if (approvedSquarePhotographs.length !== 41) failures.push(`Expected 41 approved square photographs, found ${approvedSquarePhotographs.length}`);
+for (const image of approvedSquarePhotographs) {
+  if (!productImages.includes(image)) { failures.push(`Missing approved square photograph: ${image}`); continue; }
+  const metadata = await sharp(path.join(productDirectory, image)).metadata();
+  if (metadata.format !== "webp" || metadata.width !== 1024 || metadata.height !== 1024) failures.push(`Unexpected approved photograph output: ${image} must be a 1024x1024 WebP`);
+}
+if (productImages.length !== 29 + approvedSquarePhotographs.length) {
+  failures.push(`Expected ${29 + approvedSquarePhotographs.length} menu product images, found ${productImages.length}`);
 }
 for (const [image, [width, height]] of requiredProductImages) {
   if (!productImages.includes(image)) {

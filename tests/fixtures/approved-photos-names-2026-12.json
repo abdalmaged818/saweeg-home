@@ -1,0 +1,416 @@
+{
+ "release": "approved photographs and Arabic names, 2026-12 (Google Sheets product database 1ExxId6n9w2S2OvqpNHmFjJZmiEkVrpek7ixuhAWLLfY)",
+ "photographs": {
+  "talbinah-ice-cream-cup": {
+   "file": "talbinah-ice-cream-cup-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "chocolate-ice-cream-cup": {
+   "file": "chocolate-ice-cream-cup-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "mixed-ice-cream-cup": {
+   "file": "mixed-ice-cream-cup-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "mango-ice-cream-cup": {
+   "file": "mango-ice-cream-cup-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "mango-ice-cream-biscuit": {
+   "file": "mango-ice-cream-biscuit-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "mixed-mango-ice-cream-cup": {
+   "file": "mixed-mango-ice-cream-cup-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "mixed-mango-ice-cream-biscuit": {
+   "file": "mixed-mango-ice-cream-biscuit-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "lotus-cheesecake": {
+   "file": "lotus-cheesecake-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "damkah": {
+   "file": "damkah-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "dates-with-saweeg": {
+   "file": "dates-with-saweeg-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "pecan-basbousa": {
+   "file": "pecan-basbousa-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "basbousa": {
+   "file": "pecan-basbousa-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "date-tart": {
+   "file": "date-tart-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "tart": {
+   "file": "date-tart-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "saweeg-maamoul": {
+   "file": "saweeg-maamoul-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "maamoul": {
+   "file": "saweeg-maamoul-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "madini-crepe-cheese": {
+   "file": "madini-crepe-cheese-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "madini-crepe-signature": {
+   "file": "madini-crepe-signature-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "cold-talbinah": {
+   "file": "cold-talbinah-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "hot-talbinah": {
+   "file": "hot-talbinah-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "hot-talbinah-one-liter": {
+   "file": "hot-talbinah-one-liter-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "talbinah-matcha": {
+   "file": "talbinah-matcha-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "saudi-coffee": {
+   "file": "saudi-coffee-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "saudi-coffee-cup": {
+   "file": "saudi-coffee-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "turkish-coffee-plain": {
+   "file": "turkish-coffee-plain-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "turkish-coffee-with-milk": {
+   "file": "turkish-coffee-with-milk-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "coffee-of-the-day-hot": {
+   "file": "coffee-of-the-day-hot-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "coffee-of-the-day-cold": {
+   "file": "coffee-of-the-day-cold-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "tea": {
+   "file": "tea-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "tea-extra": {
+   "file": "tea-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "tea-thermos": {
+   "file": "tea-thermos-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "tea-flask": {
+   "file": "tea-thermos-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "bottled-water": {
+   "file": "bottled-water-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "water": {
+   "file": "bottled-water-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "saudi-coffee-dallah-with-sweets": {
+   "file": "saudi-coffee-dallah-with-sweets-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "saudi-coffee-dallah": {
+   "file": "saudi-coffee-dallah-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "talbinah-powder-sachet": {
+   "file": "talbinah-powder-sachet-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "saweeg-powder-sachet": {
+   "file": "saweeg-powder-sachet-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "mixed-nuts-sachet": {
+   "file": "mixed-nuts-sachet-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "al-jabirah-sachet": {
+   "file": "al-jabirah-sachet-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "talbinah-sachets": {
+   "file": "al-jabirah-sachet-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "safawi-dates-nuts-box": {
+   "file": "safawi-dates-nuts-box-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "ajwa-dates-nuts-box": {
+   "file": "ajwa-dates-nuts-box-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "al-jabirah-box": {
+   "file": "al-jabirah-box-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "gift-box": {
+   "file": "gift-box-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "saweeg-maamoul-box": {
+   "file": "saweeg-maamoul-box-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "pecan-basbousa-box": {
+   "file": "pecan-basbousa-box-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "sachet-box": {
+   "file": "sachet-box-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "date-tart-box": {
+   "file": "date-tart-box-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  },
+  "date-pecan-tart-box": {
+   "file": "date-tart-box-2026-12.webp",
+   "fit": "contain",
+   "position": "center"
+  }
+ },
+ "sharedArabicNames": {
+  "talbinah-ice-cream": {
+   "from": "آيس كريم تلبينة",
+   "to": "ايس كريم تلبينة - كوب"
+  },
+  "chocolate-ice-cream-cup": {
+   "from": "آيس كريم تلبينة شوكلت – كوب",
+   "to": "ايس كريم تلبينة شوكلت - كوب"
+  },
+  "mixed-ice-cream-cup": {
+   "from": "آيس كريم مكس (تلبينة + شوكولاتة) – كوب",
+   "to": "ايس كريم مكس (تلبينة + شوكولاتة) - كوب"
+  },
+  "mango-ice-cream-cup": {
+   "from": "آيس كريم مانجا – كوب",
+   "to": "ايس كريم مانجا - كوب"
+  },
+  "mango-ice-cream-biscuit": {
+   "from": "آيس كريم مانجا – بسكوت",
+   "to": "ايس كريم مانجا - بسكوت"
+  },
+  "mixed-mango-ice-cream-cup": {
+   "from": "آيس كريم مكس (تلبينة + مانجا) – كوب",
+   "to": "ايس كريم مكس (تلبينة + مانجا) - كوب"
+  },
+  "mixed-mango-ice-cream-biscuit": {
+   "from": "آيس كريم مكس (تلبينة + مانجا) – بسكوت",
+   "to": "ايس كريم مكس (تلبينة + مانجا) - بسكوت"
+  },
+  "hot-talbinah-one-liter": {
+   "from": "تلبينة حارة – 1 لتر",
+   "to": "تلبينة حارة - 1 لتر"
+  },
+  "dates-with-saweeg": {
+   "from": "تمر بالسويق",
+   "to": "تمر سويق"
+  },
+  "damkah": {
+   "from": "الدمكة",
+   "to": "دمكة"
+  },
+  "madini-crepe-cheese": {
+   "from": "كريب مديني أجبان",
+   "to": "كريب مديني - جبن"
+  },
+  "madini-crepe-signature": {
+   "from": "كريب مديني سجنتشر",
+   "to": "كريب مديني - سقنتشر"
+  },
+  "maamoul-box": {
+   "from": "بوكس معمول",
+   "to": "بوكس معمول سويق"
+  },
+  "safawi-dates-gift-box": {
+   "from": "بوكس تمر صفاوي محشي مكسرات",
+   "to": "بوكس تمر صفاوي محشي بالمكسرات"
+  },
+  "date-pecan-tart-box": {
+   "from": "بوكس تارت التمر والبيكان",
+   "to": "بوكس تارت تمر"
+  },
+  "talbinah-sachet-box": {
+   "from": "بوكس أظرف التلبينة",
+   "to": "بوكس أظرف الجابرة"
+  },
+  "al-jabirah-box": {
+   "from": "بوكس أظرف الجابرة",
+   "to": "بوكس الجابرة"
+  },
+  "talbinah-powder": {
+   "from": "بودرة تلبينة نبوية",
+   "to": "ظرف بودرة تلبينة"
+  },
+  "saweeg-powder": {
+   "from": "بودرة سويق",
+   "to": "ظرف بودرة سويق"
+  },
+  "talbinah-sachets": {
+   "from": "أظرف التلبينة",
+   "to": "ظرف الجابرة"
+  },
+  "mixed-caramelized-nuts-sachet": {
+   "from": "ظرف مكسرات مكرملة مكس",
+   "to": "ظرف مكسرات مكس"
+  },
+  "saudi-coffee-cup": {
+   "from": "كوب قهوة سعودية",
+   "to": "قهوة سعودية"
+  },
+  "saudi-coffee-dallah-with-sweets": {
+   "from": "دلة قهوة سعودية مع حلى",
+   "to": "دلة قهوة سعودية مع حلا"
+  },
+  "water": {
+   "from": "ماء",
+   "to": "مياه معبأة"
+  },
+  "maamoul": {
+   "from": "معمول",
+   "to": "معمول سويق"
+  },
+  "tart": {
+   "from": "تارت",
+   "to": "تارت تمر"
+  },
+  "basbousa": {
+   "from": "بسبوسة",
+   "to": "بسبوسة بيكان"
+  },
+  "tea-flask": {
+   "from": "شاهي",
+   "to": "ثلاجة شاهي"
+  }
+ },
+ "sharedArabicShowQuantity": {
+  "talbinah-sachets": false,
+  "saudi-coffee-cup": true,
+  "tea-flask": false
+ },
+ "haramArabicNames": {
+  "talbinah-ice-cream-cup": {
+   "from": "آيس كريم تلبينة — كوب",
+   "to": "ايس كريم تلبينة - كوب"
+  },
+  "chocolate-ice-cream-cup": {
+   "from": "آيس كريم تلبينة شوكلت — كوب",
+   "to": "ايس كريم تلبينة شوكلت - كوب"
+  },
+  "mixed-ice-cream-cup": {
+   "from": "آيس كريم مكس — كوب",
+   "to": "ايس كريم مكس (تلبينة + شوكولاتة) - كوب"
+  },
+  "madini-crepe-cheese": {
+   "from": "كريب مديني أجبان",
+   "to": "كريب مديني - جبن"
+  },
+  "madini-crepe-signature": {
+   "from": "كريب مديني سجنتشر",
+   "to": "كريب مديني - سقنتشر"
+  },
+  "hot-talbinah-one-liter": {
+   "from": "تلبينة حارة (1 لتر)",
+   "to": "تلبينة حارة - 1 لتر"
+  },
+  "coffee-of-the-day-hot": {
+   "from": "قهوة اليوم الحارة",
+   "to": "قهوة اليوم - حارة"
+  },
+  "coffee-of-the-day-cold": {
+   "from": "قهوة اليوم الباردة",
+   "to": "قهوة اليوم - باردة"
+  },
+  "al-jabirah-box": {
+   "from": "بوكس أظرف الجابرة",
+   "to": "بوكس الجابرة"
+  },
+  "sachet-box": {
+   "from": "بوكس الأظرف",
+   "to": "بوكس أظرف الجابرة"
+  }
+ }
+}

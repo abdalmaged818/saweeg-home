@@ -34,8 +34,10 @@ test('redesign retains one semantic palette and approved readable contrast pairs
 });
 
 test('approved media geometry, equal language cards, and intentional text-only rendering stay explicit', () => {
+  // Approved photographs release (2026-12): square photo panels for the square approved photographs.
   for(const file of ['src/menu/styles/components.css','src/menu/haram/haram.css']) {
-    assert.match(read(file), /aspect-ratio:\s*4\s*\/\s*3/);
+    assert.match(read(file), /aspect-ratio:\s*1\s*\/\s*1/);
+    assert.doesNotMatch(read(file), /__media\s*\{[^}]*aspect-ratio:\s*4\s*\/\s*3/);
   }
   assert.match(read("src/styles/haram-store-card.css"), /aspect-ratio:\s*4\s*\/\s*5/);
   const haram=read('src/menu/haram/haram.css');

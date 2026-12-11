@@ -163,9 +163,10 @@ body:has(.haram) {
   flex-direction: column;
 }
 
+/* Square photo panel (2026-12): approved product photographs are square compositions. */
 .haram-product__media {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   display: block;
   min-height: 0;
   overflow: hidden;

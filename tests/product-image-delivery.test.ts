@@ -29,10 +29,13 @@ test("variants exist, are WebP, never upscale, and keep the approved aspect rati
 });
 
 test("one helper builds src/srcset for every renderer; the approved original is the largest candidate", () => {
-  const source = productImageSource("talbinah-ice-cream-2026-09.webp");
-  assert.equal(source.src, "/menu/assets/products/responsive/talbinah-ice-cream-2026-09-800w.webp");
-  assert.equal(source.srcset, [400, 560, 800].map((width) => `/menu/assets/products/responsive/talbinah-ice-cream-2026-09-${width}w.webp ${width}w`).concat("/menu/assets/products/talbinah-ice-cream-2026-09.webp 1400w").join(", "));
-  assert.deepEqual([source.width, source.height], [1400, 1050]);
+  // Approved photographs release (2026-12): the talbinah cup now uses its square 1024 px photograph.
+  const source = productImageSource("talbinah-ice-cream-cup-2026-12.webp")!;
+  assert.equal(source.src, "/menu/assets/products/responsive/talbinah-ice-cream-cup-2026-12-800w.webp");
+  assert.equal(source.srcset, [400, 560, 800].map((width) => `/menu/assets/products/responsive/talbinah-ice-cream-cup-2026-12-${width}w.webp ${width}w`).concat("/menu/assets/products/talbinah-ice-cream-cup-2026-12.webp 1024w").join(", "));
+  assert.deepEqual([source.width, source.height], [1024, 1024]);
+  // A replaced photograph keeps its original file but no longer has delivery metadata (no guessed size).
+  assert.equal(productImageSource("talbinah-ice-cream-2026-09.webp"), undefined);
   for (const renderer of ["src/menu/templates/menu-page.ts", "src/menu/haram/render.ts", "src/menu/ipad-main.ts"]) {
     const code = fs.readFileSync(renderer, "utf8");
     assert.match(code, /applyProductImage\(/, renderer); assert.doesNotMatch(code, /assets\/products\//, renderer + ": no hand-built product image path");
