@@ -8,6 +8,7 @@ import {
   renderMenuPage,
   renderMenuSections,
   renderMenuSelectorPage,
+  setProductDetailController,
   type MenuPageOptions
 } from "../templates/menu-page";
 import { bindSharedHeader } from "../../components/header-controller.ts";
@@ -15,6 +16,8 @@ import { bindSectionNavigation, stickBelow, type SectionNavigation } from "./sec
 import type { AppState, BranchId, Language } from "../types/menu";
 import { attachImageFallbacks } from "./image-fallback";
 import { refreshLanguageLinks } from "./language-switcher";
+import { createProductDetail } from "./product-detail.ts";
+import { productImageSizes } from "./product-image.ts";
 
 const validBranch = (value: string | null): BranchId | null =>
   value === "maqsed" || value === "bustan" ? value : null;
@@ -86,6 +89,16 @@ export const initializeApp = (options: MenuPageOptions & { fixedBranch?: BranchI
   }
 
   const state: AppState = { language, branch: route.branch };
+  let navigation: SectionNavigation | undefined;
+  // One dialog for the page. Its history step is handled before the menu's own popstate logic, so
+  // closing it with Back never scrolls, re-selects a category or changes the branch.
+  const productDetail = createProductDetail({
+    variant: "public",
+    imageSizes: productImageSizes.publicDetail,
+    listenToHistory: false,
+    onClose: () => navigation?.refresh()
+  });
+  setProductDetailController(productDetail);
   const refs = renderMenuPage(root, state, options);
   bindSharedHeader(root);
 
@@ -108,7 +121,6 @@ export const initializeApp = (options: MenuPageOptions & { fixedBranch?: BranchI
   };
 
   const stickyBottom = stickBelow(refs.categoryNavigation, root.querySelector<HTMLElement>(".site-header"));
-  let navigation: SectionNavigation | undefined;
   const bindNavigation = (): void => {
     navigation?.destroy();
     const fragments = menuFragments(state, options.products);
@@ -133,6 +145,7 @@ export const initializeApp = (options: MenuPageOptions & { fixedBranch?: BranchI
   };
 
   window.addEventListener("popstate", () => {
+    if (productDetail.handlePopState()) return;
     const next = resolveMenuRoute(window.location.search, options.fixedBranch);
     // History entries without a valid branch belong to the selector: re-route, never guess a branch.
     if (next.kind === "selector") {

@@ -97,6 +97,21 @@ jobs:
         with:
           name: ipad-kiosk-results
           path: test-results/ipad-kiosk
+      - name: Menu redesign browser checks (cards, product dialog, story, kiosk reset; Chromium)
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/sabtiya-browser/node_modules/playwright/index.mjs
+        run: node tests/product-experience-browser.mjs
+      - name: Menu redesign browser checks (WebKit engine, not a physical iPad)
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/sabtiya-browser/node_modules/playwright/index.mjs
+          PE_BROWSER: webkit
+        run: node tests/product-experience-browser.mjs
+      - name: Save menu redesign screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: product-experience-results
+          path: test-results/product-experience
       - name: Save non-public Global test evidence
         if: always()
         uses: actions/upload-artifact@v4

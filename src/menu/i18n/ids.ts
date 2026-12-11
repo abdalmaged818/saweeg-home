@@ -40,6 +40,8 @@ export const sharedExtraIds = [
   "basbousa",
   "coffee-of-the-day-maqsed",
   "coffee-of-the-day-bustan",
+  "coffee-of-the-day-hot",
+  "coffee-of-the-day-cold",
   "tea",
   "tea-flask"
 ] as const;

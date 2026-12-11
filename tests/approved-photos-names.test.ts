@@ -46,15 +46,23 @@ test("every reconciled spreadsheet row shows its column-B Arabic name and its ap
   assert.equal(new Set(Object.values(approvedPhotosNames.photographs).map((image) => image.file)).size, 41);
 });
 
-test("unresolved rows publish nothing: no talbinah cone record, one text-only Al-Bustan coffee of the day", () => {
+test("unresolved rows of that release published nothing; the Al-Bustan coffee rows were resolved by the menu redesign release", () => {
   const unresolved = rows.filter((row) => row[column("mapping_status")] === "unresolved").map((row) => `${row[0]} ${row[1]} ${row[2]}`);
   assert.deepEqual(unresolved, ["المقصد 3 ايس كريم تلبينة - بسكوت", "البستان 30 قهوة اليوم - حارة", "البستان 31 قهوة اليوم - باردة"]);
   assert.equal(products.some((product) => product.catalogId === ("talbinah-ice-cream-biscuit" as string)), false);
   assert.equal(Object.hasOwn(canonicalProductImages, "talbinah-ice-cream-biscuit"), false);
+  // The single record stays text-only and is now inactive (kept for legacy references); rows 30 and 31 are
+  // published since the menu redesign release as two records on the established hot/cold keys (owner decision B).
   const coffee = extras.find((extra) => extra.id === "coffee-of-the-day-bustan")!;
-  assert.deepEqual(coffee.branches, ["bustan"]);
+  assert.deepEqual(coffee.branches, []);
   assert.equal(canonicalImageFor(coffee.catalogId), undefined);
   assert.equal(sharedItemText("coffee-of-the-day-bustan", "ar").name, "قهوة اليوم");
+  for (const [id, name] of [["coffee-of-the-day-hot", "قهوة اليوم - حارة"], ["coffee-of-the-day-cold", "قهوة اليوم - باردة"]] as const) {
+    const record = extras.find((extra) => extra.id === id)!;
+    assert.deepEqual([record.catalogId, record.price, record.branches], [id, 10, ["bustan"]]);
+    assert.equal(canonicalImageFor(record.catalogId)?.file, `${id}-2026-12.webp`);
+    assert.equal(sharedItemText(id, "ar").name, name);
+  }
   // The cup keeps the cup photograph; the cone photograph is not assigned anywhere.
   assert.equal(canonicalImageFor("talbinah-ice-cream-cup")?.file, "talbinah-ice-cream-cup-2026-12.webp");
   assert(!Object.values(canonicalProductImages).some((image) => image?.file === "talbinah-ice-cream-biscuit-2026-12.webp"));

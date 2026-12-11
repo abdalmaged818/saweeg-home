@@ -96,5 +96,9 @@ export const productImageSizes = {
   // src/menu/haram/haram.css .haram-product-grid--media: same column steps as the public menu.
   publicHaram: "(min-width: 1024px) min(24vw, 280px), (min-width: 640px) 31vw, 47vw",
   // src/menu/styles/ipad.css .sm-grid: 2 columns, 3 from 600px, 4 from 940px, content max 1100px.
+  // Product dialog (scripts/product-detail.ts, styles/product-experience.css): full width on phones,
+  // a sheet of at most 680px (and 66vh) from 700px.
+  publicDetail: "(min-width: 700px) min(680px, 66vh), 100vw",
+  ipadDetail: "(min-width: 700px) min(680px, 66vh), 100vw",
   ipad: "(min-width: 1100px) 251px, (min-width: 940px) calc((100vw - 96px) / 4), (min-width: 600px) calc((100vw - 80px) / 3), calc((100vw - 44px) / 2)"
 } as const;

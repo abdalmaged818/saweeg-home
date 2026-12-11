@@ -53,8 +53,24 @@ const records: Omit<Extra, "nameAr" | "nameEn" | "quantityAr" | "quantityEn" | "
     branches: []
   },
   {
+    // Retired 2026-12: replaced at Al-Bustan by the hot and cold entries below (owner decision).
+    // Kept inactive so the id and its localization stay resolvable for any legacy reference.
     id: "coffee-of-the-day-bustan",
     catalogId: "coffee-of-the-day-bustan",
+    price: 10,
+    branches: []
+  },
+  {
+    // Same variant keys as the Al-Haram hot/cold coffee of the day (photo and description), confirmed
+    // by the owner; Al-Bustan keeps its own price record.
+    id: "coffee-of-the-day-hot",
+    catalogId: "coffee-of-the-day-hot",
+    price: 10,
+    branches: ["bustan"]
+  },
+  {
+    id: "coffee-of-the-day-cold",
+    catalogId: "coffee-of-the-day-cold",
     price: 10,
     branches: ["bustan"]
   },

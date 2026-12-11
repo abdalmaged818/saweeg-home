@@ -1,0 +1,606 @@
+{
+ "source": {
+  "sheet": "1ExxId6n9w2S2OvqpNHmFjJZmiEkVrpek7ixuhAWLLfY",
+  "read": "2026-12-11",
+  "columns": {
+   "description": "F",
+   "serving": "D"
+  },
+  "note": "Arabic description (F) and serving (D) per stable variant key and branch, as approved in the Google Sheets product database; identical to menu prototype v2 data.js."
+ },
+ "descriptionAr": {
+  "talbinah-ice-cream-cup": "آيس كريم التلبينة بالشعير والحليب والعسل، بنكهة الفانيليا الناعمة. نقدّمه بقوام كريمي في كوب.",
+  "mango-ice-cream-cup": "آيس كريم بنكهة المانجا، يُقدّم في كوب.",
+  "mango-ice-cream-biscuit": "آيس كريم بنكهة المانجا، يُقدّم داخل بسكوت.",
+  "mixed-mango-ice-cream-cup": "آيس كريم يجمع بين المانجا والتلبينة، يُقدّم في كوب.",
+  "mixed-mango-ice-cream-biscuit": "آيس كريم يجمع بين المانجا والتلبينة، يُقدّم داخل بسكوت.",
+  "cold-talbinah": "تلبينة من الشعير والحليب والعسل بنكهة الفانيليا، نقدّمها باردة بقوام كريمي ناعم.",
+  "hot-talbinah": "تلبينة ساخنة من الشعير والحليب والعسل، ننكّهها بالهيل والقرفة ونزيّنها بالكاجو والبيكان المتبّل بالقرفة.",
+  "talbinah-matcha": "نضيف الماتشا إلى تلبينة الشعير بالحليب والعسل، فتجتمع نكهة الشاي الأخضر مع قوام التلبينة الكريمي.",
+  "hot-talbinah-one-liter": "تلبينة ساخنة من الشعير والحليب والعسل بنكهة الهيل والقرفة، يعلوها الكاجو والبيكان المتبّل بالقرفة. نقدّمها في عبوة لتر للمشاركة.",
+  "lotus-cheesecake": "ثلاث طبقات: قاعدة من البسكويت، وطبقة كريمية من التلبينة، وطبقة من اللوتس على الوجه.",
+  "dates-with-saweeg": "حبات تمر نغطّيها بالخواضة، وهي صلصة السويق المدينية المصنوعة من الدخن المحمّص.",
+  "damkah": "حلى مديني من التمر المعجون بسويق الدخن المحمّص والسمن البرّي. تضيف المكسرات قرمشة خفيفة لكل قطعة.",
+  "saweeg-maamoul-box": "٢٧ حبة معمول بعجينة الدخن المحمّص وحشوة التمر الطبيعي، مغلّفة وجاهزة للضيافة أو الإهداء.",
+  "safawi-dates-nuts-box": "٢٥ حبة من تمر الصفاوي، نحشو كل حبة بصلصة السويق والبيكان والكاجو المكرملين.",
+  "date-pecan-tart-box": "١٤ حبة تارت بعجينة البيكان المقرمشة وحشوة التمر الطرية، مرتّبة في بوكس للضيافة والمشاركة.",
+  "pecan-basbousa-box": "١٢ حبة من بسبوسة الدخن والبيكان بقوام طري، مرتّبة في بوكس للضيافة والمشاركة.",
+  "sachet-box": "١٢ ظرفًا من تلبينة الشعير العضوي بالهيل والقرفة. يحتوي كل ظرف على ٢٠ جم تكفي لتحضير كوب واحد.",
+  "al-jabirah-box": "عبوة تلبينة الجابرة (٢٥٠ جم)، وعسل (٩٠ جم)، وكوبان ورقيان للتقديم. يضمّ البوكس أيضًا ٣ أظرف مكسرات، كل منها ٤٥ جم: كاجو مكرمل، وبيكان مكرمل، وبيكان بالقرفة.",
+  "gift-box": "اختر عبوتين من تلبينة الجابرة أو بودرة السويق، ونغلّفهما لك في بوكس بطابع مديني.",
+  "talbinah-powder-sachet": "بودرة تلبينة من الشعير العضوي المطحون مع الهيل والقرفة. تكفي العبوة لتحضير نحو ١٢ كوبًا من التلبينة، بمقدار ٢٠ جم لكل كوب.",
+  "saweeg-powder-sachet": "دخن محمّص ومطحون لتحضير الخواضة، وهي صلصة السويق التي نقدّمها مع التمر. ويُستخدم أيضًا في المعمول والمشروبات.",
+  "talbinah-sachets": "حصة واحدة من تلبينة الشعير العضوي بالهيل والقرفة. حرّك محتوى الظرف مع ٢٥٠ مل من الحليب البارد على نار هادئة لمدة ٥ دقائق.",
+  "mixed-nuts-sachet": "مزيج مجروش من البيكان والكاجو المكرملين، يضيف قرمشة إلى التلبينة والحلويات.",
+  "saudi-coffee-cup": "قهوة سعودية نُحضّرها من البن والهيل ونقدّمها ساخنة في كوب.",
+  "saudi-coffee-dallah-with-sweets": "دلة قهوة بالهيل مع تمر وسويق و٣ حبات معمول. اختر معها علبة من قطعتين: بسبوسة بيكان أو تارت تمر.",
+  "water": "عبوة مياه للشرب بسعة ٣٣٠ مل.",
+  "maamoul": "٥ حبات معمول من دقيق الدخن المحمّص بحشوة التمر الطبيعي، لتقديمها مع القهوة.",
+  "tart": "قطعتان من تارت التمر، تجمعان بين قرمشة عجينة البيكان وطراوة حشوة التمر.",
+  "basbousa": "قطعتان من بسبوسة الدخن بقوام طري ونكهة البيكان.",
+  "chocolate-ice-cream-cup": "آيس كريم التلبينة بالشعير والحليب والعسل، بنكهة الشوكولاتة الغنية. نقدّمه بقوام كريمي في كوب.",
+  "mixed-ice-cream-cup": "نجمع الفانيليا والشوكولاتة في كوب واحد من آيس كريم التلبينة المحضّر بالشعير والحليب والعسل.",
+  "madini-crepe-cheese": "كريب ساخن نحشوه بثلاثة أنواع من الجبن: الموزاريلا والقشقوان والشيدر، ونضيف إليه الدقّة المدينية.",
+  "madini-crepe-signature": "كريب بحشوة من دبس السكّر المنكّه بالهيل، على الطريقة المدينية.",
+  "saudi-coffee-dallah": "قهوة سعودية بالهيل، نقدّمها ساخنة في دلة تناسب جلسات الضيافة.",
+  "tea-extra": "شاهي أحمر على الطريقة التقليدية، نقدّمه ساخنًا في كوب.",
+  "tea-flask": "شاهي أحمر نقدّمه في ثلاجة بسعة لتر واحد، تحفظ حرارته أثناء التقديم.",
+  "pecan-basbousa": "قطعتان من بسبوسة الدخن بقوام طري ونكهة البيكان.",
+  "date-tart": "قطعتان من تارت التمر، تجمعان بين قرمشة عجينة البيكان وطراوة حشوة التمر.",
+  "saweeg-maamoul": "٥ حبات معمول من دقيق الدخن المحمّص بحشوة التمر الطبيعي، لتقديمها مع القهوة.",
+  "saudi-coffee": "قهوة سعودية نُحضّرها من البن والهيل ونقدّمها ساخنة في كوب.",
+  "turkish-coffee-plain": "قهوة تركية تُقدّم بدون حليب.",
+  "turkish-coffee-with-milk": "قهوة تركية تُحضّر بالحليب.",
+  "coffee-of-the-day-hot": "نُحضّر قهوة اليوم من بنّ إثيوبي أو كولومبي، بحسب المحصول المختار لهذا اليوم. نقدّمها ساخنة في كوب.",
+  "coffee-of-the-day-cold": "نُحضّر قهوة اليوم من بنّ إثيوبي أو كولومبي، بحسب المحصول المختار لهذا اليوم. نقدّمها باردة في كوب.",
+  "tea": "شاهي أحمر على الطريقة التقليدية، نقدّمه ساخنًا في كوب.",
+  "tea-thermos": "شاهي أحمر نقدّمه في ثلاجة بسعة لتر واحد، تحفظ حرارته أثناء التقديم.",
+  "bottled-water": "عبوة مياه للشرب بسعة ٣٣٠ مل.",
+  "al-jabirah-sachet": "حصة واحدة من تلبينة الشعير العضوي بالهيل والقرفة. حرّك محتوى الظرف مع ٢٥٠ مل من الحليب البارد على نار هادئة لمدة ٥ دقائق.",
+  "ajwa-dates-nuts-box": "٢٥ حبة من تمر العجوة، نحشو كل حبة بصلصة السويق والبيكان والكاجو المكرملين.",
+  "date-tart-box": "١٤ حبة تارت بعجينة البيكان المقرمشة وحشوة التمر الطرية، مرتّبة في بوكس للضيافة والمشاركة."
+ },
+ "servingAr": {
+  "talbinah-ice-cream-cup": {
+   "maqsed": "كوب",
+   "bustan": "كوب",
+   "haram": "كوب"
+  },
+  "mango-ice-cream-cup": {
+   "maqsed": "كوب"
+  },
+  "mango-ice-cream-biscuit": {
+   "maqsed": "بسكوت"
+  },
+  "mixed-mango-ice-cream-cup": {
+   "maqsed": "كوب"
+  },
+  "mixed-mango-ice-cream-biscuit": {
+   "maqsed": "بسكوت"
+  },
+  "cold-talbinah": {
+   "maqsed": "كوب",
+   "bustan": "كوب",
+   "haram": "كوب"
+  },
+  "hot-talbinah": {
+   "maqsed": "كوب",
+   "bustan": "كوب",
+   "haram": "كوب"
+  },
+  "talbinah-matcha": {
+   "maqsed": "كوب",
+   "bustan": "كوب",
+   "haram": "كوب"
+  },
+  "hot-talbinah-one-liter": {
+   "maqsed": "عبوة؛ 1 لتر",
+   "haram": "عبوة؛ 1 لتر"
+  },
+  "lotus-cheesecake": {
+   "maqsed": "علبة",
+   "bustan": "علبة",
+   "haram": "علبة"
+  },
+  "dates-with-saweeg": {
+   "maqsed": "علبة",
+   "bustan": "علبة",
+   "haram": "علبة"
+  },
+  "damkah": {
+   "maqsed": "علبة؛ 8 قطع",
+   "bustan": "علبة؛ 8 قطع",
+   "haram": "علبة؛ 8 قطع"
+  },
+  "saweeg-maamoul-box": {
+   "maqsed": "بوكس؛ 27 حبة؛ حوالي 620 جرام",
+   "bustan": "بوكس؛ 27 حبة؛ حوالي 620 جرام",
+   "haram": "بوكس؛ 27 حبة؛ حوالي 620 جرام"
+  },
+  "safawi-dates-nuts-box": {
+   "maqsed": "بوكس؛ 25 حبة؛ مايعادل 400 جرام",
+   "bustan": "بوكس؛ 25 حبة؛ مايعادل 400 جرام",
+   "haram": "بوكس؛ 25 حبة؛ مايعادل 400 جرام"
+  },
+  "date-pecan-tart-box": {
+   "maqsed": "بوكس؛ 14 حبة",
+   "bustan": "بوكس؛ 14 حبة"
+  },
+  "pecan-basbousa-box": {
+   "maqsed": "بوكس؛ 12 حبة",
+   "haram": "بوكس؛ 12 حبة"
+  },
+  "sachet-box": {
+   "maqsed": "بوكس؛ 12 ظرف؛ 20 جرام لكل ظرف",
+   "bustan": "بوكس؛ 12 ظرف؛ 20 جرام لكل ظرف",
+   "haram": "بوكس؛ 12 ظرف؛ 20 جرام لكل ظرف"
+  },
+  "al-jabirah-box": {
+   "maqsed": "بوكس؛ بودرة تلبينة 250 جرام؛ عسل 90 جرام؛ 3 أظرف مكسرات مختلفة 45 جرام لكل نوع؛ كوبان",
+   "bustan": "بوكس؛ بودرة تلبينة 250 جرام؛ عسل 90 جرام؛ 3 أظرف مكسرات مختلفة 45 جرام لكل نوع؛ كوبان",
+   "haram": "بوكس؛ بودرة تلبينة 250 جرام؛ عسل 90 جرام؛ 3 أظرف مكسرات مختلفة 45 جرام لكل نوع؛ كوبان"
+  },
+  "gift-box": {
+   "maqsed": "بوكس؛ عبوتان من اختيار العميل: بودرة تلبينة أو بودرة سويق",
+   "bustan": "بوكس؛ عبوتان من اختيار العميل: بودرة تلبينة أو بودرة سويق",
+   "haram": "بوكس؛ عبوتان من اختيار العميل: بودرة تلبينة أو بودرة سويق"
+  },
+  "talbinah-powder-sachet": {
+   "maqsed": "ظرف؛ 250 جرام؛ حوالي 12 كوب",
+   "bustan": "ظرف؛ 250 جرام؛ حوالي 12 كوب",
+   "haram": "ظرف؛ 250 جرام؛ حوالي 12 كوب"
+  },
+  "saweeg-powder-sachet": {
+   "maqsed": "ظرف؛ 250 جرام",
+   "bustan": "ظرف؛ 250 جرام",
+   "haram": "ظرف؛ 250 جرام"
+  },
+  "talbinah-sachets": {
+   "maqsed": "ظرف؛ 20 جرام؛ حصة واحدة",
+   "bustan": "ظرف؛ 20 جرام؛ حصة واحدة"
+  },
+  "mixed-nuts-sachet": {
+   "maqsed": "ظرف؛ 45 جرام",
+   "bustan": "ظرف؛ 45 جرام",
+   "haram": "ظرف؛ 45 جرام"
+  },
+  "saudi-coffee-cup": {
+   "maqsed": "كوب",
+   "bustan": "كوب"
+  },
+  "saudi-coffee-dallah-with-sweets": {
+   "maqsed": "دلة؛ 500 جرام قهوة سعودية؛ 3 حبات معمول؛ صحن تمر سويق؛ عبوة من اختيار العميل (بسبوسة بيكان أو تارت تمر)",
+   "bustan": "دلة مع حلى"
+  },
+  "water": {
+   "maqsed": "عبوة؛ 330 مل",
+   "bustan": "عبوة؛ 330 مل"
+  },
+  "maamoul": {
+   "maqsed": "علبة؛ 5 قطع",
+   "bustan": "علبة؛ 5 قطع"
+  },
+  "tart": {
+   "maqsed": "علبة؛ قطعتين",
+   "bustan": "علبة؛ قطعتين"
+  },
+  "basbousa": {
+   "maqsed": "علبة؛ قطعتين",
+   "bustan": "علبة؛ قطعتين"
+  },
+  "chocolate-ice-cream-cup": {
+   "bustan": "كوب",
+   "haram": "كوب"
+  },
+  "mixed-ice-cream-cup": {
+   "bustan": "كوب",
+   "haram": "كوب"
+  },
+  "madini-crepe-cheese": {
+   "bustan": "حبة",
+   "haram": "حبة"
+  },
+  "madini-crepe-signature": {
+   "bustan": "حبة",
+   "haram": "حبة"
+  },
+  "saudi-coffee-dallah": {
+   "bustan": "دلة"
+  },
+  "tea-extra": {
+   "bustan": "كوب"
+  },
+  "tea-flask": {
+   "bustan": "ثلاجة؛ مايعادل 1000 مل"
+  },
+  "pecan-basbousa": {
+   "haram": "علبة؛ قطعتين"
+  },
+  "date-tart": {
+   "haram": "علبة؛ قطعتين"
+  },
+  "saweeg-maamoul": {
+   "haram": "علبة؛ 5 قطع"
+  },
+  "saudi-coffee": {
+   "haram": "كوب"
+  },
+  "turkish-coffee-plain": {
+   "haram": "كوب"
+  },
+  "turkish-coffee-with-milk": {
+   "haram": "كوب"
+  },
+  "coffee-of-the-day-hot": {
+   "haram": "كوب"
+  },
+  "coffee-of-the-day-cold": {
+   "haram": "كوب"
+  },
+  "tea": {
+   "haram": "كوب"
+  },
+  "tea-thermos": {
+   "haram": "ثلاجة؛ مايعادل 1000 مل"
+  },
+  "bottled-water": {
+   "haram": "عبوة؛ 330 مل"
+  },
+  "al-jabirah-sachet": {
+   "haram": "ظرف؛ 20 جرام؛ حصة واحدة"
+  },
+  "ajwa-dates-nuts-box": {
+   "haram": "بوكس؛ 25 حبة؛ مايعادل 350 جرام"
+  },
+  "date-tart-box": {
+   "haram": "بوكس؛ 14 حبة"
+  }
+ },
+ "pricesBefore": {
+  "product:talbinah-ice-cream": 14,
+  "product:chocolate-ice-cream-cup": 14,
+  "product:chocolate-ice-cream-biscuit": 10,
+  "product:mixed-ice-cream-cup": 14,
+  "product:mixed-ice-cream-biscuit": 10,
+  "product:mango-ice-cream-cup": 14,
+  "product:mango-ice-cream-biscuit": 10,
+  "product:mixed-mango-ice-cream-cup": 14,
+  "product:mixed-mango-ice-cream-biscuit": 10,
+  "product:cold-talbinah": 15,
+  "product:hot-talbinah": 15,
+  "product:talbinah-matcha": 22,
+  "product:hot-talbinah-one-liter": 49,
+  "product:talbinah-lotus-cheesecake": 19,
+  "product:dates-with-saweeg": 19,
+  "product:damkah": 19,
+  "product:madini-crepe-cheese": 9,
+  "product:madini-crepe-signature": 9,
+  "product:maamoul-box": 78,
+  "product:safawi-dates-gift-box": 78,
+  "product:date-pecan-tart-box": 51,
+  "product:pecan-basbousa-box": 51,
+  "product:talbinah-sachet-box": 68,
+  "product:al-jabirah-box": 68,
+  "product:gift-box": 42,
+  "product:talbinah-powder": 25,
+  "product:saweeg-powder": 25,
+  "product:talbinah-sachets": 6,
+  "product:mixed-caramelized-nuts-sachet": 12,
+  "extra:saudi-coffee-cup": 6,
+  "extra:saudi-coffee-dallah": 21,
+  "extra:saudi-coffee-dallah-with-sweets": 39,
+  "extra:water": 1,
+  "extra:maamoul": 21,
+  "extra:tart": 11,
+  "extra:basbousa": 11,
+  "extra:coffee-of-the-day-maqsed": 6,
+  "extra:coffee-of-the-day-bustan": 10,
+  "extra:tea": 5,
+  "extra:tea-flask": 25,
+  "haram:talbinah-ice-cream-cup": 14,
+  "haram:chocolate-ice-cream-cup": 14,
+  "haram:mixed-ice-cream-cup": 14,
+  "haram:lotus-cheesecake": 19,
+  "haram:damkah": 19,
+  "haram:dates-with-saweeg": 19,
+  "haram:pecan-basbousa": 11,
+  "haram:date-tart": 11,
+  "haram:saweeg-maamoul": 21,
+  "haram:cold-talbinah": 15,
+  "haram:hot-talbinah": 15,
+  "haram:hot-talbinah-one-liter": 49,
+  "haram:saudi-coffee": 6,
+  "haram:turkish-coffee-plain": 12,
+  "haram:turkish-coffee-with-milk": 12,
+  "haram:coffee-of-the-day-hot": 10,
+  "haram:coffee-of-the-day-cold": 10,
+  "haram:madini-crepe-cheese": 9,
+  "haram:madini-crepe-signature": 9,
+  "haram:tea": 5,
+  "haram:tea-thermos": 25,
+  "haram:talbinah-matcha": 22,
+  "haram:bottled-water": 1,
+  "haram:talbinah-powder-sachet": 25,
+  "haram:saweeg-powder-sachet": 25,
+  "haram:mixed-nuts-sachet": 12,
+  "haram:al-jabirah-sachet": 6,
+  "haram:safawi-dates-nuts-box": 78,
+  "haram:ajwa-dates-nuts-box": 85,
+  "haram:al-jabirah-box": 68,
+  "haram:gift-box": 42,
+  "haram:saweeg-maamoul-box": 78,
+  "haram:pecan-basbousa-box": 51,
+  "haram:sachet-box": 68,
+  "haram:date-tart-box": 51
+ },
+ "branchesBefore": {
+  "product:talbinah-ice-cream": [
+   "maqsed",
+   "bustan"
+  ],
+  "product:chocolate-ice-cream-cup": [
+   "bustan"
+  ],
+  "product:chocolate-ice-cream-biscuit": [],
+  "product:mixed-ice-cream-cup": [
+   "bustan"
+  ],
+  "product:mixed-ice-cream-biscuit": [],
+  "product:mango-ice-cream-cup": [
+   "maqsed"
+  ],
+  "product:mango-ice-cream-biscuit": [
+   "maqsed"
+  ],
+  "product:mixed-mango-ice-cream-cup": [
+   "maqsed"
+  ],
+  "product:mixed-mango-ice-cream-biscuit": [
+   "maqsed"
+  ],
+  "product:cold-talbinah": [
+   "maqsed",
+   "bustan"
+  ],
+  "product:hot-talbinah": [
+   "maqsed",
+   "bustan"
+  ],
+  "product:talbinah-matcha": [
+   "maqsed",
+   "bustan"
+  ],
+  "product:hot-talbinah-one-liter": [
+   "maqsed"
+  ],
+  "product:talbinah-lotus-cheesecake": [
+   "maqsed",
+   "bustan"
+  ],
+  "product:dates-with-saweeg": [
+   "maqsed",
+   "bustan"
+  ],
+  "product:damkah": [
+   "maqsed",
+   "bustan"
+  ],
+  "product:madini-crepe-cheese": [
+   "bustan"
+  ],
+  "product:madini-crepe-signature": [
+   "bustan"
+  ],
+  "product:maamoul-box": [
+   "maqsed",
+   "bustan"
+  ],
+  "product:safawi-dates-gift-box": [
+   "maqsed",
+   "bustan"
+  ],
+  "product:date-pecan-tart-box": [
+   "maqsed",
+   "bustan"
+  ],
+  "product:pecan-basbousa-box": [
+   "maqsed"
+  ],
+  "product:talbinah-sachet-box": [
+   "maqsed",
+   "bustan"
+  ],
+  "product:al-jabirah-box": [
+   "maqsed",
+   "bustan"
+  ],
+  "product:gift-box": [
+   "maqsed",
+   "bustan"
+  ],
+  "product:talbinah-powder": [
+   "maqsed",
+   "bustan"
+  ],
+  "product:saweeg-powder": [
+   "maqsed",
+   "bustan"
+  ],
+  "product:talbinah-sachets": [
+   "maqsed",
+   "bustan"
+  ],
+  "product:mixed-caramelized-nuts-sachet": [
+   "maqsed",
+   "bustan"
+  ],
+  "extra:saudi-coffee-cup": [
+   "maqsed",
+   "bustan"
+  ],
+  "extra:saudi-coffee-dallah": [
+   "bustan"
+  ],
+  "extra:saudi-coffee-dallah-with-sweets": [
+   "maqsed",
+   "bustan"
+  ],
+  "extra:water": [
+   "maqsed",
+   "bustan"
+  ],
+  "extra:maamoul": [
+   "maqsed",
+   "bustan"
+  ],
+  "extra:tart": [
+   "maqsed",
+   "bustan"
+  ],
+  "extra:basbousa": [
+   "maqsed",
+   "bustan"
+  ],
+  "extra:coffee-of-the-day-maqsed": [],
+  "extra:coffee-of-the-day-bustan": [
+   "bustan"
+  ],
+  "extra:tea": [
+   "bustan"
+  ],
+  "extra:tea-flask": [
+   "bustan"
+  ],
+  "haram:talbinah-ice-cream-cup": [
+   "haram"
+  ],
+  "haram:chocolate-ice-cream-cup": [
+   "haram"
+  ],
+  "haram:mixed-ice-cream-cup": [
+   "haram"
+  ],
+  "haram:lotus-cheesecake": [
+   "haram"
+  ],
+  "haram:damkah": [
+   "haram"
+  ],
+  "haram:dates-with-saweeg": [
+   "haram"
+  ],
+  "haram:pecan-basbousa": [
+   "haram"
+  ],
+  "haram:date-tart": [
+   "haram"
+  ],
+  "haram:saweeg-maamoul": [
+   "haram"
+  ],
+  "haram:cold-talbinah": [
+   "haram"
+  ],
+  "haram:hot-talbinah": [
+   "haram"
+  ],
+  "haram:hot-talbinah-one-liter": [
+   "haram"
+  ],
+  "haram:saudi-coffee": [
+   "haram"
+  ],
+  "haram:turkish-coffee-plain": [
+   "haram"
+  ],
+  "haram:turkish-coffee-with-milk": [
+   "haram"
+  ],
+  "haram:coffee-of-the-day-hot": [
+   "haram"
+  ],
+  "haram:coffee-of-the-day-cold": [
+   "haram"
+  ],
+  "haram:madini-crepe-cheese": [
+   "haram"
+  ],
+  "haram:madini-crepe-signature": [
+   "haram"
+  ],
+  "haram:tea": [
+   "haram"
+  ],
+  "haram:tea-thermos": [
+   "haram"
+  ],
+  "haram:talbinah-matcha": [
+   "haram"
+  ],
+  "haram:bottled-water": [
+   "haram"
+  ],
+  "haram:talbinah-powder-sachet": [
+   "haram"
+  ],
+  "haram:saweeg-powder-sachet": [
+   "haram"
+  ],
+  "haram:mixed-nuts-sachet": [
+   "haram"
+  ],
+  "haram:al-jabirah-sachet": [
+   "haram"
+  ],
+  "haram:safawi-dates-nuts-box": [
+   "haram"
+  ],
+  "haram:ajwa-dates-nuts-box": [
+   "haram"
+  ],
+  "haram:al-jabirah-box": [
+   "haram"
+  ],
+  "haram:gift-box": [
+   "haram"
+  ],
+  "haram:saweeg-maamoul-box": [
+   "haram"
+  ],
+  "haram:pecan-basbousa-box": [
+   "haram"
+  ],
+  "haram:sachet-box": [
+   "haram"
+  ],
+  "haram:date-tart-box": [
+   "haram"
+  ]
+ },
+ "storyAr": {
+  "closingTitle": "مين سويق؟",
+  "closingText": "تعرّف على قصتنا وفروعنا في المدينة.",
+  "title": "حيّاك في سويق",
+  "subtitle": "حكايتنا من المدينة المنورة",
+  "intro": "سويق علامة سعودية من المدينة المنورة، متخصصة في التلبينة النبوية. فكرتنا بدأت من أكلة بسيطة أساسها الشعير، ولها مكانة في موروثنا. في سويق، نقدّمها بالطريقة اللي نعرفها ونحبّها، ونبتكر طرقًا جديدة تستمتع فيها بمذاقها.",
+  "branchesTitle": "ثلاثة فروع، والضيافة مدينية",
+  "branchesLead": "تلقانا في ثلاثة أماكن في المدينة المنورة:",
+  "homeTitle": "ومن سويق إلى بيتك",
+  "home": "ودّك تحضّر التلبينة في بيتك، أو تهدي أحد من ضيافة المدينة؟ في متجرنا الإلكتروني تلقى تلبينة الجابرة وبوكسات جاهزة للإهداء.",
+  "qrInstruction": "امسح الرمز بكاميرا جوالك واطلب من متجر سويق."
+ },
+ "storyBranchesAr": [
+  [
+   "فرع الحرم",
+   "عند باب السلام ٣١٤، وحيّاك على مدار الساعة."
+  ],
+  [
+   "فرع المقصد",
+   "داخل مقصد قباء، بجوار مسجد قباء."
+  ],
+  [
+   "فرع البستان",
+   "داخل بستان المستظل."
+  ]
+ ]
+}

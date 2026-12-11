@@ -32,9 +32,9 @@ export const identityQuestions: Record<string, string> = {
   ...pair("date-pecan-tart-box", "date-tart-box", "51"),
   "tea-extra": 'Extras id "tea" equals the Al-Haram id "tea" (both 5 SAR); equal ids are not proof of one product. Shares its approved photograph; separate key "tea-extra" until the owner confirms.',
   "tea": 'Al-Haram "tea" may be the Al-Bustan extra "tea" (image key "tea-extra"). Owner decision pending.',
-  "coffee-of-the-day-bustan": 'The Al-Bustan tab lists two rows, "قهوة اليوم - حارة" and "قهوة اليوم - باردة" (10 SAR each), but the menu has this one record. Split into hot/cold or keep one card? Owner decision pending; text-only until then.',
-  "coffee-of-the-day-hot": 'May correspond to Al-Bustan "coffee-of-the-day-bustan" (10 SAR). Owner decision pending.',
-  "coffee-of-the-day-cold": 'May correspond to Al-Bustan "coffee-of-the-day-bustan" (10 SAR). Owner decision pending.',
+  "coffee-of-the-day-bustan": 'Retired 2026-12 (owner decision): replaced at Al-Bustan by the records "coffee-of-the-day-hot" and "coffee-of-the-day-cold" (10 SAR each). Kept inactive for legacy references.',
+  "coffee-of-the-day-hot": 'Shared by Al-Haram and Al-Bustan since 2026-12 (owner decision): same photograph and description, each branch keeps its own price record (10 SAR).',
+  "coffee-of-the-day-cold": 'Shared by Al-Haram and Al-Bustan since 2026-12 (owner decision): same photograph and description, each branch keeps its own price record (10 SAR).',
   "coffee-of-the-day-maqsed": "Retained record with no branch. Keep, reactivate or remove? Owner decision pending."
 };
 
