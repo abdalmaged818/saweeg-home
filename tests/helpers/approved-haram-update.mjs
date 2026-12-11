@@ -39,7 +39,7 @@ export const approvedHaramSourceTransition = {
     "7e8eb50c9b507b3027f2aeb409c7b84dedc62be87c1ed4a3ca5d18156a4aa952"
   ],
 };
-export const approvedMenuDataHashes = {"src/menu/data/products.ts":"627ec151babb9b0acca9fdc743ef9d529ec44971478f001c1480326b7aff5e4a","src/menu/data/extras.ts":"9e877ad48304ba5415a063ed9a8a14bf7ee6779e4690205e9db9ef09d268df32","src/menu/haram/data.ts":"8c5524d26fc1e0a3894fda7748f2a0e3e88ef98d7bf27a4637a054747490e3c3","src/menu/haram/locales.ts":"b8b38b07965e86c2edf68cd29e26adb1c8324e6f4632821d27d01d62dcfd02b6","src/menu/haram/types.ts":"2f8fc1193d7243a4ec2e773b4f88da8f687082915e25b0a29f14c29dc70e9b60","src/menu/data/catalog-images.ts":"96142cb18f1fbd14033ccea85a8c1ebc53f5ca9e756a2268d9eae2f9d4521fbb","src/menu/i18n/catalog.ts":"32b2b5067f88b078f211d45834ed0321727a6f22e3d03df6f1f53a2a16f8b2ba","src/menu/i18n/ids.ts":"1860a58d98c72f9d72b2465ccbc7f092eeedb89ef31b31eb7c1fc0f140fba538","src/menu/haram/render.ts":"5bc6a38aa1c4aefa69862e46f5f7db0a331aaf8ef82e08a5721050fd41d37b8a","src/menu/templates/menu-page.ts":"5503784e79c532ccbcacf9f9354b3e82c1c0ab331e4b8d3d996f32f5b1818f04","src/styles/components.css":"49a54ce51695b0867a34a5e46e97ca74cba38787063c5ccff2fbebaf05eb8580","src/menu/i18n/ice-cream-additions.ts":"2fbd4799be5ccef30c18e68dd8146bc9ac5bd22eed725302ebe9b14efe8d7f6e"};
+export const approvedMenuDataHashes = {"src/menu/data/products.ts":"627ec151babb9b0acca9fdc743ef9d529ec44971478f001c1480326b7aff5e4a","src/menu/data/extras.ts":"d8af965722e04e93e24197a9ce48c5382e5f05ca24b858a8cba5af7c3e4af2a4","src/menu/haram/data.ts":"8c5524d26fc1e0a3894fda7748f2a0e3e88ef98d7bf27a4637a054747490e3c3","src/menu/haram/locales.ts":"b8b38b07965e86c2edf68cd29e26adb1c8324e6f4632821d27d01d62dcfd02b6","src/menu/haram/types.ts":"2f8fc1193d7243a4ec2e773b4f88da8f687082915e25b0a29f14c29dc70e9b60","src/menu/data/catalog-images.ts":"17ad44e6933c7d84da2f0934fc747c2183ae172bf77326cf02976a5f4e743211","src/menu/i18n/catalog.ts":"ad0febfb17cd2d25d05126369af3e104ed4ff9389aa7a1bb6639642a8dc1db7a","src/menu/i18n/ids.ts":"aad4eb45a66fb212ed14e82503d36ffafbadd291e5ba32c261fbbe4acc093da9","src/menu/haram/render.ts":"7310b804a66bedb3be3eaad428db906c36faed53e4ffa6eeaa27bfa0e7c8a1e8","src/menu/templates/menu-page.ts":"b2e6adfb0600af7bf4b690f8b28c2645d07658dbd6e45614561a3859e81b3bb3","src/styles/components.css":"49a54ce51695b0867a34a5e46e97ca74cba38787063c5ccff2fbebaf05eb8580","src/menu/i18n/ice-cream-additions.ts":"2fbd4799be5ccef30c18e68dd8146bc9ac5bd22eed725302ebe9b14efe8d7f6e"};
 // BEGIN menu-technical-repair
 // Exact reviewed source changes of the menu technical repair release (fix/menu-technical-repairs).
 // [hash on main before the repair, hash after]; see docs/menu-repair-report.md. No wildcard.
@@ -122,6 +122,26 @@ export const approvedPhotosNamesTransition = {
   "src/menu/styles/ipad.css": ["68858261e0fd700a0dd607a723e8a4ba36e5a2069bc67d96e4e262dff9493a49", "bfc9f44d590e4f352791f6b74bdc49efb0f4fc8b558750a28f3229448cd6567f"]
 };
 // END photos-names
+// BEGIN menu-redesign
+// Exact reviewed source changes of the menu redesign release (feat/menu-redesign-descriptions):
+// [hash on main 613d054 before the release, hash after]; see docs/menu-repair-report.md section 14. No wildcard.
+// The menu data files of this release (extras, catalog images, shared catalog, ids, renderers) use the exact
+// hashes in approvedMenuDataHashes above.
+export const approvedMenuRedesignTransition = {
+  ".github/workflows/sabtiya-browser.yml": ["0849a1697eec37cbe83ff27e9994358883f8ce08c987f120369662798eb14674", "35fced160d475d9c19c236fd16eb0748391a8d833a7130b1dc2c8c937497e0cf"],
+  "package.json": ["af20cac7a140476ad49913a94b1b7139acc588853b0e145a27829389269443fb", "04bc3c9afd5225074948a9465320423a21fe360bb1b4a1bf9108953260f9194e"],
+  "pnpm-lock.yaml": ["d9ca138a4d215f17e0b3d09cde5e06fa2f4eefc502d81aca9095fe6ddafc5d63", "9785910344b762aa1d7a054deb195f7aa80b53c30dbaf45aeb02271459783ce4"],
+  "scripts/generate-menu-image-map.ts": ["9a45774b81ba8aa28efbfeb1c5e5754f15b15314b0248cd1868062d2623a6982", "63a1940934f6ec794bd42968392e32fbc7e267dea8fb404033622bda8d838a6a"],
+  "scripts/verify-unified-build.mjs": ["5b23ac2c98e57659e34648fd163c0bacaa59f84867f465fedc2571f08b92849e", "f052de991052f447eae9bd395f2337eef9858f066dedff9b47a78f0ebfdbd2e2"],
+  "src/menu/haram/haram.css": ["7b4f2891b67b7ea6607a2b393cde7a09ca14d60aba4d879802acb17fef958a57", "af5096897c34d078ff98a87f08c5a59d14fb4e258a15333a97cf0536059cf218"],
+  "src/menu/ipad-copy.ts": ["73e6816574b10c5b82ae9908f7a9143a2d4a854d1164949711c2e34eacbe5ff0", "ce4b9795cafc7516639daebefd31a6152c12e1c5b53121d1507eb0c0ac94870d"],
+  "src/menu/ipad-main.ts": ["f7487431392666274cabf7883c0f86e8cb2f5e81e06962dd40275729fe822ddc", "51c20e5114124762e7c6ac612f44f73a86628d71bf9eea3c2a2e219f231910ce"],
+  "src/menu/scripts/app.ts": ["7d361b35d0e1bf64f8e660fdad000eb70d1ae51845d743c5aaf277f0f18386d3", "885be041fb737ba0a8a228110ff0bf684cd0649d147079e0b9397a8b45e47e96"],
+  "src/menu/scripts/product-image.ts": ["7d1ec75f3def135ba0a8bf1af0777de1cbc281637ee0a2354c6dc86bc1b7f61d", "f31012b7b64314ab86e5fbfc80895dadc1dea2adf05db67fef8b369f989d969f"],
+  "src/menu/styles/ipad.css": ["bfc9f44d590e4f352791f6b74bdc49efb0f4fc8b558750a28f3229448cd6567f", "65d1a4f48dc1b6f7367812b01a149eb8e0d5631721d956b34078f14cd9f72330"],
+  "src/menu/styles/main.css": ["cd2fcba12a05568c78baa93704d70681bb38fefcb768a3b5eb3dc155456c66a3", "6819af5d34ef86fb86fa541a0868641fe4b298e685955fc6c5768f25761468a0"]
+};
+// END menu-redesign
 const approvedIpadBuildTransition={"package.json":["58727fe823253ca4fc813a0f9be44fbd7f6401fedb17249c571d142c76e18444","7c44606efae325aa54969a94248e317c1f4caceec17758832533e4e11785fffe"],"vite.config.ts":["b44b6640aaf1ebaf26972430b16f72e0a6c5d397ffe395a958932b856874d2e8","3ee4198be0c1c182535b5bf15c6dd47255f6d8060fd52b37a20d0d08036c9a66"],".github/workflows/global-v1-browser.yml":["432861ffa48e3f132bd7ed1fef697422bca06c9f04165237653dd5813bdcfe5e","000506773bcbbda54bdab17a53d7ada6d05618e07edfe1e90f369ec726964e19"],".github/workflows/sabtiya-browser.yml":["73892f8e6862857d1d9da93dfd7d7beade55eb02f79c00e9086c7ed2d15049da","cdbe4e17f9228f0e2d1fb8c7d2205ec8994d0661740d6a356988a85d6578fe30"]}; export const sourceDigest = bytes => createHash("sha256").update(bytes).digest("hex");
 export function approvedHaramSourceHash(file, originalHash) {
   const menuDataHash = approvedMenuDataHashes[file];
@@ -180,7 +200,14 @@ export function imageReadinessHash(file, beforeHash) {
 /** Approved photographs and Arabic names release (feat/approved-photos-arabic-names): exact reviewed transition only. */
 export function photosNamesHash(file, beforeHash) {
   const change=approvedPhotosNamesTransition[file];
-  if(!change) return beforeHash;
+  if(!change) return menuRedesignHash(file, beforeHash);
   assert.equal(beforeHash,change[0],file+": unexpected pre-photos-and-names source");
+  return menuRedesignHash(file, change[1]);
+}
+/** Menu redesign release (feat/menu-redesign-descriptions): exact reviewed transition only. */
+export function menuRedesignHash(file, beforeHash) {
+  const change=approvedMenuRedesignTransition[file];
+  if(!change) return beforeHash;
+  assert.equal(beforeHash,change[0],file+": unexpected pre-menu-redesign source");
   return change[1];
 }

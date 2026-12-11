@@ -1,3 +1,4 @@
+@import "../../styles/product-experience.css";
 /* Saweeg iPad kiosk (2026-12 redesign). Mirrors the Go Saweeg header and card vocabulary
    (src/styles/chrome.css .site-header, src/styles/destination-gates.css .destination-gate) using only the
    canonical tokens from src/styles/tokens.css. The general site stylesheet is NOT imported (SAW-09 isolation). */
@@ -42,24 +43,30 @@ html[data-script="urdu"] { line-height: 2.05; }
 html[data-script="urdu"] .sm-chip, .sm-lang-card__label[data-script="urdu"] { line-height: 2; }
 .sm-visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
-/* Header: same surface, 64px row, 48px logo and bordered control as the Go Saweeg header. */
-.sm-header { background: var(--sm-surface); border-block-end: 1px solid var(--sm-line); box-shadow: var(--sm-shadow); }
-.sm-header__inner { width: min(100%, var(--sm-max)); min-height: 64px; margin: 0 auto; padding: 5px var(--sm-gutter); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.sm-header__brand { min-width: 0; min-height: 48px; display: flex; align-items: center; gap: 12px; border-radius: 10px; }
-.sm-logo { width: 48px; height: 48px; flex: none; object-fit: contain; }
-.sm-header__branch { min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
-.sm-header__branch-primary { color: var(--sm-green); font-size: 16px; font-weight: 600; }
-.sm-header__branch-secondary { color: var(--sm-muted); font-size: 13px; font-weight: 500; }
-.sm-lang-control { min-width: 44px; min-height: 44px; flex: none; display: inline-flex; align-items: center; justify-content: center; padding: 8px 14px; border: 1px solid var(--sm-line); border-radius: 10px; background: var(--sm-surface); color: var(--sm-green); font-size: 14px; font-weight: 600; line-height: 1.35; text-align: center; transition: border-color var(--transition), background-color var(--transition); }
+/* Menu header (2026-12 redesign): branch name at the start, the logo centred, a compact language control at the end. */
+.sm-header { background: var(--sm-surface); border-block-end: 1px solid var(--sm-line); }
+.sm-header__inner { width: min(100%, var(--sm-max)); min-height: 76px; margin: 0 auto; padding: 8px var(--sm-gutter); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; }
+.sm-header__brand { min-width: 48px; min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 12px; }
+.sm-logo { width: 58px; height: 58px; flex: none; object-fit: contain; }
+.sm-header__branch { min-width: 0; display: flex; flex-direction: column; justify-self: start; line-height: 1.3; }
+.sm-header__branch-primary { color: var(--sm-muted); font-size: 14px; font-weight: 500; }
+.sm-header__end { min-width: 0; display: flex; justify-content: flex-end; }
+.sm-lang-control { min-width: 44px; min-height: 44px; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--sm-line); border-radius: 999px; background: var(--sm-surface); color: var(--sm-green); font-size: 14px; font-weight: 600; line-height: 1.35; text-align: center; transition: border-color var(--transition), background-color var(--transition); }
 .sm-lang-control:hover, .sm-lang-control:focus-visible { border-color: var(--sm-olive); background: var(--sm-soft); }
+.sm-lang-control__icon { width: 18px; height: 18px; flex: none; display: grid; place-items: center; }
+.sm-lang-control__icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Welcome: header, greeting, short instruction, language cards. No footer, no decorations. */
+/* Welcome: no header. One large logo, greeting, instruction (Arabic, English), language cards, quiet branch name. */
 .sm-welcome { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
-.sm-welcome__main { width: min(100%, 760px); flex: 1; margin: 0 auto; padding: 40px var(--sm-gutter) max(72px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.sm-welcome__main { width: min(100%, 760px); flex: 1; margin: 0 auto; padding: max(40px, env(safe-area-inset-top)) var(--sm-gutter) max(40px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: center; align-items: stretch; text-align: center; }
+.sm-welcome__logo { width: clamp(112px, 16vh, 168px); height: auto; aspect-ratio: 1 / 1; margin: 0 auto 24px; object-fit: contain; }
 .sm-welcome__title { color: var(--sm-green); font-size: clamp(38px, 6vw, 52px); font-weight: 700; line-height: 1.3; }
 .sm-welcome__instruction { margin-top: 14px; color: var(--sm-muted); font-size: 19px; line-height: 1.6; }
 .sm-welcome__instruction-en { margin-top: 2px; color: var(--sm-muted); font-size: 15px; line-height: 1.5; }
-.sm-lang-grid { margin-top: 40px; }
+.sm-welcome__branch { margin-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--sm-muted); line-height: 1.4; }
+.sm-welcome__branch-primary { font-size: 15px; font-weight: 500; }
+.sm-welcome__branch-secondary { font-size: 13px; }
+.sm-lang-grid { margin-top: 36px; }
 .sm-lang-list { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .sm-lang-list > li { min-width: 0; display: flex; }
 /* Same card vocabulary as the homepage destination cards: white surface, hairline border, 18px corners, soft shadow. */
@@ -71,7 +78,7 @@ html[data-script="urdu"] .sm-chip, .sm-lang-card__label[data-script="urdu"] { li
 .sm-lang-card__arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 [dir="rtl"] .sm-lang-card__arrow svg { transform: scaleX(-1); }
 .sm-lang-grid--many .sm-lang-list { gap: 14px; }
-.sm-lang-grid--many .sm-lang-card { min-height: 76px; padding: 14px 20px; border-radius: 16px; }
+.sm-lang-grid--many .sm-lang-card { min-height: 72px; padding: 12px 20px; border-radius: 16px; }
 .sm-lang-grid--many .sm-lang-card__label { font-size: 20px; }
 .sm-lang-grid--many .sm-lang-card__label[data-script="urdu"] { font-size: 21px; }
 .sm-lang-grid--many .sm-lang-card__arrow { width: 36px; height: 36px; }
@@ -107,8 +114,42 @@ html[data-script="urdu"] .sm-chip, .sm-lang-card__label[data-script="urdu"] { li
 .sm-card--text .sm-name { font-size: 15px; }
 .sm-card--text .sm-price { margin-top: 0; padding-top: 4px; font-size: 17px; }
 .sm-card .menu-addition { margin: 0; }
+/* Product cards (2026-12): price notch on the photo, name beneath, connected nuts strip (product-experience.css). */
+.sm-card { border-radius: 18px; }
+.sm-card.pe-card .sm-card__body { padding: 10px 14px 14px; }
+.sm-card .pe-price { font-size: 17px; padding-top: 9px; }
+.sm-card--text.pe-card > .pe-addition { margin: 6px -16px -14px; }
+
+/* Closing card and brand story. */
+.sm-closing { margin-top: 40px; }
+.sm-closing__card { width: 100%; min-height: 96px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 26px; border: 0; border-radius: 24px; background: var(--sm-green); color: var(--color-white); text-align: start; cursor: pointer; }
+.sm-closing__card:focus-visible { outline: 3px solid var(--sm-olive); outline-offset: 3px; }
+.sm-closing__copy { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.sm-closing__title { font-size: 22px; font-weight: 700; line-height: 1.35; }
+.sm-closing__text { color: var(--color-on-olive-secondary); font-size: 16px; line-height: 1.5; }
+.sm-closing__arrow { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--color-on-olive-faint); }
+.sm-closing__arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+[dir="rtl"] .sm-closing__arrow svg { transform: scaleX(-1); }
+.sm-story .pe-dialog__body { align-items: stretch; gap: 12px; padding-top: 28px; }
+.sm-story__logo { width: 64px; height: 64px; margin: 0 auto 4px; object-fit: contain; }
+.sm-story__title { color: var(--sm-green); font-size: 26px; font-weight: 700; line-height: 1.35; text-align: center; }
+.sm-story__subtitle { margin-top: -6px; color: var(--sm-muted); font-size: 15px; text-align: center; }
+.sm-story__text { color: var(--sm-ink); font-size: 16px; line-height: 1.85; }
+.sm-story__section { margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--sm-line); display: flex; flex-direction: column; gap: 8px; }
+.sm-story__heading { color: var(--sm-green); font-size: 18px; font-weight: 700; line-height: 1.4; }
+.sm-story__branches { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.sm-story__branch { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border: 1px solid var(--sm-line); border-radius: 14px; background: var(--sm-soft); }
+.sm-story__branch strong { color: var(--sm-green); font-size: 15px; font-weight: 600; }
+.sm-story__branch span { color: var(--sm-muted); font-size: 14px; line-height: 1.6; }
+.sm-qr { margin-top: 6px; display: flex; align-items: center; gap: 20px; padding: 16px; border: 1px solid var(--sm-line); border-radius: 18px; background: var(--sm-surface); }
+.sm-qr__code { width: 168px; height: 168px; flex: none; }
+.sm-qr__code svg { display: block; width: 100%; height: 100%; }
+.sm-qr__copy { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.sm-qr__instruction { color: var(--sm-ink); font-size: 15px; line-height: 1.6; }
+.sm-qr__domain { color: var(--sm-green); font-family: var(--sm-font-latin); font-size: 18px; font-weight: 700; unicode-bidi: isolate; }
+@media (max-width: 599px) { .sm-qr { flex-direction: column; text-align: center; } }
 .sm-footnote { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--sm-line); color: var(--sm-muted); font-size: 13px; text-align: center; }
-@media (max-width: 599px) { :root { --sm-gutter: 16px; } .sm-lang-list { gap: 12px; } .sm-lang-card { min-height: 88px; padding: 18px; } .sm-lang-card__label { font-size: 21px; } .sm-lang-grid--many .sm-lang-card { min-height: 64px; padding: 12px 14px; } .sm-lang-grid--many .sm-lang-card__label { font-size: 17px; } .sm-header__branch-secondary { display: none; } }
+@media (max-width: 599px) { :root { --sm-gutter: 16px; } .sm-lang-list { gap: 12px; } .sm-lang-card { min-height: 88px; padding: 18px; } .sm-lang-card__label { font-size: 21px; } .sm-lang-grid--many .sm-lang-card { min-height: 64px; padding: 12px 14px; } .sm-lang-grid--many .sm-lang-card__label { font-size: 17px; } .sm-header__branch-primary { font-size: 13px; } .sm-logo { width: 48px; height: 48px; } }
 @media (min-width: 600px) { .sm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sm-gap); } }
 @media (min-width: 940px) { .sm-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }

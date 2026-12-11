@@ -1,6 +1,6 @@
 import goRedesign from "./fixtures/go-redesign-v2-source-transition.json" with {type:"json"};
 import bustanHours from "./fixtures/bustan-hours-source-transition.json" with {type:"json"};
-import { approvedHaramSourceTransition, approvedMenuDataHashes, approvedMenuRepairTransition, approvedSiteConsistencyTransition, approvedIpadRedesignTransition, approvedImageReadinessTransition, approvedPhotosNamesTransition, assertProtectedSource, siteConsistencyHash } from "./helpers/approved-haram-update.mjs";
+import { approvedHaramSourceTransition, approvedMenuDataHashes, approvedMenuRepairTransition, approvedSiteConsistencyTransition, approvedIpadRedesignTransition, approvedImageReadinessTransition, approvedPhotosNamesTransition, approvedMenuRedesignTransition, assertProtectedSource, siteConsistencyHash } from "./helpers/approved-haram-update.mjs";
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -51,6 +51,9 @@ async function compareProduction(){
     // Approved photographs and Arabic names release: its exact reviewed transitions (new modules of the readiness
     // release and the build verifiers are not inputs of this historical build).
     for (const file of Object.keys(approvedPhotosNamesTransition)) if (!mirrored.includes(file) && !['scripts/generate-menu-image-map.ts','src/menu/data/product-image-variants.ts','scripts/build-global-v1.mjs','scripts/verify-unified-build.mjs'].includes(file)) approvedFiles.add(file);
+    // Menu redesign release: its exact reviewed transitions (dependency manifests, workflows and the build
+    // verifiers are not inputs of this historical build).
+    for (const file of Object.keys(approvedMenuRedesignTransition)) if (!mirrored.includes(file) && !['package.json','pnpm-lock.yaml','scripts/generate-menu-image-map.ts','scripts/verify-unified-build.mjs'].includes(file) && !file.startsWith('.github/')) approvedFiles.add(file);
     const responsiveImages=fs.readdirSync('public/menu/assets/products/responsive').map(file=>'public/menu/assets/products/responsive/'+file);
     // Approved photographs release (2026-12): the new square photographs are new files as well.
     const approvedSquarePhotographs=fs.readdirSync('public/menu/assets/products').filter(file=>file.endsWith('-2026-12.webp')).map(file=>'public/menu/assets/products/'+file);
@@ -59,7 +62,9 @@ async function compareProduction(){
       // Site consistency release: only the new modules its approved sources import.
       'src/config/visibility.ts','src/components/destination-gate.ts','src/styles/destination-gates.css',
       // iPad redesign and image delivery release: the shared image helper, its generated manifest and the variants.
-      'src/menu/scripts/product-image.ts','src/menu/data/product-image-variants.ts',...responsiveImages,...approvedSquarePhotographs]) {
+      'src/menu/scripts/product-image.ts','src/menu/data/product-image-variants.ts',...responsiveImages,...approvedSquarePhotographs,
+      // Menu redesign release: the product copy layer, the shared dialog and its stylesheet.
+      'src/menu/content/product-copy.ts','src/menu/content/brand-story.ts','src/menu/scripts/product-detail.ts','src/styles/product-experience.css']) {
       assert(!fs.existsSync(path.join(scratch,file)),file+' must be new in the repair');
       fs.mkdirSync(path.dirname(path.join(scratch,file)),{recursive:true});
       fs.copyFileSync(file,path.join(scratch,file));

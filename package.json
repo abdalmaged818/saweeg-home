@@ -20,5 +20,5 @@
     "verify:build": "node scripts/verify-unified-build.mjs",
     "preview": "vite preview"
   },
-  "devDependencies": {"@types/node": "22.15.3", "linkedom": "0.18.13", "sharp": "0.35.4", "typescript": "5.8.3", "vite": "7.3.5", "yaml": "2.8.1"}
+  "devDependencies": {"@types/node": "22.15.3", "jsqr": "1.4.0", "linkedom": "0.18.13", "sharp": "0.35.4", "typescript": "5.8.3", "vite": "7.3.5", "yaml": "2.8.1"}
 }

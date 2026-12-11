@@ -87,14 +87,16 @@ const scrollThrough = (page, step = 0.5) => page.evaluate(async (step) => {
 const fontRequests = (requests) => requests.filter((request) => request.url.endsWith(".woff2")).map((request) => ({ file: request.url.split("/").pop(), status: request.status }));
 
 try {
-  // 1. Welcome screens: branded header, greeting, instruction, one link per language card, nothing else.
+  // 1. Welcome screens (menu redesign 2026-12): no header, one large logo, greeting, instruction, one link per
+  //    language card and the branch name quietly at the end; nothing else.
   for (const branch of ["maqsed", "bustan", "haram"]) {
     for (const [device, viewport] of Object.entries(devices)) {
       const { page, context, errors, requests } = await open(`/menu/ipad/${branch}/`, viewport);
       const state = await page.evaluate(() => ({
         lang: document.documentElement.lang, dir: document.documentElement.dir,
-        header: document.querySelectorAll("header.sm-header").length,
-        identity: [...document.querySelectorAll(".sm-header__branch span")].map((span) => ({ text: span.textContent, lang: span.lang, dir: span.dir })),
+        header: document.querySelectorAll("header").length,
+        logos: document.querySelectorAll("img[src*='logo']").length,
+        identity: [...document.querySelectorAll(".sm-welcome__branch span")].map((span) => ({ text: span.textContent, lang: span.lang, dir: span.dir })),
         title: [...document.querySelectorAll("h1")].map((heading) => heading.textContent),
         instruction: document.querySelector(".sm-welcome__instruction")?.textContent,
         instructionEn: document.querySelector(".sm-welcome__instruction-en")?.lang,
@@ -108,10 +110,11 @@ try {
       }));
       const expected = branch === "haram" ? haramLocales : ["ar", "en"];
       assert.equal(state.lang, "ar"); assert.equal(state.dir, "rtl");
-      assert.equal(state.header, 1, "branded header"); assert.equal(state.control, 0, "no language control on the language screen");
+      assert.equal(state.header, 0, "no header on the welcome screen"); assert.equal(state.logos, 1, "one large logo");
+      assert.equal(state.control, 0, "no language control on the language screen");
       assert.equal(state.identity[0].lang, "ar"); assert.equal(state.identity[1].lang, "en"); assert.equal(state.identity[1].dir, "ltr");
       assert.deepEqual(state.title, ["حيّاكم في سويق"]);
-      assert.equal(state.instruction, "اختر لغتك لعرض المنيو"); assert.equal(state.instructionEn, "en");
+      assert.equal(state.instruction, "اختر لغتك لعرض المينيو"); assert.equal(state.instructionEn, "en");
       assert.equal(state.divider, 0, "decorative divider removed"); assert.equal(state.publicChrome, 0, "no public header, footer or navigation");
       assert.deepEqual(state.anchors.map((anchor) => anchor.href), expected.map((locale) => `/menu/ipad/${branch}/${locale}/`), "only same-branch language links, in order");
       assert(state.anchors.every((anchor) => anchor.card && anchor.nested === 0), "each card is one link with no nested controls");

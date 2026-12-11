@@ -1,5 +1,6 @@
 // Kiosk styles are isolated from the general website (SAW-09): only the canonical colour tokens,
-// the shared nuts-addition line and the kiosk's own self-hosted fonts are imported. The general
+// the shared nuts-addition line, the kiosk's own self-hosted fonts and (through ipad.css) the shared
+// product card/dialog styles are imported. The general
 // site's scroll-padding, section scroll-margin and page layout rules no longer reach the iPad.
 import "../styles/tokens.css";
 import "../styles/menu-addition.css";
@@ -19,6 +20,9 @@ import { haramCategoryIds, haramLocales, type HaramLocale, type HaramMenuItem } 
 import { assetUrl, siteConfig } from "./config/site.ts";
 import type { BranchId, Language } from "./types/menu.ts";
 import { ipadBranchArabicName, ipadBranchEnglishName, ipadMenuDocument, ipadScriptFor, ipadWelcome, ipadWelcomeDocument } from "./ipad-copy.ts";
+import { createProductCue, createProductDetail, createProductOpenButton, productOpenLabel, type ProductDetailController } from "./scripts/product-detail.ts";
+import { brandStory, productDialogLabels, storeDomain, storeQr } from "./content/brand-story.ts";
+import type { ContentLocale } from "./content/product-copy.ts";
 
 const branch = document.body.dataset.ipadBranch as BranchId | undefined;
 const pageKind = document.body.dataset.ipadPage;
@@ -61,26 +65,35 @@ const labelled = (tag: "span" | "p" | "h1", className: string, text: string, loc
 };
 
 /**
- * Kiosk header (2026-12 redesign): the Go Saweeg header's surface, height, logo scale and control style,
- * without any public navigation. The logo returns to this branch's language screen; nothing links to other
- * branches, the public site, the store or social channels.
+ * Kiosk menu header (menu redesign 2026-12): the logo centred, the branch name discreetly at the start and a
+ * compact language control at the end; the category bar sits directly below. The logo returns to this branch's
+ * language screen; nothing links to other branches, the public site, the store or social channels.
  */
-const createKioskHeader = (options: { identity: HTMLElement[]; logoLabel?: string; control?: HTMLAnchorElement }): HTMLElement => {
+const createKioskHeader = (options: { identity: HTMLElement[]; logoLabel: string; control: HTMLAnchorElement }): HTMLElement => {
   const header = create("header", "sm-header");
   const inner = create("div", "sm-header__inner");
-  const brand = create(options.logoLabel ? "a" : "div", "sm-header__brand");
-  if (brand instanceof HTMLAnchorElement) {
-    brand.href = selectorPath;
-    brand.setAttribute("aria-label", options.logoLabel!);
-  }
-  addLogo(brand, "sm-logo", options.logoLabel ? "" : "سويق · Saweeg");
   const identity = create("p", "sm-header__branch");
   identity.append(...options.identity);
-  brand.append(identity);
-  inner.append(brand);
-  if (options.control) inner.append(options.control);
+  const brand = create("a", "sm-header__brand");
+  brand.href = selectorPath;
+  brand.setAttribute("aria-label", options.logoLabel);
+  addLogo(brand, "sm-logo", "");
+  const end = create("div", "sm-header__end");
+  end.append(options.control);
+  inner.append(identity, brand, end);
   header.append(inner);
   return header;
+};
+
+const globeIcon = (): SVGSVGElement => {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", "M12 3a9 9 0 100 18 9 9 0 000-18zM3.5 9h17M3.5 15h17M12 3c2.5 2.6 3.6 5.6 3.6 9s-1.1 6.4-3.6 9c-2.5-2.6-3.6-5.6-3.6-9s1.1-6.4 3.6-9z");
+  svg.append(path);
+  return svg;
 };
 
 const arrowIcon = (): SVGSVGElement => {
@@ -94,18 +107,22 @@ const arrowIcon = (): SVGSVGElement => {
   return svg;
 };
 
+/**
+ * Welcome (menu redesign 2026-12): no header. One large logo, the greeting, the instruction in Arabic and
+ * English, large language cards (ten native labels at Al-Haram) and the branch name, quietly, at the end.
+ */
 const renderWelcome = (): void => {
   setDocumentLanguage("ar", "rtl");
   document.title = ipadWelcomeDocument(branch).title;
   const copy = ipadWelcome;
   const page = create("div", "sm-welcome");
-  const header = createKioskHeader({
-    identity: [
-      labelled("span", "sm-header__branch-primary", branchArabicName(), "ar", "rtl"),
-      labelled("span", "sm-header__branch-secondary", ipadBranchEnglishName(branch), "en", "ltr")
-    ]
-  });
   const main = create("main", "sm-welcome__main");
+  const logo = create("img", "sm-welcome__logo") as HTMLImageElement;
+  logo.src = assetUrl(siteConfig.logoPath);
+  logo.alt = "سويق · Saweeg";
+  logo.width = 160;
+  logo.height = 160;
+  logo.decoding = "async";
   const title = labelled("h1", "sm-welcome__title", copy.greeting, "ar", "rtl");
   const instruction = labelled("p", "sm-welcome__instruction", copy.instruction, "ar", "rtl");
   const instructionEnglish = labelled("p", "sm-welcome__instruction-en", copy.instructionEnglish, "en", "ltr");
@@ -134,8 +151,13 @@ const renderWelcome = (): void => {
     list.append(item);
   }
   grid.append(list);
-  main.append(title, instruction, instructionEnglish, grid);
-  page.append(header, main);
+  const branchLine = create("p", "sm-welcome__branch");
+  branchLine.append(
+    labelled("span", "sm-welcome__branch-primary", branchArabicName(), "ar", "rtl"),
+    labelled("span", "sm-welcome__branch-secondary", ipadBranchEnglishName(branch), "en", "ltr")
+  );
+  main.append(logo, title, instruction, instructionEnglish, grid, branchLine);
+  page.append(main);
   root.replaceChildren(page);
 };
 
@@ -150,7 +172,28 @@ interface IpadItem {
   note?: string;
 }
 interface IpadCategory { id: string; name: string; items: IpadItem[]; }
-interface ItemFormat { locale: string; direction: "rtl" | "ltr"; priceLabel: (price: number) => string; imageAlt: (name: string) => string; }
+interface ItemFormat { locale: ContentLocale; direction: "rtl" | "ltr"; priceLabel: (price: number) => string; imageAlt: (name: string) => string; detail: () => ProductDetailController | undefined; }
+
+/** One stretched control per card opens the shared product dialog (scripts/product-detail.ts). */
+const attachOpener = (card: HTMLElement, item: IpadItem, format: ItemFormat): void => {
+  const addition = card.querySelector(".menu-addition")?.textContent?.replace(/\s+/g, " ").trim();
+  const button = createProductOpenButton(
+    productOpenLabel(format.direction, [item.name, format.priceLabel(item.price), addition]),
+    productDialogLabels[format.locale].details
+  );
+  button.addEventListener("click", () => format.detail()?.open({
+    catalogId: item.catalogId,
+    productId: item.id,
+    name: item.name,
+    price: item.price,
+    priceLabel: format.priceLabel,
+    locale: format.locale,
+    direction: format.direction,
+    branch
+  }, button));
+  card.classList.add("pe-card");
+  card.append(button);
+};
 const renderItem = (item: IpadItem, format: ItemFormat): HTMLElement => {
   const { priceLabel, imageAlt } = format;
   const card = create("article", item.photo ? "sm-card" : "sm-card sm-card--text");
@@ -164,9 +207,11 @@ const renderItem = (item: IpadItem, format: ItemFormat): HTMLElement => {
   if (item.note) text.append(create("p", "sm-detail", item.note));
   const price = create("p", "sm-price", priceLabel(item.price));
   const additionLine = createAdditionLine(item.id, format.locale, format.direction, priceLabel);
+  additionLine?.classList.add("pe-addition");
   if (!item.photo) {
     card.append(text, price);
     if (additionLine) card.append(additionLine);
+    attachOpener(card, item, format);
     return card;
   }
   const media = create("div", "sm-card__media");
@@ -180,20 +225,23 @@ const renderItem = (item: IpadItem, format: ItemFormat): HTMLElement => {
   image.style.objectFit = "contain";
   image.style.objectPosition = item.photo.image.position;
   const body = create("div", "sm-card__body");
-  body.append(text, price);
-  if (additionLine) body.append(additionLine);
+  body.append(text);
+  // Price notch on the photograph (shared styling in src/styles/product-experience.css).
+  price.classList.add("pe-price");
   image.addEventListener("error", () => {
     media.remove();
     body.remove();
+    price.classList.remove("pe-price");
     card.classList.add("sm-card--text");
     card.dataset.presentation = "text";
     card.dataset.imageState = "failed";
     card.parentElement?.classList.add("sm-grid__item--text");
-    card.append(text, price);
-    if (additionLine) card.append(additionLine);
+    card.prepend(text, price);
   }, { once: true });
-  media.append(image);
+  media.append(image, createProductCue(), price);
   card.append(media, body);
+  if (additionLine) card.append(additionLine);
+  attachOpener(card, item, format);
   return card;
 };
 
@@ -237,6 +285,116 @@ const whenStylesheetsApplied = (): Promise<void> => Promise.all(
       link.addEventListener("error", () => resolve(), { once: true });
     }))
 ).then(() => undefined);
+
+/** QR code as inline SVG (no network, no library); decorative for pointer users, labelled for screen readers. */
+const createQr = (label: string): HTMLElement => {
+  const ns = "http://www.w3.org/2000/svg";
+  const holder = create("div", "sm-qr__code");
+  holder.setAttribute("role", "img");
+  holder.setAttribute("aria-label", label);
+  const svg = document.createElementNS(ns, "svg");
+  const pad = 4;
+  svg.setAttribute("viewBox", `${-pad} ${-pad} ${storeQr.size + pad * 2} ${storeQr.size + pad * 2}`);
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("shape-rendering", "crispEdges");
+  const background = document.createElementNS(ns, "rect");
+  background.setAttribute("x", String(-pad));
+  background.setAttribute("y", String(-pad));
+  background.setAttribute("width", String(storeQr.size + pad * 2));
+  background.setAttribute("height", String(storeQr.size + pad * 2));
+  background.setAttribute("fill", "#ffffff");
+  const modules = document.createElementNS(ns, "path");
+  modules.setAttribute("d", storeQr.path);
+  modules.setAttribute("fill", "#000000");
+  svg.append(background, modules);
+  holder.append(svg);
+  return holder;
+};
+
+/**
+ * Brand story dialog ("مين سويق؟"): story, the three branches (information only), the online store as a QR
+ * code with its domain in plain text. Nothing in it is a link; the kiosk never leaves its own pages.
+ */
+const createStoryDialog = (locale: ContentLocale, direction: "rtl" | "ltr", detail: ProductDetailController): HTMLDialogElement => {
+  const story = brandStory[locale];
+  const labels = productDialogLabels[locale];
+  const dialog = create("dialog", "pe-dialog pe-dialog--kiosk pe-dialog--story sm-story");
+  dialog.lang = locale;
+  dialog.dir = direction;
+  dialog.dataset.script = scriptFor(locale);
+  dialog.dataset.productDialog = "story";
+  dialog.setAttribute("aria-labelledby", "sm-story-title");
+  const sheet = create("div", "pe-dialog__sheet");
+  const close = create("button", "pe-dialog__close");
+  close.type = "button";
+  close.setAttribute("aria-label", labels.close);
+  close.title = labels.close;
+  const ns = "http://www.w3.org/2000/svg";
+  const icon = document.createElementNS(ns, "svg");
+  icon.setAttribute("viewBox", "0 0 24 24");
+  icon.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", "M6 6l12 12M18 6L6 18");
+  icon.append(path);
+  close.append(icon);
+  close.addEventListener("click", () => detail.close());
+  const scroller = create("div", "pe-dialog__scroll");
+  const body = create("div", "pe-dialog__body sm-story__body");
+  const logo = create("img", "sm-story__logo") as HTMLImageElement;
+  logo.src = assetUrl(siteConfig.logoPath);
+  logo.alt = "";
+  logo.width = 72;
+  logo.height = 72;
+  const title = create("h2", "sm-story__title", story.title);
+  title.id = "sm-story-title";
+  body.append(logo, title, create("p", "sm-story__subtitle", story.subtitle), create("p", "sm-story__text", story.intro));
+  const branches = create("section", "sm-story__section");
+  branches.append(create("h3", "sm-story__heading", story.branchesTitle), create("p", "sm-story__text", story.branchesLead));
+  const list = create("ul", "sm-story__branches");
+  for (const entry of story.branches) {
+    const item = create("li", "sm-story__branch");
+    item.append(create("strong", undefined, entry.name), create("span", undefined, entry.text));
+    list.append(item);
+  }
+  branches.append(list);
+  const home = create("section", "sm-story__section");
+  home.append(create("h3", "sm-story__heading", story.homeTitle), create("p", "sm-story__text", story.home));
+  const qr = create("div", "sm-qr");
+  const qrCopy = create("div", "sm-qr__copy");
+  const domain = create("p", "sm-qr__domain", storeDomain);
+  domain.dir = "ltr";
+  domain.lang = "en";
+  qrCopy.append(create("p", "sm-qr__instruction", story.qrInstruction), domain);
+  qr.append(createQr(story.qrLabel), qrCopy);
+  home.append(qr);
+  body.append(branches, home);
+  scroller.append(body);
+  sheet.append(close, scroller);
+  dialog.append(sheet);
+  return dialog;
+};
+
+/** Closing card at the end of every iPad menu; opens the story dialog. */
+const createClosingCard = (locale: ContentLocale, direction: "rtl" | "ltr", detail: ProductDetailController): HTMLElement => {
+  const story = brandStory[locale];
+  const section = create("section", "sm-closing");
+  section.setAttribute("aria-labelledby", "sm-closing-title");
+  const button = create("button", "sm-closing__card") as HTMLButtonElement;
+  button.type = "button";
+  button.setAttribute("aria-haspopup", "dialog");
+  const copy = create("span", "sm-closing__copy");
+  const title = create("span", "sm-closing__title", story.closingTitle);
+  title.id = "sm-closing-title";
+  copy.append(title, create("span", "sm-closing__text", story.closingText));
+  const arrow = create("span", "sm-closing__arrow");
+  arrow.setAttribute("aria-hidden", "true");
+  arrow.append(arrowIcon());
+  button.append(copy, arrow);
+  button.addEventListener("click", () => detail.show(createStoryDialog(locale, direction, detail), button));
+  section.append(button);
+  return section;
+};
 
 const renderMenu = (locale: string): void => {
   const harbor = branch === "haram";
@@ -291,7 +449,15 @@ const renderMenu = (locale: string): void => {
   const priceLabel = harborCopy?.priceLabel ?? ((price: number) => sharedLocale === "ar" ? price + " ر.س" : "SAR " + price);
   const imageAlt = harborCopy?.imageAlt ?? ((itemName: string) => sharedLocale === "ar" ? "صورة " + itemName : itemName + " product photo");
   const vat = harbor ? haramVatNotice(locale as HaramLocale) : sharedVatNotice[sharedLocale];
-  const format: ItemFormat = { locale, direction, priceLabel, imageAlt };
+  let navigation: ReturnType<typeof bindSectionNavigation> | undefined;
+  // One modal controller for the product dialog and the story: Back, Escape, scroll lock, focus return.
+  const detail = createProductDetail({
+    variant: "kiosk",
+    imageSizes: productImageSizes.ipadDetail,
+    onClose: () => navigation?.refresh()
+  });
+  const contentLocale = locale as ContentLocale;
+  const format: ItemFormat = { locale: contentLocale, direction, priceLabel, imageAlt, detail: () => detail };
   const page = create("div", "sm-menu");
   const top = create("div", "sm-top");
   // Arabic and English pages (all branches) show the control in English by design; the other Al-Haram
@@ -299,7 +465,10 @@ const renderMenu = (locale: string): void => {
   const englishControl = locale === "ar" || locale === "en";
   const changeLanguage = create("a", "sm-lang-control");
   changeLanguage.href = selectorPath;
-  changeLanguage.append(englishControl
+  const globe = create("span", "sm-lang-control__icon");
+  globe.setAttribute("aria-hidden", "true");
+  globe.append(globeIcon());
+  changeLanguage.append(globe, englishControl
     ? labelled("span", "sm-lang-control__label", "Change language", "en", "ltr")
     : labelled("span", "sm-lang-control__label", harborCopy!.changeLanguage, locale, direction));
   const header = createKioskHeader({
@@ -338,21 +507,23 @@ const renderMenu = (locale: string): void => {
     content.append(section);
     sections.push(section);
   }
-  content.append(create("p", "sm-footnote", vat));
+  content.append(createClosingCard(contentLocale, direction, detail), create("p", "sm-footnote", vat));
   top.append(header, categoryBar);
   page.append(top, content);
   root.replaceChildren(page);
   window.scrollTo(0, 0);
   void whenStylesheetsApplied().then(() => prioritiseImages(content));
 
-  const navigation = bindSectionNavigation({
+  navigation = bindSectionNavigation({
     bar: categoryNav,
     controls: buttons,
     sections,
     stickyBottom: () => Math.max(0, top.getBoundingClientRect().bottom)
   });
   let timeout = 0;
-  const reset = (): void => location.replace(selectorPath);
+  // After 180 s without interaction: close any open dialog (removing its history entry first), then
+  // return to this branch's language screen.
+  const reset = (): void => { void detail.settle().then(() => location.replace(selectorPath)); };
   const resetInactivity = (): void => {
     window.clearTimeout(timeout);
     timeout = window.setTimeout(reset, 180000);
@@ -360,12 +531,13 @@ const renderMenu = (locale: string): void => {
   const onScroll = (): void => resetInactivity();
   const interactionEvents = ["pointerdown", "touchstart", "keydown"] as const;
   for (const event of interactionEvents) window.addEventListener(event, resetInactivity, { passive: true });
-  window.addEventListener("scroll", onScroll, { passive: true });
+  // Capture also catches scrolling inside a dialog (the story or a long description).
+  document.addEventListener("scroll", onScroll, { passive: true, capture: true });
   const cleanup = (): void => {
     window.clearTimeout(timeout);
-    navigation.destroy();
+    navigation?.destroy();
     for (const event of interactionEvents) window.removeEventListener(event, resetInactivity);
-    window.removeEventListener("scroll", onScroll);
+    document.removeEventListener("scroll", onScroll, { capture: true });
     window.removeEventListener("pagehide", cleanup);
   };
   window.addEventListener("pagehide", cleanup, { once: true });

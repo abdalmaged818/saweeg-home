@@ -63,14 +63,15 @@ export const canonicalProductImages = {
   // Al-Maqsed/Bustan drinks and extras (extras.ts). "saudi-coffee-dallah" and
   // "saudi-coffee-dallah-with-sweets" above are their existing keys. Kept apart from the similar
   // Al-Haram records (saudi-coffee, bottled-water, tea, tea-thermos, saweeg-maamoul, date-tart,
-  // pecan-basbousa, coffee-of-the-day-hot/cold) until the owner confirms they are the same variant.
+  // pecan-basbousa) until the owner confirms they are the same variant. The Al-Bustan coffee of the day
+  // now uses the Al-Haram keys coffee-of-the-day-hot/cold directly (owner decision, 2026-12).
   "saudi-coffee-cup": {"file":"saudi-coffee-2026-12.webp","fit":"contain","position":"center"},
   "water": {"file":"bottled-water-2026-12.webp","fit":"contain","position":"center"},
   "maamoul": {"file":"saweeg-maamoul-2026-12.webp","fit":"contain","position":"center"},
   "tart": {"file":"date-tart-2026-12.webp","fit":"contain","position":"center"},
   "basbousa": {"file":"pecan-basbousa-2026-12.webp","fit":"contain","position":"center"},
   "coffee-of-the-day-maqsed": null,
-  "coffee-of-the-day-bustan": null,
+  "coffee-of-the-day-bustan": null, // retired (inactive), see extras.ts
   // The extras id "tea" equals the Al-Haram id "tea"; equal strings are not proof of one product,
   // so the extra gets its own key and cannot silently inherit or overwrite the Al-Haram photograph.
   "tea-extra": {"file":"tea-2026-12.webp","fit":"contain","position":"center"},

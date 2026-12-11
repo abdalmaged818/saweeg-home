@@ -25,7 +25,7 @@ const sharedBranchName = (branch: "maqsed" | "bustan", locale: "ar" | "en"): str
 /** Welcome-screen copy (same for the three branches; the branch is named in the header). */
 export const ipadWelcome = {
   greeting: "حيّاكم في سويق",
-  instruction: "اختر لغتك لعرض المنيو",
+  instruction: "اختر لغتك لعرض المينيو",
   instructionEnglish: "Choose your language to view the menu",
   navigationLabel: "اختيار اللغة · Choose language"
 } as const;

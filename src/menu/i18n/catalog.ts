@@ -237,6 +237,18 @@ export const sharedLocaleCatalogs = {
         "note": null,
         "showQuantity": false
       },
+      "coffee-of-the-day-hot": {
+        "name": "قهوة اليوم - حارة",
+        "quantity": null,
+        "note": null,
+        "showQuantity": false
+      },
+      "coffee-of-the-day-cold": {
+        "name": "قهوة اليوم - باردة",
+        "quantity": null,
+        "note": null,
+        "showQuantity": false
+      },
       "tea": {
         "name": "شاهي",
         "quantity": "كوب",
@@ -490,6 +502,18 @@ export const sharedLocaleCatalogs = {
       },
       "coffee-of-the-day-bustan": {
         "name": "Coffee of the Day",
+        "quantity": null,
+        "note": null,
+        "showQuantity": false
+      },
+      "coffee-of-the-day-hot": {
+        "name": "Hot Coffee of the Day",
+        "quantity": null,
+        "note": null,
+        "showQuantity": false
+      },
+      "coffee-of-the-day-cold": {
+        "name": "Iced Coffee of the Day",
         "quantity": null,
         "note": null,
         "showQuantity": false

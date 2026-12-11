@@ -297,7 +297,8 @@ test("Maqsed and Bustan product availability reflects the approved branch update
   assert.deepEqual(branchExtraPrices("bustan"), {
     "saudi-coffee-cup": 6, "saudi-coffee-dallah": 21, "saudi-coffee-dallah-with-sweets": 39,
     water: 1, maamoul: 21, tart: 11, basbousa: 11,
-    "coffee-of-the-day-bustan": 10, tea: 5, "tea-flask": 25
+    // Menu redesign release (owner decision B): the single coffee of the day is now hot and cold, SAR 10 each.
+    "coffee-of-the-day-hot": 10, "coffee-of-the-day-cold": 10, tea: 5, "tea-flask": 25
   });
 });
 

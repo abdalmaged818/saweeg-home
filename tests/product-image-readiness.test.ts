@@ -29,7 +29,8 @@ const records = [
 ];
 
 test("every product, serving variant, drink/extra and Al-Haram item has a valid explicit image reference", () => {
-  assert.equal(records.length, 29 + 11 + 35);
+  // Menu redesign release: two Al-Bustan extras (hot and cold coffee of the day) were added.
+  assert.equal(records.length, 29 + 13 + 35);
   for (const { source, id, key, record } of records) {
     assert.equal(typeof key, "string", `${source} ${id}: missing image reference`);
     assert(Object.hasOwn(registry, key), `${source} ${id}: unknown image key ${key}`);
@@ -40,6 +41,7 @@ test("every product, serving variant, drink/extra and Al-Haram item has a valid 
   // Retained inactive variants are covered too.
   for (const id of ["chocolate-ice-cream-biscuit", "mixed-ice-cream-biscuit"]) assert.deepEqual(products.find((item) => item.id === id)!.branches, []);
   assert.deepEqual(extras.find((item) => item.id === "coffee-of-the-day-maqsed")!.branches, []);
+  assert.deepEqual(extras.find((item) => item.id === "coffee-of-the-day-bustan")!.branches, [], "retired by the menu redesign release");
   // Compatibility exports carry the same references.
   for (const item of [...haramProducts, ...haramExtras]) assert.equal(item.catalogId, haramMenuItems.find((source) => "haram-" + source.id === item.id)!.catalogId);
   // Every registry key is used by at least one record: no orphaned or guessed entries.
@@ -52,8 +54,9 @@ test("intentional absence is an explicit null entry; unknown keys are rejected",
     if (image === null) assert.equal(canonicalImageFor(key), undefined, key);
     else assert.deepEqual(Object.keys(image).sort(), ["file", "fit", "position"], key);
   }
-  // After the approved photographs release (2026-12) only the coffee-of-the-day records remain text-only
-  // (Al-Bustan's single record awaits the owner's hot/cold decision; the Al-Maqsad record has no branch).
+  // After the approved photographs release (2026-12) only the coffee-of-the-day records remain text-only.
+  // Both are inactive since the menu redesign release (Al-Bustan's single record was replaced by the hot and
+  // cold records; the Al-Maqsad record has no branch).
   const explicitTextOnly = ["coffee-of-the-day-bustan", "coffee-of-the-day-maqsed"];
   assert.deepEqual(Object.keys(registry).filter((key) => registry[key] === null).sort(), [...explicitTextOnly].sort());
   for (const key of explicitTextOnly) assert.equal(registry[key], null, key + " is explicitly text-only");
@@ -241,20 +244,23 @@ test("assigned photographs propagate to every eligible menu and language; remova
       const card = after["public maqsed ar"].find((entry) => entry.id === "mango-ice-cream-cup")!;
       assert(card.addition, "nuts addition kept on the text card");
     });
-    // 3. A text-only drink/extra (coffee of the day, Al-Bustan) gains a photograph in public and iPad data.
+    // 3. A shared key (menu redesign release: the Al-Bustan hot coffee of the day uses the Al-Haram key) changes
+    //    photograph in both branches at once; the cold key is independent.
     // 4. An Al-Haram product formerly suppressed by hasImage=false receives a different photograph.
     // 5. The extras "water" photograph changes without touching Al-Haram bottled water (separate key).
-    assign(renderers, { "coffee-of-the-day-bustan": photo(B), "turkish-coffee-plain": photo(C), "water": photo(A) }, () => {
+    assign(renderers, { "coffee-of-the-day-hot": photo(B), "turkish-coffee-plain": photo(C), "water": photo(A) }, () => {
       const after = routes(renderers);
-      assertOnlyImages(before, after, (route, card) => card.id === "extra:coffee-of-the-day-bustan" ? B
+      assertOnlyImages(before, after, (route, card) => card.id === "extra:coffee-of-the-day-hot" || card.id === "coffee-of-the-day-hot" ? B
         : card.id === "turkish-coffee-plain" ? C : card.id === "extra:water" ? A : undefined);
       for (const language of ["ar", "en"] as const) {
-        assert.equal(after[`public bustan ${language}`].find((card) => card.id === "extra:coffee-of-the-day-bustan")?.image, B);
-        assert(!after[`public maqsed ${language}`].some((card) => card.id === "extra:coffee-of-the-day-bustan"), "Al-Maqsad has no coffee of the day");
+        assert.equal(after[`public bustan ${language}`].find((card) => card.id === "extra:coffee-of-the-day-hot")?.image, B);
+        assert.equal(after[`public bustan ${language}`].find((card) => card.id === "extra:coffee-of-the-day-cold")?.image, "coffee-of-the-day-cold-2026-12.webp");
+        assert(!after[`public maqsed ${language}`].some((card) => card.id.startsWith("extra:coffee-of-the-day")), "Al-Maqsad has no coffee of the day");
         assert.equal(after[`public maqsed ${language}`].find((card) => card.id === "extra:water")?.image, A);
       }
       for (const locale of haramLocales) {
         assert.equal(after[`haram ${locale}`].find((card) => card.id === "turkish-coffee-plain")?.image, C);
+        assert.equal(after[`haram ${locale}`].find((card) => card.id === "coffee-of-the-day-hot")?.image, B);
         assert.equal(after[`haram ${locale}`].find((card) => card.id === "bottled-water")?.image, "bottled-water-2026-12.webp");
       }
     });

@@ -1,3 +1,4 @@
+import { withApprovedCoffeePriceRows, withApprovedMenuRedesign } from "./helpers/approved-menu-redesign.ts";
 import { withApprovedHaramPrices } from "./helpers/approved-haram-prices.ts";
 import approvedHaramPrices from "./fixtures/approved-haram-prices.json" with { type: "json" };
 import { localizationSnapshot } from "./helpers/menu-localization-snapshot.ts";
@@ -135,7 +136,8 @@ test("complete shared-branch and independent Haram price tables equal the approv
   const currentMaqsed = sharedPrices("maqsed");
   assert.deepEqual(currentMaqsed.filter(([, id]) => !maqsedChanged.has(String(id))), baseline.prices.maqsed.filter(([, id]) => !maqsedChanged.has(String(id))));
   assert.deepEqual(Object.fromEntries(currentMaqsed.filter(([, id]) => maqsedChanged.has(String(id))).map(([, id, price]) => [id, price])), { "mango-ice-cream-cup": 14, "mango-ice-cream-biscuit": 10, "mixed-mango-ice-cream-cup": 14, "mixed-mango-ice-cream-biscuit": 10, "pecan-basbousa-box": 51, "saudi-coffee-dallah-with-sweets": 39 });
-  assert.deepEqual(sharedPrices("bustan"), baseline.prices.bustan);
+  // Menu redesign release: the Al-Bustan coffee of the day row becomes the hot and the cold row (SAR 10 each).
+  assert.deepEqual(sharedPrices("bustan"), withApprovedCoffeePriceRows(baseline.prices.bustan));
   const haramChanged = new Set(["talbinah-ice-cream-biscuit", "chocolate-ice-cream-biscuit", "mixed-ice-cream-biscuit", "saudi-coffee-dallah", "saudi-coffee-dallah-with-sweets", "turkish-coffee-plain", "turkish-coffee-with-milk", "coffee-of-the-day-hot", "coffee-of-the-day-cold", "madini-crepe-cheese", "madini-crepe-signature"]);
   const currentHaram = haramMenuItems.map(p => ["product", p.id, p.price]);
   const baselineHaram = baseline.prices.haram.map(([kind, id]) => [kind, id, approvedHaramPrices[id as keyof typeof approvedHaramPrices]]);
@@ -148,7 +150,8 @@ test("complete shared-branch and independent Haram price tables equal the approv
 test("all non-image product data, availability, ordering, categories and translations remain unchanged", () => {
   const sharedChangedIds = new Set(["chocolate-ice-cream-cup", "chocolate-ice-cream-biscuit", "mixed-ice-cream-cup", "mixed-ice-cream-biscuit", "mango-ice-cream-cup", "mango-ice-cream-biscuit", "mixed-mango-ice-cream-cup", "mixed-mango-ice-cream-biscuit", "pecan-basbousa-box"]);
   // Approved photographs and Arabic names release: the recorded Arabic names are updated by the fixture only.
-  const approvedBaseline = withApprovedPhotosNames(baseline);
+  // Menu redesign release: plus exactly the Al-Bustan coffee-of-the-day split.
+  const approvedBaseline = withApprovedMenuRedesign(withApprovedPhotosNames(baseline));
   assert.deepEqual(products.filter(product => !sharedChangedIds.has(product.id)).map(dataOnly), approvedBaseline.sharedProducts.filter((product: {id:string}) => !sharedChangedIds.has(product.id)).map(dataOnly));
   // The removed displayMode flag is now derived from the central entry: it must equal the approved flag.
   for (const before of baseline.sharedProducts as { id: string; catalogId?: string; displayMode: string }[]) {
@@ -165,7 +168,8 @@ test("all non-image product data, availability, ordering, categories and transla
   assert.deepEqual(Object.fromEntries(extras.map(extra => [extra.id, extra.catalogId])), {
     "saudi-coffee-cup": "saudi-coffee-cup", "saudi-coffee-dallah": "saudi-coffee-dallah", "saudi-coffee-dallah-with-sweets": "saudi-coffee-dallah-with-sweets",
     "water": "water", "maamoul": "maamoul", "tart": "tart", "basbousa": "basbousa", "coffee-of-the-day-maqsed": "coffee-of-the-day-maqsed",
-    "coffee-of-the-day-bustan": "coffee-of-the-day-bustan", "tea": "tea-extra", "tea-flask": "tea-flask"
+    "coffee-of-the-day-bustan": "coffee-of-the-day-bustan", "coffee-of-the-day-hot": "coffee-of-the-day-hot", "coffee-of-the-day-cold": "coffee-of-the-day-cold",
+    "tea": "tea-extra", "tea-flask": "tea-flask"
   });
   const haramChangedIds = new Set(["talbinah-ice-cream-biscuit", "chocolate-ice-cream-biscuit", "mixed-ice-cream-biscuit", "saudi-coffee-dallah", "saudi-coffee-dallah-with-sweets", "turkish-coffee-plain", "turkish-coffee-with-milk", "coffee-of-the-day-hot", "coffee-of-the-day-cold", "madini-crepe-cheese", "madini-crepe-signature"]);
   assert.deepEqual(haramMenuItems.filter(item => !haramChangedIds.has(item.id)).map(item => ({ ...dataOnly(item), catalogId: item.catalogId })), baseline.haramProducts.filter((record: {id:string}) => !haramChangedIds.has(record.id)).map(record => { const item = record as {id: keyof typeof approvedHaramPrices}; return {...item, price: approvedHaramPrices[item.id]}; }));
@@ -175,7 +179,7 @@ test("all non-image product data, availability, ordering, categories and transla
     if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).filter(([key, item]: [string, any]) => !sharedChangedIds.has(key) && !haramChangedIds.has(key) && key !== "saudi-coffee-dallah" && !(item && typeof item === "object" && (sharedChangedIds.has(item.id) || haramChangedIds.has(item.id)))).map(([key, item]) => [key, stripApprovedMenuItems(item)]));
     return value;
   };
-  assert.deepEqual(stripApprovedMenuItems(localizationSnapshot()), stripApprovedMenuItems(withApprovedPhotosNames(withApprovedHaramPrices(withApprovedMenuContentUpdates(semanticBaseline)))));
+  assert.deepEqual(stripApprovedMenuItems(localizationSnapshot()), stripApprovedMenuItems(withApprovedMenuRedesign(withApprovedPhotosNames(withApprovedHaramPrices(withApprovedMenuContentUpdates(semanticBaseline))))));
   for (const [file, expected] of Object.entries(baseline.protectedFiles)) assert.equal(protectedFileHashes[file], expected, file + ": original baseline provenance");
 });
 

@@ -137,6 +137,12 @@ test("all baseline production source, assets, menus, prices and routes stay byte
   assert.equal(repairSteps[kioskRun+1].name,"iPad kiosk browser checks (WebKit engine, not a physical iPad)");assert.match(repairSteps[kioskRun+1].run??"",/install --with-deps webkit\nnode tests\/ipad-kiosk-browser\.mjs/);
   assert.equal(repairSteps[kioskRun+2].name,"Save iPad kiosk screenshots and report");assert.equal(repairSteps[kioskRun+2].with?.path,"test-results/ipad-kiosk");
   repairSteps.splice(kioskRun,3);
+  // Menu redesign release: exactly three more added steps (Chromium, WebKit engine, evidence upload).
+  const redesignRun=repairSteps.findIndex(step=>step.name==="Menu redesign browser checks (cards, product dialog, story, kiosk reset; Chromium)");
+  assert(redesignRun>=0);assert.equal(repairSteps[redesignRun].run,"node tests/product-experience-browser.mjs");
+  assert.equal(repairSteps[redesignRun+1].name,"Menu redesign browser checks (WebKit engine, not a physical iPad)");assert.equal(repairSteps[redesignRun+1].run,"node tests/product-experience-browser.mjs");
+  assert.equal(repairSteps[redesignRun+2].name,"Save menu redesign screenshots and report");assert.equal(repairSteps[redesignRun+2].with?.path,"test-results/product-experience");
+  repairSteps.splice(redesignRun,3);
   assert.equal(currentBrowser.jobs.browser["runs-on"],"ubuntu-24.04");currentBrowser.jobs.browser["runs-on"]="ubuntu-latest";assert.deepEqual(currentBrowser,previousBrowser);
 });
 test("Global V1 emits no private preview, raw keys, review metadata or unapproved religious meaning",()=>{

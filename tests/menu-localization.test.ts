@@ -1,4 +1,5 @@
 import { withApprovedPhotosNames } from "./helpers/approved-photos-names.ts";
+import { withApprovedMenuRedesign } from "./helpers/approved-menu-redesign.ts";
 import { getIceCreamNutsAddition } from "../src/menu/i18n/ice-cream-additions.ts";
 import { iceCreamNutsAddition, hasIceCreamNutsAddition } from "../src/menu/data/ice-cream-additions.ts";
 import { withApprovedHaramPrices } from "./helpers/approved-haram-prices.ts";
@@ -30,7 +31,8 @@ test("resolved localization and every commercial record equal the approved Phase
     return value;
   };
   // Approved photographs and Arabic names release (2026-12): the fixture's photographs and Arabic names only.
-  assert.deepEqual(stripChanges(localizationSnapshot()), stripChanges(withApprovedPhotosNames(withApprovedHaramPrices(withApprovedMenuContentUpdates(expected)))));
+  // Menu redesign release (2026-12): exactly the Al-Bustan coffee-of-the-day split.
+  assert.deepEqual(stripChanges(localizationSnapshot()), stripChanges(withApprovedMenuRedesign(withApprovedPhotosNames(withApprovedHaramPrices(withApprovedMenuContentUpdates(expected))))));
 });
 test("shared product, extra, category and branch catalogs have complete exact stable IDs", () => { const domains = { products: sharedProductIds, extras: sharedExtraIds, categories: sharedCategoryIds, branches: sharedBranchIds }; const records = { products, extras, categories, branches }; for (const locale of ["ar", "en"] as const)
     for (const domain of Object.keys(domains) as (keyof typeof domains)[]) {

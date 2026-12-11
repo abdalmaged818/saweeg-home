@@ -9,6 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { captureCatalog, catalogRoutes, sortedCatalog } from "./helpers/menu-catalog-capture.mjs";
 import { withApprovedCatalogRoute } from "./helpers/approved-photos-names.ts";
+import { withApprovedCoffeeCaptureExtras, withApprovedCoffeeCaptureProducts } from "./helpers/approved-menu-redesign.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -61,6 +62,8 @@ const open = async (pathname, viewport = viewports.ipadPortrait, options = {}) =
   });
   // Keep the run hermetic: third-party requests are not needed for these checks.
   await context.route((url) => !url.href.startsWith(origin), (route) => route.abort());
+  // Simulated photo failures (text-card layout): every product photograph request fails.
+  if (options.failProductImages) await context.route(/\/menu\/assets\/products\//, (route) => route.abort());
   if (options.clock) await page.clock.install();
   await page.goto(origin + pathname, { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
@@ -181,7 +184,9 @@ try {
       const { page, context } = await open(route, viewports.ipadPortrait);
       after[route] = await captureCatalog(page);
       // Approved photographs and Arabic names release (2026-12): exactly the fixture's names and photographs change.
-      assert.deepEqual(sortedCatalog(after[route]), sortedCatalog(withApprovedCatalogRoute(route, before[route], after[route].extraIds)), route + " catalogue unchanged");
+      // Menu redesign release (2026-12): plus exactly the Al-Bustan coffee-of-the-day split (hot and cold).
+      const expected = withApprovedCoffeeCaptureProducts(route, withApprovedCatalogRoute(route, withApprovedCoffeeCaptureExtras(route, before[route]), after[route].extraIds));
+      assert.deepEqual(sortedCatalog(after[route]), sortedCatalog(expected), route + " catalogue unchanged");
       await context.close();
       pass("catalogue preserved");
     }
@@ -274,10 +279,10 @@ try {
     }
   }
 
-  // Text-only cards in every relevant viewport (SAW-05) and reduced motion. Since the approved photographs
-  // release (2026-12) every Al-Maqsad and Al-Haram item has a photograph; Al-Bustan's coffee of the day stays
-  // a text card until the owner decides on its hot/cold rows.
-  for (const route of ["/menu/ipad/maqsed/ar/", "/menu/ipad/haram/ar/", "/menu/ipad/haram/ru/"]) {
+  // Text-only cards in every relevant viewport (SAW-05) and reduced motion. Since the menu redesign release
+  // (2026-12) every active item of every branch has a photograph (Al-Bustan's coffee of the day is now the hot
+  // and the cold record, both photographed), so the text-card layout is exercised through failed photo loads.
+  for (const route of ["/menu/ipad/maqsed/ar/", "/menu/ipad/bustan/ar/", "/menu/ipad/haram/ar/", "/menu/ipad/haram/ru/"]) {
     const { page, context } = await open(route, viewports.ipadPortrait);
     const state = await page.evaluate(() => ({ text: document.querySelectorAll(".sm-card--text").length, emptyMedia: [...document.querySelectorAll(".sm-card__media")].filter((media) => !media.querySelector("img")).length }));
     assert.deepEqual(state, { text: 0, emptyMedia: 0 }, route + ": every item shows its approved photograph");
@@ -286,14 +291,17 @@ try {
   }
   for (const route of ["/menu/ipad/bustan/ar/", "/menu/ipad/bustan/en/"]) {
     for (const [name, viewport] of Object.entries({ ipadMini: viewports.ipadMini, ipadPortrait: viewports.ipadPortrait, pro: { width: 1024, height: 1366 }, ipadLandscape: viewports.ipadLandscape, mobile: viewports.mobile })) {
-      const { page, context } = await open(route, viewport);
+      const { page, context } = await open(route, viewport, { failProductImages: true });
+      // Lazy photos fail only once requested: scroll through the menu first.
+      await page.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) { scrollTo(0, y); await new Promise((resolve) => setTimeout(resolve, 40)); } scrollTo(0, 0); });
+      await page.waitForFunction(() => !document.querySelector(".sm-card__media img"));
       const cards = await page.evaluate(() => [...document.querySelectorAll(".sm-card--text")].map((card) => {
         const box = card.getBoundingClientRect();
         const style = getComputedStyle(card);
         const bottom = Math.max(...[...card.children].map((child) => child.getBoundingClientRect().bottom));
         return { id: card.dataset.productId, slack: box.bottom - bottom - parseFloat(style.paddingBottom) - parseFloat(style.borderBottomWidth), media: card.querySelectorAll(".sm-card__media").length, width: box.width };
       }));
-      assert(cards.length >= 1, route + " has text cards");
+      assert(cards.length >= 30, route + " has text cards");
       for (const card of cards) {
         assert(card.slack <= 2, `${route} ${name}: ${card.id} stretched by ${card.slack}px`);
         assert.equal(card.media, 0);

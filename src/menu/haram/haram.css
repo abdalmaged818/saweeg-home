@@ -1,3 +1,4 @@
+@import "../../styles/product-experience.css";
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap");
 
 html:has(.haram) { background: var(--page-bg); }
@@ -165,6 +166,7 @@ body:has(.haram) {
 
 /* Square photo panel (2026-12): approved product photographs are square compositions. */
 .haram-product__media {
+  position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
   display: block;

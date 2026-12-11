@@ -13,6 +13,8 @@ import { extras } from "../data/extras";
 import { products as defaultProducts } from "../data/products";
 import { getMessages } from "../i18n";
 import { createAdditionLine } from "../scripts/addition-line.ts";
+import { createProductCue, createProductOpenButton, productOpenLabel, type ProductDetailController } from "../scripts/product-detail.ts";
+import { productDialogLabels } from "../content/brand-story.ts";
 import { sharedVatNotice } from "../i18n/vat-notice.ts";
 import type {
   AppState,
@@ -314,6 +316,37 @@ const createFooter = (language: Language, localeSwitchPath: string): HTMLElement
   return footer;
 };
 
+/** Opens the shared product dialog; set by app.ts once the page is rendered. */
+let detailController: ProductDetailController | undefined;
+export const setProductDetailController = (controller: ProductDetailController): void => { detailController = controller; };
+
+/**
+ * Makes a whole card (photo or text) open the product dialog through one stretched button; the visible
+ * card content is unchanged and stays readable as before.
+ */
+const attachOpener = (card: HTMLElement, entry: CardEntry, language: Language, branch: AppState["branch"]): void => {
+  const messages = getMessages(language);
+  const name = localName(entry.item, language);
+  const direction = language === "ar" ? "rtl" : "ltr";
+  const addition = card.querySelector(".menu-addition")?.textContent?.replace(/\s+/g, " ").trim();
+  const button = createProductOpenButton(
+    productOpenLabel(direction, [name, messages.priceLabel(entry.item.price), addition]),
+    productDialogLabels[language].details
+  );
+  button.addEventListener("click", () => detailController?.open({
+    catalogId: entry.item.catalogId,
+    productId: entry.item.id,
+    name,
+    price: entry.item.price,
+    priceLabel: messages.priceLabel,
+    locale: language,
+    direction,
+    branch
+  }, button));
+  card.classList.add("pe-card");
+  card.append(button);
+};
+
 /** A card's entry: a product (data-product-id) or a drink/extra (data-extra-id). */
 type CardEntry = { kind: "product"; item: Product } | { kind: "extra"; item: Extra };
 
@@ -329,7 +362,7 @@ const identify = (element: HTMLElement, entry: CardEntry): void => {
  * load, the card drops its media area and becomes a text-only card in place; the grid cell stops
  * stretching (see .product-card--without-image in layout.css).
  */
-const createPhotoCard = (entry: CardEntry, photo: ResolvedProductPhoto, language: Language): HTMLElement => {
+const createPhotoCard = (entry: CardEntry, photo: ResolvedProductPhoto, language: Language, branch: AppState["branch"]): HTMLElement => {
   const messages = getMessages(language);
   const article = createElement("article", "product-card");
   identify(article, entry);
@@ -347,28 +380,37 @@ const createPhotoCard = (entry: CardEntry, photo: ResolvedProductPhoto, language
   image.style.objectPosition = photo.image.position;
   image.style.transformOrigin = photo.image.position;
   image.style.setProperty("--image-scale", String(1));
+  const price = createElement("p", "product-card__price pe-price", messages.priceLabel(entry.item.price));
   image.addEventListener("error", () => {
     media.remove();
     article.classList.add("product-card--without-image");
     article.dataset.presentation = "text";
     article.dataset.imageState = "failed";
+    // The price leaves the photograph with it and stays in the text card.
+    price.classList.remove("pe-price");
+    copy.after(price);
   }, { once: true });
-  media.append(decorative, image);
+  // Price notch: the price sits in a cut-out at the bottom inline-end corner of the square photograph.
+  media.append(decorative, image, createProductCue(), price);
   article.append(media);
 
   const content = createElement("div", "product-card__content");
   const copy = createElement("div", "product-card__copy");
   copy.append(createElement("h3", "product-card__name", name));
   appendProductDetails(copy, entry.item, language, "product-card");
-  content.append(copy, createElement("p", "product-card__price", messages.priceLabel(entry.item.price)));
-  const additionLine = createAdditionLine(entry.item.id, language, language === "ar" ? "rtl" : "ltr", messages.priceLabel);
-  if (additionLine) content.append(additionLine);
+  content.append(copy);
   article.append(content);
+  const additionLine = createAdditionLine(entry.item.id, language, language === "ar" ? "rtl" : "ltr", messages.priceLabel);
+  if (additionLine) {
+    additionLine.classList.add("pe-addition");
+    article.append(additionLine);
+  }
+  attachOpener(article, entry, language, branch);
   return article;
 };
 
 /** Text-only product card (central image entry null). Unchanged markup of the former compact card. */
-const createTextProductCard = (product: Product, language: Language): HTMLElement => {
+const createTextProductCard = (product: Product, language: Language, branch: AppState["branch"]): HTMLElement => {
   const messages = getMessages(language);
   const article = createElement("article", "compact-product-card");
   identify(article, { kind: "product", item: product });
@@ -379,11 +421,12 @@ const createTextProductCard = (product: Product, language: Language): HTMLElemen
   article.append(copy, createElement("p", "compact-product-card__price", messages.priceLabel(product.price)));
   const additionLine = createAdditionLine(product.id, language, language === "ar" ? "rtl" : "ltr", messages.priceLabel);
   if (additionLine) article.append(additionLine);
+  attachOpener(article, { kind: "product", item: product }, language, branch);
   return article;
 };
 
 /** Text-only drink/extra row (central image entry null). Unchanged markup. */
-const createExtraRow = (extra: Extra, language: Language): HTMLElement => {
+const createExtraRow = (extra: Extra, language: Language, branch: AppState["branch"]): HTMLElement => {
   const messages = getMessages(language);
   const row = createElement("div", "extra-row");
   identify(row, { kind: "extra", item: extra });
@@ -398,6 +441,7 @@ const createExtraRow = (extra: Extra, language: Language): HTMLElement => {
     copy,
     createElement("span", "extra-row__price", messages.priceLabel(extra.price))
   );
+  attachOpener(row, { kind: "extra", item: extra }, language, branch);
   return row;
 };
 
@@ -464,8 +508,8 @@ export const renderMenuSections = (
     for (const run of presentationRuns(categoryProducts)) {
       const grid = createElement("div", run.photo ? "product-grid products-grid" : "compact-products-grid");
       run.items.forEach(({ item, photo }) => grid.append(photo
-        ? createPhotoCard({ kind: "product", item }, photo, state.language)
-        : createTextProductCard(item, state.language)));
+        ? createPhotoCard({ kind: "product", item }, photo, state.language, state.branch)
+        : createTextProductCard(item, state.language, state.branch)));
       section.append(grid);
     }
     fragment.append(section);
@@ -484,8 +528,8 @@ export const renderExtras = (
   for (const run of presentationRuns(extraData.filter((extra) => extra.branches.includes(state.branch)))) {
     const holder = createElement("div", run.photo ? "product-grid products-grid extras-photo-grid" : "extras-card");
     run.items.forEach(({ item, photo }) => holder.append(photo
-      ? createPhotoCard({ kind: "extra", item }, photo, state.language)
-      : createExtraRow(item, state.language)));
+      ? createPhotoCard({ kind: "extra", item }, photo, state.language, state.branch)
+      : createExtraRow(item, state.language, state.branch)));
     fragment.append(holder);
   }
   container.replaceChildren(fragment);

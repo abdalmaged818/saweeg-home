@@ -11,6 +11,8 @@ import { bindSectionNavigation, stickBelow } from "../scripts/section-navigation
 import { haramVatNotice } from "../i18n/vat-notice.ts";
 import type { HaramCategoryId, HaramLocale, HaramLocaleContent, HaramMenuItem } from "./types";
 import { applyProductImage, productImageSizes, resolveProductPhoto, type ResolvedProductPhoto } from "../scripts/product-image.ts";
+import { createProductCue, createProductDetail, createProductOpenButton, productOpenLabel, type ProductDetailController } from "../scripts/product-detail.ts";
+import { productDialogLabels } from "../content/brand-story.ts";
 
 const selectorPath = "/menu/haram/";
 const categoryOrder: HaramCategoryId[] = ["iceCream", "desserts", "drinks", "powders", "boxes"];
@@ -109,7 +111,9 @@ const createImageMedia = (
   photo: ResolvedProductPhoto | undefined,
   name: string,
   copy: HaramLocaleContent,
-  article: HTMLElement
+  article: HTMLElement,
+  price: HTMLElement,
+  body: HTMLElement
 ): HTMLElement | undefined => {
   if (!photo) return undefined;
   const media = create("div", "haram-product__media");
@@ -123,10 +127,43 @@ const createImageMedia = (
     article.dataset.presentation = "text";
     article.dataset.imageState = "failed";
     media.remove();
+    price.classList.remove("pe-price");
+    body.querySelector(".haram-product__name")?.after(price);
   };
   image.addEventListener("error", removeMedia, { once: true });
-  media.append(image);
+  // Price notch on the photograph, as on the public and iPad menus.
+  price.classList.add("pe-price");
+  media.append(image, createProductCue(), price);
   return media;
+};
+
+/** Product dialog of an Al-Haram page; created by renderHaramMenu (also used by the iPad Al-Haram menus' own renderer). */
+let haramDetail: ProductDetailController | undefined;
+
+export const attachHaramOpener = (
+  card: HTMLElement,
+  item: HaramMenuItem,
+  name: string,
+  copy: HaramLocaleContent,
+  controller: () => ProductDetailController | undefined
+): void => {
+  const addition = card.querySelector(".menu-addition")?.textContent?.replace(/\s+/g, " ").trim();
+  const button = createProductOpenButton(
+    productOpenLabel(copy.direction, [name, copy.priceLabel(item.price), addition]),
+    productDialogLabels[copy.locale].details
+  );
+  button.addEventListener("click", () => controller()?.open({
+    catalogId: item.catalogId,
+    productId: item.id,
+    name,
+    price: item.price,
+    priceLabel: copy.priceLabel,
+    locale: copy.locale,
+    direction: copy.direction,
+    branch: "haram"
+  }, button));
+  card.classList.add("pe-card");
+  card.append(button);
 };
 
 const createProduct = (item: HaramMenuItem, photo: ResolvedProductPhoto | undefined, copy: HaramLocaleContent): HTMLElement => {
@@ -138,14 +175,19 @@ const createProduct = (item: HaramMenuItem, photo: ResolvedProductPhoto | undefi
   article.dataset.productId = item.id;
   article.dataset.catalogId = item.catalogId;
   article.dataset.presentation = photo ? "photo" : "text";
-  const media = createImageMedia(photo, name, copy, article);
   const body = create("div", "haram-product__body");
   const price = create("p", "haram-product__price", copy.priceLabel(item.price));
-  body.append(create("h3", "haram-product__name", name), price);
-  const additionLine = createAdditionLine(item.id, copy.locale, copy.direction, copy.priceLabel);
-  if (additionLine) body.append(additionLine);
+  const media = createImageMedia(photo, name, copy, article, price, body);
+  body.append(create("h3", "haram-product__name", name));
+  if (!media) body.append(price);
   if (media) article.append(media);
   article.append(body);
+  const additionLine = createAdditionLine(item.id, copy.locale, copy.direction, copy.priceLabel);
+  if (additionLine) {
+    additionLine.classList.add("pe-addition");
+    article.append(additionLine);
+  }
+  attachHaramOpener(article, item, name, copy, () => haramDetail);
   return article;
 };
 
@@ -273,6 +315,13 @@ export const renderHaramMenu = (root: HTMLElement, locale: HaramLocale): void =>
   document.documentElement.lang = locale;
   document.documentElement.dir = copy.direction;
   document.title = `${copy.menuTitle} | ${copy.branchName} | Saweeg`;
+  let nav: ReturnType<typeof bindSectionNavigation> | undefined;
+  haramDetail = createProductDetail({
+    variant: "public",
+    imageSizes: productImageSizes.publicDetail,
+    listenToHistory: false,
+    onClose: () => nav?.refresh()
+  });
   const page = create("div", "haram haram--menu");
   const main = create("main", "haram-main");
   const intro = create("section", "haram-menu-intro");
@@ -313,7 +362,7 @@ export const renderHaramMenu = (root: HTMLElement, locale: HaramLocale): void =>
   const header = createSharedHeader(copy);
   page.append(header, main, createFooter(copy));
   root.replaceChildren(page);
-  const nav = bindSectionNavigation({
+  nav = bindSectionNavigation({
     bar: navigation,
     controls,
     sections,
@@ -321,9 +370,10 @@ export const renderHaramMenu = (root: HTMLElement, locale: HaramLocale): void =>
     stickyBottom: stickBelow(navigation, header.querySelector<HTMLElement>(".site-header"))
   });
   const initial = fragments.indexOf(decodeURIComponent(location.hash.slice(1)));
-  if (initial >= 0) requestAnimationFrame(() => nav.select(initial, false));
+  if (initial >= 0) requestAnimationFrame(() => nav?.select(initial, false));
   window.addEventListener("popstate", () => {
+    if (haramDetail?.handlePopState()) return;
     const index = fragments.indexOf(decodeURIComponent(location.hash.slice(1)));
-    if (index >= 0) nav.select(index);
+    if (index >= 0) nav?.select(index);
   });
 };
