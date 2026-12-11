@@ -25,7 +25,6 @@ export const haramProducts: Product[] = haramMenuItems
       nameEn: haramLocaleContent.en.productNames[item.id],
       price: item.price,
       category: genericCategory[item.category],
-      displayMode: "image" as const,
       catalogId: item.catalogId,
       branches: [...haram],
     };
@@ -35,6 +34,7 @@ export const haramExtras: Extra[] = haramMenuItems
   .filter((item) => item.category === "drinks")
   .map((item) => ({
     id: `haram-${item.id}`,
+    catalogId: item.catalogId,
     nameAr: haramLocaleContent.ar.productNames[item.id],
     nameEn: haramLocaleContent.en.productNames[item.id],
     price: item.price,

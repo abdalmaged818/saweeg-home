@@ -8,13 +8,13 @@ export const sharedLocaleCatalogs = {
   "ar": {
     "products": {
       "talbinah-ice-cream": {
-        "name": "آيس كريم تلبينة",
+        "name": "ايس كريم تلبينة - كوب",
         "quantity": null,
         "note": null,
         "showQuantity": false
       },
       "chocolate-ice-cream-cup": {
-        "name": "آيس كريم تلبينة شوكلت – كوب",
+        "name": "ايس كريم تلبينة شوكلت - كوب",
         "quantity": null,
         "note": null,
         "showQuantity": false
@@ -26,7 +26,7 @@ export const sharedLocaleCatalogs = {
         "showQuantity": false
       },
       "mixed-ice-cream-cup": {
-        "name": "آيس كريم مكس (تلبينة + شوكولاتة) – كوب",
+        "name": "ايس كريم مكس (تلبينة + شوكولاتة) - كوب",
         "quantity": null,
         "note": null,
         "showQuantity": false
@@ -38,25 +38,25 @@ export const sharedLocaleCatalogs = {
         "showQuantity": false
       },
       "mango-ice-cream-cup": {
-        "name": "آيس كريم مانجا – كوب",
+        "name": "ايس كريم مانجا - كوب",
         "quantity": null,
         "note": null,
         "showQuantity": false
       },
       "mango-ice-cream-biscuit": {
-        "name": "آيس كريم مانجا – بسكوت",
+        "name": "ايس كريم مانجا - بسكوت",
         "quantity": null,
         "note": null,
         "showQuantity": false
       },
       "mixed-mango-ice-cream-cup": {
-        "name": "آيس كريم مكس (تلبينة + مانجا) – كوب",
+        "name": "ايس كريم مكس (تلبينة + مانجا) - كوب",
         "quantity": null,
         "note": null,
         "showQuantity": false
       },
       "mixed-mango-ice-cream-biscuit": {
-        "name": "آيس كريم مكس (تلبينة + مانجا) – بسكوت",
+        "name": "ايس كريم مكس (تلبينة + مانجا) - بسكوت",
         "quantity": null,
         "note": null,
         "showQuantity": false
@@ -80,7 +80,7 @@ export const sharedLocaleCatalogs = {
         "showQuantity": false
       },
       "hot-talbinah-one-liter": {
-        "name": "تلبينة حارة – 1 لتر",
+        "name": "تلبينة حارة - 1 لتر",
         "quantity": "1 لتر",
         "note": null,
         "showQuantity": false
@@ -92,43 +92,43 @@ export const sharedLocaleCatalogs = {
         "showQuantity": false
       },
       "dates-with-saweeg": {
-        "name": "تمر بالسويق",
+        "name": "تمر سويق",
         "quantity": null,
         "note": null,
         "showQuantity": false
       },
       "damkah": {
-        "name": "الدمكة",
+        "name": "دمكة",
         "quantity": "8 قطع",
         "note": null,
         "showQuantity": true
       },
       "madini-crepe-cheese": {
-        "name": "كريب مديني أجبان",
+        "name": "كريب مديني - جبن",
         "quantity": null,
         "note": null,
         "showQuantity": false
       },
       "madini-crepe-signature": {
-        "name": "كريب مديني سجنتشر",
+        "name": "كريب مديني - سقنتشر",
         "quantity": null,
         "note": null,
         "showQuantity": false
       },
       "maamoul-box": {
-        "name": "بوكس معمول",
+        "name": "بوكس معمول سويق",
         "quantity": "27 قطعة",
         "note": null,
         "showQuantity": true
       },
       "safawi-dates-gift-box": {
-        "name": "بوكس تمر صفاوي محشي مكسرات",
+        "name": "بوكس تمر صفاوي محشي بالمكسرات",
         "quantity": null,
         "note": null,
         "showQuantity": false
       },
       "date-pecan-tart-box": {
-        "name": "بوكس تارت التمر والبيكان",
+        "name": "بوكس تارت تمر",
         "quantity": "14 قطعة",
         "note": null,
         "showQuantity": true
@@ -140,13 +140,13 @@ export const sharedLocaleCatalogs = {
         "showQuantity": false
       },
       "talbinah-sachet-box": {
-        "name": "بوكس أظرف التلبينة",
+        "name": "بوكس أظرف الجابرة",
         "quantity": "12 ظرف",
         "note": null,
         "showQuantity": true
       },
       "al-jabirah-box": {
-        "name": "بوكس أظرف الجابرة",
+        "name": "بوكس الجابرة",
         "quantity": null,
         "note": null,
         "showQuantity": false
@@ -158,25 +158,25 @@ export const sharedLocaleCatalogs = {
         "showQuantity": true
       },
       "talbinah-powder": {
-        "name": "بودرة تلبينة نبوية",
+        "name": "ظرف بودرة تلبينة",
         "quantity": null,
         "note": null,
         "showQuantity": false
       },
       "saweeg-powder": {
-        "name": "بودرة سويق",
+        "name": "ظرف بودرة سويق",
         "quantity": null,
         "note": null,
         "showQuantity": false
       },
       "talbinah-sachets": {
-        "name": "أظرف التلبينة",
+        "name": "ظرف الجابرة",
         "quantity": "ظرف واحد",
         "note": null,
-        "showQuantity": true
+        "showQuantity": false
       },
       "mixed-caramelized-nuts-sachet": {
-        "name": "ظرف مكسرات مكرملة مكس",
+        "name": "ظرف مكسرات مكس",
         "quantity": null,
         "note": null,
         "showQuantity": false
@@ -184,10 +184,10 @@ export const sharedLocaleCatalogs = {
     },
     "extras": {
       "saudi-coffee-cup": {
-        "name": "كوب قهوة سعودية",
+        "name": "قهوة سعودية",
         "quantity": "كوب",
         "note": null,
-        "showQuantity": false
+        "showQuantity": true
       },
       "saudi-coffee-dallah": {
         "name": "دلة قهوة سعودية",
@@ -196,31 +196,31 @@ export const sharedLocaleCatalogs = {
         "showQuantity": false
       },
       "saudi-coffee-dallah-with-sweets": {
-        "name": "دلة قهوة سعودية مع حلى",
+        "name": "دلة قهوة سعودية مع حلا",
         "quantity": "دلة مع حلى",
         "note": null,
         "showQuantity": false
       },
       "water": {
-        "name": "ماء",
+        "name": "مياه معبأة",
         "quantity": "عبوة",
         "note": null,
         "showQuantity": true
       },
       "maamoul": {
-        "name": "معمول",
+        "name": "معمول سويق",
         "quantity": "5 قطع",
         "note": null,
         "showQuantity": true
       },
       "tart": {
-        "name": "تارت",
+        "name": "تارت تمر",
         "quantity": "قطعتان",
         "note": null,
         "showQuantity": true
       },
       "basbousa": {
-        "name": "بسبوسة",
+        "name": "بسبوسة بيكان",
         "quantity": "قطعتان",
         "note": null,
         "showQuantity": true
@@ -244,10 +244,10 @@ export const sharedLocaleCatalogs = {
         "showQuantity": true
       },
       "tea-flask": {
-        "name": "شاهي",
+        "name": "ثلاجة شاهي",
         "quantity": "ثلاجة",
         "note": null,
-        "showQuantity": true
+        "showQuantity": false
       }
     },
     "categories": {

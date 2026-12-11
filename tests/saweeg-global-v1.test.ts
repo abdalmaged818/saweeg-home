@@ -9,6 +9,7 @@ import {globalContentLocales,compatibilityLocales,localeDestination} from '../sr
 import {publicV1Content,approvedContent,translationPackages,assertPublicActivation} from '../src/saweeg-global/validation.ts';
 import {bustanHours} from '../src/content/bustan-hours.ts';
 import {featuredProducts,featuredImage} from '../src/saweeg-global/products.ts';
+import {canonicalProductImages} from '../src/menu/data/catalog-images.ts';
 import {worldBranches,worldLinks,branchMenu} from '../src/saweeg-global/branches.ts';
 import {editorialMedia} from '../src/saweeg-global/media.ts';
 import {renderGlobalPage,composeGlobalPage} from '../src/saweeg-global/render.ts';
@@ -108,7 +109,10 @@ test('Only approved Global routes/assets are emitted; all original image bytes a
   // iPad redesign and image delivery release: exactly the manifest's responsive variants are added.
   const approvedResponsiveImages=Object.entries(productImageVariants).flatMap(([file,entry])=>entry.variants.map(width=>'menu/assets/products/responsive/'+file.replace(/\.webp$/,`-${width}w.webp`)));
   for(const file of approvedResponsiveImages)assert(goFiles.includes(file),file);
-  assert.equal(goFiles.length,183+approvedGoPages.length+22+approvedKioskFonts.length+approvedSiteConsistencyChunkDelta+approvedResponsiveImages.length);
+  // Approved photographs release (2026-12): exactly the new square photographs assigned in the central registry.
+  const approvedSquarePhotographs=[...new Set(Object.values(canonicalProductImages).flatMap(image=>image&&image.file.endsWith('-2026-12.webp')?['menu/assets/products/'+image.file]:[]))];
+  for(const file of approvedSquarePhotographs)assert(goFiles.includes(file),file);
+  assert.equal(goFiles.length,183+approvedGoPages.length+22+approvedKioskFonts.length+approvedSiteConsistencyChunkDelta+approvedResponsiveImages.length+approvedSquarePhotographs.length);
   assert.equal(goFiles.filter(file=>file.endsWith('.woff2')).length,approvedKioskFonts.length);
   for(const page of approvedGoPages)assert(goFiles.includes(page),page);
   assert(!/from\s+["'][^"']*review/.test(fs.readFileSync('src/saweeg-global/main.ts','utf8')));

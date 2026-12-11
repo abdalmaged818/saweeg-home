@@ -1,3 +1,4 @@
+import { approvedPhotoFor } from "./helpers/approved-photos-names.ts";
 import { approvedHaramSourceHash, assertProtectedSource } from "./helpers/approved-haram-update.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -73,7 +74,7 @@ test("exact eight stable products, canonical mappings and no price authority",()
   assert.deepEqual(featuredProducts.map(p=>p.id),["hot-talbinah","cold-talbinah","talbinah-ice-cream-cup","talbinah-matcha","talbinah-powder-sachet","saweeg-powder-sachet","al-jabirah-box","saweeg-maamoul-box"]);
   assert.equal(new Set(featuredProducts.map(p=>p.id)).size,8);
   const files=[];for(const p of featuredProducts){assert(p.nameKey.endsWith(".name"));assert.deepEqual(featuredImage(p.id),canonicalImageFor(p.id));assert.deepEqual(Object.keys(p),["id","nameKey"]);files.push(featuredImage(p.id).file);assert(fs.existsSync(`public/menu/assets/products/${featuredImage(p.id).file}`));}
-  assert.equal(new Set(files).size,8);assert.equal(featuredImage("talbinah-matcha").fit,"cover");
+  assert.equal(new Set(files).size,8);assert.equal(featuredImage("talbinah-matcha").fit,approvedPhotoFor("talbinah-matcha")?.fit??"cover");
 });
 test("branch destinations, exact hours, and menu availability come from branch authority",()=>{
   assert.equal(worldLinks.phone,"tel:+966570052424");assert.equal(worldLinks.whatsapp,"https://wa.me/966570052424");assert.equal(worldLinks.store,"https://saweegsa.com/ar");

@@ -1,3 +1,5 @@
+import type { ProductImageKey } from "../data/catalog-images.ts";
+
 export type Language = "ar" | "en";
 
 export type BranchId = "maqsed" | "bustan" | "haram";
@@ -23,8 +25,11 @@ export interface Category {
 
 interface ProductBase {
   id: string;
-  /** Stable cross-branch product/variant key used by the canonical photo catalogue. */
-  catalogId?: string;
+  /**
+   * Required image reference: a key of canonicalProductImages (data/catalog-images.ts). Whether the
+   * card shows a photograph or is text-only is decided there, never by a per-product flag.
+   */
+  catalogId: ProductImageKey;
   nameAr: string;
   nameEn: string;
   quantityAr?: string;
@@ -36,18 +41,12 @@ interface ProductBase {
   branches: BranchId[];
 }
 
-export interface ImageProduct extends ProductBase {
-  displayMode: "image";
-}
-
-export interface CompactProduct extends ProductBase {
-  displayMode: "compact";
-}
-
-export type Product = ImageProduct | CompactProduct;
+export type Product = ProductBase;
 
 export interface Extra {
   id: string;
+  /** Required image reference, same rules as Product.catalogId. */
+  catalogId: ProductImageKey;
   nameAr: string;
   nameEn: string;
   quantityAr?: string;

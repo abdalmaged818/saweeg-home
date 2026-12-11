@@ -1,3 +1,4 @@
+import { withApprovedPhotosNames } from "./helpers/approved-photos-names.ts";
 import { getIceCreamNutsAddition } from "../src/menu/i18n/ice-cream-additions.ts";
 import { iceCreamNutsAddition, hasIceCreamNutsAddition } from "../src/menu/data/ice-cream-additions.ts";
 import { withApprovedHaramPrices } from "./helpers/approved-haram-prices.ts";
@@ -28,7 +29,8 @@ test("resolved localization and every commercial record equal the approved Phase
     if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).filter(([key, item]: [string, any]) => !changedIds.has(key) && !(item && typeof item === "object" && changedIds.has(item.id))).map(([key, item]) => [key, stripChanges(item)]));
     return value;
   };
-  assert.deepEqual(stripChanges(localizationSnapshot()), stripChanges(withApprovedHaramPrices(withApprovedMenuContentUpdates(expected))));
+  // Approved photographs and Arabic names release (2026-12): the fixture's photographs and Arabic names only.
+  assert.deepEqual(stripChanges(localizationSnapshot()), stripChanges(withApprovedPhotosNames(withApprovedHaramPrices(withApprovedMenuContentUpdates(expected)))));
 });
 test("shared product, extra, category and branch catalogs have complete exact stable IDs", () => { const domains = { products: sharedProductIds, extras: sharedExtraIds, categories: sharedCategoryIds, branches: sharedBranchIds }; const records = { products, extras, categories, branches }; for (const locale of ["ar", "en"] as const)
     for (const domain of Object.keys(domains) as (keyof typeof domains)[]) {

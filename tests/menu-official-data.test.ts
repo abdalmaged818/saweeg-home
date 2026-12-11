@@ -1,3 +1,4 @@
+import { approvedHaramArabicName, approvedPhotoFor, approvedPhotosNames, approvedSharedArabicName, withApprovedPhotosNames } from "./helpers/approved-photos-names.ts";
 import { parseHTML } from "linkedom";
 import approvedHaramPrices from "./fixtures/approved-haram-prices.json" with { type: "json" };
 import { localizationSnapshot } from "./helpers/menu-localization-snapshot.ts";
@@ -47,11 +48,12 @@ test("Arabic terminology changes are targeted to approved categories and stable 
   };
   assert.equal(haramMenuItems.some(item => item.id.endsWith("-biscuit")), false);
   for (const [id, name] of Object.entries(expected)) {
-    assert.equal(haramLocaleContent.ar.productNames[id as keyof typeof haramLocaleContent.ar.productNames], name);
+    // Approved photographs and Arabic names release: the spreadsheet's column B name, applied by the fixture.
+    assert.equal(haramLocaleContent.ar.productNames[id as keyof typeof haramLocaleContent.ar.productNames], approvedHaramArabicName(id, name));
     assert.equal(haramMenuItems.filter(item => item.id === id).length, 1);
   }
   assert.equal(new Set(products.map(product => product.id)).size, products.length);
-  assert.equal(products.find(product => product.id === "talbinah-ice-cream")?.nameAr, "آيس كريم تلبينة");
+  assert.equal(products.find(product => product.id === "talbinah-ice-cream")?.nameAr, approvedSharedArabicName("talbinah-ice-cream", "آيس كريم تلبينة"));
   assert.equal(products.find(product => product.id === "al-jabirah-box")?.nameAr.includes("الجابرة"), true);
   const renderer = fs.readFileSync(path.join(projectRoot, "src/menu/haram/render.ts"), "utf8");
   assert.match(renderer, /haramProductName\(copy, item\.id\)/);
@@ -60,7 +62,7 @@ test("Arabic terminology changes are targeted to approved categories and stable 
     assert.doesNotMatch(name, /آيس\s*كريم التلبينة|آيس كريم تلبينة النبوية|تشيز\s*كيك (?:بالتلبينة|التلبينة)|ماتشا التلبينة/);
   }
   // Protect every resolved locale value while allowing the approved ID-keyed source representation.
-  const expectedLocales = JSON.parse(fs.readFileSync(path.join(projectRoot, "tests/fixtures/foundation-phase3-localization-baseline.json"), "utf8")).haramLocales;
+  const expectedLocales = withApprovedPhotosNames({ haramLocales: JSON.parse(fs.readFileSync(path.join(projectRoot, "tests/fixtures/foundation-phase3-localization-baseline.json"), "utf8")).haramLocales }).haramLocales;
   const actualLocales = localizationSnapshot().haramLocales;
   const addedHaramIds = ["turkish-coffee-plain", "turkish-coffee-with-milk", "coffee-of-the-day-hot", "coffee-of-the-day-cold", "madini-crepe-cheese", "madini-crepe-signature"] as const;
 const removedHaramIds = ["talbinah-ice-cream-biscuit", "chocolate-ice-cream-biscuit", "mixed-ice-cream-biscuit", "saudi-coffee-dallah", "saudi-coffee-dallah-with-sweets"] as const;
@@ -96,6 +98,8 @@ test("Shared product records outside the approved Maqsed changes remain unchange
   };
   for (const product of approved) {
     if (approvedArabicNames[product.id]) product.nameAr = approvedArabicNames[product.id];
+    // Approved photographs and Arabic names release (fixture-driven).
+    product.nameAr = approvedSharedArabicName(product.id, product.nameAr);
   }
   const changedAvailabilityIds = new Set([
     "chocolate-ice-cream-cup", "chocolate-ice-cream-biscuit",
@@ -105,7 +109,9 @@ test("Shared product records outside the approved Maqsed changes remain unchange
     "mango-ice-cream-cup", "mango-ice-cream-biscuit",
     "mixed-mango-ice-cream-cup", "mixed-mango-ice-cream-biscuit", "pecan-basbousa-box"
   ]);
-  const withoutLegacyImageFields = ({ image, imageFit, imagePosition, imageScale, ...data }: Record<string, unknown>) => data;
+  // Image-readiness release: displayMode removed (presentation is derived from the central image entry);
+  // catalogId is now an explicit required reference, checked against the former key below.
+  const withoutLegacyImageFields = ({ image, imageFit, imagePosition, imageScale, displayMode, catalogId, ...data }: Record<string, unknown>) => data;
   assert.deepEqual(
     products.filter(product => !changedAvailabilityIds.has(product.id) && !addedMaqsedIds.has(product.id)).map(product => withoutLegacyImageFields({ ...product })),
     approved.filter((product: { id: string }) => !changedAvailabilityIds.has(product.id)).map(withoutLegacyImageFields)
@@ -116,8 +122,11 @@ test("Shared product records outside the approved Maqsed changes remain unchange
     assert(current && baseline, "Expected stable shared ice-cream record " + id);
     assert.equal(current.price, baseline.price);
     assert.equal(current.category, baseline.category);
-    assert.equal(current.displayMode, baseline.displayMode);
-    assert.equal(current.catalogId, baseline.catalogId);
+    assert.equal(current.catalogId, baseline.catalogId ?? baseline.id);
+  }
+  for (const product of products) {
+    const baseline = approved.find((record: { id: string }) => record.id === product.id);
+    if (baseline) assert.equal(product.catalogId, baseline.catalogId ?? baseline.id, product.id + ": image key preserved");
   }
 });
 
@@ -218,7 +227,8 @@ test("Management-approved terminology is consistent across all ten Haram locales
   for (const locale of haramLocales) {
     const content = haramLocaleContent[locale];
     for (const [id, name] of Object.entries(expected[locale])) {
-      assert.equal(content.productNames[id as keyof typeof content.productNames], name);
+      // Arabic names follow the approved 2026-12 spreadsheet names; every other locale is unchanged.
+      assert.equal(content.productNames[id as keyof typeof content.productNames], locale === "ar" ? approvedHaramArabicName(id, name) : name);
       assert.equal(haramMenuItems.filter(item => item.id === id).length, 1);
     }
     assert.equal(content.categories.powders, shelfTitles[locale]);
@@ -273,10 +283,11 @@ test("Maqsed and Bustan product availability reflects the approved branch update
     assert(maqsed.includes(id));
     assert(!bustan.includes(id));
   }
-  assert.equal(products.find((item) => item.id === "mixed-mango-ice-cream-cup")?.nameAr, "آيس كريم مكس (تلبينة + مانجا) – كوب");
+  assert.equal(products.find((item) => item.id === "mixed-mango-ice-cream-cup")?.nameAr, approvedSharedArabicName("mixed-mango-ice-cream-cup", "آيس كريم مكس (تلبينة + مانجا) – كوب"));
   assert.equal(products.find((item) => item.id === "mixed-mango-ice-cream-biscuit")?.nameEn, "Mixed Ice Cream (Talbinah + Mango) – Biscuit");
-  assert.equal(canonicalImageFor("pecan-basbousa-box")?.file, "haram-pecan-basbousa-box.webp");
-  assert.equal(canonicalImageFor("mango-ice-cream-cup"), undefined);
+  // Approved photographs release: both now use their approved 2026-12 photographs.
+  assert.equal(canonicalImageFor("pecan-basbousa-box")?.file, approvedPhotoFor("pecan-basbousa-box")?.file ?? "haram-pecan-basbousa-box.webp");
+  assert.equal(canonicalImageFor("mango-ice-cream-cup")?.file, approvedPhotoFor("mango-ice-cream-cup")?.file);
   assert(maqsed.includes("hot-talbinah-one-liter"));
   assert(!bustan.includes("hot-talbinah-one-liter"));
   assert.deepEqual(branchExtraPrices("maqsed"), {
@@ -325,7 +336,9 @@ test("Al Haram has exactly the approved 35 priced variants without duplicates", 
 });
 
 for (const id of ["turkish-coffee-plain", "turkish-coffee-with-milk", "coffee-of-the-day-hot", "coffee-of-the-day-cold"]) {
-  assert.equal(haramMenuItems.find(item => item.id === id)?.image, undefined, id + " must use the approved text-only card");
+  // Formerly hasImage=false; the central registry decides. The approved 2026-12 photographs now assign one each.
+  const key = haramMenuItems.find(item => item.id === id)!.catalogId;
+  assert.equal(canonicalImageFor(key)?.file, approvedPhotoFor(key)?.file, id + " uses exactly its approved central image entry");
 }
 test("Al Haram shelf sachet prices are centralized, unique, and scoped to the approved products", () => {
   const approvedShelfPrices = {
@@ -396,17 +409,17 @@ test("canonical product photos map only to their stable product variants", () =>
   } as const;
   assert.equal(Object.hasOwn(canonicalProductImages, "talbinah-ice-cream-biscuit"), false);
   assert.equal(retainedLegacyImageOutputs["talbinah-ice-cream-biscuit-2026-10.webp"], "Biscuit serving removed from all active branches");
-  for (const [catalogId, file] of Object.entries(approvedCanonicalImages)) {
+  for (const [catalogId, recorded] of Object.entries(approvedCanonicalImages)) {
+    // Approved photographs release: the fixture's photograph replaces the recorded one where assigned.
+    const file = approvedPhotoFor(catalogId)?.file ?? recorded;
     assert.equal(canonicalImageFor(catalogId)?.file, file);
     const users = Object.entries(canonicalProductImages)
       .filter(([, image]) => image?.file === file)
       .map(([id]) => id);
     assert.deepEqual(users, [catalogId]);
   }
-  assert.equal(canonicalImageFor("talbinah-ice-cream-cup")?.file, "talbinah-ice-cream-2026-09.webp");
-  assert.equal(canonicalImageFor("pecan-basbousa"), undefined);
-  assert.equal(canonicalImageFor("date-tart"), undefined);
-  assert.equal(canonicalImageFor("saweeg-maamoul"), undefined);
+  assert.equal(canonicalImageFor("talbinah-ice-cream-cup")?.file, approvedPhotoFor("talbinah-ice-cream-cup")?.file ?? "talbinah-ice-cream-2026-09.webp");
+  for (const key of ["pecan-basbousa", "date-tart", "saweeg-maamoul"]) assert.equal(canonicalImageFor(key)?.file, approvedPhotoFor(key)?.file, key);
 });
 
 test("approved Talbinah photos follow existing availability in every applicable menu", () => {
@@ -414,7 +427,8 @@ test("approved Talbinah photos follow existing availability in every applicable 
     "talbinah-matcha": "talbinah-matcha-2026-10.webp",
     "sachet-box": "talbinah-sachet-box-2026-10.webp"
   } as const;
-  for (const [catalogId, file] of Object.entries(sharedProductImages)) {
+  for (const [catalogId, recorded] of Object.entries(sharedProductImages)) {
+    const file = approvedPhotoFor(catalogId)?.file ?? recorded;
     const product = products.find((candidate) => (candidate.catalogId ?? candidate.id) === catalogId);
     assert(product, `Missing shared ${catalogId} product`);
     assert.deepEqual(product.branches, ["maqsed", "bustan"]);
@@ -429,10 +443,11 @@ test("approved Talbinah photos follow existing availability in every applicable 
     "talbinah-matcha": "talbinah-matcha-2026-10.webp",
     "sachet-box": "talbinah-sachet-box-2026-10.webp"
   } as const;
-  for (const [catalogId, file] of Object.entries(haramProductImages)) {
+  for (const [catalogId, recorded] of Object.entries(haramProductImages)) {
+    const file = approvedPhotoFor(catalogId)?.file ?? recorded;
     const item = haramMenuItems.find((candidate) => candidate.catalogId === catalogId);
     assert(item, `Missing Al Haram ${catalogId} product`);
-    assert.equal(item.image?.file, file);
+    assert.equal(canonicalImageFor(item.catalogId)?.file, file);
     for (const locale of haramLocales) {
       assert.ok(haramLocaleContent[locale].productNames[item.id].trim(), `${locale} is missing ${item.id}`);
     }
@@ -465,12 +480,13 @@ test("Haram refinement keeps the shared site shell and compact accessible menu p
   assert.match(renderer, /haram-language-card__arrow/);
   assert.doesNotMatch(renderer, /haram-language-card__flag|copy\.flag|copy\.vatNotice/);
   assert.doesNotMatch(styles, /haram-category__heading::after|haram-selector-hero|haram-menu-intro__vat/);
-  assert.match(styles, /\.haram-product__media\s*\{[\s\S]*?aspect-ratio:\s*4\s*\/\s*3/);
+  // Approved photographs release: square photo panels for the square approved photographs.
+  assert.match(styles, /\.haram-product__media\s*\{[\s\S]*?aspect-ratio:\s*1\s*\/\s*1/);
   assert.match(styles, /\.haram-product__media\s*\{[\s\S]*?background:\s*var\(--color-product-media\)/);
   const palette = fs.readFileSync(new URL("../src/styles/tokens.css", import.meta.url), "utf8");
   assert.match(palette, /--color-product-media:\s*#faf5ee;/i);
   assert.match(styles, /\.haram-product--text-only\s*\.haram-product__body/);
-  assert.match(renderer, /if \(!item\.image\) return undefined/);
+  assert.match(renderer, /if \(!photo\) return undefined/);
   assert.match(styles, /\.haram-language-card\[dir="rtl"\]\s+\.haram-language-card__arrow/);
   assert.match(styles, /\.haram-language-grid\s*\{[\s\S]*?grid-auto-rows:\s*var\(--haram-language-card-block-size\)/);
   assert.match(styles, /\.haram-language-card\s*\{[\s\S]*?height:\s*100%/);
@@ -501,6 +517,17 @@ test("supplied product source assets, outputs, and processing jobs remain one-to
   }
   for (const [source, output] of expectedIceCreamJobs) {
     assert.match(processor, new RegExp(`suppliedIceCreamImage\\([\\s\\S]*?"${source}"[\\s\\S]*?"${output}"`));
+  }
+  // Approved photographs release: every approved square photograph has its preserved PNG source, a square job
+  // and a square WebP output of the source's own size (no upscaling).
+  for (const file of new Set(Object.values(approvedPhotosNames.photographs).map(image => image.file))) {
+    const source = file.replace(/\.webp$/, ".png");
+    assert.ok(fs.existsSync(path.join(assetRoot, source)), `Missing approved source photograph: ${source}`);
+    assert.match(processor, new RegExp(`squareProductImage\\("${source}", "${file}"\\)`));
+    const [input, output] = await Promise.all([sharp(path.join(assetRoot, source)).metadata(), sharp(path.join(outputRoot, file)).metadata()]);
+    assert.equal(output.format, "webp");
+    assert.equal(output.width, output.height, file + " is square");
+    assert.equal(output.width, Math.min(1400, Math.max(input.width!, input.height!)), file + " keeps the source size");
   }
   for (const [source, output] of expectedProductJobs) {
     assert.match(processor, new RegExp(`suppliedProductImage\\([\\s\\S]*?"${source}"[\\s\\S]*?"${output}"`));
@@ -544,7 +571,11 @@ test("compact ice-cream cards show the nuts addition in Arabic and English witho
           assert.ok(product, `Missing approved product ${id}`);
           const card = container.querySelector(`[data-product-id="${id}"]`);
           assert.ok(card, `Missing ${language} card for ${id}`);
-          assert.equal(card.querySelector("img"), null, `${id} should use a compact text-only card`);
+          // Approved photographs release: a formerly compact product with an approved photograph becomes a photo
+          // card automatically; the nuts addition and base price must survive the change of presentation.
+          const approved = approvedPhotoFor(product.catalogId);
+          if (approved) assert.equal(card.querySelector("img")?.getAttribute("data-product-image"), approved.file, `${id} shows its approved photograph`);
+          else assert.equal(card.querySelector("img"), null, `${id} should use a compact text-only card`);
 
           const addition = getIceCreamNutsAddition(id, language);
           assert.ok(addition, `Missing centralized nuts addition for ${id}`);
@@ -552,7 +583,7 @@ test("compact ice-cream cards show the nuts addition in Arabic and English witho
           assert.equal(card.querySelector(".menu-addition__price")?.textContent, addition.price);
           assert.equal(card.querySelectorAll(".menu-addition").length, 1);
           assert.equal(
-            card.querySelector(".compact-product-card__price")?.textContent,
+            card.querySelector(approved ? ".product-card__price" : ".compact-product-card__price")?.textContent,
             getMessages(language).priceLabel(product.price)
           );
         }

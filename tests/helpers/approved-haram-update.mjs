@@ -39,7 +39,7 @@ export const approvedHaramSourceTransition = {
     "7e8eb50c9b507b3027f2aeb409c7b84dedc62be87c1ed4a3ca5d18156a4aa952"
   ],
 };
-export const approvedMenuDataHashes = {"src/menu/data/products.ts":"c325908f4be536866366d76ff927203db13915cee8e60a8bac44a761c6c86b62","src/menu/data/extras.ts":"3ed9ddcd14d3690e0575c34dceb94be4070d63dc5a5175faa0fbf51f541d353b","src/menu/haram/data.ts":"947a71da167167b10e94cac64638db59da9179c9dfe65d4fec71509b944bef0c","src/menu/haram/locales.ts":"aba65935c4be00c8ad6bc5b6229ee5cb2c6b368a76082d098a2302f8c0fb4646","src/menu/haram/types.ts":"53d22e6e4f06bdc3ba5f4502facbfd086b95d70845f8e0a99233b1f7bb691cac","src/menu/data/catalog-images.ts":"7b9522538a81900fe1206598a2debb2708e186d6befc2ff3f286556b0e448934","src/menu/i18n/catalog.ts":"86af59533687a4ebda62fc5728c3d3fdd0a5f0367163c69fecd87abbef247688","src/menu/i18n/ids.ts":"1860a58d98c72f9d72b2465ccbc7f092eeedb89ef31b31eb7c1fc0f140fba538","src/menu/haram/render.ts":"e15d9a61551f914684a137fe58f4ad5cc35d5279ebe2a209460b28dfa29e78b9","src/menu/templates/menu-page.ts":"5930b52363d2a50cecdde551b76317ead44b40709ea45ce6a3b331838032ca2b","src/styles/components.css":"49a54ce51695b0867a34a5e46e97ca74cba38787063c5ccff2fbebaf05eb8580","src/menu/i18n/ice-cream-additions.ts":"2fbd4799be5ccef30c18e68dd8146bc9ac5bd22eed725302ebe9b14efe8d7f6e"};
+export const approvedMenuDataHashes = {"src/menu/data/products.ts":"627ec151babb9b0acca9fdc743ef9d529ec44971478f001c1480326b7aff5e4a","src/menu/data/extras.ts":"9e877ad48304ba5415a063ed9a8a14bf7ee6779e4690205e9db9ef09d268df32","src/menu/haram/data.ts":"8c5524d26fc1e0a3894fda7748f2a0e3e88ef98d7bf27a4637a054747490e3c3","src/menu/haram/locales.ts":"b8b38b07965e86c2edf68cd29e26adb1c8324e6f4632821d27d01d62dcfd02b6","src/menu/haram/types.ts":"2f8fc1193d7243a4ec2e773b4f88da8f687082915e25b0a29f14c29dc70e9b60","src/menu/data/catalog-images.ts":"96142cb18f1fbd14033ccea85a8c1ebc53f5ca9e756a2268d9eae2f9d4521fbb","src/menu/i18n/catalog.ts":"32b2b5067f88b078f211d45834ed0321727a6f22e3d03df6f1f53a2a16f8b2ba","src/menu/i18n/ids.ts":"1860a58d98c72f9d72b2465ccbc7f092eeedb89ef31b31eb7c1fc0f140fba538","src/menu/haram/render.ts":"5bc6a38aa1c4aefa69862e46f5f7db0a331aaf8ef82e08a5721050fd41d37b8a","src/menu/templates/menu-page.ts":"5503784e79c532ccbcacf9f9354b3e82c1c0ab331e4b8d3d996f32f5b1818f04","src/styles/components.css":"49a54ce51695b0867a34a5e46e97ca74cba38787063c5ccff2fbebaf05eb8580","src/menu/i18n/ice-cream-additions.ts":"2fbd4799be5ccef30c18e68dd8146bc9ac5bd22eed725302ebe9b14efe8d7f6e"};
 // BEGIN menu-technical-repair
 // Exact reviewed source changes of the menu technical repair release (fix/menu-technical-repairs).
 // [hash on main before the repair, hash after]; see docs/menu-repair-report.md. No wildcard.
@@ -93,6 +93,35 @@ export const approvedIpadRedesignTransition = {
   "src/menu/styles/ipad.css": ["8f99d4ebf4c2b5845e26626d6e9f49e2e26a5e5852e599096cadff3422109539", "68858261e0fd700a0dd607a723e8a4ba36e5a2069bc67d96e4e262dff9493a49"]
 };
 // END ipad-redesign
+// BEGIN image-readiness
+// Exact reviewed source changes of the product image readiness release (feat/central-image-readiness):
+// [hash on main 24004d5 before the release, hash after]; see docs/menu-repair-report.md section 12. No wildcard.
+export const approvedImageReadinessTransition = {
+  "package.json": ["7c44606efae325aa54969a94248e317c1f4caceec17758832533e4e11785fffe", "af20cac7a140476ad49913a94b1b7139acc588853b0e145a27829389269443fb"],
+  "scripts/process-menu-product-images.mjs": ["d216a2e76085bc85ebef33b901250cc409a398aa5f8dc7cba9b7638f55a16484", "2da0e4b438c844f9614d6ed715bfaac9eb78efdfb72791751424d3b25a2f4e3d"],
+  "src/menu/data/haram.ts": ["f645467d710a51dc53e7deebba8f2ac569bb9c61f58d22acbfa740bc944610fe", "ddc9e0705dfb1b6e91fd3f956bf58d9e7e998daa7ce455382cea289d3922957b"],
+  "src/menu/haram/haram.css": ["7d60b5b6dfcf99633a82baf23248b8fd09ee94c8db85ed4dcc9d7052a3f669e4", "cf1d9cf0896657a1730c05dc0b8b9fee81cba1b22a0e362ba0075b286a5c9e2f"],
+  "src/menu/ipad-main.ts": ["dfabbc9e76850572500e80c52cad9905c65098fe83669ef1ad0e6edeb6ecc4d8", "b935a7b860377f987c3f60a0b55a76fc4443c654a9d1c6c68d43db1565481fb3"],
+  "src/menu/scripts/product-image.ts": ["82d199e03f0f0277fdebfd0a9fe4f8b05baf9af5e215806d621681aac9aea16d", "7d1ec75f3def135ba0a8bf1af0777de1cbc281637ee0a2354c6dc86bc1b7f61d"],
+  "src/menu/styles/layout.css": ["bfdb680d9934c0d1e84dfc9ed313431482af289599ca76d31ad575836b2767bf", "6272be8c5733d8641868fcf0182649bcd4aac74b771200506b3772a7621945bd"],
+  "src/menu/types/menu.ts": ["83d8a4c116c4a6cbac849aad994958ad1f5cf1f69a1e4c7fa82fee0ca5d420ed", "cb15bc7c5fb35da07b29c35cbb82e768bf2adc2435b03640564b5e0d5235617e"]
+};
+// END image-readiness
+// BEGIN photos-names
+// Exact reviewed source changes of the approved photographs and Arabic names release (feat/approved-photos-arabic-names):
+// [hash after the image-readiness release abf511b, hash after]; see docs/menu-repair-report.md section 13. No wildcard.
+export const approvedPhotosNamesTransition = {
+  "scripts/build-global-v1.mjs": ["aef245c2446f20ffffa2e597551b421b82572c4863cd61bfd87144fa5399d623", "9537a9c1869b58d3af5b58fafaecd03c98fa8e04e74e86951aeddd178e1d3d18"],
+  "scripts/generate-menu-image-map.ts": ["55ddd692df91879d193714f30501ed70aca97119a998d8419c383848f6c42be6", "9a45774b81ba8aa28efbfeb1c5e5754f15b15314b0248cd1868062d2623a6982"],
+  "scripts/process-menu-product-images.mjs": ["2da0e4b438c844f9614d6ed715bfaac9eb78efdfb72791751424d3b25a2f4e3d", "2c99015b66dbcc817cf82541b009dab8ff8eb5fd7cd27dc97c1725ab927ccab8"],
+  "scripts/verify-unified-build.mjs": ["78edbfb96744348a70d863cd26cdba300a7a427f6af15600e31bc5fa18047f16", "5b23ac2c98e57659e34648fd163c0bacaa59f84867f465fedc2571f08b92849e"],
+  "src/menu/data/product-image-variants.ts": ["696ada234e7dd28389eb18e3a246f38e0ef3ed4f652a476484e8750d50ca8324", "9d897c022f3c965d46509ffb93a2ad10f98925220b1b627cdc26f194389b04bf"],
+  "src/menu/haram/haram.css": ["cf1d9cf0896657a1730c05dc0b8b9fee81cba1b22a0e362ba0075b286a5c9e2f", "7b4f2891b67b7ea6607a2b393cde7a09ca14d60aba4d879802acb17fef958a57"],
+  "src/menu/ipad-main.ts": ["b935a7b860377f987c3f60a0b55a76fc4443c654a9d1c6c68d43db1565481fb3", "f7487431392666274cabf7883c0f86e8cb2f5e81e06962dd40275729fe822ddc"],
+  "src/menu/styles/components.css": ["290b76b6619b1f6ab7c31b13eea4dcaaa2fdafaa2918aebffd281da7f141a166", "0170ca9a818971512a0596996484678635c30e327209aca831d5165b1655a440"],
+  "src/menu/styles/ipad.css": ["68858261e0fd700a0dd607a723e8a4ba36e5a2069bc67d96e4e262dff9493a49", "bfc9f44d590e4f352791f6b74bdc49efb0f4fc8b558750a28f3229448cd6567f"]
+};
+// END photos-names
 const approvedIpadBuildTransition={"package.json":["58727fe823253ca4fc813a0f9be44fbd7f6401fedb17249c571d142c76e18444","7c44606efae325aa54969a94248e317c1f4caceec17758832533e4e11785fffe"],"vite.config.ts":["b44b6640aaf1ebaf26972430b16f72e0a6c5d397ffe395a958932b856874d2e8","3ee4198be0c1c182535b5bf15c6dd47255f6d8060fd52b37a20d0d08036c9a66"],".github/workflows/global-v1-browser.yml":["432861ffa48e3f132bd7ed1fef697422bca06c9f04165237653dd5813bdcfe5e","000506773bcbbda54bdab17a53d7ada6d05618e07edfe1e90f369ec726964e19"],".github/workflows/sabtiya-browser.yml":["73892f8e6862857d1d9da93dfd7d7beade55eb02f79c00e9086c7ed2d15049da","cdbe4e17f9228f0e2d1fb8c7d2205ec8994d0661740d6a356988a85d6578fe30"]}; export const sourceDigest = bytes => createHash("sha256").update(bytes).digest("hex");
 export function approvedHaramSourceHash(file, originalHash) {
   const menuDataHash = approvedMenuDataHashes[file];
@@ -137,7 +166,21 @@ export function siteConsistencyHash(file, beforeHash) {
 /** iPad redesign and image delivery release (feat/ipad-redesign-image-delivery): exact reviewed transition only. */
 export function ipadRedesignHash(file, beforeHash) {
   const change=approvedIpadRedesignTransition[file];
-  if(!change) return beforeHash;
+  if(!change) return imageReadinessHash(file, beforeHash);
   assert.equal(beforeHash,change[0],file+": unexpected pre-iPad-redesign source");
+  return imageReadinessHash(file, change[1]);
+}
+/** Product image readiness release (feat/central-image-readiness): exact reviewed transition only. */
+export function imageReadinessHash(file, beforeHash) {
+  const change=approvedImageReadinessTransition[file];
+  if(!change) return photosNamesHash(file, beforeHash);
+  assert.equal(beforeHash,change[0],file+": unexpected pre-image-readiness source");
+  return photosNamesHash(file, change[1]);
+}
+/** Approved photographs and Arabic names release (feat/approved-photos-arabic-names): exact reviewed transition only. */
+export function photosNamesHash(file, beforeHash) {
+  const change=approvedPhotosNamesTransition[file];
+  if(!change) return beforeHash;
+  assert.equal(beforeHash,change[0],file+": unexpected pre-photos-and-names source");
   return change[1];
 }

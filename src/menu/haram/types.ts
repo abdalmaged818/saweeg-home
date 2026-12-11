@@ -1,4 +1,4 @@
-import type { CanonicalProductImage } from "../data/catalog-images.ts";
+import type { ProductImageKey } from "../data/catalog-images.ts";
 
 export const haramLocales = ["ar", "en", "ur", "id", "bn", "tr", "fa", "fr", "ms", "ru"] as const;
 export type HaramLocale = (typeof haramLocales)[number];
@@ -47,10 +47,10 @@ export type HaramCategoryId = (typeof haramCategoryIds)[number];
 
 export interface HaramMenuItem {
   id: HaramItemId;
-  catalogId: string;
+  /** Required image reference: a key of canonicalProductImages (data/catalog-images.ts). */
+  catalogId: ProductImageKey;
   category: HaramCategoryId;
   price: number;
-  image?: CanonicalProductImage;
 }
 
 export interface HaramLocaleContent {

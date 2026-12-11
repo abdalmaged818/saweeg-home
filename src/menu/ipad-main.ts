@@ -6,14 +6,13 @@ import "../styles/menu-addition.css";
 import "./styles/ipad-fonts.css";
 import "./styles/ipad.css";
 import { categories } from "./data/categories.ts";
-import { canonicalImageFor } from "./data/catalog-images.ts";
 import { extras } from "./data/extras.ts";
 import { products } from "./data/products.ts";
 import { sharedItemText, sharedNameFor } from "./i18n/catalog.ts";
 import { haramMenuItems } from "./haram/data.ts";
 import { getHaramLocale, haramProductName } from "./haram/locales.ts";
 import { createAdditionLine } from "./scripts/addition-line.ts";
-import { applyProductImage, productImageSizes } from "./scripts/product-image.ts";
+import { applyProductImage, productImageSizes, resolveProductPhoto, type ResolvedProductPhoto } from "./scripts/product-image.ts";
 import { bindSectionNavigation } from "./scripts/section-navigation.ts";
 import { haramVatNotice, sharedVatNotice } from "./i18n/vat-notice.ts";
 import { haramCategoryIds, haramLocales, type HaramLocale, type HaramMenuItem } from "./haram/types.ts";
@@ -145,7 +144,8 @@ interface IpadItem {
   catalogId: string;
   name: string;
   price: number;
-  image?: { file: string; fit: "cover" | "contain"; position: string };
+  /** The central image decision (resolveProductPhoto); undefined = text-only card. */
+  photo?: ResolvedProductPhoto;
   quantity?: string;
   note?: string;
 }
@@ -153,9 +153,10 @@ interface IpadCategory { id: string; name: string; items: IpadItem[]; }
 interface ItemFormat { locale: string; direction: "rtl" | "ltr"; priceLabel: (price: number) => string; imageAlt: (name: string) => string; }
 const renderItem = (item: IpadItem, format: ItemFormat): HTMLElement => {
   const { priceLabel, imageAlt } = format;
-  const card = create("article", item.image ? "sm-card" : "sm-card sm-card--text");
+  const card = create("article", item.photo ? "sm-card" : "sm-card sm-card--text");
   card.dataset.productId = item.id;
   card.dataset.catalogId = item.catalogId;
+  card.dataset.presentation = item.photo ? "photo" : "text";
   const text = create("div", "sm-card__text");
   const name = create("h3", "sm-name", item.name);
   text.append(name);
@@ -163,7 +164,7 @@ const renderItem = (item: IpadItem, format: ItemFormat): HTMLElement => {
   if (item.note) text.append(create("p", "sm-detail", item.note));
   const price = create("p", "sm-price", priceLabel(item.price));
   const additionLine = createAdditionLine(item.id, format.locale, format.direction, priceLabel);
-  if (!item.image) {
+  if (!item.photo) {
     card.append(text, price);
     if (additionLine) card.append(additionLine);
     return card;
@@ -171,12 +172,13 @@ const renderItem = (item: IpadItem, format: ItemFormat): HTMLElement => {
   const media = create("div", "sm-card__media");
   const image = create("img") as HTMLImageElement;
   // Delivery attributes (srcset, sizes, priority) are applied after layout in prioritiseImages().
-  image.dataset.pendingImage = item.image.file;
+  image.dataset.pendingImage = item.photo.image.file;
   image.alt = imageAlt(item.name);
-  image.width = 1400;
-  image.height = 1050;
+  // Intrinsic size of the approved file from the generated metadata (square or 4:3 alike).
+  image.width = item.photo.source.width;
+  image.height = item.photo.source.height;
   image.style.objectFit = "contain";
-  image.style.objectPosition = item.image.position;
+  image.style.objectPosition = item.photo.image.position;
   const body = create("div", "sm-card__body");
   body.append(text, price);
   if (additionLine) body.append(additionLine);
@@ -184,6 +186,8 @@ const renderItem = (item: IpadItem, format: ItemFormat): HTMLElement => {
     media.remove();
     body.remove();
     card.classList.add("sm-card--text");
+    card.dataset.presentation = "text";
+    card.dataset.imageState = "failed";
     card.parentElement?.classList.add("sm-grid__item--text");
     card.append(text, price);
     if (additionLine) card.append(additionLine);
@@ -196,16 +200,20 @@ const renderItem = (item: IpadItem, format: ItemFormat): HTMLElement => {
 /**
  * Images on the first screen load eagerly (the first one with high priority, it is the LCP candidate);
  * everything below loads lazily. Positions are measured once after layout, before any image request,
- * because each media box reserves its 4:3 space. Category clicks never call this again.
+ * because each media box reserves its square space (aspect-ratio 1 / 1). Category clicks never call this again.
  */
 // Priority is decided before the web fonts swap in; the swap can move content by a few dozen pixels,
 // so photos within this margin below the fold also count as first screen.
 export const firstScreenMargin = 160;
 const prioritiseImages = (scope: HTMLElement): void => {
-  let first = true;
-  for (const image of scope.querySelectorAll<HTMLImageElement>("img[data-pending-image]")) {
+  // Measure every media box first, then apply attributes: applying one image must not change the layout
+  // that the next decision reads.
+  const pending = [...scope.querySelectorAll<HTMLImageElement>("img[data-pending-image]")].map((image) => {
     const box = (image.parentElement ?? image).getBoundingClientRect();
-    const visible = box.top < window.innerHeight + firstScreenMargin && box.bottom > 0;
+    return { image, visible: box.top < window.innerHeight + firstScreenMargin && box.bottom > 0 };
+  });
+  let first = true;
+  for (const { image, visible } of pending) {
     applyProductImage(image, image.dataset.pendingImage!, {
       sizes: productImageSizes.ipad,
       loading: visible ? "eager" : "lazy",
@@ -215,6 +223,20 @@ const prioritiseImages = (scope: HTMLElement): void => {
     delete image.dataset.pendingImage;
   }
 };
+
+/**
+ * Resolves once every stylesheet linked by the page has applied. Without the kiosk stylesheet the photo boxes
+ * have no square size yet, so positions measured earlier would be wrong (seen in WebKit, where a module
+ * script may run before a pending stylesheet has applied).
+ */
+const whenStylesheetsApplied = (): Promise<void> => Promise.all(
+  [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')]
+    .filter((link) => !link.sheet)
+    .map((link) => new Promise<void>((resolve) => {
+      link.addEventListener("load", () => resolve(), { once: true });
+      link.addEventListener("error", () => resolve(), { once: true });
+    }))
+).then(() => undefined);
 
 const renderMenu = (locale: string): void => {
   const harbor = branch === "haram";
@@ -229,7 +251,7 @@ const renderMenu = (locale: string): void => {
       id,
       name: harborCopy!.categories[id],
       items: haramMenuItems.filter((item) => item.category === id).map((item: HaramMenuItem) => ({
-        id: item.id, catalogId: item.catalogId, name: haramProductName(harborCopy!, item.id), price: item.price, image: item.image
+        id: item.id, catalogId: item.catalogId, name: haramProductName(harborCopy!, item.id), price: item.price, photo: resolveProductPhoto(item.catalogId)
       }))
     }))
     : [
@@ -240,10 +262,10 @@ const renderMenu = (locale: string): void => {
           const text = sharedItemText(product.id, sharedLocale);
           return {
             id: product.id,
-            catalogId: product.catalogId ?? product.id,
+            catalogId: product.catalogId,
             name: sharedNameFor(product.id, sharedLocale),
             price: product.price,
-            image: canonicalImageFor(product.catalogId ?? product.id),
+            photo: resolveProductPhoto(product.catalogId),
             quantity: text.showQuantity ? text.quantity ?? undefined : undefined,
             note: text.note ?? undefined
           };
@@ -254,9 +276,10 @@ const renderMenu = (locale: string): void => {
         name: sharedNameFor("drinks", sharedLocale),
         items: extras.filter((item) => item.branches.includes(branch)).map((item) => ({
           id: item.id,
-          catalogId: item.id,
+          catalogId: item.catalogId,
           name: sharedNameFor(item.id, sharedLocale),
           price: item.price,
+          photo: resolveProductPhoto(item.catalogId),
           quantity: sharedItemText(item.id, sharedLocale).quantity ?? undefined
         }))
       }
@@ -307,7 +330,7 @@ const renderMenu = (locale: string): void => {
     const grid = create("ul", "sm-grid");
     for (const item of category.items) {
       // Approved catalog order is kept; text-only cards size to their content (SAW-05).
-      const row = create("li", item.image ? "sm-grid__item" : "sm-grid__item sm-grid__item--text");
+      const row = create("li", item.photo ? "sm-grid__item" : "sm-grid__item sm-grid__item--text");
       row.append(renderItem(item, format));
       grid.append(row);
     }
@@ -320,7 +343,7 @@ const renderMenu = (locale: string): void => {
   page.append(top, content);
   root.replaceChildren(page);
   window.scrollTo(0, 0);
-  prioritiseImages(content);
+  void whenStylesheetsApplied().then(() => prioritiseImages(content));
 
   const navigation = bindSectionNavigation({
     bar: categoryNav,

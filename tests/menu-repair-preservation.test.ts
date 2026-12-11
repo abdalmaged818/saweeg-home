@@ -1,3 +1,4 @@
+import { approvedPhotoFor, approvedSharedArabicName } from "./helpers/approved-photos-names.ts";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
@@ -39,10 +40,22 @@ test("public Al-Maqsad and Bustan keep every product, name, price, photo and ext
           assert.ok(image.getAttribute("srcset")?.trim().endsWith(`/menu/assets/products/${file} ${image.getAttribute("width")}w`), file + ": approved original is the largest srcset candidate");
           assert.ok((image.getAttribute("src") ?? "").includes(file.replace(/\.webp$/, "")), file + ": src is a variant of the same photograph");
         }
-        const renderedExtras = [...extraList.querySelectorAll(".extra-row")].map((row) => ({ name: text(row.querySelector(".extra-row__name")), price: text(row.querySelector(".extra-row__price")) }));
+        // Drinks/extras: text rows, or photo cards once an approved photograph is assigned (2026-12).
+        const extraCards = [...extraList.querySelectorAll("[data-extra-id]")];
+        const renderedExtras = extraCards.map((row) => ({ name: text(row.querySelector("h3")), price: text(row.querySelector("[class*='price']:not([class*='addition'])")) }));
         const route = `/menu/${language === "en" ? "en/" : ""}?branch=${branch}`;
-        assert.deepEqual(sorted(rendered), sorted(before[route].products), route + " products, names, prices and photos unchanged");
-        assert.deepEqual(renderedExtras, before[route].extras, route + " extras unchanged and in order");
+        // Approved photographs and Arabic names release: exactly the fixture's Arabic names and photographs change.
+        const approvedProducts = before[route].products.map((row) => {
+          const key = products.find((product) => product.id === row.id)!.catalogId;
+          return { ...row, name: language === "ar" ? approvedSharedArabicName(row.id, row.name) : row.name, image: approvedPhotoFor(key)?.file ?? row.image };
+        });
+        assert.deepEqual(sorted(rendered), sorted(approvedProducts), route + " products, names, prices and photos unchanged");
+        const branchExtras = extras.filter((extra) => extra.branches.includes(branch));
+        assert.deepEqual(extraCards.map((row) => (row as HTMLElement).dataset.extraId), branchExtras.map((extra) => extra.id), route + " extras in order");
+        assert.deepEqual(renderedExtras, before[route].extras.map((row, index) => ({ ...row, name: language === "ar" ? approvedSharedArabicName(branchExtras[index].id, row.name) : row.name })), route + " extras unchanged and in order");
+        for (const [index, extra] of branchExtras.entries()) {
+          assert.equal(extraCards[index].querySelector("img")?.getAttribute("data-product-image") ?? null, approvedPhotoFor(extra.catalogId)?.file ?? null, `${route} ${extra.id}: approved photograph`);
+        }
         const catalogOrder = categories.filter((category) => category.id !== "drinks").flatMap((category) =>
           products.filter((product) => product.category === category.id && product.branches.includes(branch)).map((product) => product.id));
         assert.deepEqual(rendered.map((row) => row.id), catalogOrder, route + " follows the approved catalog sequence");

@@ -1,55 +1,51 @@
-import { canonicalImageFor } from "../data/catalog-images.ts";
 import type { HaramMenuItem } from "./types.ts";
 
+// The fourth argument is the explicit image reference (a key of canonicalProductImages). Whether the
+// card shows a photograph is decided only by that registry entry; there is no per-item image flag.
 const item = (
   id: HaramMenuItem["id"],
   category: HaramMenuItem["category"],
   price: number,
-  catalogId = id,
-  hasImage = true
-): HaramMenuItem => ({
-  id,
-  category,
-  price,
-  catalogId,
-  ...(hasImage ? { image: canonicalImageFor(catalogId) } : {})
-});
+  catalogId: HaramMenuItem["catalogId"]
+): HaramMenuItem => ({ id, category, price, catalogId });
 
-// This is the single Al Haram price and availability source for every locale.
+// The single Al Haram price and availability source for every Al-Haram locale (public and iPad).
+// Prices of products shared with Al-Maqsad/Bustan are still also recorded in data/products.ts;
+// price consolidation is separate work (see docs/menu-technical-guide.md).
 export const haramMenuItems: HaramMenuItem[] = [
-  item("talbinah-ice-cream-cup", "iceCream", 14),
-  item("chocolate-ice-cream-cup", "iceCream", 14),
-  item("mixed-ice-cream-cup", "iceCream", 14),
-  item("lotus-cheesecake", "desserts", 19),
-  item("damkah", "desserts", 19),
-  item("dates-with-saweeg", "desserts", 19),
-  item("pecan-basbousa", "desserts", 11),
-  item("date-tart", "desserts", 11),
-  item("saweeg-maamoul", "desserts", 21),
-  item("cold-talbinah", "drinks", 15),
-  item("hot-talbinah", "drinks", 15),
-  item("hot-talbinah-one-liter", "drinks", 49),
-  item("saudi-coffee", "drinks", 6),
-  item("turkish-coffee-plain", "drinks", 12, undefined, false),
-  item("turkish-coffee-with-milk", "drinks", 12, undefined, false),
-  item("coffee-of-the-day-hot", "drinks", 10, undefined, false),
-  item("coffee-of-the-day-cold", "drinks", 10, undefined, false),
-  item("madini-crepe-cheese", "desserts", 9),
-  item("madini-crepe-signature", "desserts", 9),
-  item("tea", "drinks", 5),
-  item("tea-thermos", "drinks", 25),
-  item("talbinah-matcha", "drinks", 22),
-  item("bottled-water", "drinks", 1),
-  item("talbinah-powder-sachet", "powders", 25),
-  item("saweeg-powder-sachet", "powders", 25),
-  item("mixed-nuts-sachet", "powders", 12),
-  item("al-jabirah-sachet", "powders", 6),
-  item("safawi-dates-nuts-box", "boxes", 78),
-  item("ajwa-dates-nuts-box", "boxes", 85),
-  item("al-jabirah-box", "boxes", 68),
-  item("gift-box", "boxes", 42),
-  item("saweeg-maamoul-box", "boxes", 78),
-  item("pecan-basbousa-box", "boxes", 51),
-  item("sachet-box", "boxes", 68),
-  item("date-tart-box", "boxes", 51)
+  item("talbinah-ice-cream-cup", "iceCream", 14, "talbinah-ice-cream-cup"),
+  item("chocolate-ice-cream-cup", "iceCream", 14, "chocolate-ice-cream-cup"),
+  item("mixed-ice-cream-cup", "iceCream", 14, "mixed-ice-cream-cup"),
+  item("lotus-cheesecake", "desserts", 19, "lotus-cheesecake"),
+  item("damkah", "desserts", 19, "damkah"),
+  item("dates-with-saweeg", "desserts", 19, "dates-with-saweeg"),
+  item("pecan-basbousa", "desserts", 11, "pecan-basbousa"),
+  item("date-tart", "desserts", 11, "date-tart"),
+  item("saweeg-maamoul", "desserts", 21, "saweeg-maamoul"),
+  item("cold-talbinah", "drinks", 15, "cold-talbinah"),
+  item("hot-talbinah", "drinks", 15, "hot-talbinah"),
+  item("hot-talbinah-one-liter", "drinks", 49, "hot-talbinah-one-liter"),
+  item("saudi-coffee", "drinks", 6, "saudi-coffee"),
+  item("turkish-coffee-plain", "drinks", 12, "turkish-coffee-plain"),
+  item("turkish-coffee-with-milk", "drinks", 12, "turkish-coffee-with-milk"),
+  item("coffee-of-the-day-hot", "drinks", 10, "coffee-of-the-day-hot"),
+  item("coffee-of-the-day-cold", "drinks", 10, "coffee-of-the-day-cold"),
+  item("madini-crepe-cheese", "desserts", 9, "madini-crepe-cheese"),
+  item("madini-crepe-signature", "desserts", 9, "madini-crepe-signature"),
+  item("tea", "drinks", 5, "tea"),
+  item("tea-thermos", "drinks", 25, "tea-thermos"),
+  item("talbinah-matcha", "drinks", 22, "talbinah-matcha"),
+  item("bottled-water", "drinks", 1, "bottled-water"),
+  item("talbinah-powder-sachet", "powders", 25, "talbinah-powder-sachet"),
+  item("saweeg-powder-sachet", "powders", 25, "saweeg-powder-sachet"),
+  item("mixed-nuts-sachet", "powders", 12, "mixed-nuts-sachet"),
+  item("al-jabirah-sachet", "powders", 6, "al-jabirah-sachet"),
+  item("safawi-dates-nuts-box", "boxes", 78, "safawi-dates-nuts-box"),
+  item("ajwa-dates-nuts-box", "boxes", 85, "ajwa-dates-nuts-box"),
+  item("al-jabirah-box", "boxes", 68, "al-jabirah-box"),
+  item("gift-box", "boxes", 42, "gift-box"),
+  item("saweeg-maamoul-box", "boxes", 78, "saweeg-maamoul-box"),
+  item("pecan-basbousa-box", "boxes", 51, "pecan-basbousa-box"),
+  item("sachet-box", "boxes", 68, "sachet-box"),
+  item("date-tart-box", "boxes", 51, "date-tart-box")
 ];

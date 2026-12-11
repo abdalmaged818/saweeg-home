@@ -1,4 +1,5 @@
 import { assetUrl } from "../config/site.ts";
+import { canonicalImageFor, type CanonicalProductImage } from "../data/catalog-images.ts";
 import { productImageVariants } from "../data/product-image-variants.ts";
 
 /**
@@ -15,10 +16,15 @@ export interface ProductImageSource {
 
 const productsPath = "assets/products/";
 
-export const productImageSource = (file: string): ProductImageSource => {
+/**
+ * Delivery attributes for one approved file. Width and height always come from the generated metadata
+ * of the processed file (square, 4:3 or any other composition); there is no guessed default size.
+ * Returns undefined when the file has no generated metadata.
+ */
+export const productImageSource = (file: string): ProductImageSource | undefined => {
   const entry = productImageVariants[file];
+  if (!entry) return undefined;
   const original = assetUrl(productsPath + file);
-  if (!entry) return { src: original, srcset: "", width: 1400, height: 1050 };
   const variant = (width: number): string => assetUrl(`${productsPath}responsive/${file.replace(/\.webp$/, `-${width}w.webp`)}`);
   const candidates = [...entry.variants.map((width) => `${variant(width)} ${width}w`), `${original} ${entry.width}w`];
   const middle = entry.variants.includes(800) ? variant(800) : original;
@@ -32,9 +38,43 @@ export interface ProductImageOptions {
   fetchPriority?: "high" | "low" | "auto";
 }
 
-/** Sets the delivery attributes in the order browsers expect (loading/sizes before srcset/src). */
-export const applyProductImage = (image: HTMLImageElement, file: string, options: ProductImageOptions): void => {
+export interface ResolvedProductPhoto {
+  image: CanonicalProductImage;
+  source: ProductImageSource;
+}
+
+const reported = new Set<string>();
+
+/**
+ * THE image decision for every product card in every menu (public Al-Maqsad/Bustan, public Al-Haram,
+ * all iPad menus). Input is the product's explicit catalogId; output is either the approved photograph
+ * with its delivery metadata, or undefined = text-only card.
+ *   - registry entry null           -> undefined (intentional, silent)
+ *   - unknown catalogId             -> throws (data error; caught at build time by tsc and tests)
+ *   - photograph without metadata   -> undefined + console.error (the build validation
+ *                                      scripts/verify-product-images.ts normally stops this first)
+ */
+export const resolveProductPhoto = (catalogId: string): ResolvedProductPhoto | undefined => {
+  const image = canonicalImageFor(catalogId);
+  if (!image) return undefined;
+  const source = productImageSource(image.file);
+  if (!source) {
+    if (!reported.has(image.file)) {
+      reported.add(image.file);
+      console.error(`Product image "${image.file}" (image key "${catalogId}") has no generated metadata; showing a text-only card. Run pnpm images:optimize:menu.`);
+    }
+    return undefined;
+  }
+  return { image, source };
+};
+
+/**
+ * Sets the delivery attributes in the order browsers expect (loading/sizes before srcset/src).
+ * Returns false, without touching the element, when the file has no generated metadata.
+ */
+export const applyProductImage = (image: HTMLImageElement, file: string, options: ProductImageOptions): boolean => {
   const source = productImageSource(file);
+  if (!source) return false;
   image.loading = options.loading ?? "lazy";
   image.decoding = "async";
   if (options.fetchPriority) image.fetchPriority = options.fetchPriority;
@@ -46,6 +86,7 @@ export const applyProductImage = (image: HTMLImageElement, file: string, options
     image.srcset = source.srcset;
   }
   image.src = source.src;
+  return true;
 };
 
 /** Layout-accurate `sizes` for each renderer. Keep in step with the grid rules named beside them. */
