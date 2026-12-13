@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { captureCatalog, catalogRoutes, sortedCatalog } from "./helpers/menu-catalog-capture.mjs";
 import { withApprovedCatalogRoute } from "./helpers/approved-photos-names.ts";
 import { withApprovedCoffeeCaptureExtras, withApprovedCoffeeCaptureProducts } from "./helpers/approved-menu-redesign.ts";
+import { withApprovedBranchCapture } from "./helpers/approved-branch-updates.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -185,7 +186,11 @@ try {
       after[route] = await captureCatalog(page);
       // Approved photographs and Arabic names release (2026-12): exactly the fixture's names and photographs change.
       // Menu redesign release (2026-12): plus exactly the Al-Bustan coffee-of-the-day split (hot and cold).
-      const expected = withApprovedCoffeeCaptureProducts(route, withApprovedCatalogRoute(route, withApprovedCoffeeCaptureExtras(route, before[route]), after[route].extraIds));
+      // Branch menu updates (2026-12-13): plus exactly the Al-Bustan mango cups (as at Al-Maqsad) and no Al-Haram crepes.
+      const maqsedRoute = route.replace("branch=bustan", "branch=maqsed").replace("/ipad/bustan/", "/ipad/maqsed/");
+      const expected = withApprovedBranchCapture(route,
+        withApprovedCoffeeCaptureProducts(route, withApprovedCatalogRoute(route, withApprovedCoffeeCaptureExtras(route, before[route]), after[route].extraIds)),
+        () => withApprovedCatalogRoute(maqsedRoute, { ...before[maqsedRoute], extras: [] }, []));
       assert.deepEqual(sortedCatalog(after[route]), sortedCatalog(expected), route + " catalogue unchanged");
       await context.close();
       pass("catalogue preserved");

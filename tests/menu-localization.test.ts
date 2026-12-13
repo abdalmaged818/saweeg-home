@@ -12,7 +12,8 @@ import { products } from "../src/menu/data/products.ts";
 import { extras } from "../src/menu/data/extras.ts";
 import { categories } from "../src/menu/data/categories.ts";
 import { branches } from "../src/menu/data/branches.ts";
-import { haramMenuItems } from "../src/menu/haram/data.ts";
+// The Al-Haram catalog (every record, visible or hidden); what Al-Haram shows is tested in tests/branch-menu-updates.test.ts.
+import { haramCatalogItems as haramMenuItems } from "../src/menu/haram/data.ts";
 import { haramLocales, haramItemIds, haramCategoryIds } from "../src/menu/haram/types.ts";
 import { haramLocaleContent, getHaramLocale, haramProductName } from "../src/menu/haram/locales.ts";
 import { sharedLocaleCatalogs, sharedItemText, sharedNameFor, sharedCatalogFor } from "../src/menu/i18n/catalog.ts";

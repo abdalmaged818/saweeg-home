@@ -1,3 +1,4 @@
+import { withApprovedBustanPriceRows } from "./helpers/approved-branch-updates.ts";
 import { withApprovedCoffeePriceRows, withApprovedMenuRedesign } from "./helpers/approved-menu-redesign.ts";
 import { withApprovedHaramPrices } from "./helpers/approved-haram-prices.ts";
 import approvedHaramPrices from "./fixtures/approved-haram-prices.json" with { type: "json" };
@@ -16,7 +17,8 @@ import { fileURLToPath } from "node:url";
 import { products } from "../src/menu/data/products.ts";
 import { extras } from "../src/menu/data/extras.ts";
 import { haramProducts } from "../src/menu/data/haram.ts";
-import { haramMenuItems } from "../src/menu/haram/data.ts";
+// The Al-Haram catalog (every record, visible or hidden); what Al-Haram shows is tested in tests/branch-menu-updates.test.ts.
+import { haramCatalogItems as haramMenuItems } from "../src/menu/haram/data.ts";
 import { canonicalProductImages, canonicalImageFor, retainedLegacyImageOutputs } from "../src/menu/data/catalog-images.ts";
 import type { CanonicalProductImage } from "../src/menu/data/catalog-images.ts";
 type Image = { file: string; fit: string; position: string; scale: number } | null;
@@ -137,7 +139,8 @@ test("complete shared-branch and independent Haram price tables equal the approv
   assert.deepEqual(currentMaqsed.filter(([, id]) => !maqsedChanged.has(String(id))), baseline.prices.maqsed.filter(([, id]) => !maqsedChanged.has(String(id))));
   assert.deepEqual(Object.fromEntries(currentMaqsed.filter(([, id]) => maqsedChanged.has(String(id))).map(([, id, price]) => [id, price])), { "mango-ice-cream-cup": 14, "mango-ice-cream-biscuit": 10, "mixed-mango-ice-cream-cup": 14, "mixed-mango-ice-cream-biscuit": 10, "pecan-basbousa-box": 51, "saudi-coffee-dallah-with-sweets": 39 });
   // Menu redesign release: the Al-Bustan coffee of the day row becomes the hot and the cold row (SAR 10 each).
-  assert.deepEqual(sharedPrices("bustan"), withApprovedCoffeePriceRows(baseline.prices.bustan));
+  // Branch menu updates (2026-12-13): plus the chocolate cups replaced by the mango cups (SAR 14).
+  assert.deepEqual(sharedPrices("bustan"), withApprovedBustanPriceRows(withApprovedCoffeePriceRows(baseline.prices.bustan)));
   const haramChanged = new Set(["talbinah-ice-cream-biscuit", "chocolate-ice-cream-biscuit", "mixed-ice-cream-biscuit", "saudi-coffee-dallah", "saudi-coffee-dallah-with-sweets", "turkish-coffee-plain", "turkish-coffee-with-milk", "coffee-of-the-day-hot", "coffee-of-the-day-cold", "madini-crepe-cheese", "madini-crepe-signature"]);
   const currentHaram = haramMenuItems.map(p => ["product", p.id, p.price]);
   const baselineHaram = baseline.prices.haram.map(([kind, id]) => [kind, id, approvedHaramPrices[id as keyof typeof approvedHaramPrices]]);

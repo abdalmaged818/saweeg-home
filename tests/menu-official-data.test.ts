@@ -18,7 +18,8 @@ import { getIceCreamNutsAddition } from "../src/menu/i18n/ice-cream-additions.ts
 import { categories } from "../src/menu/data/categories.ts";
 import { ar as sharedArabic } from "../src/menu/i18n/ar.ts";
 import { products } from "../src/menu/data/products.ts";
-import { haramMenuItems } from "../src/menu/haram/data.ts";
+// The Al-Haram catalog (every record, visible or hidden); what Al-Haram shows is tested in tests/branch-menu-updates.test.ts.
+import { haramCatalogItems as haramMenuItems } from "../src/menu/haram/data.ts";
 import { haramLocaleContent } from "../src/menu/haram/locales.ts";
 import { haramItemIds, haramLocales } from "../src/menu/haram/types.ts";
 import type { BranchId } from "../src/menu/types/menu.ts";
@@ -252,13 +253,14 @@ test("Maqsed and Bustan product availability reflects the approved branch update
   const bustan = branchProductIds("bustan");
   assert.equal(maqsed.length, 23);
   assert.equal(bustan.length, 21);
+  // Branch menu updates (2026-12-13): the chocolate cups are hidden at Al-Bustan (records kept, price unchanged).
   for (const productId of ["chocolate-ice-cream-cup", "mixed-ice-cream-cup"]) {
     const product = products.find((candidate) => candidate.id === productId);
     assert(product, "Missing shared product " + productId);
-    assert.deepEqual(product.branches, ["bustan"]);
+    assert.deepEqual(product.branches, []);
     assert.equal(product.price, 14);
     assert(!maqsed.includes(productId));
-    assert(bustan.includes(productId));
+    assert(!bustan.includes(productId));
   }
   for (const productId of ["chocolate-ice-cream-biscuit", "mixed-ice-cream-biscuit"]) {
     const product = products.find((candidate) => candidate.id === productId);
@@ -279,9 +281,11 @@ test("Maqsed and Bustan product availability reflects the approved branch update
     const product = products.find((candidate) => candidate.id === id);
     assert(product, "Missing Maqsed product " + id);
     assert.equal(product.price, price);
-    assert.deepEqual(product.branches, ["maqsed"]);
+    // Branch menu updates (2026-12-13): the two mango cups are offered at Al-Bustan too; the biscuits are not.
+    const atBustan = id === "mango-ice-cream-cup" || id === "mixed-mango-ice-cream-cup";
+    assert.deepEqual(product.branches, atBustan ? ["maqsed", "bustan"] : ["maqsed"]);
     assert(maqsed.includes(id));
-    assert(!bustan.includes(id));
+    assert.equal(bustan.includes(id), atBustan);
   }
   assert.equal(products.find((item) => item.id === "mixed-mango-ice-cream-cup")?.nameAr, approvedSharedArabicName("mixed-mango-ice-cream-cup", "آيس كريم مكس (تلبينة + مانجا) – كوب"));
   assert.equal(products.find((item) => item.id === "mixed-mango-ice-cream-biscuit")?.nameEn, "Mixed Ice Cream (Talbinah + Mango) – Biscuit");
