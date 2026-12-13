@@ -238,8 +238,8 @@ body:has(.haram) {
 .haram-support__grid { gap: 16px; }
 
 .haram-footer {
-  background: var(--color-olive-hover);
-  color: var(--color-ivory);
+  background: var(--sw-footer-bg);
+  color: var(--sw-footer-text);
 }
 
 .haram-footer__inner {
@@ -272,12 +272,12 @@ body:has(.haram) {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  color: var(--color-on-olive-secondary);
+  color: var(--sw-footer-link);
   font-size: 0.88rem;
   text-underline-offset: 4px;
 }
 
-.haram-footer__link:hover { color: var(--color-ivory); text-decoration: underline; }
+.haram-footer__link:hover { color: var(--sw-footer-link-hover); text-decoration: underline; }
 
 .haram-footer__copyright {
   margin: 0;
@@ -371,7 +371,7 @@ html[lang="ms"] .haram { font-family: "Noto Sans", "IBM Plex Sans Arabic", sans-
   text-decoration: none;
   white-space: nowrap;
 }
-.haram-category-nav a[aria-current="true"] { border-color: var(--color-olive); background: var(--color-olive); color: var(--color-white); font-weight: 600; }
+.haram-category-nav a[aria-current="true"] { border-color: var(--sw-chip-bg-selected); background: var(--sw-chip-bg-selected); color: var(--sw-chip-text-selected); font-weight: 600; }
 html[lang="ur"] .haram-category-nav a { line-height: 2; }
 
 .haram-vat-notice { margin-block-start: clamp(2rem, 5vw, 3rem); color: var(--text-secondary); font-size: 0.8125rem; line-height: 1.6; text-align: center; }

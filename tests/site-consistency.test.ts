@@ -95,10 +95,11 @@ test("selector and branch pages share the canonical header, compact footer and c
   }
 });
 
-test("selected public categories use the Al-Haram olive/white tokens", () => {
-  const layout = fs.readFileSync("src/menu/styles/layout.css", "utf8");
-  assert.match(layout, /\.category-navigation a\[aria-current="true"\] \{ border-color: var\(--color-olive\); background: var\(--color-olive\); color: var\(--color-white\);/);
-  assert.match(fs.readFileSync("src/menu/haram/haram.css", "utf8"), /\.haram-category-nav a\[aria-current="true"\] \{ border-color: var\(--color-olive\); background: var\(--color-olive\); color: var\(--color-white\);/);
+test("selected public categories use the same approved selected-chip tokens as the Al-Haram menus", () => {
+  // Color system release (2026-12-13): --sw-chip-bg-selected / --sw-chip-text-selected.
+  const selected = /a\[aria-current="true"\] \{ border-color: var\(--sw-chip-bg-selected\); background: var\(--sw-chip-bg-selected\); color: var\(--sw-chip-text-selected\);/;
+  assert.match(fs.readFileSync("src/menu/styles/layout.css", "utf8"), new RegExp("\\.category-navigation " + selected.source));
+  assert.match(fs.readFileSync("src/menu/haram/haram.css", "utf8"), new RegExp("\\.haram-category-nav " + selected.source));
   for (const file of ["src/menu/styles/layout.css", "src/menu/styles/components.css"]) {
     assert(!/^\.site-header \{|^\.header-shell \{|^\.brand \{|^\.language-link \{/m.test(fs.readFileSync(file, "utf8")), file + " keeps no header override");
   }

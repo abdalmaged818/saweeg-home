@@ -489,7 +489,8 @@ test("Haram refinement keeps the shared site shell and compact accessible menu p
   assert.match(styles, /\.haram-product__media\s*\{[\s\S]*?aspect-ratio:\s*1\s*\/\s*1/);
   assert.match(styles, /\.haram-product__media\s*\{[\s\S]*?background:\s*var\(--color-product-media\)/);
   const palette = fs.readFileSync(new URL("../src/styles/tokens.css", import.meta.url), "utf8");
-  assert.match(palette, /--color-product-media:\s*#faf5ee;/i);
+  // Color system release (2026-12-13): product photo surfaces use the approved product image background.
+  assert.match(palette, /--color-product-media:\s*var\(--sw-product-image-bg\);/);
   assert.match(styles, /\.haram-product--text-only\s*\.haram-product__body/);
   assert.match(renderer, /if \(!photo\) return undefined/);
   assert.match(styles, /\.haram-language-card\[dir="rtl"\]\s+\.haram-language-card__arrow/);

@@ -1,3 +1,4 @@
+import { approvedAssetColorChanges, withApprovedAssetColors } from "./helpers/approved-color-system.ts";
 import assert from "node:assert/strict";
 import { execFile, execFileSync } from "node:child_process";
 import { promisify } from "node:util";
@@ -42,7 +43,9 @@ const assertBaselineSocialPreview = async (file: string, source: Buffer, generat
   const scratch=await fs.promises.mkdtemp(path.join(os.tmpdir(),"saweeg-go-social-baseline-"));
   await fs.promises.symlink(path.resolve("node_modules"),path.join(scratch,"node_modules"),process.platform==="win32"?"junction":"dir");
   for(const input of ["scripts/generate-social-preview.mjs","public/assets/images/saweeg-madinah-hero.png","public/assets/brand/logo-saweeg.svg"]){
-    const previous=await gitFile("git",["show",baseline+":"+input],{encoding:"buffer",maxBuffer:64*1024*1024});
+    const original=await gitFile("git",["show",baseline+":"+input],{encoding:"buffer",maxBuffer:64*1024*1024});
+    // Color system release (2026-12-13): the logo input differs by exactly its approved color value.
+    const previous={stdout:approvedAssetColorChanges[input]?Buffer.from(withApprovedAssetColors(input,original.stdout.toString("utf8"))):original.stdout};
     assert.equal(Buffer.compare(await fs.promises.readFile(input),previous.stdout),0,input+": baseline input");
     const destination=path.join(scratch,input);
     await fs.promises.mkdir(path.dirname(destination),{recursive:true});
@@ -75,6 +78,8 @@ test("v2 preserves all commercial data, localization, image assets, campaigns an
     else if((approvedImageReadinessTransition as Record<string,unknown>)[file]) assert.equal(sourceDigest(after),siteConsistencyHash(file,sourceDigest(before)),file+": exact approved image readiness change");
     // Approved photographs and Arabic names release: exact reviewed transition (chained after the earlier releases).
     else if((approvedPhotosNamesTransition as Record<string,unknown>)[file]) assert.equal(sourceDigest(after),siteConsistencyHash(file,sourceDigest(before)),file+": exact approved photographs and names change");
+    // Color system release (2026-12-13): editable brand SVG and manifest files differ by exactly their approved color values.
+    else if(approvedAssetColorChanges[file]) assert.equal(after.toString("utf8"),withApprovedAssetColors(file,before.toString("utf8")),file+": exact approved color change");
     // Compare the complete buffers byte-for-byte, but report only the filename
     // and comparison result instead of constructing a multi-megabyte image diff.
     else assert.equal(Buffer.compare(after,before),0,file);
@@ -175,10 +180,11 @@ test("return navigation is localized, keeps direct-entry fallback, and rejects e
 
 test("approved semantic palette, independent text selectors and all existing product media remain explicit", () => {
   const tokens=read("src/styles/tokens.css");
-  for (const color of ["#5c6351","#344331","#f4f1ec","#e8e5dc","#c4a972","#d3c19f"]) assert(tokens.toLowerCase().includes(color));
+  // Color system release (2026-12-13): the approved Saweeg digital color system (docs/brand/Saweeg-Digital-Colors.css).
+  for (const color of ["#515e50","#3d493c","#ceb585","#e9e5db","#f6f4ee","#6b5430"]) assert(tokens.toLowerCase().includes(color));
   // Site consistency release: the card rules moved unchanged into the shared destination-gates.css.
   const pages=read("src/styles/destination-gates.css");
-  assert.match(pages,/\.destination-gate \.icon-chip\{[^}]*background:var\(--color-icon-tile\);color:var\(--color-white\)/);
+  assert.match(pages,/\.destination-gate \.icon-chip\{[^}]*background:var\(--sw-card-icon-bg\);color:var\(--sw-card-icon\)/);
   // Approved photographs release (2026-12): square photo panels for the square approved photographs.
   for(const file of ["src/menu/styles/components.css","src/menu/haram/haram.css"]) assert.match(read(file),/aspect-ratio:\s*1\s*\/\s*1/);
   assert.match(read("src/styles/sabtiya.css"),/background:var\(--color-primary-dark\)/);

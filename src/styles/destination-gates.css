@@ -4,13 +4,13 @@
 .destination-gates{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0;padding:0}
 .destination-gate{height:100%;min-height:100px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;position:relative;text-align:start;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface);box-shadow:var(--shadow-card);color:inherit;text-decoration:none;transition:border-color var(--transition),box-shadow var(--transition)}
 .destination-gate:hover{border-color:var(--color-olive);box-shadow:var(--shadow-hover)}
-.destination-gate .icon-chip{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--color-icon-tile);color:var(--color-white)}
+.destination-gate .icon-chip{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--sw-card-icon-bg);color:var(--sw-card-icon)}
 .destination-gate .icon-chip svg{width:24px;height:24px}
 .destination-gate__copy{display:grid;gap:2px}
 .destination-gate__copy strong{font-size:19px;line-height:1.4;color:var(--color-primary-dark)}
 .destination-gate__copy>span{font-size:15px;color:var(--text-soft)}
 .destination-gate__meta{display:none;font-size:13px;color:var(--text-soft);margin-block-start:16px;padding-block-start:16px;border-block-start:1px solid var(--border)}
-.destination-gate__cta{display:none;align-items:center;justify-content:center;gap:8px;min-height:48px;align-self:stretch;background:var(--color-olive);color:var(--color-white);border-radius:12px;padding:10px 20px;font-size:15px;font-weight:600;margin-block-start:20px}
+.destination-gate__cta{display:none;align-items:center;justify-content:center;gap:8px;min-height:48px;align-self:stretch;background:var(--button-primary);color:var(--button-primary-text);border-radius:12px;padding:10px 20px;font-size:15px;font-weight:600;margin-block-start:20px}
 .destination-gate__arrow{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--color-bg-soft);color:var(--color-primary-dark)}
 .destination-gate .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .destination-group{margin-block-start:32px}

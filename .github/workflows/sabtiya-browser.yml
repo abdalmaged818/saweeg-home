@@ -112,6 +112,10 @@ jobs:
         with:
           name: product-experience-results
           path: test-results/product-experience
+      - name: Saweeg digital color system (computed colors, Chromium)
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/sabtiya-browser/node_modules/playwright/index.mjs
+        run: node tests/color-system-browser.mjs
       - name: Save non-public Global test evidence
         if: always()
         uses: actions/upload-artifact@v4

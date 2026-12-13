@@ -67,8 +67,8 @@ button,
 }
 
 ::selection {
-  background: var(--green-dark);
-  color: var(--surface);
+  background: var(--sw-selection-bg);
+  color: var(--sw-selection-text);
 }
 
 .skip-link {
@@ -78,8 +78,8 @@ button,
   z-index: 999;
   transform: translateY(-180%);
   border-radius: var(--radius-pill);
-  background: var(--green-dark);
-  color: var(--surface);
+  background: var(--button-primary);
+  color: var(--button-primary-text);
   padding: 0.7rem 1rem;
   font-weight: 700;
   transition: transform var(--transition);

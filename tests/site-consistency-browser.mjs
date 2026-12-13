@@ -121,12 +121,13 @@ try {
           return { current: control.getAttribute("aria-current"), bg: style.backgroundColor, color: style.color, border: style.borderTopColor, offset: Math.round(section.top - line), atBottom: scrollY >= document.documentElement.scrollHeight - innerHeight - 1, headerBottom: Math.round(document.querySelector(".site-header").getBoundingClientRect().bottom), navTop: Math.round(nav.getBoundingClientRect().top) };
         }, index);
         assert.equal(state.current, "true");
-        assert.equal(state.bg, "rgb(92, 99, 81)"); assert.equal(state.color, "rgb(255, 255, 255)"); assert.equal(state.border, "rgb(92, 99, 81)");
+        // Color system release (2026-12-13): approved selected chip, --sw-chip-bg-selected #3D493C / --sw-chip-text-selected #FFFFFF.
+        assert.equal(state.bg, "rgb(61, 73, 60)"); assert.equal(state.color, "rgb(255, 255, 255)"); assert.equal(state.border, "rgb(61, 73, 60)");
         assert(state.atBottom || Math.abs(state.offset) <= 2, `${vname} ${route} category ${index} offset ${state.offset}`);
         assert.equal(state.navTop, state.headerBottom, "category bar sits directly below the header");
       }
       const label = await page.evaluate(() => { const element = document.querySelector(".store-card__eyebrow"); return { color: getComputedStyle(element).color, background: getComputedStyle(element.closest(".store-card")).backgroundColor, light: document.querySelectorAll(".store-card .eyebrow--light").length }; });
-      assert.equal(label.light, 0); assert.equal(label.color, "rgb(52, 67, 49)");
+      assert.equal(label.light, 0); assert.equal(label.color, "rgb(61, 73, 60)"); // approved heading green #3D493C
       assert(contrast(label.color, label.background) >= 4.5, "store label contrast");
       assert.equal(await page.locator(".footer-downloads, .footer-language").count(), 0);
       if (vname === "390x844") {
