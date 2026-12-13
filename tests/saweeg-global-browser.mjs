@@ -1,6 +1,7 @@
 import goRedesign from "./fixtures/go-redesign-v2-source-transition.json" with {type:"json"};
 import bustanHours from "./fixtures/bustan-hours-source-transition.json" with {type:"json"};
-import { approvedHaramSourceTransition, approvedMenuDataHashes, approvedMenuRepairTransition, approvedSiteConsistencyTransition, approvedIpadRedesignTransition, approvedImageReadinessTransition, approvedPhotosNamesTransition, approvedMenuRedesignTransition, assertProtectedSource, siteConsistencyHash } from "./helpers/approved-haram-update.mjs";
+import { approvedAssetColorChanges, withApprovedAssetColors } from './helpers/approved-color-system.ts';
+import { approvedHaramSourceTransition, approvedMenuDataHashes, approvedMenuRepairTransition, approvedSiteConsistencyTransition, approvedIpadRedesignTransition, approvedImageReadinessTransition, approvedPhotosNamesTransition, approvedMenuRedesignTransition, approvedColorSystemTransition, assertProtectedSource, siteConsistencyHash } from "./helpers/approved-haram-update.mjs";
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -55,6 +56,10 @@ async function compareProduction(){
     // verifiers are not inputs of this historical build).
     // Files that are new since the historical baseline (ipad-copy.ts, product-image.ts) are copied whole below.
     for (const file of Object.keys(approvedMenuRedesignTransition)) if (!mirrored.includes(file) && !addedInRepair.includes(file) && !['package.json','pnpm-lock.yaml','scripts/generate-menu-image-map.ts','scripts/verify-unified-build.mjs','src/menu/scripts/product-image.ts'].includes(file) && !file.startsWith('.github/')) approvedFiles.add(file);
+    // Files copied whole below (new since the historical baseline) already carry their current colors.
+    const copiedWhole=['src/menu/scripts/section-navigation.ts','src/menu/scripts/addition-line.ts','src/menu/i18n/vat-notice.ts','src/menu/ipad-copy.ts','src/styles/menu-addition.css','src/menu/styles/ipad-fonts.css','src/config/visibility.ts','src/components/destination-gate.ts','src/styles/destination-gates.css','src/menu/scripts/product-image.ts','src/menu/content/product-copy.ts','src/menu/content/brand-story.ts','src/menu/scripts/product-detail.ts','src/styles/product-experience.css'];
+    // Color system release: its exact reviewed transitions (workflows and verifiers are not build inputs).
+    for (const file of Object.keys(approvedColorSystemTransition)) if (!mirrored.includes(file) && !addedInRepair.includes(file) && !approvedAssetColorChanges[file] && !copiedWhole.includes(file) && !['scripts/verify-unified-build.mjs'].includes(file) && !file.startsWith('.github/')) approvedFiles.add(file);
     const responsiveImages=fs.readdirSync('public/menu/assets/products/responsive').map(file=>'public/menu/assets/products/responsive/'+file);
     // Approved photographs release (2026-12): the new square photographs are new files as well.
     const approvedSquarePhotographs=fs.readdirSync('public/menu/assets/products').filter(file=>file.endsWith('-2026-12.webp')).map(file=>'public/menu/assets/products/'+file);
@@ -68,6 +73,11 @@ async function compareProduction(){
       'src/menu/content/product-copy.ts','src/menu/content/brand-story.ts','src/menu/scripts/product-detail.ts','src/styles/product-experience.css']) {
       assert(!fs.existsSync(path.join(scratch,file)),file+' must be new in the repair');
       fs.mkdirSync(path.dirname(path.join(scratch,file)),{recursive:true});
+      fs.copyFileSync(file,path.join(scratch,file));
+    }
+    // Color system release: brand SVGs and manifests differ from the baseline by exactly their approved color values.
+    for (const file of Object.keys(approvedAssetColorChanges)) {
+      assert.equal(fs.readFileSync(file,'utf8'),withApprovedAssetColors(file,fs.readFileSync(path.join(scratch,file),'utf8')),file+': exact approved color change');
       fs.copyFileSync(file,path.join(scratch,file));
     }
     for (const file of approvedFiles) {
