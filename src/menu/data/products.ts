@@ -16,7 +16,8 @@ const records: Omit<Product, "nameAr" | "nameEn" | "quantityAr" | "quantityEn" |
     catalogId: "chocolate-ice-cream-cup",
     price: 14,
     category: "talbinah",
-    branches: ["bustan"]
+    // Hidden at Al-Bustan 2026-12-13 (replaced there by the mango cups); restore by adding "bustan" back.
+    branches: []
   },
   {
     id: "chocolate-ice-cream-biscuit",
@@ -30,7 +31,8 @@ const records: Omit<Product, "nameAr" | "nameEn" | "quantityAr" | "quantityEn" |
     catalogId: "mixed-ice-cream-cup",
     price: 14,
     category: "talbinah",
-    branches: ["bustan"]
+    // Hidden at Al-Bustan 2026-12-13 (replaced there by the mango cups); restore by adding "bustan" back.
+    branches: []
   },
   {
     id: "mixed-ice-cream-biscuit",
@@ -44,7 +46,8 @@ const records: Omit<Product, "nameAr" | "nameEn" | "quantityAr" | "quantityEn" |
     catalogId: "mango-ice-cream-cup",
     price: 14,
     category: "talbinah",
-    branches: ["maqsed"]
+    // Offered at Al-Bustan too since 2026-12-13 (cup only; the biscuit variants stay Al-Maqsad only).
+    branches: ["maqsed", "bustan"]
   },
   {
     id: "mango-ice-cream-biscuit",
@@ -58,7 +61,8 @@ const records: Omit<Product, "nameAr" | "nameEn" | "quantityAr" | "quantityEn" |
     catalogId: "mixed-mango-ice-cream-cup",
     price: 14,
     category: "talbinah",
-    branches: ["maqsed"]
+    // Offered at Al-Bustan too since 2026-12-13 (cup only; the biscuit variants stay Al-Maqsad only).
+    branches: ["maqsed", "bustan"]
   },
   {
     id: "mixed-mango-ice-cream-biscuit",

@@ -13,7 +13,7 @@ import { canonicalProductImages } from "../src/menu/data/catalog-images.ts";
 import { productImageVariants } from "../src/menu/data/product-image-variants.ts";
 import { products } from "../src/menu/data/products.ts";
 import { extras } from "../src/menu/data/extras.ts";
-import { haramMenuItems } from "../src/menu/haram/data.ts";
+import { haramCatalogItems as haramMenuItems } from "../src/menu/haram/data.ts";
 import { assertJobsCoverRegistry, imageJobs } from "./process-menu-product-images.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");

@@ -14,7 +14,8 @@ import { createServer, type ViteDevServer } from "vite";
 import { products } from "../src/menu/data/products.ts";
 import { extras } from "../src/menu/data/extras.ts";
 import { haramProducts, haramExtras } from "../src/menu/data/haram.ts";
-import { haramMenuItems } from "../src/menu/haram/data.ts";
+// The Al-Haram catalog (every record, visible or hidden); what Al-Haram shows is tested in tests/branch-menu-updates.test.ts.
+import { haramCatalogItems as haramMenuItems } from "../src/menu/haram/data.ts";
 import { haramLocales, type HaramLocale } from "../src/menu/haram/types.ts";
 import { canonicalProductImages, canonicalImageFor } from "../src/menu/data/catalog-images.ts";
 import { assertJobsCoverRegistry, imageJobs, processImageJobs, squareProductImage } from "../scripts/process-menu-product-images.mjs";
@@ -228,11 +229,13 @@ test("assigned photographs propagate to every eligible menu and language; remova
 
     // Temporary in-memory photographs: existing approved files assigned to different keys (never written).
     const A = "al-jabirah-box-2026-12.webp", B = "gift-box-2026-12.webp", C = "hot-talbinah-2026-12.webp";
-    // 1. Replace the photograph of a confirmed shared product (Bustan + Al-Haram), biscuit stays independent.
+    // 1. Replace the photograph of a confirmed shared product (Al-Haram; hidden at Al-Bustan since 2026-12-13),
+    //    biscuit stays independent.
     assign(renderers, { "chocolate-ice-cream-cup": photo(A) }, () => {
       const after = routes(renderers);
       assertOnlyImages(before, after, (route, card) => card.id === "chocolate-ice-cream-cup" ? A : undefined);
-      assert(after["public bustan ar"].some((card) => card.id === "chocolate-ice-cream-cup"));
+      assert.equal(after["haram ar"].find((card) => card.id === "chocolate-ice-cream-cup")?.image, A);
+      assert(!after["public bustan ar"].some((card) => card.id === "chocolate-ice-cream-cup"), "hidden at Al-Bustan stays hidden");
       assert(!after["public maqsed ar"].some((card) => card.id === "chocolate-ice-cream-cup"), "unavailable products stay unavailable");
       assert.equal(canonicalImageFor("chocolate-ice-cream-biscuit")?.file, "chocolate-ice-cream-biscuit-2026-10-refresh.webp");
     });

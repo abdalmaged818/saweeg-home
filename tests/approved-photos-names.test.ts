@@ -1,6 +1,7 @@
 // Approved photographs and Arabic names release (2026-12): every reconciled spreadsheet row is reflected
 // exactly once in the central data, cup/cone and hot/cold servings keep independent photographs, and the
 // unresolved rows stay unpublished.
+import { hiddenByBranchUpdates } from "./helpers/approved-branch-updates.ts";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -8,7 +9,8 @@ import test from "node:test";
 import sharp from "sharp";
 import { products } from "../src/menu/data/products.ts";
 import { extras } from "../src/menu/data/extras.ts";
-import { haramMenuItems } from "../src/menu/haram/data.ts";
+// The Al-Haram catalog (every record, visible or hidden); what Al-Haram shows is tested in tests/branch-menu-updates.test.ts.
+import { haramCatalogItems as haramMenuItems, haramHiddenItemIds } from "../src/menu/haram/data.ts";
 import { haramLocaleContent } from "../src/menu/haram/locales.ts";
 import { sharedItemText } from "../src/menu/i18n/catalog.ts";
 import { canonicalImageFor, canonicalProductImages } from "../src/menu/data/catalog-images.ts";
@@ -39,7 +41,10 @@ test("every reconciled spreadsheet row shows its column-B Arabic name and its ap
     assert.equal(record.key, row[column("image_key")], label);
     assert.equal(record.name, row[column("arabic_name_column_B")], label + ": Arabic name");
     assert.equal(canonicalImageFor(record.key)?.file, row[column("current_image_file")], label + ": photograph");
-    assert(record.branches.includes(branchOf[row[0]]), label + ": available in its branch");
+    // Branch menu updates (2026-12-13): rows of records hidden at that branch stay mapped but are not offered.
+    const [file, id] = row[column("product_record")].split(":");
+    if (hiddenByBranchUpdates(branchOf[row[0]], file, id)) assert(file === "haram/data.ts" ? haramHiddenItemIds.includes(id as never) : !record.branches.includes(branchOf[row[0]]), label + ": hidden at its branch");
+    else assert(record.branches.includes(branchOf[row[0]]), label + ": available in its branch");
   }
   // 42 distinct Drive photographs; 41 published (one per square job), the cone photograph awaits a product record.
   assert.equal(new Set(rows.map((row) => row[column("drive_file_id")])).size, 42);

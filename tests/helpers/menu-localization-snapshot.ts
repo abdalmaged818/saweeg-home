@@ -4,7 +4,7 @@ import { products } from "../../src/menu/data/products.ts";
 import { extras } from "../../src/menu/data/extras.ts";
 import { categories } from "../../src/menu/data/categories.ts";
 import { branches } from "../../src/menu/data/branches.ts";
-import { haramMenuItems } from "../../src/menu/haram/data.ts";
+import { haramCatalogItems as haramMenuItems } from "../../src/menu/haram/data.ts";
 import { haramLocaleContent } from "../../src/menu/haram/locales.ts";
 import { sharedLocaleCatalogs } from "../../src/menu/i18n/catalog.ts";
 import { ar } from "../../src/menu/i18n/ar.ts";

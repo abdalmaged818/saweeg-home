@@ -6,7 +6,8 @@ import test from "node:test";
 import jsQR from "jsqr";
 import { products } from "../src/menu/data/products.ts";
 import { extras } from "../src/menu/data/extras.ts";
-import { haramMenuItems } from "../src/menu/haram/data.ts";
+// The Al-Haram catalog (every record, visible or hidden); what Al-Haram shows is tested in tests/branch-menu-updates.test.ts.
+import { haramCatalogItems as haramMenuItems } from "../src/menu/haram/data.ts";
 import { canonicalProductImages } from "../src/menu/data/catalog-images.ts";
 import { sharedNameFor } from "../src/menu/i18n/catalog.ts";
 import { contentLocales, productCopy, productCopyFor, retiredCopyKeys, servingByBranch } from "../src/menu/content/product-copy.ts";
@@ -117,7 +118,9 @@ test("prices and availability are the production values; only the approved coffe
   assert.deepEqual(now, { ...fixture.pricesBefore, ...added });
   assert.equal(now["product:talbinah-ice-cream"], 14, "production ice-cream cup price, not column E");
   assert.equal(now["product:talbinah-matcha"], 22, "production matcha price, not column E");
-  assert.deepEqual(branchesNow, { ...fixture.branchesBefore, "extra:coffee-of-the-day-bustan": [], "extra:coffee-of-the-day-hot": ["bustan"], "extra:coffee-of-the-day-cold": ["bustan"] });
+  // Branch menu updates (2026-12-13): availability only (Al-Bustan chocolate cups -> mango cups).
+  assert.deepEqual(branchesNow, { ...fixture.branchesBefore, "extra:coffee-of-the-day-bustan": [], "extra:coffee-of-the-day-hot": ["bustan"], "extra:coffee-of-the-day-cold": ["bustan"],
+    "product:chocolate-ice-cream-cup": [], "product:mixed-ice-cream-cup": [], "product:mango-ice-cream-cup": ["maqsed", "bustan"], "product:mixed-mango-ice-cream-cup": ["maqsed", "bustan"] });
 });
 
 test("story, closing card and dialog labels exist in all ten languages; Arabic is the approved copy", () => {

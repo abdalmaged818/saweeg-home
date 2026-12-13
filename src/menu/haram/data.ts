@@ -1,4 +1,4 @@
-import type { HaramMenuItem } from "./types.ts";
+import type { HaramItemId, HaramMenuItem } from "./types.ts";
 
 // The fourth argument is the explicit image reference (a key of canonicalProductImages). Whether the
 // card shows a photograph is decided only by that registry entry; there is no per-item image flag.
@@ -12,7 +12,9 @@ const item = (
 // The single Al Haram price and availability source for every Al-Haram locale (public and iPad).
 // Prices of products shared with Al-Maqsad/Bustan are still also recorded in data/products.ts;
 // price consolidation is separate work (see docs/menu-technical-guide.md).
-export const haramMenuItems: HaramMenuItem[] = [
+// haramCatalogItems keeps EVERY Al-Haram record (id, price, image key; names, descriptions and photos stay in
+// their own files). What Al-Haram shows is haramMenuItems: the catalog minus haramHiddenItemIds below.
+export const haramCatalogItems: HaramMenuItem[] = [
   item("talbinah-ice-cream-cup", "iceCream", 14, "talbinah-ice-cream-cup"),
   item("chocolate-ice-cream-cup", "iceCream", 14, "chocolate-ice-cream-cup"),
   item("mixed-ice-cream-cup", "iceCream", 14, "mixed-ice-cream-cup"),
@@ -49,3 +51,13 @@ export const haramMenuItems: HaramMenuItem[] = [
   item("sachet-box", "boxes", 68, "sachet-box"),
   item("date-tart-box", "boxes", 51, "date-tart-box")
 ];
+
+/**
+ * Records kept in the catalog but not offered at Al-Haram (public and iPad, every language). To offer one
+ * again, remove its id here; nothing else needs restoring.
+ *   madini-crepe-cheese, madini-crepe-signature: hidden at Al-Haram (owner request, 2026-12-13).
+ */
+export const haramHiddenItemIds: readonly HaramItemId[] = ["madini-crepe-cheese", "madini-crepe-signature"];
+
+/** What Al-Haram shows: every renderer (public and iPad) reads this list. */
+export const haramMenuItems: HaramMenuItem[] = haramCatalogItems.filter((entry) => !haramHiddenItemIds.includes(entry.id));

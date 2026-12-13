@@ -336,6 +336,56 @@ try {
     await context.close();
   }
 
+  // 11. Branch menu updates (2026-12-13): the visible lists, not only the configuration.
+  for (const route of ["/menu/?branch=bustan", "/menu/en/?branch=bustan", "/menu/ipad/bustan/ar/", "/menu/ipad/bustan/en/"]) {
+    const { page, context, errors } = await open(route, viewports.air);
+    const state = await page.evaluate(() => ({
+      ids: [...document.querySelectorAll("[data-catalog-id]")].map((card) => card.dataset.catalogId),
+      iceCream: [...document.querySelectorAll("[data-catalog-id*='ice-cream']")].map((card) => ({ id: card.dataset.catalogId, price: card.querySelector("[class*='price']:not([class*='addition'])").textContent, addition: card.querySelector(".menu-addition")?.textContent.replace(/\s+/g, " ").trim() ?? null, photo: card.querySelector("img")?.dataset.productImage ?? card.querySelector("img")?.dataset.pendingImage ?? null }))
+    }));
+    assert.deepEqual(state.iceCream.map((card) => card.id), ["talbinah-ice-cream-cup", "mango-ice-cream-cup", "mixed-mango-ice-cream-cup"], route);
+    for (const card of state.iceCream) {
+      assert.match(card.price, /14/); assert.match(card.addition, /\+/); assert.match(card.addition, /2/);
+      assert.equal(card.photo, `${card.id}-2026-12.webp`, route + " " + card.id + " photograph");
+    }
+    assert.equal(state.ids.filter((id) => /chocolate|biscuit|cone/.test(id)).length, 0, route + ": no chocolate, cone or biscuit");
+    assert.deepEqual(state.ids.filter((id) => id.startsWith("coffee-of-the-day")), ["coffee-of-the-day-hot", "coffee-of-the-day-cold"]);
+    for (const id of ["mango-ice-cream-cup", "mixed-mango-ice-cream-cup", "coffee-of-the-day-hot", "coffee-of-the-day-cold"]) {
+      await openDialog(page, id);
+      const dialog = await page.evaluate(() => ({ description: document.querySelector(".pe-dialog__description")?.textContent, image: document.querySelector(".pe-dialog__image")?.dataset.productImage ?? null, addition: Boolean(document.querySelector(".pe-dialog__addition")) }));
+      assert.equal(dialog.description, productCopyFor(id, route.includes("/en/") ? "en" : "ar", "bustan").description, route + " " + id + " description");
+      assert.equal(dialog.addition, id.includes("ice-cream"));
+      await page.keyboard.press("Escape");
+      await page.waitForFunction(() => !document.querySelector("dialog.pe-dialog"));
+    }
+    assert.deepEqual(errors, []);
+    pass("branch-updates-bustan");
+    await context.close();
+  }
+  for (const locale of ["ar", "en", "ur", "id", "bn", "tr", "fa", "fr", "ms", "ru"]) {
+    for (const route of [`/menu/haram/${locale}/`, `/menu/ipad/haram/${locale}/`]) {
+      const { page, context } = await open(route, viewports.air);
+      const state = await page.evaluate(() => ({
+        crepes: document.querySelectorAll("[data-catalog-id^='madini-crepe'], [data-product-id^='madini-crepe']").length,
+        cards: document.querySelectorAll("[data-catalog-id]").length,
+        desserts: document.querySelectorAll("[data-catalog-id='lotus-cheesecake']").length,
+        categories: document.querySelectorAll(".haram-category, .sm-section").length,
+        emptySections: [...document.querySelectorAll(".haram-category, .sm-section")].filter((section) => !section.querySelector("[data-catalog-id]")).length
+      }));
+      assert.equal(state.crepes, 0, route + ": no Madini crepe"); assert.equal(state.cards, 33, route); assert.equal(state.desserts, 1);
+      assert.equal(state.categories, 5, route + ": all five categories stay"); assert.equal(state.emptySections, 0, route + ": no empty section");
+      pass("branch-updates-haram");
+      await context.close();
+    }
+  }
+  for (const route of ["/menu/?branch=maqsed", "/menu/ipad/maqsed/en/"]) {
+    const { page, context } = await open(route, viewports.air);
+    const ids = await page.evaluate(() => [...document.querySelectorAll("[data-catalog-id*='ice-cream']")].map((card) => card.dataset.catalogId));
+    assert.deepEqual(ids, ["talbinah-ice-cream-cup", "mango-ice-cream-cup", "mango-ice-cream-biscuit", "mixed-mango-ice-cream-cup", "mixed-mango-ice-cream-biscuit"], route + " unchanged");
+    pass("branch-updates-maqsed");
+    await context.close();
+  }
+
   report.ok = true;
   console.log(JSON.stringify({ engine, checks: report.checks, sections: report.sections }));
 } finally {

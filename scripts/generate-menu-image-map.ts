@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { canonicalProductImages } from "../src/menu/data/catalog-images.ts";
 import { products } from "../src/menu/data/products.ts";
 import { extras } from "../src/menu/data/extras.ts";
-import { haramMenuItems } from "../src/menu/haram/data.ts";
+import { haramCatalogItems as haramMenuItems } from "../src/menu/haram/data.ts";
 import { haramLocaleContent } from "../src/menu/haram/locales.ts";
 import { sharedItemText } from "../src/menu/i18n/catalog.ts";
 

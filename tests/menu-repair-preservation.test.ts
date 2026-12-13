@@ -1,3 +1,4 @@
+import { withApprovedBustanProductRows } from "./helpers/approved-branch-updates.ts";
 import { approvedPhotoFor, approvedSharedArabicName } from "./helpers/approved-photos-names.ts";
 import { withApprovedCoffeeRows } from "./helpers/approved-menu-redesign.ts";
 import assert from "node:assert/strict";
@@ -50,7 +51,12 @@ test("public Al-Maqsad and Bustan keep every product, name, price, photo and ext
           const key = products.find((product) => product.id === row.id)!.catalogId;
           return { ...row, name: language === "ar" ? approvedSharedArabicName(row.id, row.name) : row.name, image: approvedPhotoFor(key)?.file ?? row.image };
         });
-        assert.deepEqual(sorted(rendered), sorted(approvedProducts), route + " products, names, prices and photos unchanged");
+        // Branch menu updates (2026-12-13): at Al-Bustan the chocolate cups become the Al-Maqsad mango cups.
+        const maqsedRows = before[`/menu/${language === "en" ? "en/" : ""}?branch=maqsed`].products;
+        const expectedProducts = branch === "bustan"
+          ? withApprovedBustanProductRows(approvedProducts, (id) => { const row = maqsedRows.find((entry) => entry.id === id)!; return { ...row, name: language === "ar" ? approvedSharedArabicName(id, row.name) : row.name, image: approvedPhotoFor(id)?.file ?? row.image }; })
+          : approvedProducts;
+        assert.deepEqual(sorted(rendered), sorted(expectedProducts), route + " products, names, prices and photos unchanged");
         const branchExtras = extras.filter((extra) => extra.branches.includes(branch));
         assert.deepEqual(extraCards.map((row) => (row as HTMLElement).dataset.extraId), branchExtras.map((extra) => extra.id), route + " extras in order");
         // Menu redesign release: the Al-Bustan coffee-of-the-day row is now the hot and the cold row.
