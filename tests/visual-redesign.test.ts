@@ -16,17 +16,25 @@ test('visual redesign preserves every protected production source and product as
 });
 
 test('redesign retains one semantic palette and approved readable contrast pairs', () => {
-  const source = read('src/styles/tokens.css');
+  // Color system release (2026-12-13): tokens resolve through var() chains to the approved --sw-* values.
+  const source = read('src/styles/tokens.css').replace(/\[data-sw-theme="night"\] \{[^}]*\}/, '');
+  const resolve = (token: string, depth = 0): string => {
+    const value=[...source.matchAll(new RegExp('(?:^|\\n)\\s*'+token+':\\s*([^;]+);','g'))].at(-1)?.[1].trim();
+    assert(value && depth < 10, token);
+    const reference=value.match(/^var\((--[a-z0-9-]+)\)$/);
+    return reference ? resolve(reference[1], depth+1) : value;
+  };
   const color = (token: string): number[] => {
-    const value=source.match(new RegExp(token+':\\s*#([0-9a-f]{6});','i'))?.[1];
+    const value=resolve(token).match(/^#([0-9a-f]{6})$/i)?.[1];
     assert(value, token);
     return [0,2,4].map(index=>parseInt(value.slice(index,index+2),16)/255);
   };
   const luminance = (rgb: number[]): number => rgb.map(value=>value<=0.04045 ? value/12.92 : ((value+0.055)/1.055)**2.4).reduce((sum,value,index)=>sum+value*[0.2126,0.7152,0.0722][index],0);
   for(const [foreground,background] of [
-    ['--color-text','--color-ivory'],['--color-secondary','--color-white'],['--color-secondary','--color-ivory'],
-    ['--color-gold-text','--color-ordering-card'],['--color-olive-hover','--color-menu-card'],
-    ['--color-ivory','--color-olive'],['--color-on-olive-secondary','--color-olive'],['--color-text','--color-gold']
+    ['--text','--page-bg'],['--text-secondary','--surface'],['--text-soft','--page-bg'],['--price','--surface'],
+    ['--color-gold-text','--color-ordering-card'],['--button-primary-text','--button-primary'],['--sw-nav-text','--sw-header-bg'],
+    ['--sw-chip-text-selected','--sw-chip-bg-selected'],['--sw-footer-text','--sw-footer-bg'],['--sw-footer-heading','--sw-footer-bg'],
+    ['--sw-addon-price','--sw-bg-section-soft'],['--sw-announce-text','--sw-announce-bg'],['--button-gold-text','--button-gold']
   ]) {
     const values=[luminance(color(foreground)),luminance(color(background))].sort((a,b)=>b-a);
     assert((values[0]+0.05)/(values[1]+0.05)>=4.5,`${foreground} on ${background}`);

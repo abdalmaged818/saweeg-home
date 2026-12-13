@@ -154,10 +154,10 @@
 
 .category-navigation { position: sticky; top: var(--menu-sticky-top, var(--header-height)); z-index: 20; display: flex; gap: 8px; overflow-x: auto; padding-block: 10px; margin-block-end: 28px; background: var(--page-bg); }
 
-.category-navigation a { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); font-size: 0.9375rem; }
+.category-navigation a { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--sw-chip-border); border-radius: 12px; background: var(--sw-chip-bg); color: var(--sw-chip-text); font-size: 0.9375rem; }
 
-/* Selected category: the same clear olive/white state as the Al-Haram menus (authoritative tokens). */
-.category-navigation a[aria-current="true"] { border-color: var(--color-olive); background: var(--color-olive); color: var(--color-white); font-weight: 600; }
+/* Selected category: the approved selected-chip colors, as on the Al-Haram and iPad menus. */
+.category-navigation a[aria-current="true"] { border-color: var(--sw-chip-bg-selected); background: var(--sw-chip-bg-selected); color: var(--sw-chip-text-selected); font-weight: 600; }
 .category-navigation a:focus-visible { outline: 2px solid var(--color-primary-dark); outline-offset: 2px; }
 
 /* Header and footer come from the shared chrome (src/styles/chrome.css); the menu keeps no overrides. */

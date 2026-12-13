@@ -68,14 +68,14 @@
 }
 
 .button-outline {
-  border-color: var(--border-strong);
-  background: var(--surface);
-  color: var(--text);
+  border-color: var(--sw-btn-secondary-border);
+  background: var(--sw-btn-secondary-bg);
+  color: var(--sw-btn-secondary-text);
 }
 
 .button-outline:hover {
   background: var(--button-secondary-hover);
-  color: var(--color-olive-hover);
+  color: var(--sw-btn-secondary-text);
 }
 
 .button-soft {
@@ -85,18 +85,18 @@
 }
 
 .button-soft:hover {
-  border-color: var(--saweeg-green);
+  border-color: var(--sw-btn-secondary-border);
   background: var(--button-secondary-hover);
-  color: var(--color-olive-hover);
+  color: var(--sw-btn-secondary-text);
 }
 
 .button-light {
-  background: var(--color-icon-tile);
-  color: var(--saweeg-green-dark);
+  background: var(--sw-btn-accent-bg);
+  color: var(--sw-btn-accent-text);
 }
 
 .button-light:hover {
-  background: var(--button-secondary-hover);
+  background: var(--sw-btn-accent-bg-hover);
 }
 
 .button-on-dark {
@@ -178,7 +178,7 @@ html[dir="rtl"] .button-icon {
 }
 
 .destination-card--menu p {
-  color: var(--color-olive-hover);
+  color: var(--sw-text-secondary);
 }
 
 .destination-card--delivery {
@@ -191,7 +191,7 @@ html[dir="rtl"] .button-icon {
 }
 
 .destination-card--delivery p {
-  color: var(--color-olive-hover);
+  color: var(--sw-text-secondary);
 }
 
 .destination-card--store .button-light {
@@ -440,7 +440,7 @@ html[dir="rtl"] .button-icon {
   object-position: 50% 58%;
 }
 
-.icon-chip { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--surface-soft); color: var(--color-olive); }
+.icon-chip { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--sw-card-icon-bg); color: var(--sw-card-icon); }
 
 .icon-chip .icon { width: 22px; height: 22px; }
 
@@ -448,7 +448,7 @@ html[dir="rtl"] .button-icon {
 
 .destination-card--store h3 { color: var(--color-ivory); }
 
-.destination-card--menu .icon-chip, .destination-card--delivery .icon-chip { background: var(--surface); }
+.destination-card--menu .icon-chip, .destination-card--delivery .icon-chip { background: var(--sw-card-icon-bg); }
 
 .branch-card__heading { display: flex; align-items: center; gap: 12px; }
 

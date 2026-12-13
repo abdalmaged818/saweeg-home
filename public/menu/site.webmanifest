@@ -6,8 +6,8 @@
 "start_url": "/menu/",
 "scope": "/menu/",
 "display": "standalone",
-"theme_color": "#F4F1EC",
-"background_color": "#F4F1EC",
+"theme_color": "#F6F4EE",
+"background_color": "#F6F4EE",
 "icons": [
 {
 "src": "/menu/assets/brand/favicon-saweeg-202609-192.png",

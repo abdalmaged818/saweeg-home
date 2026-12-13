@@ -198,7 +198,8 @@ try {
   {
     const { page, context } = await open("/menu/en/?branch=bustan", viewports.phone, { abortImages: true });
     await page.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } scrollTo(0, 0); });
-    await page.waitForTimeout(400);
+    // Every aborted photo has fired its error event (WebKit can report the last ones a little later).
+    await page.waitForFunction(() => !document.querySelector(".product-card__media"), null, { timeout: 10000 });
     const state = await page.evaluate(() => ({
       media: document.querySelectorAll(".product-card__media").length,
       failed: document.querySelectorAll("[data-image-state='failed']").length,

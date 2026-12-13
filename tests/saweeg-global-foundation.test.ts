@@ -142,6 +142,10 @@ test("all baseline production source, assets, menus, prices and routes stay byte
   assert(redesignRun>=0);assert.equal(repairSteps[redesignRun].run,"node tests/product-experience-browser.mjs");
   assert.equal(repairSteps[redesignRun+1].name,"Menu redesign browser checks (WebKit engine, not a physical iPad)");assert.equal(repairSteps[redesignRun+1].run,"node tests/product-experience-browser.mjs");
   assert.equal(repairSteps[redesignRun+2].name,"Save menu redesign screenshots and report");assert.equal(repairSteps[redesignRun+2].with?.path,"test-results/product-experience");
+  // Color system release: exactly one added step, directly after the menu redesign evidence upload.
+  const colorRun=repairSteps.findIndex(step=>step.name==="Saweeg digital color system (computed colors, Chromium)");
+  assert.equal(colorRun,redesignRun+3);assert.equal(repairSteps[colorRun].run,"node tests/color-system-browser.mjs");
+  repairSteps.splice(colorRun,1);
   repairSteps.splice(redesignRun,3);
   assert.equal(currentBrowser.jobs.browser["runs-on"],"ubuntu-24.04");currentBrowser.jobs.browser["runs-on"]="ubuntu-latest";assert.deepEqual(currentBrowser,previousBrowser);
 });

@@ -180,7 +180,8 @@ try {
       assert.deepEqual(state.anchors, [`/menu/ipad/${branch}/`, `/menu/ipad/${branch}/`], "no links to other branches, the public site, the store or social channels");
       assert.equal(state.publicChrome, 0); assert.equal(state.duplicateBranding, 0, "no repeated logo or branch heading below the header");
       assert.equal(state.vat, 1, "VAT notice once");
-      assert.deepEqual(state.selected, { background: "rgb(92, 99, 81)", color: "rgb(255, 255, 255)" }, "selected category olive/white");
+      // Color system release (2026-12-13): approved selected chip (#3D493C with #FFFFFF text).
+      assert.deepEqual(state.selected, { background: "rgb(61, 73, 60)", color: "rgb(255, 255, 255)" }, "selected category approved colors");
       assert.equal(state.textCardsWithMedia, 0, "text-only cards have no image frame");
       // Real font evidence: the script's own WOFF2 file was downloaded and the face is loaded.
       const fonts = fontRequests(requests);

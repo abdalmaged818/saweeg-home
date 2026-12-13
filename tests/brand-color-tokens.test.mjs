@@ -15,42 +15,32 @@ const styleFiles = (directory) =>
     return entry.isFile() && entry.name.endsWith(".css") ? [absolute] : [];
   });
 
-test("the canonical Saweeg tokens contain the approved palette", () => {
+test("the canonical Saweeg tokens contain the approved digital color system exactly", () => {
+  // docs/brand/Saweeg-Digital-Colors.css is the owner-approved file (2026-12-13), stored unchanged.
+  const approved = fs.readFileSync(path.join(projectRoot, "docs", "brand", "Saweeg-Digital-Colors.css"), "utf8");
   const tokens = fs.readFileSync(tokenFile, "utf8");
-  const expected = {
-    "--color-ivory": "#f4f1ec",
-    "--color-olive": "#5c6351",
-    "--color-primary-dark": "#344331",
-    "--color-icon-tile": "#d3c19f",
-    "--color-bg-soft": "#faf8f4",
-    "--color-gold": "#c4a972",
-    "--color-white": "#ffffff",
-    "--color-text": "#2d312a",
-    "--color-olive-hover": "#46513f",
-    "--color-secondary": "#5f685a",
-    "--color-menu-card": "#e4e7df",
-    "--color-ordering-card": "#f0e7d6",
-    "--color-gold-text": "#725a2f",
-    "--color-border": "#dcded5",
-    "--color-input-border": "#858b7c",
-    "--color-on-olive-secondary": "#dce0d5",
-    "--color-error": "#9b3a32",
-    "--color-error-surface": "#faece9",
-    "--color-storefront-ink": "#1d211a",
-    "--color-storefront-gold-tint": "#f3ecdd",
-    "--color-storefront-button-hover": "#4b5242",
-    "--color-product-media": "#faf5ee",
-    "--color-sabtiya-green": "#46594f",
-    "--color-sabtiya-gold": "#ba9861",
-    "--color-sabtiya-ivory": "#e9e5db",
-    "--color-sabtiya-ink": "#28352f",
-    "--color-sabtiya-neutral": "#dedacd",
-    "--color-sabtiya-gold-text": "#d3c19f"
-  };
-
-  for (const [token, color] of Object.entries(expected)) {
+  const declarations = (source) => [...source.matchAll(/(--sw-[a-z0-9-]+):\s*([^;]+);/gi)].map((match) => [match[1], match[2].trim()]);
+  const approvedDeclarations = declarations(approved);
+  assert.ok(approvedDeclarations.length > 250);
+  // Every approved declaration (light and night blocks, in order) is in the token source, value for value.
+  assert.deepEqual(declarations(tokens), approvedDeclarations);
+  for (const [token, value] of [["--sw-brand-primary-green", "#515E50"], ["--sw-brand-dark-green", "#3D493C"], ["--sw-brand-barley-gold", "#CEB585"], ["--sw-brand-talbinah-beige", "#E9E5DB"]]) {
+    assert.match(tokens, new RegExp(`${token}:\\s*${value};`));
+  }
+  // Component token names carry no color of their own: each refers to an approved --sw-* role.
+  for (const token of ["--color-ivory", "--color-olive", "--color-primary-dark", "--color-icon-tile", "--color-bg-soft", "--color-gold", "--color-white", "--color-text",
+    "--color-olive-hover", "--color-secondary", "--color-menu-card", "--color-ordering-card", "--color-gold-text", "--color-border", "--color-input-border",
+    "--color-on-olive-secondary", "--color-error", "--color-error-surface", "--color-storefront-ink", "--color-storefront-gold-tint", "--color-storefront-button-hover",
+    "--color-product-media", "--page-bg", "--surface", "--text", "--border", "--button-primary", "--button-primary-text", "--price"]) {
+    assert.match(tokens, new RegExp(`\\n\\s*${token}:\\s*var\\(--sw-[a-z0-9-]+\\);`), token);
+  }
+  // The separate Sabtiya campaign palette is unchanged.
+  for (const [token, color] of Object.entries({ "--color-sabtiya-green": "#46594f", "--color-sabtiya-gold": "#ba9861", "--color-sabtiya-ivory": "#e9e5db", "--color-sabtiya-ink": "#28352f", "--color-sabtiya-neutral": "#dedacd", "--color-sabtiya-gold-text": "#d3c19f" })) {
     assert.match(tokens, new RegExp(`${token}:\\s*${color};`, "i"));
   }
+  // No color value outside the approved file and the Sabtiya palette appears in the token source.
+  const allowed = new Set([...approved.matchAll(/#[0-9a-f]{6}\b/gi)].map((match) => match[0].toLowerCase()).concat(["#46594f", "#ba9861", "#e9e5db", "#28352f", "#dedacd", "#d3c19f"]));
+  for (const [hex] of tokens.matchAll(/#[0-9a-f]{3,8}\b/gi)) assert.ok(allowed.has(hex.toLowerCase()), `unapproved color ${hex}`);
   assert.match(fs.readFileSync(menuTokenFile, "utf8"), /@import "\.\.\/\.\.\/styles\/tokens\.css"/);
 });
 

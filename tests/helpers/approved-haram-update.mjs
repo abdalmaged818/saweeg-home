@@ -39,7 +39,7 @@ export const approvedHaramSourceTransition = {
     "7e8eb50c9b507b3027f2aeb409c7b84dedc62be87c1ed4a3ca5d18156a4aa952"
   ],
 };
-export const approvedMenuDataHashes = {"src/menu/data/products.ts":"75ef1adaa392267cab199bde347fda68b28f40b85a24cddce8a44f9e82a48555","src/menu/data/extras.ts":"d8af965722e04e93e24197a9ce48c5382e5f05ca24b858a8cba5af7c3e4af2a4","src/menu/haram/data.ts":"3f336420dedf58d5b5f801e25edfcf2e9700996d86ec166a3bf559b1506471f2","src/menu/haram/locales.ts":"b8b38b07965e86c2edf68cd29e26adb1c8324e6f4632821d27d01d62dcfd02b6","src/menu/haram/types.ts":"2f8fc1193d7243a4ec2e773b4f88da8f687082915e25b0a29f14c29dc70e9b60","src/menu/data/catalog-images.ts":"17ad44e6933c7d84da2f0934fc747c2183ae172bf77326cf02976a5f4e743211","src/menu/i18n/catalog.ts":"ad0febfb17cd2d25d05126369af3e104ed4ff9389aa7a1bb6639642a8dc1db7a","src/menu/i18n/ids.ts":"aad4eb45a66fb212ed14e82503d36ffafbadd291e5ba32c261fbbe4acc093da9","src/menu/haram/render.ts":"7310b804a66bedb3be3eaad428db906c36faed53e4ffa6eeaa27bfa0e7c8a1e8","src/menu/templates/menu-page.ts":"b2e6adfb0600af7bf4b690f8b28c2645d07658dbd6e45614561a3859e81b3bb3","src/styles/components.css":"49a54ce51695b0867a34a5e46e97ca74cba38787063c5ccff2fbebaf05eb8580","src/menu/i18n/ice-cream-additions.ts":"2fbd4799be5ccef30c18e68dd8146bc9ac5bd22eed725302ebe9b14efe8d7f6e"};
+export const approvedMenuDataHashes = {"src/menu/data/products.ts":"75ef1adaa392267cab199bde347fda68b28f40b85a24cddce8a44f9e82a48555","src/menu/data/extras.ts":"d8af965722e04e93e24197a9ce48c5382e5f05ca24b858a8cba5af7c3e4af2a4","src/menu/haram/data.ts":"3f336420dedf58d5b5f801e25edfcf2e9700996d86ec166a3bf559b1506471f2","src/menu/haram/locales.ts":"b8b38b07965e86c2edf68cd29e26adb1c8324e6f4632821d27d01d62dcfd02b6","src/menu/haram/types.ts":"2f8fc1193d7243a4ec2e773b4f88da8f687082915e25b0a29f14c29dc70e9b60","src/menu/data/catalog-images.ts":"17ad44e6933c7d84da2f0934fc747c2183ae172bf77326cf02976a5f4e743211","src/menu/i18n/catalog.ts":"ad0febfb17cd2d25d05126369af3e104ed4ff9389aa7a1bb6639642a8dc1db7a","src/menu/i18n/ids.ts":"aad4eb45a66fb212ed14e82503d36ffafbadd291e5ba32c261fbbe4acc093da9","src/menu/haram/render.ts":"7310b804a66bedb3be3eaad428db906c36faed53e4ffa6eeaa27bfa0e7c8a1e8","src/menu/templates/menu-page.ts":"b2e6adfb0600af7bf4b690f8b28c2645d07658dbd6e45614561a3859e81b3bb3","src/styles/components.css":"fc3bbb2c899506dd495b65721c0364ff584e83b19bea1a19e6de2769f5e55593","src/menu/i18n/ice-cream-additions.ts":"2fbd4799be5ccef30c18e68dd8146bc9ac5bd22eed725302ebe9b14efe8d7f6e"};
 // BEGIN menu-technical-repair
 // Exact reviewed source changes of the menu technical repair release (fix/menu-technical-repairs).
 // [hash on main before the repair, hash after]; see docs/menu-repair-report.md. No wildcard.
@@ -153,6 +153,53 @@ export const approvedBranchUpdatesTransition = {
   "scripts/verify-unified-build.mjs": ["f052de991052f447eae9bd395f2337eef9858f066dedff9b47a78f0ebfdbd2e2", "e881923395cae297705ac881849e999240c128d9bf811b464a763887c953b210"]
 };
 // END branch-updates
+// BEGIN color-system
+// Exact reviewed source changes of the Saweeg digital color system (style/saweeg-digital-color-system, 2026-12-13):
+// [hash on main 566eac5 before, hash after]; colors only, see docs/menu-technical-guide.md section 21. No wildcard.
+// The menu data files of this release (none: colors only) use the exact
+// hashes in approvedMenuDataHashes above.
+export const approvedColorSystemTransition = {
+  ".github/workflows/sabtiya-browser.yml": ["35fced160d475d9c19c236fd16eb0748391a8d833a7130b1dc2c8c937497e0cf", "73e2976fd2a401ed3b0dd812a8651bb079a8cf20541390f266d6e41bc2c9f719"],
+  "menu/404.html": ["082b743781349adb2e1ca650488a304929a5427f0168222d2725547b409b3490", "85ac8af97b71b25d2931ec170267051077dd033bd9b8a7fe26bf37f80e6dbb50"],
+  "menu/en/index.html": ["e7daee86b24a60c2504b39913ca27c591fa4bcbac5b59e2c67db2d0b8d69ef24", "fc7279f8819a0561e343a1030da12240d539cf929ea31f2f0396ffa36e3d4334"],
+  "menu/haram/404.html": ["aae528dbcaf984cad412f2e7e9c8ed64f18493512302d61be952d0d44c8f2835", "f367d444145cd8c37f2bfcbf3b3aa81856f08e61a0d21b2561ad9058ef70dfaf"],
+  "menu/haram/ar/index.html": ["f9810ddba39c7b04f9884a18a0bf60b9e0dff8ed5f7affa527c85803e9b044aa", "c7a1559e8027e0f15aabe18d0e95d9d99031d802759f202675e7ec69693075c5"],
+  "menu/haram/bn/index.html": ["357ca1cde4ff4528e0932111db3aa2dd520a98916c7a8d2215ce21e4599b88d5", "761f31bb18407b2c9dc1ab92088cd643d6045b6361ab51e1aee971513f5ff508"],
+  "menu/haram/en/index.html": ["68406a4d33a9e401f3109cdff4bdb4a3d729405e7d23f653b76a1a200b9c59a0", "f367f9a55308539afe612a614dbbe241d6bd4770f7489f087c0ddcd22c2e7423"],
+  "menu/haram/fa/index.html": ["2d20bccad3eaa409cabee58307fdfd706ad8011c0083b35eb1d4ba1efb502b00", "116006b41dc3d2af637688643dfd040fdfd4936590ba693c82ff89fbe885c14a"],
+  "menu/haram/fr/index.html": ["2623d16b058add84b625ebd7e0e025ba86118c563558580a906a230ad6c1c3e8", "85f10b6b0bddc0fa041fb6eedb2898cd2a4c3b7d0ef109d402af0f1cb771d976"],
+  "menu/haram/id/index.html": ["47606e88c969bd522dbd20229b9eb9456d379643acf337210f4efe4698c1aab7", "b61951782c1a7bf9da615f33468c45c59a1f015841f6e0673f5b7f48077afaad"],
+  "menu/haram/index.html": ["aae528dbcaf984cad412f2e7e9c8ed64f18493512302d61be952d0d44c8f2835", "f367d444145cd8c37f2bfcbf3b3aa81856f08e61a0d21b2561ad9058ef70dfaf"],
+  "menu/haram/ms/index.html": ["ce6a66235dcbe49bf8cd5aa964f2794f0be446fb0a9a58bcb8fb3b89d37eca64", "9018607a0f992dd4c792bea35baaa9ce94d6f6114536ea3e0ceca6b991272c95"],
+  "menu/haram/ru/index.html": ["5af2ddc0d49a8a74a7fbddbe7029f2854a5a0f22e76f2f00e677fbcf619abc0a", "3af85fc644791cae7820afb53f2350747565bbf0ffdf6624c32b8bb507085be2"],
+  "menu/haram/tr/index.html": ["69ca73933aa040ae479d4b8163111f0d477999aa72591062e7a46e345adac96a", "cf5f7dcec4d3277e4fd21bf3ba9b6292d36983ba482f7ddfb98a500eeefeadd9"],
+  "menu/haram/ur/index.html": ["db9ba7e0f9471435de5b7abeb2b39623611955119a5ffcc498dcb8a266696e75", "c7f28f2fc029fd2429eda063416825b13b3d20fa4cc7bbbded1db8d0c588c04e"],
+  "menu/index.html": ["c4c29e95636e7fa0e1ec045afbf8a3ecd6501fe46945e94e59507adacd606aca", "d28def31a2c95bc402a54f8f72de17cce312553f4c9e429245d1676bb2c3388d"],
+  "public/assets/brand/logo-saweeg.svg": ["d3c1c4c58088a01487563701a7a4da4ba9a29f8ce24a88c3e5a8508e2225bc86", "e336981f1cce2d8b525f56939676efbf3e7ac5c4e84b6935d45e5358b0d20294"],
+  "public/assets/brand/saweeg-pattern.svg": ["fd74fab69c13d0f6de250eb92614ab0d8daec02b1353d199f163a99cdfd0cb7e", "99cb2292985ad75128d280df993c1c37313c322eebb0e2a2bb63d2ad30e5cdc5"],
+  "public/assets/brand/saweeg-star.svg": ["ee9b320b708e16fdb02e33b19d799224c1e1a5230642e1d53a0e10045025e504", "5599ea297e7bed8e27dc9db433b829261a56e439d512e6b5a78cde4d4dc25e25"],
+  "public/favicon.svg": ["25abf464ac999d3edc62d0450441417082aed2e4b1472e45084c5ae2edd1a9c7", "c68a9f5980e7722cc4723ecd875832befef3a6f28353529b145d0bf45ded0fd0"],
+  "public/menu/assets/brand/favicon.svg": ["39598291e471098836c94bdf4601a97092b2593c8045ccde0da4527a73fa9a69", "100fc0c57f10086dd20a57df73d0ec78a4cc96e5c37cb6c00e5efd25f88e3d24"],
+  "public/menu/assets/brand/logo-saweeg.svg": ["d3c1c4c58088a01487563701a7a4da4ba9a29f8ce24a88c3e5a8508e2225bc86", "e336981f1cce2d8b525f56939676efbf3e7ac5c4e84b6935d45e5358b0d20294"],
+  "public/menu/favicon.svg": ["25abf464ac999d3edc62d0450441417082aed2e4b1472e45084c5ae2edd1a9c7", "c68a9f5980e7722cc4723ecd875832befef3a6f28353529b145d0bf45ded0fd0"],
+  "public/menu/site.webmanifest": ["606abf74cea43bc8e85cfd1d9f943b239819b4146fc40adc8f0ada73126c2999", "89b983cf84b6869b0a6cf8da6483fa9b0972c7b97194fd69b5d28f0a26d34d6f"],
+  "public/site.webmanifest": ["7844f97f340913d191b421ce57d348ab67f5ddf6e5acafbb64ed8dbfc3de544c", "e4982bdae86dafdf58c5d6029c3f25a08fc12453350f144f408b757a9eb7bbfc"],
+  "scripts/generate-ipad-pages.ts": ["67eb8df63eb6857c41d754b38f397299a6aefce3c808e32a64c150582cbe3548", "48046d2b6fba17fb4504d553f186c6bac04afbc91bf248f184612029cb220788"],
+  "scripts/generate-pages.ts": ["2db7961225e7f5559436b9b06a84868c11784def612e0d1b86b5b132b1438ebf", "776b77e0eb287bcac055e130be521345fdcaafc756d155b67d49b1af46f9d2cc"],
+  "src/menu/haram/haram.css": ["af5096897c34d078ff98a87f08c5a59d14fb4e258a15333a97cf0536059cf218", "157b97acfa628c1f74ce553653b0838772cf39c44f00a9df9a3fee549889d4af"],
+  "src/menu/styles/base.css": ["4481bfed4b2b998107b38584d8b47cc8e3849ad9e2b622f95491e164d774ae0c", "38cf8b09db94f5eb419f1508b394f90fbc56eb5cff285d32b5534d04725963de"],
+  "src/menu/styles/components.css": ["0170ca9a818971512a0596996484678635c30e327209aca831d5165b1655a440", "9c92c67a685c0c544d7a8b4a4c60319899b5903822d2520a11fac56b30473c08"],
+  "src/menu/styles/ipad.css": ["65d1a4f48dc1b6f7367812b01a149eb8e0d5631721d956b34078f14cd9f72330", "cb69bdece795f60cb856592b6000f92b86fe5051801820a21de3122d33953fcd"],
+  "src/menu/styles/layout.css": ["6272be8c5733d8641868fcf0182649bcd4aac74b771200506b3772a7621945bd", "2bdc5bd7aff0ab88093658d70e9a6084fb41e463c5b7e6284c3454073b8b788f"],
+  "src/pages/document.ts": ["f24bed4cbb3d9550dfb3ce79c4b72274c275d7ae371efe7c2c28b0e896dd5b16", "a6790ff0adfa3f8089fead942b200aee5956b44eea301c6cdac58a308269b7b8"],
+  "src/saweeg-global/world.css": ["7957a1f4c4ef0c19798df2e0f3ad43427d50ec267434d1379e6749d1b0342763", "cf6c0e9bd82e12f1bc4c81e4aa1bae6ee3a31afc4fa9f5dd357d1dc9d8719ab4"],
+  "src/styles/chrome.css": ["f124fa53954522734eca446aa9ba543f819c0e583be43412d90a85cc96bd79cc", "c632eca4aaed395ed737bda24603b025b72ff7ce310850ddc29e9af8e3fd3a85"],
+  "src/styles/destination-gates.css": ["62eb4fadfa51861074c31128d3a7adaf9e4cdb7ec412b7a70fd092746d945be4", "fc56e145ddf9a1c271a3c47d9f18813b3e40bca7d0d6803d3c6594926144ec8a"],
+  "src/styles/menu-addition.css": ["5d84c12ae877171c36b2a2c231ff53964190924b5f1ab0cd0d0ca435d94d5473", "f2a6843c9f923c9af8fc22b6ab4604f13907e26b95f0e044764aee90180d8673"],
+  "src/styles/product-experience.css": ["66d29c16e4be5e030a2e889d0c1aeca64d31d984cf601e212fb1bba932def53b", "32b229e35c085dfb7d0501d4aff4604a781aae8fcf54bb36b3ddb2e1a7ca655a"],
+  "src/styles/tokens.css": ["cc9ff215f1b17bb9023df87e336ac377296eeb819adf7659efdf22bcd8a731f0", "aa47542f8ee7f1db3a117f3c16060d6a67f0dbf96ca56eaecdbe4e15bc73a5f4"]
+};
+// END color-system
 const approvedIpadBuildTransition={"package.json":["58727fe823253ca4fc813a0f9be44fbd7f6401fedb17249c571d142c76e18444","7c44606efae325aa54969a94248e317c1f4caceec17758832533e4e11785fffe"],"vite.config.ts":["b44b6640aaf1ebaf26972430b16f72e0a6c5d397ffe395a958932b856874d2e8","3ee4198be0c1c182535b5bf15c6dd47255f6d8060fd52b37a20d0d08036c9a66"],".github/workflows/global-v1-browser.yml":["432861ffa48e3f132bd7ed1fef697422bca06c9f04165237653dd5813bdcfe5e","000506773bcbbda54bdab17a53d7ada6d05618e07edfe1e90f369ec726964e19"],".github/workflows/sabtiya-browser.yml":["73892f8e6862857d1d9da93dfd7d7beade55eb02f79c00e9086c7ed2d15049da","cdbe4e17f9228f0e2d1fb8c7d2205ec8994d0661740d6a356988a85d6578fe30"]}; export const sourceDigest = bytes => createHash("sha256").update(bytes).digest("hex");
 export function approvedHaramSourceHash(file, originalHash) {
   const menuDataHash = approvedMenuDataHashes[file];
@@ -225,7 +272,14 @@ export function menuRedesignHash(file, beforeHash) {
 /** Branch menu updates (2026-12-13, feat/branch-menu-updates): exact reviewed transition only. */
 export function branchUpdatesHash(file, beforeHash) {
   const change=approvedBranchUpdatesTransition[file];
-  if(!change) return beforeHash;
+  if(!change) return colorSystemHash(file, beforeHash);
   assert.equal(beforeHash,change[0],file+": unexpected pre-branch-updates source");
+  return colorSystemHash(file, change[1]);
+}
+/** Saweeg digital color system (2026-12-13, style/saweeg-digital-color-system): exact reviewed transition only. */
+export function colorSystemHash(file, beforeHash) {
+  const change=approvedColorSystemTransition[file];
+  if(!change) return beforeHash;
+  assert.equal(beforeHash,change[0],file+": unexpected pre-color-system source");
   return change[1];
 }

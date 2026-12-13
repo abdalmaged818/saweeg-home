@@ -196,7 +196,7 @@ html[lang="ar"] .eyebrow {
 
 .button--secondary:hover {
   background: var(--button-secondary-hover);
-  color: var(--color-olive-hover);
+  color: var(--sw-text-secondary);
 }
 
 .button--text {
@@ -590,12 +590,12 @@ html[lang="ar"] .eyebrow {
 
 .store-card__body {
   margin: 0.7rem 0 0;
-  color: var(--color-olive-hover);
+  color: var(--sw-text-secondary);
 }
 
 .footer-wordmark {
   margin: 0;
-  color: var(--surface);
+  color: var(--sw-text-on-dark);
   font-size: 1.5rem;
   font-weight: 700;
 }
@@ -619,33 +619,33 @@ html[lang="ar"] .eyebrow {
 
 .footer-tagline {
   margin: 0.35rem 0 0;
-  color: var(--color-on-olive-secondary);
+  color: var(--sw-footer-text);
 }
 
 .footer-link {
   width: fit-content;
   min-height: 44px;
   padding-inline: 0;
-  color: var(--brand-beige);
+  color: var(--sw-footer-link);
 }
 
 .footer-link:hover {
-  color: var(--surface);
+  color: var(--sw-footer-link-hover);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
 .copyright {
   margin: 0;
-  border-block-start: 1px solid var(--color-on-olive-border);
+  border-block-start: 1px solid var(--sw-footer-divider);
   padding-block-start: 1.2rem;
-  color: var(--color-on-olive-secondary);
+  color: var(--sw-footer-copyright);
   font-size: 0.85rem;
 }
 
 .store-card :focus-visible,
 .site-footer :focus-visible {
-  outline-color: var(--color-ivory);
+  outline-color: var(--sw-focus-ring-on-dark);
   box-shadow: var(--focus-ring-on-dark);
 }
 
