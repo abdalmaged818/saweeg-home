@@ -4,7 +4,7 @@
 .destination-gates{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0;padding:0}
 .destination-gate{height:100%;min-height:100px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;position:relative;text-align:start;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface);box-shadow:var(--shadow-card);color:inherit;text-decoration:none;transition:border-color var(--transition),box-shadow var(--transition)}
 .destination-gate:hover{border-color:var(--color-olive);box-shadow:var(--shadow-hover)}
-.destination-gate .icon-chip{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--sw-card-icon-bg);color:var(--sw-card-icon)}
+.destination-gate .icon-chip{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--sw-color-section-bg);color:var(--sw-color-icon)}
 .destination-gate .icon-chip svg{width:24px;height:24px}
 .destination-gate__copy{display:grid;gap:2px}
 .destination-gate__copy strong{font-size:19px;line-height:1.4;color:var(--color-primary-dark)}

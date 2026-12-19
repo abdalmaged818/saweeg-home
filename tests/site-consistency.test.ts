@@ -96,8 +96,8 @@ test("selector and branch pages share the canonical header, compact footer and c
 });
 
 test("selected public categories use the same approved selected-chip tokens as the Al-Haram menus", () => {
-  // Color system release (2026-12-13): --sw-chip-bg-selected / --sw-chip-text-selected.
-  const selected = /a\[aria-current="true"\] \{ border-color: var\(--sw-chip-bg-selected\); background: var\(--sw-chip-bg-selected\); color: var\(--sw-chip-text-selected\);/;
+  // Winter color release (2026-12-19): the approved selected-state pair (selected border / bg / text).
+  const selected = /a\[aria-current="true"\] \{ border-color: var\(--sw-color-selected-border\); background: var\(--sw-color-selected-bg\); color: var\(--sw-color-selected-text\);/;
   assert.match(fs.readFileSync("src/menu/styles/layout.css", "utf8"), new RegExp("\\.category-navigation " + selected.source));
   assert.match(fs.readFileSync("src/menu/haram/haram.css", "utf8"), new RegExp("\\.haram-category-nav " + selected.source));
   for (const file of ["src/menu/styles/layout.css", "src/menu/styles/components.css"]) {

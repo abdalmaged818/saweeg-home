@@ -15,16 +15,17 @@ const styleFiles = (directory) =>
     return entry.isFile() && entry.name.endsWith(".css") ? [absolute] : [];
   });
 
-test("the canonical Saweeg tokens contain the approved digital color system exactly", () => {
-  // docs/brand/Saweeg-Digital-Colors.css is the owner-approved file (2026-12-13), stored unchanged.
-  const approved = fs.readFileSync(path.join(projectRoot, "docs", "brand", "Saweeg-Digital-Colors.css"), "utf8");
+test("the canonical Saweeg tokens contain the approved winter digital color system exactly", () => {
+  // docs/brand/06_Saweeg_Winter_Digital_Colors.css is the owner-approved winter file (2026-12-19), stored unchanged;
+  // it replaces the earlier Saweeg-Digital-Colors.css (2026-12-13) entirely.
+  const approved = fs.readFileSync(path.join(projectRoot, "docs", "brand", "06_Saweeg_Winter_Digital_Colors.css"), "utf8");
   const tokens = fs.readFileSync(tokenFile, "utf8");
   const declarations = (source) => [...source.matchAll(/(--sw-[a-z0-9-]+):\s*([^;]+);/gi)].map((match) => [match[1], match[2].trim()]);
   const approvedDeclarations = declarations(approved);
-  assert.ok(approvedDeclarations.length > 250);
-  // Every approved declaration (light and night blocks, in order) is in the token source, value for value.
+  assert.ok(approvedDeclarations.length === 98);
+  // Every approved declaration, in order, is in the token source, value for value; no other --sw-* is declared.
   assert.deepEqual(declarations(tokens), approvedDeclarations);
-  for (const [token, value] of [["--sw-brand-primary-green", "#515E50"], ["--sw-brand-dark-green", "#3D493C"], ["--sw-brand-barley-gold", "#CEB585"], ["--sw-brand-talbinah-beige", "#E9E5DB"]]) {
+  for (const [token, value] of [["--sw-brand-talbeenah-beige", "#F5E8D9"], ["--sw-brand-winter-terracotta", "#8C4638"], ["--sw-brand-dark-saweeg-green", "#3F4A3D"], ["--sw-brand-barley-gold", "#DEB37A"]]) {
     assert.match(tokens, new RegExp(`${token}:\\s*${value};`));
   }
   // Component token names carry no color of their own: each refers to an approved --sw-* role.
@@ -32,7 +33,7 @@ test("the canonical Saweeg tokens contain the approved digital color system exac
     "--color-olive-hover", "--color-secondary", "--color-menu-card", "--color-ordering-card", "--color-gold-text", "--color-border", "--color-input-border",
     "--color-on-olive-secondary", "--color-error", "--color-error-surface", "--color-storefront-ink", "--color-storefront-gold-tint", "--color-storefront-button-hover",
     "--color-product-media", "--page-bg", "--surface", "--text", "--border", "--button-primary", "--button-primary-text", "--price"]) {
-    assert.match(tokens, new RegExp(`\\n\\s*${token}:\\s*var\\(--sw-[a-z0-9-]+\\);`), token);
+    assert.match(tokens, new RegExp(`\\n\\s*${token}:\\s*var\\(--sw-(?:color-[a-z0-9-]+|gold-[0-9]+)\\);`), token);
   }
   // The separate Sabtiya campaign palette is unchanged.
   for (const [token, color] of Object.entries({ "--color-sabtiya-green": "#46594f", "--color-sabtiya-gold": "#ba9861", "--color-sabtiya-ivory": "#e9e5db", "--color-sabtiya-ink": "#28352f", "--color-sabtiya-neutral": "#dedacd", "--color-sabtiya-gold-text": "#d3c19f" })) {
@@ -89,7 +90,7 @@ test("homepage cards and interactive states consume the approved semantic tokens
     );
   }
   assert.ok(
-    components.includes(".destination-card--store :focus-visible {\n  outline-color: var(--color-ivory);\n  box-shadow: var(--focus-ring-on-dark);"),
+    components.includes(".destination-card--store :focus-visible {\n  outline-color: var(--sw-color-focus-ring-on-dark);\n  box-shadow: var(--focus-ring-on-dark);"),
     "Missing dark-surface keyboard focus contract"
   );
 });

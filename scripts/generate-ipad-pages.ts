@@ -11,7 +11,7 @@ const esc = (value: string): string => value.replace(/[&<>"]/g, (char) => ({ "&"
 const page = (branch: typeof branches[number], locale?: string): string => {
  const isSelector = !locale;
  const meta = isSelector ? ipadWelcomeDocument(branch) : ipadMenuDocument(branch, locale);
- return '<!doctype html>\n<html lang="' + meta.lang + '" dir="' + meta.direction + '" data-script="' + meta.script + '">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">\n<meta name="robots" content="noindex,nofollow">\n<meta name="theme-color" content="#F6F4EE">\n<title>' + esc(meta.title) + '</title>\n</head>\n<body data-ipad-branch="' + branch + '" data-ipad-page="' + (isSelector ? "welcome" : "menu") + '"' + (locale ? ' data-ipad-locale="' + locale + '"' : "") + '>\n<div id="app"><main><h1>' + esc(meta.title) + '</h1></main></div>\n<script type="module" src="/src/menu/ipad-main.ts"></script>\n</body>\n</html>\n';
+ return '<!doctype html>\n<html lang="' + meta.lang + '" dir="' + meta.direction + '" data-script="' + meta.script + '">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">\n<meta name="robots" content="noindex,nofollow">\n<meta name="theme-color" content="#F5E8D9">\n<title>' + esc(meta.title) + '</title>\n</head>\n<body data-ipad-branch="' + branch + '" data-ipad-page="' + (isSelector ? "welcome" : "menu") + '"' + (locale ? ' data-ipad-locale="' + locale + '"' : "") + '>\n<div id="app"><main><h1>' + esc(meta.title) + '</h1></main></div>\n<script type="module" src="/src/menu/ipad-main.ts"></script>\n</body>\n</html>\n';
 };
 
 export const ipadRouteFallbackMarker = "ipad-branch-route-fallback";

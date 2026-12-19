@@ -16,8 +16,8 @@ test('visual redesign preserves every protected production source and product as
 });
 
 test('redesign retains one semantic palette and approved readable contrast pairs', () => {
-  // Color system release (2026-12-13): tokens resolve through var() chains to the approved --sw-* values.
-  const source = read('src/styles/tokens.css').replace(/\[data-sw-theme="night"\] \{[^}]*\}/, '');
+  // Winter color release (2026-12-19): tokens resolve through var() chains to the approved winter --sw-* values.
+  const source = read('src/styles/tokens.css');
   const resolve = (token: string, depth = 0): string => {
     const value=[...source.matchAll(new RegExp('(?:^|\\n)\\s*'+token+':\\s*([^;]+);','g'))].at(-1)?.[1].trim();
     assert(value && depth < 10, token);
@@ -31,10 +31,16 @@ test('redesign retains one semantic palette and approved readable contrast pairs
   };
   const luminance = (rgb: number[]): number => rgb.map(value=>value<=0.04045 ? value/12.92 : ((value+0.055)/1.055)**2.4).reduce((sum,value,index)=>sum+value*[0.2126,0.7152,0.0722][index],0);
   for(const [foreground,background] of [
-    ['--text','--page-bg'],['--text-secondary','--surface'],['--text-soft','--page-bg'],['--price','--surface'],
-    ['--color-gold-text','--color-ordering-card'],['--button-primary-text','--button-primary'],['--sw-nav-text','--sw-header-bg'],
-    ['--sw-chip-text-selected','--sw-chip-bg-selected'],['--sw-footer-text','--sw-footer-bg'],['--sw-footer-heading','--sw-footer-bg'],
-    ['--sw-addon-price','--sw-bg-section-soft'],['--sw-announce-text','--sw-announce-bg'],['--button-gold-text','--button-gold']
+    ['--text','--page-bg'],['--text','--surface'],['--text-secondary','--surface'],['--text-secondary','--page-bg'],['--text-secondary','--color-bg-soft'],
+    ['--text-soft','--page-bg'],['--text-soft','--surface'],['--price','--surface'],['--price','--page-bg'],['--price','--color-bg-soft'],
+    ['--sw-color-heading','--sw-color-page-bg'],['--sw-color-heading-secondary','--sw-color-page-bg'],
+    ['--color-gold-text','--color-ordering-card'],['--color-gold-text','--page-bg'],['--button-primary-text','--button-primary'],
+    ['--button-primary-text','--button-primary-hover'],['--button-primary-text','--button-primary-active'],
+    ['--sw-color-btn-secondary-text','--sw-color-page-bg'],['--sw-color-btn-secondary-hover-text','--sw-color-btn-secondary-hover'],
+    ['--sw-color-selected-text','--sw-color-selected-bg'],['--sw-color-text-on-dark','--sw-color-footer-bg'],['--sw-color-text-accent-on-dark','--sw-color-footer-bg'],
+    ['--sw-color-text-on-dark','--sw-color-header-bg-seasonal'],['--sw-color-mobile-nav-text','--sw-color-mobile-nav-bg'],['--sw-color-mobile-nav-active','--sw-color-mobile-nav-bg'],
+    ['--sw-color-link','--sw-color-page-bg'],['--sw-color-link-active','--sw-color-page-bg'],['--button-gold-text','--button-gold'],
+    ['--sw-color-success','--sw-color-success-bg'],['--sw-color-warning','--sw-color-warning-bg'],['--sw-color-error','--sw-color-error-bg'],['--sw-color-info','--sw-color-info-bg']
   ]) {
     const values=[luminance(color(foreground)),luminance(color(background))].sort((a,b)=>b-a);
     assert((values[0]+0.05)/(values[1]+0.05)>=4.5,`${foreground} on ${background}`);
