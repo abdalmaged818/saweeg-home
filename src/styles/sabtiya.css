@@ -9,7 +9,7 @@
 .sab-btn--green,.sab-btn--gold{background:var(--color-icon-tile);color:var(--color-primary-dark)}
 .sab-btn--line{background:transparent;color:var(--color-ivory);border-color:var(--color-on-olive-border)}
 .sab-btn:hover{background:var(--color-haram-light);color:var(--color-primary-dark)}
-.sab-btn:focus-visible{outline-color:var(--color-ivory);box-shadow:var(--focus-ring-on-dark)}
+.sab-btn:focus-visible{outline-color:var(--sw-color-focus-ring-on-dark);box-shadow:var(--focus-ring-on-dark)}
 .sab-offers{display:grid;gap:16px;margin-block-start:20px}
 .sab-offer{padding:16px;border:1px solid var(--color-on-olive-border);border-radius:12px}
 .sab-offer h3{font-size:16px;color:var(--color-ivory)}

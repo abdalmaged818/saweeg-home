@@ -9,8 +9,10 @@ export const approvedAssetColorChanges: Record<string, [string, string][]> = {
   "public/menu/assets/brand/favicon.svg": [["#556A51", "#515E50"], ["#344331", "#3D493C"], ["#B7865D", "#CEB585"]],
   "public/assets/brand/saweeg-pattern.svg": [["#5C6351", "#515E50"], ["#C4A972", "#CEB585"]],
   "public/assets/brand/saweeg-star.svg": [["#5C6351", "#515E50"]],
-  "public/site.webmanifest": [["#F4F1EC", "#F6F4EE"]],
-  "public/menu/site.webmanifest": [["#F4F1EC", "#F6F4EE"]]
+  // Winter color release (2026-12-19): the manifest colors move once more, to the winter page background
+  // (--sw-color-page-bg, Talbeenah beige). Logos, favicons and decorative SVGs are not recolored in that release.
+  "public/site.webmanifest": [["#F4F1EC", "#F6F4EE"], ["#F6F4EE", "#F5E8D9"]],
+  "public/menu/site.webmanifest": [["#F4F1EC", "#F6F4EE"], ["#F6F4EE", "#F5E8D9"]]
 };
 
 export function withApprovedAssetColors(file: string, before: string): string {

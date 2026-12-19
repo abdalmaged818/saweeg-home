@@ -68,14 +68,14 @@
 }
 
 .button-outline {
-  border-color: var(--sw-btn-secondary-border);
-  background: var(--sw-btn-secondary-bg);
-  color: var(--sw-btn-secondary-text);
+  border-color: var(--sw-color-btn-secondary-border);
+  background: var(--sw-color-btn-secondary-bg);
+  color: var(--sw-color-btn-secondary-text);
 }
 
 .button-outline:hover {
   background: var(--button-secondary-hover);
-  color: var(--sw-btn-secondary-text);
+  color: var(--sw-color-btn-secondary-hover-text);
 }
 
 .button-soft {
@@ -85,18 +85,18 @@
 }
 
 .button-soft:hover {
-  border-color: var(--sw-btn-secondary-border);
+  border-color: var(--sw-color-btn-secondary-border);
   background: var(--button-secondary-hover);
-  color: var(--sw-btn-secondary-text);
+  color: var(--sw-color-btn-secondary-hover-text);
 }
 
 .button-light {
-  background: var(--sw-btn-accent-bg);
-  color: var(--sw-btn-accent-text);
+  background: var(--sw-color-badge-bg);
+  color: var(--sw-color-badge-text);
 }
 
 .button-light:hover {
-  background: var(--sw-btn-accent-bg-hover);
+  background: var(--sw-gold-500);
 }
 
 .button-on-dark {
@@ -157,9 +157,10 @@ html[dir="rtl"] .button-icon {
 .destination-card--store {
   border-color: transparent;
   background: var(--saweeg-green-dark);
-  color: var(--surface);
+  color: var(--sw-color-text-on-dark);
 }
 
+.destination-card--store h2,
 .destination-card--store h3 {
   color: var(--color-ivory);
 }
@@ -178,7 +179,7 @@ html[dir="rtl"] .button-icon {
 }
 
 .destination-card--menu p {
-  color: var(--sw-text-secondary);
+  color: var(--sw-color-text-supporting);
 }
 
 .destination-card--delivery {
@@ -191,7 +192,7 @@ html[dir="rtl"] .button-icon {
 }
 
 .destination-card--delivery p {
-  color: var(--sw-text-secondary);
+  color: var(--sw-color-text-supporting);
 }
 
 .destination-card--store .button-light {
@@ -277,7 +278,7 @@ html[dir="rtl"] .button-icon {
 
 .brand-definition p {
   max-width: 680px;
-  color: var(--text-soft);
+  color: var(--text-on-section-soft);
 }
 
 .value-card,
@@ -378,7 +379,7 @@ html[dir="rtl"] .button-icon {
   padding: clamp(28px, 5vw, 56px);
   border-radius: 20px;
   background: var(--saweeg-green-dark);
-  color: var(--surface);
+  color: var(--sw-color-text-on-dark);
   text-align: start;
   display: grid;
   gap: 0;
@@ -420,7 +421,7 @@ html[dir="rtl"] .button-icon {
 .contact-card :focus-visible,
 .site-footer :focus-visible,
 .destination-card--store :focus-visible {
-  outline-color: var(--color-ivory);
+  outline-color: var(--sw-color-focus-ring-on-dark);
   box-shadow: var(--focus-ring-on-dark);
 }
 
@@ -440,7 +441,7 @@ html[dir="rtl"] .button-icon {
   object-position: 50% 58%;
 }
 
-.icon-chip { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--sw-card-icon-bg); color: var(--sw-card-icon); }
+.icon-chip { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--sw-color-section-bg); color: var(--sw-color-icon); }
 
 .icon-chip .icon { width: 22px; height: 22px; }
 
@@ -448,7 +449,7 @@ html[dir="rtl"] .button-icon {
 
 .destination-card--store h3 { color: var(--color-ivory); }
 
-.destination-card--menu .icon-chip, .destination-card--delivery .icon-chip { background: var(--sw-card-icon-bg); }
+.destination-card--menu .icon-chip, .destination-card--delivery .icon-chip { background: var(--sw-color-section-bg); }
 
 .branch-card__heading { display: flex; align-items: center; gap: 12px; }
 

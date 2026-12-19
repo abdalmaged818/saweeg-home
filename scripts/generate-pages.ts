@@ -126,7 +126,7 @@ const renderHaramDocument = (locale?: HaramLocale): string => {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="${escapeHtml(description)}" />
-  <meta name="theme-color" content="#3D493C" />
+  <meta name="theme-color" content="#3F4A3D" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="${locale ?? "ar"}" />
   <meta property="og:site_name" content="Saweeg" />

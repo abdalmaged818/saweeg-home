@@ -181,7 +181,7 @@ try {
       assert.equal(state.publicChrome, 0); assert.equal(state.duplicateBranding, 0, "no repeated logo or branch heading below the header");
       assert.equal(state.vat, 1, "VAT notice once");
       // Color system release (2026-12-13): approved selected chip (#3D493C with #FFFFFF text).
-      assert.deepEqual(state.selected, { background: "rgb(61, 73, 60)", color: "rgb(255, 255, 255)" }, "selected category approved colors");
+      assert.deepEqual(state.selected, { background: "rgb(241, 221, 213)", color: "rgb(92, 46, 37)" }, "selected category approved winter colors");
       assert.equal(state.textCardsWithMedia, 0, "text-only cards have no image frame");
       // Real font evidence: the script's own WOFF2 file was downloaded and the face is loaded.
       const fonts = fontRequests(requests);

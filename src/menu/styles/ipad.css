@@ -10,7 +10,7 @@
   --sm-olive: var(--color-olive);
   --sm-green: var(--color-primary-dark);
   --sm-ink: var(--color-text);
-  --sm-muted: var(--sw-text-muted);
+  --sm-muted: var(--sw-color-text-muted);
   --sm-line: var(--border);
   --sm-shadow: var(--shadow-card);
   --sm-shadow-hover: var(--shadow-hover);
@@ -33,7 +33,7 @@ img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { color: inherit; font: inherit; }
 h1, h2, h3, p, ul { margin: 0; }
-:focus-visible { outline: 2px solid var(--sm-olive); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--sw-color-focus-ring); outline-offset: 2px; }
 [data-script="arabic"] { font-family: var(--sm-font-arabic); }
 [data-script="latin"] { font-family: var(--sm-font-latin); }
 [data-script="persian"] { font-family: var(--sm-font-persian); }
@@ -44,7 +44,7 @@ html[data-script="urdu"] .sm-chip, .sm-lang-card__label[data-script="urdu"] { li
 .sm-visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 /* Menu header (2026-12 redesign): branch name at the start, the logo centred, a compact language control at the end. */
-.sm-header { background: var(--sw-header-bg); border-block-end: 1px solid var(--sw-header-border); }
+.sm-header { background: var(--sw-color-header-bg); border-block-end: 1px solid var(--sw-color-border); }
 .sm-header__inner { width: min(100%, var(--sm-max)); min-height: 76px; margin: 0 auto; padding: 8px var(--sm-gutter); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; }
 .sm-header__brand { min-width: 48px; min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 12px; }
 .sm-logo { width: 58px; height: 58px; flex: none; object-fit: contain; }
@@ -89,13 +89,13 @@ html[data-script="urdu"] .sm-chip, .sm-lang-card__label[data-script="urdu"] { li
 .sm-cats { width: 100%; background: color-mix(in srgb, var(--sm-page) 94%, transparent); -webkit-backdrop-filter: saturate(1.2) blur(12px); backdrop-filter: saturate(1.2) blur(12px); border-block-end: 1px solid var(--sm-line); }
 .sm-cats__inner { width: min(100%, var(--sm-max)); min-height: 64px; margin: 0 auto; padding: 10px var(--sm-gutter); display: flex; align-items: center; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-padding-inline: var(--sm-gutter); }
 .sm-cats__inner::-webkit-scrollbar { display: none; }
-.sm-chip { min-height: 44px; padding: 0 16px; display: inline-flex; flex: none; align-items: center; border: 1px solid var(--sw-chip-border); border-radius: 10px; background: var(--sw-chip-bg); color: var(--sw-chip-text); font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: border-color var(--transition), background-color var(--transition); }
-.sm-chip:hover { border-color: var(--sw-chip-border-hover); background: var(--sw-chip-bg-hover); }
-.sm-chip[aria-current="true"] { border-color: var(--sw-chip-bg-selected); background: var(--sw-chip-bg-selected); color: var(--sw-chip-text-selected); }
+.sm-chip { min-height: 44px; padding: 0 16px; display: inline-flex; flex: none; align-items: center; border: 1px solid var(--sw-color-border); border-radius: 10px; background: var(--sw-color-card-bg); color: var(--sw-color-text-body); font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: border-color var(--transition), background-color var(--transition); }
+.sm-chip:hover { border-color: var(--sw-color-border-strong); background: var(--sw-color-dropdown-hover); }
+.sm-chip[aria-current="true"] { border-color: var(--sw-color-selected-border); background: var(--sw-color-selected-bg); color: var(--sw-color-selected-text); }
 /* End room (25vh) lets the last short sections scroll far enough to be followed by the category bar. */
 .sm-content { width: min(100%, var(--sm-max)); margin: 0 auto; padding: 8px var(--sm-gutter) max(48px, 25vh); }
 .sm-section { padding-top: 28px; }
-.sm-section__title { margin-bottom: 16px; color: var(--sw-menu-category-title); font-size: 22px; font-weight: 700; line-height: 1.35; }
+.sm-section__title { margin-bottom: 16px; color: var(--sw-color-heading); font-size: 22px; font-weight: 700; line-height: 1.35; }
 /* Columns follow the usable width; productImageSizes.ipad in scripts/product-image.ts mirrors these steps. */
 .sm-grid { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; list-style: none; }
 .sm-grid > li { min-width: 0; display: flex; }
@@ -104,9 +104,9 @@ html[data-script="urdu"] .sm-chip, .sm-lang-card__label[data-script="urdu"] { li
 .sm-card__media { position: relative; flex: none; aspect-ratio: 1 / 1; overflow: hidden; background: var(--sm-media); }
 .sm-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .sm-card__body { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 16px; }
-.sm-name { color: var(--sw-product-name); font-size: 16px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
-.sm-detail { color: var(--sw-size-text); font-size: 13px; line-height: 1.45; }
-.sm-price { margin-top: auto; padding-top: 8px; color: var(--sw-price); font-size: 18px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.sm-name { color: var(--sw-color-text-body); font-size: 16px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.sm-detail { color: var(--sw-color-text-supporting); font-size: 13px; line-height: 1.45; }
+.sm-price { margin-top: auto; padding-top: 8px; color: var(--sw-color-price); font-size: 18px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
 /* Text-only cards (SAW-05): same surface, sized to content, no media frame; name → price → addition. */
 .sm-grid > .sm-grid__item--text { align-self: start; }
 .sm-card--text { padding: 14px 16px; gap: 4px; box-shadow: none; }
@@ -122,11 +122,11 @@ html[data-script="urdu"] .sm-chip, .sm-lang-card__label[data-script="urdu"] { li
 
 /* Closing card and brand story. */
 .sm-closing { margin-top: 40px; }
-.sm-closing__card { width: 100%; min-height: 96px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 26px; border: 0; border-radius: 24px; background: var(--sw-bg-inverse); color: var(--sw-text-on-dark); text-align: start; cursor: pointer; }
-.sm-closing__card:focus-visible { outline: 3px solid var(--sm-olive); outline-offset: 3px; }
+.sm-closing__card { width: 100%; min-height: 96px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 26px; border: 0; border-radius: 24px; background: var(--sw-color-section-bg-dark); color: var(--sw-color-text-on-dark); text-align: start; cursor: pointer; }
+.sm-closing__card:focus-visible { outline: 3px solid var(--sw-color-focus-ring); outline-offset: 3px; }
 .sm-closing__copy { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .sm-closing__title { font-size: 22px; font-weight: 700; line-height: 1.35; }
-.sm-closing__text { color: var(--sw-text-on-dark-secondary); font-size: 16px; line-height: 1.5; }
+.sm-closing__text { color: var(--sw-color-text-on-dark); font-size: 16px; line-height: 1.5; }
 .sm-closing__arrow { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--color-on-olive-faint); }
 .sm-closing__arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 [dir="rtl"] .sm-closing__arrow svg { transform: scaleX(-1); }

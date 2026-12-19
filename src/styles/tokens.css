@@ -1,369 +1,177 @@
 /* ==========================================================================
-   SAWEEG digital color system: the approved "Talbinah Light" values (Saweeg-Digital-Colors.css,
-   approved 2026-12-13), copied here without change. This block is the single source of every color on the
-   Go Saweeg site, the public and Al-Haram menus and the iPad menus.
+   SAWEEG WINTER digital colour system (06_Saweeg_Winter_Digital_Colors.css, approved 2026-12-19), copied
+   here without change; the reference file is docs/brand/06_Saweeg_Winter_Digital_Colors.css. This block is the
+   single source of every interface colour of the Go Saweeg site, the public and Al-Haram menus and the iPad menus.
    ========================================================================== */
 :root {
-  /* ---- 01. Original brand colors (master — never edit) ---- */
-  --sw-brand-primary-green: #515E50; /* Primary Green — rgb(81, 94, 80) */
-  --sw-brand-dark-green: #3D493C; /* Dark Green — rgb(61, 73, 60) */
-  --sw-brand-barley-gold: #CEB585; /* Barley Gold — rgb(206, 181, 133) */
-  --sw-brand-talbinah-beige: #E9E5DB; /* Talbinah Beige — rgb(233, 229, 219) */
+  /* ------------------------------------------------------------------------
+     1. APPROVED BRAND COLOURS (original values: never change)
+     ------------------------------------------------------------------------ */
+  --sw-brand-talbeenah-beige:   #F5E8D9;  /* بيج التلبينة      RGB 245 232 217 */
+  --sw-brand-winter-terracotta: #8C4638;  /* فخّار الشتوية     RGB 140  70  56 */
+  --sw-brand-dark-saweeg-green: #3F4A3D;  /* أخضر سويق الداكن  RGB  63  74  61 */
+  --sw-brand-barley-gold:       #DEB37A;  /* ذهبي الشعير       RGB 222 179 122 */
 
-  /* ---- 02. Derived digital colors (primitives) ---- */
-  /* الأخضر — Sage Green Scale */
-  --sw-green-50: #EFF1EC;
-  --sw-green-100: #E0E5DD;
-  --sw-green-200: #C3CBC0;
-  --sw-green-300: #98A495;
-  --sw-green-400: #6F7C6D;
-  --sw-green-500: #515E50;
-  --sw-green-600: #465345;
-  --sw-green-700: #3D493C;
-  --sw-green-800: #313B30;
-  --sw-green-900: #252D25;
-  --sw-green-950: #1C221C;
+  /* ------------------------------------------------------------------------
+     2. DERIVED DIGITAL TONES (new: tints/shades of the brand colours,
+        created only for interface usability)
+     ------------------------------------------------------------------------ */
+  --sw-beige-50:  #FBF6F0;   /* derived: lightest surface */
+  --sw-beige-100: var(--sw-brand-talbeenah-beige);
+  --sw-beige-200: #EBD9C4;   /* derived */
+  --sw-beige-300: #DCC4A8;   /* derived */
+  --sw-beige-400: #BFA588;   /* derived */
 
-  /* الذهبي — Barley Gold Scale */
-  --sw-gold-50: #FAF6EE;
-  --sw-gold-100: #F3EBDA;
-  --sw-gold-200: #E6D6B4;
-  --sw-gold-300: #DAC69D;
-  --sw-gold-400: #CEB585;
-  --sw-gold-500: #B89D6A;
-  --sw-gold-600: #A68A55;
-  --sw-gold-700: #85693A;
-  --sw-gold-800: #6B5430;
+  --sw-terracotta-100: #F1DDD5;  /* derived: tint */
+  --sw-terracotta-600: var(--sw-brand-winter-terracotta);
+  --sw-terracotta-700: #743A2E;  /* derived: hover */
+  --sw-terracotta-800: #5C2E25;  /* derived: pressed */
 
-  /* المحايد الدافئ — Talbinah Neutrals */
-  --sw-sand-0: #FFFFFF;
-  --sw-sand-25: #FCFBF8;
-  --sw-sand-50: #F6F4EE;
-  --sw-sand-100: #EFECE4;
-  --sw-sand-200: #E9E5DB;
-  --sw-sand-300: #DDD7C9;
-  --sw-sand-400: #C9C1AE;
-  --sw-sand-500: #8A8679;
-  --sw-sand-600: #6E6F66;
-  --sw-sand-700: #5E655C;
+  --sw-green-500: #5B6657;  /* derived */
+  --sw-green-600: #4D5A4A;  /* derived */
+  --sw-green-700: var(--sw-brand-dark-saweeg-green);
+  --sw-green-800: #323B30;  /* derived */
+  --sw-green-900: #252C24;  /* derived */
 
-  /* الألوان الوظيفية — Functional */
-  --sw-func-success: #3E7350;
-  --sw-func-success-bg: #EDF4EF;
-  --sw-func-warning: #8A5D12;
-  --sw-func-warning-bg: #FBF3E2;
-  --sw-func-error: #A3402C;
-  --sw-func-error-bg: #FAECE8;
-  --sw-func-info: #3B6676;
-  --sw-func-info-bg: #EAF2F4;
+  --sw-gold-100: #F4E3CA;  /* derived: tint */
+  --sw-gold-400: var(--sw-brand-barley-gold);
+  --sw-gold-500: #C99A5B;  /* derived */
+  --sw-gold-700: #7A5726;  /* derived: gold for TEXT on beige */
+  --sw-gold-800: #6E4F24;  /* derived */
 
-  /* ---- 03. Surfaces ---- */
-  --sw-bg-canvas: #F6F4EE; /* sand-50 */
-  --sw-bg-section-alt: #E9E5DB; /* sand-200 */
-  --sw-bg-section-soft: #EFECE4; /* sand-100 */
-  --sw-bg-surface: #FFFFFF; /* sand-0 */
-  --sw-bg-elevated: #FCFBF8; /* sand-25 */
-  --sw-bg-inverse: #3D493C; /* green-700 */
-  --sw-bg-inverse-deep: #313B30; /* green-800 */
+  /* ------------------------------------------------------------------------
+     3. FOUNDATIONS
+     ------------------------------------------------------------------------ */
+  --sw-color-page-bg:            var(--sw-beige-100);
+  --sw-color-page-bg-secondary:  var(--sw-beige-200);
+  --sw-color-surface-elevated:   var(--sw-beige-50);
+  --sw-color-card-bg:            var(--sw-beige-50);
+  --sw-color-section-bg:         var(--sw-beige-200);
+  --sw-color-section-bg-feature: var(--sw-terracotta-600);
+  --sw-color-section-bg-dark:    var(--sw-green-700);
+  --sw-color-header-bg:          var(--sw-beige-100);
+  --sw-color-header-bg-seasonal: var(--sw-terracotta-600);
+  --sw-color-footer-bg:          var(--sw-green-800);
+  --sw-color-nav-bg:             var(--sw-beige-100);
+  --sw-color-nav-mobile-bg:      var(--sw-green-700);
+  --sw-color-divider:            var(--sw-beige-300);   /* decorative, non-essential */
+  --sw-color-border:             var(--sw-beige-300);   /* decorative card edge */
+  --sw-color-border-strong:      var(--sw-green-600);   /* 6.79:1 vs card: meaningful UI edges */
 
-  /* ---- 04. Typography ---- */
-  --sw-text-heading: #3D493C; /* green-700 */
-  --sw-text-primary: #252D25; /* green-900 */
-  --sw-text-secondary: #465345; /* green-600 */
-  --sw-text-muted: #5E655C; /* sand-700 */
-  --sw-text-placeholder: #6E6F66; /* sand-600 */
-  --sw-text-disabled: #8A8679; /* sand-500 */
-  --sw-text-link: #3D493C; /* green-700 */
-  --sw-text-link-hover: #252D25; /* green-900 */
-  --sw-link-underline: #A68A55; /* gold-600 */
-  --sw-text-accent: #6B5430; /* gold-800 */
-  --sw-text-on-dark: #F6F4EE; /* sand-50 */
-  --sw-text-on-dark-secondary: #E9E5DB; /* sand-200 */
-  --sw-text-on-dark-muted: #B9BDB2;
-  --sw-text-accent-on-dark: #CEB585; /* gold-400 */
+  /* ------------------------------------------------------------------------
+     4. TYPOGRAPHY COLOURS
+     ------------------------------------------------------------------------ */
+  --sw-color-heading:            var(--sw-green-700);       /* 7.72:1 on page */
+  --sw-color-heading-secondary:  var(--sw-terracotta-600);  /* 5.72:1 on page */
+  --sw-color-text-body:          var(--sw-green-700);       /* 8.65:1 on cards */
+  --sw-color-text-supporting:    var(--sw-green-600);       /* 6.06:1 */
+  --sw-color-text-muted:         var(--sw-green-500);       /* 5.00:1 */
+  --sw-color-text-on-dark:       var(--sw-beige-100);       /* 7.72:1 on green */
+  --sw-color-text-accent-on-dark: var(--sw-gold-400);       /* 4.80:1 on green, 6.01:1 on footer */
+  --sw-color-text-gold-on-light: var(--sw-gold-700);        /* 5.41:1; never use --sw-gold-400 for text on beige (1.61:1) */
+  --sw-color-link:               var(--sw-terracotta-600);  /* 5.72:1 */
+  --sw-color-link-active:        var(--sw-terracotta-700);  /* 7.30:1 */
+  --sw-color-link-on-dark:       var(--sw-gold-400);
 
-  /* ---- 05. Borders ---- */
-  --sw-border-subtle: #DDD7C9; /* sand-300 */
-  --sw-border-default: #C9C1AE; /* sand-400 */
-  --sw-border-input: #8A8679; /* sand-500 */
-  --sw-border-strong: #515E50; /* green-500 */
-  --sw-border-on-dark: #5C6559;
-  --sw-decor-gold: #CEB585; /* gold-400 */
-  --sw-divider: #DDD7C9; /* sand-300 */
+  /* ------------------------------------------------------------------------
+     5. INTERACTIVE ELEMENTS
+     ------------------------------------------------------------------------ */
+  --sw-color-btn-primary-bg:        var(--sw-terracotta-600);
+  --sw-color-btn-primary-text:      var(--sw-beige-50);        /* 6.41:1 */
+  --sw-color-btn-primary-hover:     var(--sw-terracotta-700);  /* text 8.19:1 */
+  --sw-color-btn-primary-pressed:   var(--sw-terracotta-800);  /* text 10.44:1 */
+  --sw-color-btn-secondary-bg:      transparent;
+  --sw-color-btn-secondary-border:  var(--sw-green-700);       /* 7.72:1 */
+  --sw-color-btn-secondary-text:    var(--sw-green-700);
+  --sw-color-btn-secondary-hover:   var(--sw-green-700);       /* fill on hover */
+  --sw-color-btn-secondary-hover-text: var(--sw-beige-100);    /* 7.72:1 */
+  --sw-color-control-disabled-bg:   var(--sw-beige-200);
+  --sw-color-control-disabled-text: var(--sw-beige-400);       /* disabled controls are exempt from WCAG contrast */
+  --sw-color-focus-ring:            var(--sw-terracotta-600);  /* 6.41:1 vs surfaces */
+  --sw-color-focus-ring-on-dark:    var(--sw-gold-400);        /* 4.80:1 vs green */
+  --sw-color-selected-bg:           var(--sw-terracotta-100);
+  --sw-color-selected-border:       var(--sw-terracotta-600);
+  --sw-color-selected-text:         var(--sw-terracotta-800);
 
-  /* ---- 06. Header & Nav ---- */
-  --sw-announce-bg: #3D493C; /* green-700 */
-  --sw-announce-text: #E9E5DB; /* sand-200 */
-  --sw-announce-icon: #CEB585; /* gold-400 */
-  --sw-header-bg: #F6F4EE; /* sand-50 */
-  --sw-header-border: #DDD7C9; /* sand-300 */
-  --sw-nav-text: #465345; /* green-600 */
-  --sw-nav-text-hover: #252D25; /* green-900 */
-  --sw-nav-bg-hover: #EFECE4; /* sand-100 */
-  --sw-nav-text-active: #252D25; /* green-900 */
-  --sw-nav-indicator: #3D493C; /* green-700 */
-  --sw-nav-icon: #3D493C; /* green-700 */
-  --sw-lang-text: #3D493C; /* green-700 */
-  --sw-lang-border: #C9C1AE; /* sand-400 */
-  --sw-mobile-nav-bg: #FFFFFF; /* sand-0 */
-  --sw-mobile-nav-active-bg: #EFF1EC; /* green-50 */
+  /* ------------------------------------------------------------------------
+     6. CARDS & COMPONENTS
+     ------------------------------------------------------------------------ */
+  --sw-color-branch-card-bg:     var(--sw-beige-50);
+  --sw-color-branch-card-accent: var(--sw-terracotta-600);
+  --sw-color-menu-card-bg:       var(--sw-beige-50);
+  --sw-color-menu-card-accent:   var(--sw-green-700);
+  --sw-color-product-card-bg:    var(--sw-beige-50);
+  --sw-color-product-media-bg:   var(--sw-beige-200);
+  --sw-color-price:              var(--sw-terracotta-600);   /* 6.41:1 on card */
+  --sw-color-price-old:          var(--sw-green-500);        /* 5.61:1 on card */
+  --sw-color-badge-bg:           var(--sw-gold-400);
+  --sw-color-badge-text:         var(--sw-green-800);        /* 6.01:1 */
+  --sw-color-badge-seasonal-bg:  var(--sw-terracotta-600);
+  --sw-color-badge-seasonal-text: var(--sw-beige-50);
+  --sw-color-input-bg:           var(--sw-beige-50);
+  --sw-color-input-border:       var(--sw-green-600);        /* 6.79:1 (>=3:1) */
+  --sw-color-input-text:         var(--sw-green-700);
+  --sw-color-input-placeholder:  var(--sw-green-500);        /* 5.00:1 */
+  --sw-color-dropdown-bg:        var(--sw-beige-50);
+  --sw-color-dropdown-hover:     var(--sw-beige-200);
+  --sw-color-icon:               var(--sw-green-700);
+  --sw-color-icon-accent:        var(--sw-terracotta-600);
+  --sw-color-modal-bg:           var(--sw-beige-50);
+  --sw-color-modal-overlay:      rgba(37, 44, 36, 0.6);      /* green-900 at 60% */
+  --sw-color-mobile-nav-bg:      var(--sw-green-700);
+  --sw-color-mobile-nav-text:    var(--sw-beige-100);
+  --sw-color-mobile-nav-active:  var(--sw-gold-400);
 
-  /* ---- 07. Buttons ---- */
-  --sw-btn-primary-bg: #3D493C; /* green-700 */
-  --sw-btn-primary-text: #FFFFFF; /* sand-0 */
-  --sw-btn-primary-bg-hover: #313B30; /* green-800 */
-  --sw-btn-primary-bg-pressed: #252D25; /* green-900 */
-  --sw-btn-secondary-bg: transparent;
-  --sw-btn-secondary-text: #3D493C; /* green-700 */
-  --sw-btn-secondary-border: #515E50; /* green-500 */
-  --sw-btn-secondary-bg-hover: #EFF1EC; /* green-50 */
-  --sw-btn-secondary-bg-pressed: #E0E5DD; /* green-100 */
-  --sw-btn-accent-bg: #CEB585; /* gold-400 */
-  --sw-btn-accent-text: #1C221C; /* green-950 */
-  --sw-btn-accent-bg-hover: #B89D6A; /* gold-500 */
-  --sw-btn-accent-bg-pressed: #A68A55; /* gold-600 */
-  --sw-btn-disabled-bg: #DDD7C9; /* sand-300 */
-  --sw-btn-disabled-text: #8A8679; /* sand-500 */
-  --sw-focus-ring: #3D493C; /* green-700 */
-  --sw-focus-ring-on-dark: #CEB585; /* gold-400 */
-
-  /* ---- 08. Cards ---- */
-  --sw-card-bg: #FFFFFF; /* sand-0 */
-  --sw-card-border: #DDD7C9; /* sand-300 */
-  --sw-card-border-hover: #C3CBC0; /* green-200 */
-  --sw-card-title: #252D25; /* green-900 */
-  --sw-card-text: #5E655C; /* sand-700 */
-  --sw-card-icon: #3D493C; /* green-700 */
-  --sw-card-icon-bg: #EFF1EC; /* green-50 */
-  --sw-card-link: #3D493C; /* green-700 */
-  --sw-card-arrow: #85693A; /* gold-700 */
-  --sw-badge-bg: #F3EBDA; /* gold-100 */
-  --sw-badge-text: #6B5430; /* gold-800 */
-
-  /* ---- 09. Digital Menu ---- */
-  --sw-menu-bg: #F6F4EE; /* sand-50 */
-  --sw-menu-category-title: #3D493C; /* green-700 */
-  --sw-menu-category-rule: #CEB585; /* gold-400 */
-  --sw-chip-bg: #FFFFFF; /* sand-0 */
-  --sw-chip-text: #3D493C; /* green-700 */
-  --sw-chip-border: #DDD7C9; /* sand-300 */
-  --sw-chip-bg-hover: #EFF1EC; /* green-50 */
-  --sw-chip-border-hover: #C3CBC0; /* green-200 */
-  --sw-chip-bg-selected: #3D493C; /* green-700 */
-  --sw-chip-text-selected: #FFFFFF; /* sand-0 */
-  --sw-product-bg: #FFFFFF; /* sand-0 */
-  --sw-product-name: #252D25; /* green-900 */
-  --sw-product-desc: #5E655C; /* sand-700 */
-  --sw-product-image-bg: #EFECE4; /* sand-100 */
-  --sw-price: #6B5430; /* gold-800 */
-  --sw-price-currency: #85693A; /* gold-700 */
-  --sw-size-bg: #EFECE4; /* sand-100 */
-  --sw-size-text: #465345; /* green-600 */
-  --sw-size-bg-selected: #EFF1EC; /* green-50 */
-  --sw-size-border-selected: #3D493C; /* green-700 */
-  --sw-addon-text: #465345; /* green-600 */
-  --sw-addon-price: #6B5430; /* gold-800 */
-
-  /* ---- 10. Footer ---- */
-  --sw-footer-bg: #3D493C; /* green-700 */
-  --sw-footer-bottom-bg: #313B30; /* green-800 */
-  --sw-footer-heading: #CEB585; /* gold-400 */
-  --sw-footer-text: #E9E5DB; /* sand-200 */
-  --sw-footer-link: #F6F4EE; /* sand-50 */
-  --sw-footer-link-hover: #DAC69D; /* gold-300 */
-  --sw-footer-icon: #E9E5DB; /* sand-200 */
-  --sw-footer-icon-bg: #4E594C;
-  --sw-footer-icon-bg-hover: #CEB585; /* gold-400 */
-  --sw-footer-divider: #5C6559;
-  --sw-footer-copyright: #B9BDB2;
-
-  /* ---- 11. Forms & States ---- */
-  --sw-input-bg: #FFFFFF; /* sand-0 */
-  --sw-input-text: #252D25; /* green-900 */
-  --sw-input-border: #8A8679; /* sand-500 */
-  --sw-input-border-hover: #515E50; /* green-500 */
-  --sw-input-border-focus: #3D493C; /* green-700 */
-  --sw-input-border-error: #A3402C; /* func-error */
-  --sw-input-bg-disabled: #EFECE4; /* sand-100 */
-  --sw-selection-bg: #E6D6B4; /* gold-200 */
-  --sw-selection-text: #252D25; /* green-900 */
-  --sw-skeleton-base: #EFECE4; /* sand-100 */
-  --sw-skeleton-shine: #FCFBF8; /* sand-25 */
-  --sw-empty-icon: #98A495; /* green-300 */
-  --sw-empty-icon-bg: #EFF1EC; /* green-50 */
-
-  /* ---- 12. Feedback ---- */
-  --sw-success: #3E7350; /* func-success */
-  --sw-success-bg: #EDF4EF; /* func-success-bg */
-  --sw-warning: #8A5D12; /* func-warning */
-  --sw-warning-bg: #FBF3E2; /* func-warning-bg */
-  --sw-error: #A3402C; /* func-error */
-  --sw-error-bg: #FAECE8; /* func-error-bg */
-  --sw-info: #3B6676; /* func-info */
-  --sw-info-bg: #EAF2F4; /* func-info-bg */
-
-  /* ---- 13. Opacity, shadows & overlays ---- */
-  --sw-shadow-color: rgba(37, 45, 37, 0.08);
-  --sw-shadow-sm: 0 1px 2px rgba(37, 45, 37, 0.06);
-  --sw-shadow-md: 0 10px 28px rgba(37, 45, 37, 0.10);
-  --sw-overlay: rgba(28, 34, 28, 0.56);
-  --sw-photo-scrim: linear-gradient(to top, rgba(28, 34, 28, 0.78) 0%, rgba(28, 34, 28, 0) 62%);
-  --sw-header-bg-translucent: rgba(246, 244, 238, 0.92);
-  --sw-focus-halo: rgba(61, 73, 60, 0.20);
-  --sw-pattern-opacity: 0.12;
-}
-
-/* Optional "Madinah Night" theme from the approved file. Inactive: nothing sets data-sw-theme. */
-[data-sw-theme="night"] {
-  --sw-bg-canvas: #1C221C;
-  --sw-bg-section-alt: #252D25;
-  --sw-bg-section-soft: #222922;
-  --sw-bg-surface: #252D25;
-  --sw-bg-elevated: #2C362B;
-  --sw-bg-inverse: #151A15;
-  --sw-bg-inverse-deep: #101410;
-  --sw-text-heading: #F3F0E8;
-  --sw-text-primary: #F3F0E8;
-  --sw-text-secondary: #CCD0C4;
-  --sw-text-muted: #A9AE9F;
-  --sw-text-placeholder: #A9AE9F;
-  --sw-text-disabled: #6F7C6D;
-  --sw-text-link: #DAC69D;
-  --sw-text-link-hover: #F3EBDA;
-  --sw-link-underline: #A68A55;
-  --sw-text-accent: #DAC69D;
-  --sw-border-subtle: #3A453A;
-  --sw-border-default: #4A564A;
-  --sw-border-input: #6F7C6D;
-  --sw-border-strong: #A9AE9F;
-  --sw-divider: #3A453A;
-  --sw-announce-bg: #151A15;
-  --sw-header-bg: #1C221C;
-  --sw-header-border: #3A453A;
-  --sw-nav-text: #CCD0C4;
-  --sw-nav-text-hover: #F3F0E8;
-  --sw-nav-bg-hover: #252D25;
-  --sw-nav-text-active: #F3F0E8;
-  --sw-nav-indicator: #CEB585;
-  --sw-nav-icon: #E9E5DB;
-  --sw-lang-text: #E9E5DB;
-  --sw-lang-border: #4A564A;
-  --sw-mobile-nav-bg: #252D25;
-  --sw-mobile-nav-active-bg: #2C362B;
-  --sw-btn-primary-bg: #CEB585;
-  --sw-btn-primary-text: #1C221C;
-  --sw-btn-primary-bg-hover: #DAC69D;
-  --sw-btn-primary-bg-pressed: #B89D6A;
-  --sw-btn-secondary-text: #F3F0E8;
-  --sw-btn-secondary-border: #A9AE9F;
-  --sw-btn-secondary-bg-hover: #2C362B;
-  --sw-btn-secondary-bg-pressed: #313B30;
-  --sw-btn-accent-bg: #E9E5DB;
-  --sw-btn-accent-text: #1C221C;
-  --sw-btn-accent-bg-hover: #F6F4EE;
-  --sw-btn-accent-bg-pressed: #DDD7C9;
-  --sw-btn-disabled-bg: #2C362B;
-  --sw-btn-disabled-text: #6F7C6D;
-  --sw-focus-ring: #CEB585;
-  --sw-card-bg: #252D25;
-  --sw-card-border: #3A453A;
-  --sw-card-border-hover: #6F7C6D;
-  --sw-card-title: #F3F0E8;
-  --sw-card-text: #A9AE9F;
-  --sw-card-icon: #CEB585;
-  --sw-card-icon-bg: #2C362B;
-  --sw-card-link: #DAC69D;
-  --sw-card-arrow: #CEB585;
-  --sw-badge-bg: #3A3427;
-  --sw-badge-text: #DAC69D;
-  --sw-menu-bg: #1C221C;
-  --sw-menu-category-title: #F3F0E8;
-  --sw-chip-bg: #252D25;
-  --sw-chip-text: #E9E5DB;
-  --sw-chip-border: #3A453A;
-  --sw-chip-bg-hover: #2C362B;
-  --sw-chip-border-hover: #6F7C6D;
-  --sw-chip-bg-selected: #CEB585;
-  --sw-chip-text-selected: #1C221C;
-  --sw-product-bg: #252D25;
-  --sw-product-name: #F3F0E8;
-  --sw-product-desc: #A9AE9F;
-  --sw-product-image-bg: #2C362B;
-  --sw-price: #DAC69D;
-  --sw-price-currency: #CEB585;
-  --sw-size-bg: #2C362B;
-  --sw-size-text: #CCD0C4;
-  --sw-size-bg-selected: #313B30;
-  --sw-size-border-selected: #CEB585;
-  --sw-addon-text: #CCD0C4;
-  --sw-addon-price: #DAC69D;
-  --sw-footer-bg: #151A15;
-  --sw-footer-bottom-bg: #101410;
-  --sw-footer-divider: #2C362B;
-  --sw-footer-icon-bg: #252D25;
-  --sw-input-bg: #252D25;
-  --sw-input-text: #F3F0E8;
-  --sw-input-border: #6F7C6D;
-  --sw-input-border-hover: #A9AE9F;
-  --sw-input-border-focus: #CEB585;
-  --sw-input-bg-disabled: #222922;
-  --sw-skeleton-base: #2C362B;
-  --sw-skeleton-shine: #313B30;
-  --sw-empty-icon: #6F7C6D;
-  --sw-empty-icon-bg: #2C362B;
-  --sw-success: #8FC29F;
-  --sw-success-bg: #1F3326;
-  --sw-warning: #E3B866;
-  --sw-warning-bg: #3A3020;
-  --sw-error: #EE9F8C;
-  --sw-error-bg: #3D2520;
-  --sw-info: #93BFCC;
-  --sw-info-bg: #1F3036;
-  --sw-header-bg-translucent: rgba(28, 34, 28, 0.92);
-  --sw-focus-halo: rgba(206, 181, 133, 0.28);
-  --sw-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.30);
-  --sw-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.40);
-  --sw-overlay: rgba(10, 13, 10, 0.70);
-  --sw-pattern-opacity: 0.08;
+  /* ------------------------------------------------------------------------
+     7. FUNCTIONAL STATES (text colour / background colour)
+     ------------------------------------------------------------------------ */
+  --sw-color-success:     #3E6B45;  /* derived; 5.14:1 on its bg */
+  --sw-color-success-bg:  #E3EDDF;
+  --sw-color-warning:     #8A5A12;  /* derived; 4.81:1 on its bg */
+  --sw-color-warning-bg:  #F6E6C8;
+  --sw-color-error:       #A3352B;  /* derived; 5.28:1 on its bg */
+  --sw-color-error-bg:    #F6DEDA;
+  --sw-color-info:        #3F5F6E;  /* derived; 5.54:1 on its bg */
+  --sw-color-info-bg:     #E0E9EC;
 }
 
 :root {
   /* --------------------------------------------------------------------------
-     Component token names used across the project, each connected to its approved semantic --sw-* role.
-     (Legacy names are kept so no component rule changes meaning; none carries its own color value.)
+     Project token names, each mapped to a semantic winter role. They carry no colour value of their own:
+     only references to the approved tokens, or an approved token mixed with transparency for tints.
      -------------------------------------------------------------------------- */
-  /* Brand */
-  --color-olive: var(--sw-brand-primary-green);
-  --color-primary-dark: var(--sw-text-heading);
-  --color-gold: var(--sw-decor-gold);
-  --color-icon-tile: var(--sw-brand-barley-gold);
+  /* Brand and accents */
+  --color-olive: var(--sw-color-text-supporting);
+  --color-primary-dark: var(--sw-color-heading);
+  --color-gold: var(--sw-gold-400);
+  --color-icon-tile: var(--sw-gold-400);
   /* Surfaces */
-  --color-ivory: var(--sw-bg-canvas);
-  --color-white: var(--sw-bg-surface);
-  --color-bg-soft: var(--sw-bg-section-soft);
-  --color-menu-card: var(--sw-bg-section-soft);
-  --color-ordering-card: var(--sw-badge-bg);
-  --color-product-media: var(--sw-product-image-bg);
-  --color-haram-ivory: var(--sw-bg-canvas);
-  --color-haram-light: var(--sw-bg-section-alt);
+  --color-ivory: var(--sw-color-page-bg);
+  --color-white: var(--sw-color-card-bg);
+  --color-bg-soft: var(--sw-color-section-bg);
+  --color-menu-card: var(--sw-color-section-bg);
+  --color-ordering-card: var(--sw-gold-100);
+  --color-product-media: var(--sw-color-product-media-bg);
+  --color-haram-ivory: var(--sw-color-page-bg);
+  --color-haram-light: var(--sw-color-page-bg-secondary);
   /* Text */
-  --color-text: var(--sw-text-primary);
-  --color-secondary: var(--sw-text-secondary);
-  --color-gold-text: var(--sw-text-accent);
-  --color-haram-text: var(--sw-text-primary);
-  --color-haram-secondary: var(--sw-text-muted);
-  --color-on-olive-secondary: var(--sw-text-on-dark-secondary);
-  --color-storefront-ink: var(--sw-text-primary);
+  --color-text: var(--sw-color-text-body);
+  --color-secondary: var(--sw-color-text-supporting);
+  --color-gold-text: var(--sw-color-text-gold-on-light);
+  --color-haram-text: var(--sw-color-text-body);
+  --color-haram-secondary: var(--sw-color-text-muted);
+  --color-on-olive-secondary: var(--sw-color-text-on-dark);
+  --color-storefront-ink: var(--sw-color-text-body);
   /* Borders */
-  --color-border: var(--sw-border-subtle);
-  --color-input-border: var(--sw-border-input);
+  --color-border: var(--sw-color-border);
+  --color-input-border: var(--sw-color-input-border);
   /* Interaction */
-  --color-olive-hover: var(--sw-btn-primary-bg-hover);
-  --color-storefront-gold-tint: var(--sw-badge-bg);
-  --color-storefront-button-hover: var(--sw-btn-primary-bg-hover);
+  --color-olive-hover: var(--sw-color-btn-primary-hover);
+  --color-storefront-gold-tint: var(--sw-gold-100);
+  --color-storefront-button-hover: var(--sw-color-btn-primary-hover);
   /* Feedback */
-  --color-error: var(--sw-error);
-  --color-error-surface: var(--sw-error-bg);
+  --color-error: var(--sw-color-error);
+  --color-error-surface: var(--sw-color-error-bg);
 
   /* Sabtiya campaign palette: a separate, previously approved campaign identity, not part of this system. */
   --color-sabtiya-green: #46594f;
@@ -373,66 +181,69 @@
   --color-sabtiya-neutral: #dedacd;
   --color-sabtiya-gold-text: #d3c19f;
 
-  /* Tints and overlays (only the base color is approved; mixing percentages are the existing ones). */
-  --color-olive-soft: var(--sw-green-50);
-  --color-olive-faint: var(--sw-green-50);
+  /* Tints and overlays: an approved token with the existing transparency. */
+  --color-olive-soft: var(--sw-color-selected-bg);
+  --color-olive-faint: var(--sw-color-section-bg);
   --color-gold-soft: var(--sw-gold-100);
-  --color-olive-shadow: var(--sw-shadow-color);
+  --color-olive-shadow: color-mix(in srgb, var(--sw-green-900) 8%, transparent);
   --color-olive-shadow-strong: color-mix(in srgb, var(--sw-green-900) 16%, transparent);
-  --color-on-olive-faint: color-mix(in srgb, var(--sw-text-on-dark) 12%, transparent);
-  --color-on-olive-hover: color-mix(in srgb, var(--sw-text-on-dark) 18%, transparent);
-  --color-on-olive-border: var(--sw-border-on-dark);
-  --color-on-olive-muted: var(--sw-text-on-dark-muted);
-  --color-header-surface: var(--sw-header-bg-translucent);
-  --color-gold-border: color-mix(in srgb, var(--sw-decor-gold) 56%, transparent);
-  --color-gold-decoration: color-mix(in srgb, var(--sw-decor-gold) 70%, transparent);
-  --color-modal-backdrop: var(--sw-overlay);
-  --color-product-fallback: var(--sw-product-image-bg);
-  --color-product-fallback-border: var(--sw-border-subtle);
-  --color-product-fallback-line: var(--sw-border-default);
+  --color-on-olive-faint: color-mix(in srgb, var(--sw-color-text-on-dark) 12%, transparent);
+  --color-on-olive-hover: color-mix(in srgb, var(--sw-color-text-on-dark) 18%, transparent);
+  --color-on-olive-border: color-mix(in srgb, var(--sw-color-text-on-dark) 24%, transparent);
+  --color-on-dark-divider: color-mix(in srgb, var(--sw-color-text-on-dark) 24%, transparent);
+  --color-on-olive-muted: var(--sw-color-text-on-dark);
+  --color-header-surface: color-mix(in srgb, var(--sw-color-header-bg) 92%, transparent);
+  --color-gold-border: color-mix(in srgb, var(--sw-gold-400) 56%, transparent);
+  --color-gold-decoration: color-mix(in srgb, var(--sw-gold-400) 70%, transparent);
+  --color-modal-backdrop: var(--sw-color-modal-overlay);
+  --color-product-fallback: var(--sw-color-product-media-bg);
+  --color-product-fallback-border: var(--sw-color-border);
+  --color-product-fallback-line: var(--sw-color-divider);
 
-  --saweeg-green: var(--sw-brand-primary-green);
-  --saweeg-green-dark: var(--sw-brand-dark-green);
-  --saweeg-green-seasonal: var(--sw-focus-ring); /* keyboard focus outline */
-  --saweeg-olive: var(--sw-brand-primary-green);
-  --saweeg-green-soft: var(--sw-green-50);
-  --saweeg-ivory: var(--sw-bg-canvas);
-  --saweeg-gold: var(--sw-brand-barley-gold);
+  --saweeg-green: var(--sw-color-text-supporting);
+  --saweeg-green-dark: var(--sw-color-heading);
+  --saweeg-green-seasonal: var(--sw-color-focus-ring); /* keyboard focus outline */
+  --saweeg-olive: var(--sw-color-text-supporting);
+  --saweeg-green-soft: var(--sw-color-section-bg);
+  --saweeg-ivory: var(--sw-color-page-bg);
+  --saweeg-gold: var(--sw-gold-400);
   --saweeg-gold-soft: var(--sw-gold-100);
 
   /* Semantic roles read by the components */
-  --page-bg: var(--sw-bg-canvas);
-  --surface: var(--sw-card-bg);
-  --surface-soft: var(--sw-nav-bg-hover);
-  --text: var(--sw-text-primary);
-  --text-secondary: var(--sw-text-secondary);
-  --text-soft: var(--sw-text-muted);
-  --border: var(--sw-border-subtle);
-  --border-strong: var(--sw-border-input);
-  --button-primary: var(--sw-btn-primary-bg);
-  --button-primary-hover: var(--sw-btn-primary-bg-hover);
-  --button-primary-active: var(--sw-btn-primary-bg-pressed);
-  --button-primary-text: var(--sw-btn-primary-text);
-  --button-secondary-hover: var(--sw-btn-secondary-bg-hover);
-  --button-gold: var(--sw-btn-accent-bg);
-  --button-gold-hover: var(--sw-btn-accent-bg-hover);
-  --button-gold-text: var(--sw-btn-accent-text);
-  --price: var(--sw-price);
-  --error: var(--sw-error);
-  --error-surface: var(--sw-error-bg);
+  --page-bg: var(--sw-color-page-bg);
+  --surface: var(--sw-color-card-bg);
+  --surface-soft: var(--sw-color-dropdown-hover);
+  --text: var(--sw-color-text-body);
+  --text-secondary: var(--sw-color-text-supporting);
+  --text-soft: var(--sw-color-text-muted);
+  /* Secondary copy placed on the beige-200 section background: muted green-500 measures 4.38:1 there, so these use the supporting role. */
+  --text-on-section-soft: var(--sw-color-text-supporting);
+  --border: var(--sw-color-border);
+  --border-strong: var(--sw-color-border-strong);
+  --button-primary: var(--sw-color-btn-primary-bg);
+  --button-primary-hover: var(--sw-color-btn-primary-hover);
+  --button-primary-active: var(--sw-color-btn-primary-pressed);
+  --button-primary-text: var(--sw-color-btn-primary-text);
+  --button-secondary-hover: var(--sw-color-btn-secondary-hover);
+  --button-gold: var(--sw-color-badge-bg);
+  --button-gold-hover: var(--sw-gold-500);
+  --button-gold-text: var(--sw-color-badge-text);
+  --price: var(--sw-color-price);
+  --error: var(--sw-color-error);
+  --error-surface: var(--sw-color-error-bg);
 
   --radius-xl: 20px;
   --radius-lg: 16px;
   --radius-md: 14px;
   --radius-sm: 12px;
-  /* Shadows: existing offsets, blur and opacity; color from the approved shadow base (green-900). */
+  /* Shadows: existing offsets, blur and opacity; colour from the approved darkest green (green-900). */
   --shadow-card: 0 1px 2px color-mix(in srgb, var(--sw-green-900) 4%, transparent), 0 6px 18px color-mix(in srgb, var(--sw-green-900) 6%, transparent);
   --shadow-soft: 0 8px 24px color-mix(in srgb, var(--sw-green-900) 6%, transparent);
   --shadow-header: 0 8px 22px var(--color-olive-shadow);
   --shadow-hover: 0 12px 28px var(--color-olive-shadow);
   --shadow-button: 0 6px 18px var(--color-olive-shadow-strong);
-  --focus-ring: 0 0 0 3px var(--sw-bg-canvas), 0 0 0 6px var(--sw-focus-ring);
-  --focus-ring-on-dark: 0 0 0 3px var(--sw-bg-inverse), 0 0 0 6px var(--sw-focus-ring-on-dark);
+  --focus-ring: 0 0 0 3px var(--sw-color-page-bg), 0 0 0 6px var(--sw-color-focus-ring);
+  --focus-ring-on-dark: 0 0 0 3px var(--sw-color-section-bg-dark), 0 0 0 6px var(--sw-color-focus-ring-on-dark);
   --transition: 180ms ease;
   --font-ar: "IBM Plex Sans Arabic", system-ui, sans-serif;
   --font-en: "Inter", system-ui, sans-serif;

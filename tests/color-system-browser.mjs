@@ -41,10 +41,10 @@ try {
     await page.locator('[data-catalog-id="hot-talbinah"] .pe-open').click();
     await page.waitForSelector("dialog[open]");
     assert.deepEqual(await page.evaluate(runColorChecks, [
-      [".pe-dialog__sheet", "background-color", "#FFFFFF"], [".pe-dialog__name", "color", "#252D25"], [".pe-dialog__price", "color", "#6B5430"],
-      [".pe-dialog__description", "color", "#5E655C"], [".pe-dialog__serving", "background-color", "#EFECE4"], [".pe-dialog__close", "color", "#3D493C"]
+      [".pe-dialog__sheet", "background-color", "#FBF6F0"], [".pe-dialog__name", "color", "#3F4A3D"], [".pe-dialog__price", "color", "#8C4638"],
+      [".pe-dialog__description", "color", "#4D5A4A"], [".pe-dialog__serving", "background-color", "#EBD9C4"], [".pe-dialog__close", "color", "#3F4A3D"]
     ]), [], route + " dialog");
-    assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector("dialog[open]"), "::backdrop").backgroundColor), "rgba(28, 34, 28, 0.56)");
+    assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector("dialog[open]"), "::backdrop").backgroundColor), "rgba(37, 44, 36, 0.6)");
     checks += 7;
     await page.close();
   }

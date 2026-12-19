@@ -8,14 +8,14 @@
   align-items: baseline;
   gap: 0.15rem 0.4rem;
   margin: 0.2rem 0 0;
-  color: var(--sw-addon-text);
+  color: var(--sw-color-text-supporting);
   font-size: 0.82rem;
   line-height: 1.4;
   font-weight: 500;
 }
 
 .menu-addition__price {
-  color: var(--sw-addon-price);
+  color: var(--sw-color-price);
   unicode-bidi: isolate;
   white-space: nowrap;
   font-weight: 600;

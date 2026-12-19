@@ -67,8 +67,8 @@ button,
 }
 
 ::selection {
-  background: var(--sw-selection-bg);
-  color: var(--sw-selection-text);
+  background: var(--sw-gold-100);
+  color: var(--sw-color-text-body);
 }
 
 .skip-link {

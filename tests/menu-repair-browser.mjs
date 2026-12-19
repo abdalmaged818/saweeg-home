@@ -242,7 +242,7 @@ try {
       });
       assert.deepEqual(css.general, [], route + " general-site rules");
       assert.ok(css.scrollPadding === "auto" || css.scrollPadding === "0px", route + " scroll-padding " + css.scrollPadding);
-      assert.equal(css.tokens.toLowerCase(), "#515e50", route + " approved brand tokens (color system 2026-12-13)");
+      assert.equal(css.tokens.toLowerCase(), "#4d5a4a", route + " approved brand tokens reach the kiosk (winter color system 2026-12-19)");
       assert.ok(css.additionRule, route + " addition styling kept");
       // Fonts (SAW-08): the script font was really fetched from this origin and used.
       const family = { ar: "IBM Plex Sans Arabic", ur: "Noto Nastaliq Urdu", fa: "Vazirmatn", bn: "Noto Sans Bengali" }[locale] ?? "Inter";

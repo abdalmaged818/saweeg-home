@@ -1,7 +1,7 @@
 import goRedesign from "./fixtures/go-redesign-v2-source-transition.json" with {type:"json"};
 import bustanHours from "./fixtures/bustan-hours-source-transition.json" with {type:"json"};
 import { approvedAssetColorChanges, withApprovedAssetColors } from './helpers/approved-color-system.ts';
-import { approvedHaramSourceTransition, approvedMenuDataHashes, approvedMenuRepairTransition, approvedSiteConsistencyTransition, approvedIpadRedesignTransition, approvedImageReadinessTransition, approvedPhotosNamesTransition, approvedMenuRedesignTransition, approvedColorSystemTransition, assertProtectedSource, siteConsistencyHash } from "./helpers/approved-haram-update.mjs";
+import { approvedHaramSourceTransition, approvedMenuDataHashes, approvedMenuRepairTransition, approvedSiteConsistencyTransition, approvedIpadRedesignTransition, approvedImageReadinessTransition, approvedPhotosNamesTransition, approvedMenuRedesignTransition, approvedColorSystemTransition, approvedWinterColorsTransition, assertProtectedSource, siteConsistencyHash } from "./helpers/approved-haram-update.mjs";
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -60,6 +60,8 @@ async function compareProduction(){
     const copiedWhole=['src/menu/scripts/section-navigation.ts','src/menu/scripts/addition-line.ts','src/menu/i18n/vat-notice.ts','src/menu/ipad-copy.ts','src/styles/menu-addition.css','src/menu/styles/ipad-fonts.css','src/config/visibility.ts','src/components/destination-gate.ts','src/styles/destination-gates.css','src/menu/scripts/product-image.ts','src/menu/content/product-copy.ts','src/menu/content/brand-story.ts','src/menu/scripts/product-detail.ts','src/styles/product-experience.css'];
     // Color system release: its exact reviewed transitions (workflows and verifiers are not build inputs).
     for (const file of Object.keys(approvedColorSystemTransition)) if (!mirrored.includes(file) && !addedInRepair.includes(file) && !approvedAssetColorChanges[file] && !copiedWhole.includes(file) && !['scripts/verify-unified-build.mjs'].includes(file) && !file.startsWith('.github/')) approvedFiles.add(file);
+    // Winter color release (2026-12-19): its exact reviewed transitions, with the same exclusions as the color system.
+    for (const file of Object.keys(approvedWinterColorsTransition)) if (!mirrored.includes(file) && !addedInRepair.includes(file) && !approvedAssetColorChanges[file] && !copiedWhole.includes(file) && !file.startsWith('.github/')) approvedFiles.add(file);
     const responsiveImages=fs.readdirSync('public/menu/assets/products/responsive').map(file=>'public/menu/assets/products/responsive/'+file);
     // Approved photographs release (2026-12): the new square photographs are new files as well.
     const approvedSquarePhotographs=fs.readdirSync('public/menu/assets/products').filter(file=>file.endsWith('-2026-12.webp')).map(file=>'public/menu/assets/products/'+file);

@@ -180,11 +180,11 @@ test("return navigation is localized, keeps direct-entry fallback, and rejects e
 
 test("approved semantic palette, independent text selectors and all existing product media remain explicit", () => {
   const tokens=read("src/styles/tokens.css");
-  // Color system release (2026-12-13): the approved Saweeg digital color system (docs/brand/Saweeg-Digital-Colors.css).
-  for (const color of ["#515e50","#3d493c","#ceb585","#e9e5db","#f6f4ee","#6b5430"]) assert(tokens.toLowerCase().includes(color));
+  // Winter color release (2026-12-19): the approved winter system (docs/brand/06_Saweeg_Winter_Digital_Colors.css).
+  for (const color of ["#f5e8d9","#8c4638","#3f4a3d","#deb37a","#fbf6f0","#7a5726"]) assert(tokens.toLowerCase().includes(color));
   // Site consistency release: the card rules moved unchanged into the shared destination-gates.css.
   const pages=read("src/styles/destination-gates.css");
-  assert.match(pages,/\.destination-gate \.icon-chip\{[^}]*background:var\(--sw-card-icon-bg\);color:var\(--sw-card-icon\)/);
+  assert.match(pages,/\.destination-gate \.icon-chip\{[^}]*background:var\(--sw-color-section-bg\);color:var\(--sw-color-icon\)/);
   // Approved photographs release (2026-12): square photo panels for the square approved photographs.
   for(const file of ["src/menu/styles/components.css","src/menu/haram/haram.css"]) assert.match(read(file),/aspect-ratio:\s*1\s*\/\s*1/);
   assert.match(read("src/styles/sabtiya.css"),/background:var\(--color-primary-dark\)/);

@@ -196,7 +196,7 @@ html[lang="ar"] .eyebrow {
 
 .button--secondary:hover {
   background: var(--button-secondary-hover);
-  color: var(--sw-text-secondary);
+  color: var(--sw-color-btn-secondary-hover-text);
 }
 
 .button--text {
@@ -236,7 +236,7 @@ html[lang="ar"] .eyebrow {
 
 .section-copy {
   margin: 0.55rem 0 0;
-  color: var(--text-soft);
+  color: var(--text-on-section-soft);
   font-size: 1rem;
 }
 
@@ -276,7 +276,7 @@ html[lang="ar"] .eyebrow {
 }
 
 .branch-option:not(.is-active):hover {
-  background: var(--button-secondary-hover);
+  background: var(--surface-soft);
 }
 
 .branch-option.is-active {
@@ -590,12 +590,12 @@ html[lang="ar"] .eyebrow {
 
 .store-card__body {
   margin: 0.7rem 0 0;
-  color: var(--sw-text-secondary);
+  color: var(--sw-color-text-supporting);
 }
 
 .footer-wordmark {
   margin: 0;
-  color: var(--sw-text-on-dark);
+  color: var(--sw-color-text-on-dark);
   font-size: 1.5rem;
   font-weight: 700;
 }
@@ -619,33 +619,33 @@ html[lang="ar"] .eyebrow {
 
 .footer-tagline {
   margin: 0.35rem 0 0;
-  color: var(--sw-footer-text);
+  color: var(--sw-color-text-on-dark);
 }
 
 .footer-link {
   width: fit-content;
   min-height: 44px;
   padding-inline: 0;
-  color: var(--sw-footer-link);
+  color: var(--sw-color-text-on-dark);
 }
 
 .footer-link:hover {
-  color: var(--sw-footer-link-hover);
+  color: var(--sw-color-link-on-dark);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
 .copyright {
   margin: 0;
-  border-block-start: 1px solid var(--sw-footer-divider);
+  border-block-start: 1px solid var(--color-on-dark-divider);
   padding-block-start: 1.2rem;
-  color: var(--sw-footer-copyright);
+  color: var(--sw-color-text-on-dark);
   font-size: 0.85rem;
 }
 
 .store-card :focus-visible,
 .site-footer :focus-visible {
-  outline-color: var(--sw-focus-ring-on-dark);
+  outline-color: var(--sw-color-focus-ring-on-dark);
   box-shadow: var(--focus-ring-on-dark);
 }
 
@@ -709,7 +709,7 @@ html[lang="ar"] .eyebrow {
 }
 
 .store-card :focus-visible {
-  outline-color: var(--color-olive);
+  outline-color: var(--sw-color-focus-ring);
   box-shadow: var(--focus-ring);
 }
 

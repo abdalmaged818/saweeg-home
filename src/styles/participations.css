@@ -288,11 +288,11 @@ html[lang="en"] .participation-body p {
   padding: 34px 26px;
   border-radius: var(--radius-lg);
   background: var(--saweeg-green-dark);
-  color: var(--surface);
+  color: var(--sw-color-text-on-dark);
 }
 
 .participation-cta h2 {
-  color: var(--surface);
+  color: var(--sw-color-text-on-dark);
   font-size: clamp(1.25rem, 2.4vw, 1.5rem);
 }
 
@@ -433,6 +433,10 @@ html[lang="en"] .about-story-copy > p {
   background: var(--saweeg-green-soft);
 }
 
+.about-purpose-grid > article:nth-child(2) p {
+  color: var(--text-on-section-soft);
+}
+
 .about-beliefs {
   grid-column: 1 / -1;
 }
@@ -560,4 +564,4 @@ html[lang="en"] .about-story-copy > p {
   aspect-ratio: auto;
 }
 
-.participation-card-image-link:focus-visible::after { content: ""; position: absolute; inset: 6px; border: 3px solid var(--color-olive); outline: 3px solid var(--color-ivory); border-radius: 8px; z-index: 2; pointer-events: none; }
+.participation-card-image-link:focus-visible::after { content: ""; position: absolute; inset: 6px; border: 3px solid var(--sw-color-focus-ring); outline: 3px solid var(--color-ivory); border-radius: 8px; z-index: 2; pointer-events: none; }
