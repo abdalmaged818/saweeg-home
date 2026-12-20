@@ -336,7 +336,7 @@ html.pe-history-step {
   to { opacity: 1; }
 }
 
-/* Store/branch two-price presentation (2026-12-20, scripts/price-comparison.ts).
+/* Before/after two-price presentation (2026-12-20, scripts/price-comparison.ts).
    The branch price keeps its own element and treatment; only a small label is added to it. The online-store
    reference is a separate quieter line whose amount is struck through. Colours are winter text roles. */
 .price-pair__label {
@@ -387,12 +387,20 @@ html.pe-history-step {
   white-space: nowrap;
 }
 
+/* One clear brown line across the reference amount and its currency only: dark-green digits
+   (--sw-color-text-body) crossed by winter terracotta (--sw-brand-winter-terracotta). The label is never decorated. */
 .price-pair__struck {
+  color: var(--sw-color-text-body);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
   text-decoration-line: line-through;
-  text-decoration-thickness: 1.5px;
-  text-decoration-color: currentColor;
+  text-decoration-color: var(--sw-brand-winter-terracotta);
+  text-decoration-style: solid;
+  text-decoration-thickness: 2px;
+}
+
+.price-pair__label {
+  text-decoration: none;
 }
 
 .pe-dialog__store-price {

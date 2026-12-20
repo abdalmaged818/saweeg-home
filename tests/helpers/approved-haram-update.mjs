@@ -255,6 +255,15 @@ export const approvedStorePricesTransition = {
   "src/styles/product-experience.css": ["6f3a808c1b071c568f76d72235849cbf1379e5617d18d8ef1c3e8d58304a3b4e", "01b89512719f71fb97c8590feb83d234792d0a3d072f8f2613e375cbea6a2474"]
 };
 // END store-prices
+// BEGIN price-labels
+// Exact reviewed source changes of the before/after price labels and strikethrough (feat/price-before-after, 2026-12-20):
+// [hash on main 2779e51 before, hash after]; label wording and strikethrough styling only (no price, eligibility or
+// availability change), see docs/menu-technical-guide.md section 23. No wildcard.
+export const approvedPriceLabelsTransition = {
+  "src/menu/scripts/price-comparison.ts": ["e89da5533d8fee2524a8b5f85fad599a80c41c7ac3a6e8148f103ea75a6dbf95", "3f8139f8e932b22a8253ba7f09e745f350a85b17183b08afb8e3d21c931c3f1f"],
+  "src/styles/product-experience.css": ["01b89512719f71fb97c8590feb83d234792d0a3d072f8f2613e375cbea6a2474", "0fc91655287fb57b8b57bca33cfb8037710587516dd3bc0e9719a0ba446a57d1"]
+};
+// END price-labels
 const approvedIpadBuildTransition={"package.json":["58727fe823253ca4fc813a0f9be44fbd7f6401fedb17249c571d142c76e18444","7c44606efae325aa54969a94248e317c1f4caceec17758832533e4e11785fffe"],"vite.config.ts":["b44b6640aaf1ebaf26972430b16f72e0a6c5d397ffe395a958932b856874d2e8","3ee4198be0c1c182535b5bf15c6dd47255f6d8060fd52b37a20d0d08036c9a66"],".github/workflows/global-v1-browser.yml":["432861ffa48e3f132bd7ed1fef697422bca06c9f04165237653dd5813bdcfe5e","000506773bcbbda54bdab17a53d7ada6d05618e07edfe1e90f369ec726964e19"],".github/workflows/sabtiya-browser.yml":["73892f8e6862857d1d9da93dfd7d7beade55eb02f79c00e9086c7ed2d15049da","cdbe4e17f9228f0e2d1fb8c7d2205ec8994d0661740d6a356988a85d6578fe30"]}; export const sourceDigest = bytes => createHash("sha256").update(bytes).digest("hex");
 export function approvedHaramSourceHash(file, originalHash) {
   const menuDataHash = approvedMenuDataHashes[file];
@@ -348,7 +357,14 @@ export function winterColorsHash(file, beforeHash) {
 /** Store/branch two-price presentation (2026-12-20, feat/store-branch-prices): exact reviewed transition only. */
 export function storePricesHash(file, beforeHash) {
   const change=approvedStorePricesTransition[file];
-  if(!change) return beforeHash;
+  if(!change) return priceLabelsHash(file, beforeHash);
   assert.equal(beforeHash,change[0],file+": unexpected pre-store-prices source");
+  return priceLabelsHash(file, change[1]);
+}
+/** Before/after price labels and strikethrough (2026-12-20, feat/price-before-after): exact reviewed transition only. */
+export function priceLabelsHash(file, beforeHash) {
+  const change=approvedPriceLabelsTransition[file];
+  if(!change) return beforeHash;
+  assert.equal(beforeHash,change[0],file+": unexpected pre-price-labels source");
   return change[1];
 }
