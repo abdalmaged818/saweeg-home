@@ -14,6 +14,7 @@ import { products as defaultProducts } from "../data/products";
 import { getMessages } from "../i18n";
 import { createAdditionLine } from "../scripts/addition-line.ts";
 import { createProductCue, createProductOpenButton, productOpenLabel, type ProductDetailController } from "../scripts/product-detail.ts";
+import { comparisonSpeech, createStoreReference, labelBranchPrice, priceComparisonFor } from "../scripts/price-comparison.ts";
 import { productDialogLabels } from "../content/brand-story.ts";
 import { sharedVatNotice } from "../i18n/vat-notice.ts";
 import type {
@@ -329,8 +330,10 @@ const attachOpener = (card: HTMLElement, entry: CardEntry, language: Language, b
   const name = localName(entry.item, language);
   const direction = language === "ar" ? "rtl" : "ltr";
   const addition = card.querySelector(".menu-addition")?.textContent?.replace(/\s+/g, " ").trim();
+  const comparison = priceComparisonFor(entry.item.catalogId, entry.item.price, language, messages.priceLabel);
+  const priceSpeech = comparison ? comparisonSpeech(comparison, direction === "rtl" ? "، " : ", ") : messages.priceLabel(entry.item.price);
   const button = createProductOpenButton(
-    productOpenLabel(direction, [name, messages.priceLabel(entry.item.price), addition]),
+    productOpenLabel(direction, [name, priceSpeech, addition]),
     productDialogLabels[language].details
   );
   button.addEventListener("click", () => detailController?.open({
@@ -381,6 +384,8 @@ const createPhotoCard = (entry: CardEntry, photo: ResolvedProductPhoto, language
   image.style.transformOrigin = photo.image.position;
   image.style.setProperty("--image-scale", String(1));
   const price = createElement("p", "product-card__price pe-price", messages.priceLabel(entry.item.price));
+  const comparison = priceComparisonFor(entry.item.catalogId, entry.item.price, language, messages.priceLabel);
+  if (comparison) labelBranchPrice(price, comparison);
   image.addEventListener("error", () => {
     media.remove();
     article.classList.add("product-card--without-image");
@@ -398,6 +403,8 @@ const createPhotoCard = (entry: CardEntry, photo: ResolvedProductPhoto, language
   const copy = createElement("div", "product-card__copy");
   copy.append(createElement("h3", "product-card__name", name));
   appendProductDetails(copy, entry.item, language, "product-card");
+  const storeReference = comparison ? createStoreReference(comparison, "product-card__store-price") : undefined;
+  if (storeReference) copy.append(storeReference);
   content.append(copy);
   article.append(content);
   const additionLine = createAdditionLine(entry.item.id, language, language === "ar" ? "rtl" : "ltr", messages.priceLabel);
@@ -418,7 +425,13 @@ const createTextProductCard = (product: Product, language: Language, branch: App
   const copy = createElement("div", "compact-product-card__copy");
   copy.append(createElement("h3", "compact-product-card__name", localName(product, language)));
   appendProductDetails(copy, product, language, "compact-product-card");
-  article.append(copy, createElement("p", "compact-product-card__price", messages.priceLabel(product.price)));
+  const price = createElement("p", "compact-product-card__price", messages.priceLabel(product.price));
+  const comparison = priceComparisonFor(product.catalogId, product.price, language, messages.priceLabel);
+  if (comparison) {
+    labelBranchPrice(price, comparison);
+    copy.append(createStoreReference(comparison, "compact-product-card__store-price"));
+  }
+  article.append(copy, price);
   const additionLine = createAdditionLine(product.id, language, language === "ar" ? "rtl" : "ltr", messages.priceLabel);
   if (additionLine) article.append(additionLine);
   attachOpener(article, { kind: "product", item: product }, language, branch);

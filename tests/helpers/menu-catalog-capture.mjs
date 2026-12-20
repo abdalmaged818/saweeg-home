@@ -14,7 +14,9 @@ export const captureCatalog = async (page) => page.evaluate(() => {
   const products = [...document.querySelectorAll("[data-product-id]")].map((card) => ({
     id: card.dataset.productId,
     name: text(card.querySelector("h3")),
-    price: text(card.querySelector(".product-card__price, .compact-product-card__price, .haram-product__price, .sm-price")),
+    // Selling price only: the confirmed shared products' branch price also carries a small "branch price" label
+    // since the store/branch price release (2026-12-20); the amount is read as before.
+    price: text(card.querySelector(".price-pair__amount") ?? card.querySelector(".product-card__price, .compact-product-card__price, .haram-product__price, .sm-price")),
     // Photograph identity: the approved file. Renderers expose it as data-product-image since the image
     // delivery release (the browser may download a smaller variant of the same file).
     image: (() => { const image = card.querySelector("img"); return image ? image.dataset.productImage ?? image.getAttribute("src")?.split("/").pop() ?? null : null; })()

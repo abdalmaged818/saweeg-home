@@ -1,6 +1,7 @@
 import { productCopyFor, type ContentLocale } from "../content/product-copy.ts";
 import { productDialogLabels } from "../content/brand-story.ts";
 import { createAdditionLine } from "./addition-line.ts";
+import { createStoreReference, labelBranchPrice, priceComparisonFor } from "./price-comparison.ts";
 import { applyProductImage, resolveProductPhoto } from "./product-image.ts";
 import type { BranchId } from "../types/menu";
 
@@ -17,6 +18,7 @@ import type { BranchId } from "../types/menu";
  * - The page's scroll position, branch, language and category are never changed; focus returns to the
  *   card that opened it. Page scrolling is locked while it is open (also in WebKit).
  */
+
 
 export interface ProductDetailEntry {
   /** Stable variant key: photo (catalog-images.ts) and copy (product-copy.ts). */
@@ -236,6 +238,12 @@ export const createProductDetail = (options: ProductDetailOptions): ProductDetai
     title.id = titleId;
     const price = create("p", "pe-dialog__price", entry.priceLabel(entry.price));
     body.append(title, price);
+    // Same comparison as the card: labelled branch price, then the quieter online-store reference.
+    const comparison = priceComparisonFor(entry.catalogId, entry.price, entry.locale, entry.priceLabel);
+    if (comparison) {
+      labelBranchPrice(price, comparison);
+      price.after(createStoreReference(comparison, "pe-dialog__store-price"));
+    }
     if (copy.serving && !servingRepeatsName(entry.name, copy.serving)) {
       const serving = create("p", "pe-dialog__serving");
       const label = create("span", "pe-visually-hidden", `${labels.serving}: `);

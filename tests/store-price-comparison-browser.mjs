@@ -1,0 +1,159 @@
+// Built-site check of the store/branch two-price presentation (2026-12-20) on every menu route:
+// public Maqsed/Bustan (ar, en), Al-Haram (10 languages), all iPad menus, phone and portrait iPad,
+// plus the product dialog. Usage: PLAYWRIGHT_MODULE=/path/to/playwright/index.mjs node tests/store-price-comparison-browser.mjs
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const dist = path.join(root, "dist");
+const playwright = await import(process.env.PLAYWRIGHT_MODULE ? pathToFileURL(process.env.PLAYWRIGHT_MODULE).href : "playwright");
+const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".woff2": "font/woff2" };
+const server = http.createServer((request, response) => {
+  let file = path.join(dist, decodeURIComponent(new URL(request.url, "http://localhost").pathname));
+  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
+  if (!fs.existsSync(file)) { response.writeHead(404); response.end(); return; }
+  response.writeHead(200, { "content-type": types[path.extname(file)] ?? "application/octet-stream" });
+  response.end(fs.readFileSync(file));
+});
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const origin = `http://127.0.0.1:${server.address().port}`;
+
+// Confirmed comparisons: [store reference, branch price]. The four unresolved packages must stay single-price.
+const confirmed = {
+  "talbinah-powder-sachet": [30, 25], "saweeg-powder-sachet": [30, 25], "talbinah-sachets": [7, 6], "al-jabirah-sachet": [7, 6],
+  "al-jabirah-box": [79, 68], "sachet-box": [74, 68], "gift-box": [52, 42]
+};
+const singlePrice = ["saweeg-maamoul-box", "safawi-dates-nuts-box", "ajwa-dates-nuts-box", "mixed-nuts-sachet"];
+const labels = {
+  ar: ["سعر المتجر", "سعر الفرع"], en: ["Online store", "Branch price"], ur: ["آن لائن اسٹور", "برانچ قیمت"], id: ["Toko online", "Harga cabang"],
+  bn: ["অনলাইন স্টোর", "শাখার মূল্য"], tr: ["Online mağaza", "Şube fiyatı"], fa: ["فروشگاه اینترنتی", "قیمت شعبه"],
+  fr: ["Boutique en ligne", "Prix en magasin"], ms: ["Kedai dalam talian", "Harga cawangan"], ru: ["Интернет-магазин", "Цена в филиале"]
+};
+const routes = [
+  ["/menu/?branch=maqsed", "ar", 6], ["/menu/en/?branch=maqsed", "en", 6], ["/menu/?branch=bustan", "ar", 6], ["/menu/en/?branch=bustan", "en", 6],
+  ...["ar", "en", "ur", "id", "bn", "tr", "fa", "fr", "ms", "ru"].map((locale) => [`/menu/haram/${locale}/`, locale, 6]),
+  ["/menu/ipad/maqsed/ar/", "ar", 6], ["/menu/ipad/maqsed/en/", "en", 6], ["/menu/ipad/bustan/ar/", "ar", 6], ["/menu/ipad/bustan/en/", "en", 6],
+  ...["ar", "en", "ur", "id", "bn", "tr", "fa", "fr", "ms", "ru"].map((locale) => [`/menu/ipad/haram/${locale}/`, locale, 6])
+];
+
+const inspect = ({ confirmed, singlePrice }) => {
+  const number = (text) => Number((text ?? "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).match(/\d+/)?.[0]);
+  const lum = (rgb) => rgb.match(/[\d.]+/g).slice(0, 3).map(Number).map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const background = (element) => { for (let e = element; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c; } return "rgb(255, 255, 255)"; };
+  const contrast = (element) => { const a = lum(getComputedStyle(element).color), b = lum(background(element)); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); };
+  const cards = [...document.querySelectorAll("[data-catalog-id], .product-card, .compact-product-card")].filter((card) => card.matches("article"));
+  const rows = [];
+  for (const card of cards) {
+    const id = card.dataset.catalogId ?? card.querySelector("[data-catalog-id]")?.dataset.catalogId;
+    const store = card.querySelector(".price-pair__store");
+    const branch = card.querySelector(".price-pair__branch");
+    const price = branch ?? card.querySelector(".pe-price, .product-card__price, .compact-product-card__price, .haram-product__price, .sm-price");
+    const rect = card.getBoundingClientRect();
+    const inside = (element) => { if (!element) return true; const r = element.getBoundingClientRect(); return r.left >= rect.left - 1 && r.right <= rect.right + 1 && r.top >= rect.top - 1 && r.bottom <= rect.bottom + 1; };
+    rows.push({
+      id,
+      hasStore: Boolean(store), hasBranchLabel: Boolean(branch),
+      storeLabel: store?.querySelector(".price-pair__label")?.textContent, branchLabel: branch?.querySelector(".price-pair__label")?.textContent,
+      storeNumber: number(store?.querySelector(".price-pair__struck")?.textContent), branchNumber: number(branch?.querySelector(".price-pair__amount")?.textContent ?? price?.textContent),
+      storeCurrency: store?.querySelector(".price-pair__struck")?.textContent.replace(/[\d٠-٩]+/, "#"), branchCurrency: (branch?.querySelector(".price-pair__amount") ?? price)?.textContent.replace(/[\d٠-٩]+/, "#"),
+      struck: store ? getComputedStyle(store.querySelector(".price-pair__struck")).textDecorationLine : "",
+      branchStruck: [price, ...(price ? price.querySelectorAll("*") : [])].some((e) => getComputedStyle(e).textDecorationLine.includes("line-through")),
+      storeContrast: store ? Math.min(contrast(store.querySelector(".price-pair__label")), contrast(store.querySelector(".price-pair__struck"))) : 99,
+      branchLabelContrast: branch ? contrast(branch.querySelector(".price-pair__label")) : 99,
+      branchSize: parseFloat(getComputedStyle(branch?.querySelector(".price-pair__amount") ?? price ?? card).fontSize),
+      storeSize: store ? parseFloat(getComputedStyle(store.querySelector(".price-pair__struck")).fontSize) : 0,
+      fits: inside(store) && inside(price) && (!store || store.scrollWidth <= store.clientWidth + 1) && (!price || price.scrollWidth <= price.clientWidth + 1),
+      openLabel: card.querySelector(".pe-open")?.getAttribute("aria-label") ?? "",
+      addition: card.querySelector(".menu-addition")?.textContent.replace(/\s+/g, " ").trim() ?? ""
+    });
+  }
+  return { rows, confirmed, singlePrice };
+};
+
+const browser = await playwright.chromium.launch();
+let checked = 0;
+let dialogs = 0;
+try {
+  for (const [route, locale, expected] of routes) {
+    for (const viewport of [{ width: 390, height: 844 }, { width: 820, height: 1180 }]) {
+      const page = await browser.newPage({ viewport });
+      await page.route((url) => !url.href.startsWith(origin), (r) => r.abort());
+      await page.goto(origin + route, { waitUntil: "load" });
+      await page.waitForTimeout(300);
+      const { rows } = await page.evaluate(inspect, { confirmed, singlePrice });
+      const where = `${route} @${viewport.width}`;
+      const compared = rows.filter((row) => row.hasStore);
+      assert.equal(compared.length, expected, `${where}: comparison count`);
+      for (const row of rows) {
+        if (confirmed[row.id]) {
+          const [store, branch] = confirmed[row.id];
+          assert.ok(row.hasStore && row.hasBranchLabel, `${where} ${row.id}: comparison shown`);
+          assert.equal(row.storeNumber, store, `${where} ${row.id}: store amount`);
+          assert.equal(row.branchNumber, branch, `${where} ${row.id}: branch amount unchanged`);
+          assert.deepEqual([row.storeLabel, row.branchLabel], labels[locale], `${where} ${row.id}: labels`);
+          assert.equal(row.storeCurrency, row.branchCurrency, `${where} ${row.id}: same currency formatting`);
+          assert.match(row.struck, /line-through/, `${where} ${row.id}: store amount struck through`);
+          assert.ok(row.storeSize < row.branchSize, `${where} ${row.id}: branch price is the larger amount`);
+          assert.ok(row.storeContrast >= 4.5 && row.branchLabelContrast >= 4.5, `${where} ${row.id}: contrast ${row.storeContrast.toFixed(2)} / ${row.branchLabelContrast.toFixed(2)}`);
+          assert.ok(row.openLabel.includes(labels[locale][1]) && row.openLabel.includes(labels[locale][0]), `${where} ${row.id}: accessible name names both prices`);
+        } else {
+          assert.equal(row.hasStore || row.hasBranchLabel, false, `${where} ${row.id}: single price only`);
+        }
+        assert.equal(row.branchStruck, false, `${where} ${row.id}: branch price is never struck through`);
+        assert.ok(row.fits, `${where} ${row.id}: no overflow or clipping`);
+        checked += 1;
+      }
+      // The four unresolved packages, where the branch sells them, keep the single price.
+      for (const id of singlePrice) for (const row of rows.filter((entry) => entry.id === id)) assert.equal(row.hasStore, false, `${where} ${id}`);
+      // The optional nuts addition is still separate (+2) and never part of a comparison.
+      for (const row of rows.filter((entry) => entry.addition)) assert.match(row.addition, /2/, `${where} ${row.id}: addition`);
+
+      // Product dialog: same amounts and labels as the card.
+      if (viewport.width === 820) {
+        const card = page.locator("article:has(.price-pair__store)").first();
+        const cardData = await card.evaluate((element) => ({
+          store: element.querySelector(".price-pair__store")?.textContent.replace(/\s+/g, " ").trim(),
+          branch: element.querySelector(".price-pair__branch")?.textContent.replace(/\s+/g, " ").trim()
+        }));
+        await card.locator(".pe-open").click();
+        const dialog = page.locator("dialog[open], .pe-dialog[open], [data-product-dialog]").first();
+        await dialog.waitFor({ state: "visible" });
+        const dialogData = await dialog.evaluate((element) => ({
+          store: element.querySelector(".pe-dialog__store-price")?.textContent.replace(/\s+/g, " ").trim(),
+          branch: element.querySelector(".pe-dialog__price")?.textContent.replace(/\s+/g, " ").trim(),
+          struck: getComputedStyle(element.querySelector(".pe-dialog__store-price .price-pair__struck")).textDecorationLine,
+          branchStruck: getComputedStyle(element.querySelector(".pe-dialog__price .price-pair__amount")).textDecorationLine
+        }));
+        assert.deepEqual({ store: dialogData.store, branch: dialogData.branch }, cardData, `${where}: dialog matches card`);
+        assert.match(dialogData.struck, /line-through/);
+        assert.doesNotMatch(dialogData.branchStruck, /line-through/);
+        dialogs += 1;
+      }
+      await page.close();
+    }
+  }
+  // Failed photographs: the cards become text cards and keep the same labelled comparison.
+  let fallbackCards = 0;
+  for (const route of ["/menu/?branch=maqsed", "/menu/haram/en/", "/menu/ipad/bustan/ar/"]) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.route((url) => !url.href.startsWith(origin) || /\.(webp|png|jpe?g)(\?|$)/.test(url.pathname), (r) => r.abort());
+    await page.goto(origin + route, { waitUntil: "load" });
+    await page.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } });
+    await page.waitForFunction(() => document.querySelectorAll("article:has(.price-pair__store) .pe-price").length === 0, null, { timeout: 15000 });
+    const states = await page.evaluate(() => [...document.querySelectorAll("article:has(.price-pair__store)")].map((card) => {
+      const store = card.querySelector(".price-pair__store"); const branch = card.querySelector(".price-pair__branch");
+      return { both: Boolean(store && branch), storeFirst: Boolean(store && branch && (store.compareDocumentPosition(branch) & Node.DOCUMENT_POSITION_FOLLOWING)) };
+    }));
+    assert.equal(states.length, 6, route + " fallback comparison count");
+    for (const state of states) assert.deepEqual(state, { both: true, storeFirst: true }, route + " fallback order");
+    fallbackCards += states.length;
+    await page.close();
+  }
+  console.log(JSON.stringify({ result: "passed", routes: routes.length, viewports: 2, cards: checked, dialogs, fallbackCards }));
+} finally {
+  await browser.close();
+  server.close();
+}
