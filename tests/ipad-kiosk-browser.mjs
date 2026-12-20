@@ -49,7 +49,14 @@ const open = async (pathname, viewport = devices.air, options = {}) => {
   const errors = [], requests = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => { if (message.type() === "error" && !/Failed to load resource/.test(message.text())) errors.push(message.text()); });
-  page.on("requestfinished", async (request) => { const response = await request.response(); requests.push({ url: request.url(), status: response?.status() ?? 0 }); });
+  // A request can finish while the page is being closed at the end of a check (seen in WebKit on CI); reading its
+  // response then rejects. Such late requests are ignored; any other unreadable response is recorded as failed (-1),
+  // so the request checks below still catch it.
+  page.on("requestfinished", async (request) => {
+    let response;
+    try { response = await request.response(); } catch { if (page.isClosed()) return; requests.push({ url: request.url(), status: -1 }); return; }
+    requests.push({ url: request.url(), status: response?.status() ?? 0 });
+  });
   page.on("requestfailed", (request) => requests.push({ url: request.url(), status: -1 }));
   await context.route((url) => !url.href.startsWith(origin), (route) => route.abort());
   if (options.abortImage) await context.route(options.abortImage, (route) => route.abort());

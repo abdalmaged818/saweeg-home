@@ -1,4 +1,4 @@
-// Built-site check of the store/branch two-price presentation (2026-12-20) on every menu route:
+// Built-site check of the before/after two-price presentation (2026-12-20) on every menu route:
 // public Maqsed/Bustan (ar, en), Al-Haram (10 languages), all iPad menus, phone and portrait iPad,
 // plus the product dialog. Usage: PLAYWRIGHT_MODULE=/path/to/playwright/index.mjs node tests/store-price-comparison-browser.mjs
 import assert from "node:assert/strict";
@@ -28,9 +28,8 @@ const confirmed = {
 };
 const singlePrice = ["saweeg-maamoul-box", "safawi-dates-nuts-box", "ajwa-dates-nuts-box", "mixed-nuts-sachet"];
 const labels = {
-  ar: ["سعر المتجر", "سعر الفرع"], en: ["Online store", "Branch price"], ur: ["آن لائن اسٹور", "برانچ قیمت"], id: ["Toko online", "Harga cabang"],
-  bn: ["অনলাইন স্টোর", "শাখার মূল্য"], tr: ["Online mağaza", "Şube fiyatı"], fa: ["فروشگاه اینترنتی", "قیمت شعبه"],
-  fr: ["Boutique en ligne", "Prix en magasin"], ms: ["Kedai dalam talian", "Harga cawangan"], ru: ["Интернет-магазин", "Цена в филиале"]
+  ar: ["السعر قبل", "السعر بعد"], en: ["Before", "After"], ur: ["پہلے", "بعد"], id: ["Sebelum", "Sesudah"], bn: ["আগে", "পরে"],
+  tr: ["Önce", "Sonra"], fa: ["قبل", "بعد"], fr: ["Avant", "Après"], ms: ["Sebelum", "Selepas"], ru: ["До", "После"]
 };
 const routes = [
   ["/menu/?branch=maqsed", "ar", 6], ["/menu/en/?branch=maqsed", "en", 6], ["/menu/?branch=bustan", "ar", 6], ["/menu/en/?branch=bustan", "en", 6],
@@ -60,6 +59,9 @@ const inspect = ({ confirmed, singlePrice }) => {
       storeNumber: number(store?.querySelector(".price-pair__struck")?.textContent), branchNumber: number(branch?.querySelector(".price-pair__amount")?.textContent ?? price?.textContent),
       storeCurrency: store?.querySelector(".price-pair__struck")?.textContent.replace(/[\d٠-٩]+/, "#"), branchCurrency: (branch?.querySelector(".price-pair__amount") ?? price)?.textContent.replace(/[\d٠-٩]+/, "#"),
       struck: store ? getComputedStyle(store.querySelector(".price-pair__struck")).textDecorationLine : "",
+      // One brown line on the amount only: dark-green digits, terracotta solid 2px line; label and ancestors undecorated.
+      strike: store ? (() => { const st = getComputedStyle(store.querySelector(".price-pair__struck")); return [st.color, st.textDecorationColor, st.textDecorationStyle, st.textDecorationThickness].join(" | "); })() : "",
+      labelDecorated: store ? [store, store.querySelector(".price-pair__label"), ...(card.querySelectorAll(".price-pair__branch, .price-pair__branch *"))].some((e) => getComputedStyle(e).textDecorationLine !== "none") : false,
       branchStruck: [price, ...(price ? price.querySelectorAll("*") : [])].some((e) => getComputedStyle(e).textDecorationLine.includes("line-through")),
       storeContrast: store ? Math.min(contrast(store.querySelector(".price-pair__label")), contrast(store.querySelector(".price-pair__struck"))) : 99,
       branchLabelContrast: branch ? contrast(branch.querySelector(".price-pair__label")) : 99,
@@ -96,6 +98,8 @@ try {
           assert.deepEqual([row.storeLabel, row.branchLabel], labels[locale], `${where} ${row.id}: labels`);
           assert.equal(row.storeCurrency, row.branchCurrency, `${where} ${row.id}: same currency formatting`);
           assert.match(row.struck, /line-through/, `${where} ${row.id}: store amount struck through`);
+          assert.equal(row.strike, "rgb(63, 74, 61) | rgb(140, 70, 56) | solid | 2px", `${where} ${row.id}: strikethrough style`);
+          assert.equal(row.labelDecorated, false, `${where} ${row.id}: labels and selling price are not crossed`);
           assert.ok(row.storeSize < row.branchSize, `${where} ${row.id}: branch price is the larger amount`);
           assert.ok(row.storeContrast >= 4.5 && row.branchLabelContrast >= 4.5, `${where} ${row.id}: contrast ${row.storeContrast.toFixed(2)} / ${row.branchLabelContrast.toFixed(2)}`);
           assert.ok(row.openLabel.includes(labels[locale][1]) && row.openLabel.includes(labels[locale][0]), `${where} ${row.id}: accessible name names both prices`);
@@ -125,10 +129,12 @@ try {
           store: element.querySelector(".pe-dialog__store-price")?.textContent.replace(/\s+/g, " ").trim(),
           branch: element.querySelector(".pe-dialog__price")?.textContent.replace(/\s+/g, " ").trim(),
           struck: getComputedStyle(element.querySelector(".pe-dialog__store-price .price-pair__struck")).textDecorationLine,
+          strike: (() => { const st = getComputedStyle(element.querySelector(".pe-dialog__store-price .price-pair__struck")); return [st.color, st.textDecorationColor, st.textDecorationStyle, st.textDecorationThickness].join(" | "); })(),
           branchStruck: getComputedStyle(element.querySelector(".pe-dialog__price .price-pair__amount")).textDecorationLine
         }));
         assert.deepEqual({ store: dialogData.store, branch: dialogData.branch }, cardData, `${where}: dialog matches card`);
         assert.match(dialogData.struck, /line-through/);
+        assert.equal(dialogData.strike, "rgb(63, 74, 61) | rgb(140, 70, 56) | solid | 2px", `${where}: dialog strikethrough style`);
         assert.doesNotMatch(dialogData.branchStruck, /line-through/);
         dialogs += 1;
       }

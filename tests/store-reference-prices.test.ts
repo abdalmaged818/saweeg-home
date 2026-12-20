@@ -75,13 +75,15 @@ test("a comparison is shown only for a confirmed package with a higher store pri
   }
 });
 
-test("labels are the approved wording in every supported language, never a former-price wording", () => {
-  assert.deepEqual(priceComparisonLabels.ar, { store: "سعر المتجر", branch: "سعر الفرع" });
-  assert.deepEqual(priceComparisonLabels.en, { store: "Online store", branch: "Branch price" });
+test("labels are the owner's before/after wording in every supported language", () => {
+  // Second owner brief (2026-12-20): "السعر قبل" / "السعر بعد" and "Before" / "After", localized naturally.
+  const expected = {
+    ar: ["السعر قبل", "السعر بعد"], en: ["Before", "After"], ur: ["پہلے", "بعد"], id: ["Sebelum", "Sesudah"], bn: ["আগে", "পরে"],
+    tr: ["Önce", "Sonra"], fa: ["قبل", "بعد"], fr: ["Avant", "Après"], ms: ["Sebelum", "Selepas"], ru: ["До", "После"]
+  };
   for (const locale of haramLocales) {
     const labels = priceComparisonLabels[locale];
-    assert.ok(labels?.store && labels.branch, locale);
-    assert.doesNotMatch(`${labels.store} ${labels.branch}`, /السابق|previous|\bwas\b|ancien|önceki|прежн|sebelum|قبلی|পূর্ববর্তী|پچھلی/i, locale);
+    assert.deepEqual([labels.store, labels.branch], expected[locale], locale);
   }
   const ar = priceComparisonFor("al-jabirah-box", 68, "ar", (price) => `${price} ر.س`);
   assert.deepEqual(ar && { store: ar.storeText, branch: ar.branchText }, { store: "79 ر.س", branch: "68 ر.س" });
