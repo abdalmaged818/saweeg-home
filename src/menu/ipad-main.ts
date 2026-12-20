@@ -21,6 +21,7 @@ import { assetUrl, siteConfig } from "./config/site.ts";
 import type { BranchId, Language } from "./types/menu.ts";
 import { ipadBranchArabicName, ipadBranchEnglishName, ipadMenuDocument, ipadScriptFor, ipadWelcome, ipadWelcomeDocument } from "./ipad-copy.ts";
 import { createProductCue, createProductDetail, createProductOpenButton, productOpenLabel, type ProductDetailController } from "./scripts/product-detail.ts";
+import { comparisonSpeech, createStoreReference, labelBranchPrice, priceComparisonFor } from "./scripts/price-comparison.ts";
 import { brandStory, productDialogLabels, storeDomain, storeQr } from "./content/brand-story.ts";
 import type { ContentLocale } from "./content/product-copy.ts";
 
@@ -177,8 +178,10 @@ interface ItemFormat { locale: ContentLocale; direction: "rtl" | "ltr"; priceLab
 /** One stretched control per card opens the shared product dialog (scripts/product-detail.ts). */
 const attachOpener = (card: HTMLElement, item: IpadItem, format: ItemFormat): void => {
   const addition = card.querySelector(".menu-addition")?.textContent?.replace(/\s+/g, " ").trim();
+  const comparison = priceComparisonFor(item.catalogId, item.price, format.locale, format.priceLabel);
+  const priceSpeech = comparison ? comparisonSpeech(comparison, format.direction === "rtl" ? "، " : ", ") : format.priceLabel(item.price);
   const button = createProductOpenButton(
-    productOpenLabel(format.direction, [item.name, format.priceLabel(item.price), addition]),
+    productOpenLabel(format.direction, [item.name, priceSpeech, addition]),
     productDialogLabels[format.locale].details
   );
   button.addEventListener("click", () => format.detail()?.open({
@@ -206,6 +209,11 @@ const renderItem = (item: IpadItem, format: ItemFormat): HTMLElement => {
   if (item.quantity) text.append(create("p", "sm-detail", item.quantity));
   if (item.note) text.append(create("p", "sm-detail", item.note));
   const price = create("p", "sm-price", priceLabel(item.price));
+  const comparison = priceComparisonFor(item.catalogId, item.price, format.locale, priceLabel);
+  if (comparison) {
+    labelBranchPrice(price, comparison);
+    text.append(createStoreReference(comparison, "sm-store-price"));
+  }
   const additionLine = createAdditionLine(item.id, format.locale, format.direction, priceLabel);
   additionLine?.classList.add("pe-addition");
   if (!item.photo) {

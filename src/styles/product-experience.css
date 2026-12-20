@@ -335,3 +335,67 @@ html.pe-history-step {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* Store/branch two-price presentation (2026-12-20, scripts/price-comparison.ts).
+   The branch price keeps its own element and treatment; only a small label is added to it. The online-store
+   reference is a separate quieter line whose amount is struck through. Colours are winter text roles. */
+.price-pair__label {
+  color: var(--sw-color-text-supporting);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.price-pair__branch .price-pair__label {
+  margin-inline-end: 6px;
+}
+
+.price-pair__amount {
+  white-space: nowrap;
+}
+
+/* In the photo notch the label sits above the amount, so the notch grows in height only, not in width. */
+.pe-card .pe-price.price-pair__branch {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block-start: 6px;
+}
+
+.pe-card .pe-price.price-pair__branch .price-pair__label {
+  margin-inline-end: 0;
+  font-size: 11px;
+}
+
+.price-pair__store {
+  margin: 6px 0 0;
+  color: var(--sw-color-text-supporting);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.price-pair__store .price-pair__label {
+  font-size: inherit;
+  font-weight: 500;
+}
+
+/* A label or amount never splits; on a narrow card the amount moves whole to the next line. */
+.price-pair__store .price-pair__label,
+.price-pair__store .price-pair__struck {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.price-pair__struck {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-decoration-line: line-through;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: currentColor;
+}
+
+.pe-dialog__store-price {
+  margin-block-start: 2px;
+  font-size: 14px;
+}

@@ -128,7 +128,8 @@ type Card = { id: string; name: string | null; price: string | null; image: stri
 const cardsOf = (scope: Element): Card[] => [...scope.querySelectorAll("[data-product-id], [data-extra-id]")].map((card) => ({
   id: (card as HTMLElement).dataset.productId ?? "extra:" + (card as HTMLElement).dataset.extraId,
   name: text(card.querySelector("h3")),
-  price: text(card.querySelector("[class*='price']:not([class*='addition'])")),
+  // Selling price: the labelled branch amount where the store/branch comparison applies (2026-12-20), never the store reference line.
+  price: text(card.querySelector(".price-pair__amount") ?? card.querySelector("[class*='price']:not([class*='addition'])")),
   image: card.querySelector("img")?.getAttribute("data-product-image") ?? null,
   media: Boolean(card.querySelector("[class*='__media']")),
   details: [...card.querySelectorAll("[class*='quantity'], [class*='__note']")].map(text),

@@ -39,7 +39,7 @@ export const approvedHaramSourceTransition = {
     "7e8eb50c9b507b3027f2aeb409c7b84dedc62be87c1ed4a3ca5d18156a4aa952"
   ],
 };
-export const approvedMenuDataHashes = {"src/menu/data/products.ts":"75ef1adaa392267cab199bde347fda68b28f40b85a24cddce8a44f9e82a48555","src/menu/data/extras.ts":"d8af965722e04e93e24197a9ce48c5382e5f05ca24b858a8cba5af7c3e4af2a4","src/menu/haram/data.ts":"3f336420dedf58d5b5f801e25edfcf2e9700996d86ec166a3bf559b1506471f2","src/menu/haram/locales.ts":"b8b38b07965e86c2edf68cd29e26adb1c8324e6f4632821d27d01d62dcfd02b6","src/menu/haram/types.ts":"2f8fc1193d7243a4ec2e773b4f88da8f687082915e25b0a29f14c29dc70e9b60","src/menu/data/catalog-images.ts":"17ad44e6933c7d84da2f0934fc747c2183ae172bf77326cf02976a5f4e743211","src/menu/i18n/catalog.ts":"ad0febfb17cd2d25d05126369af3e104ed4ff9389aa7a1bb6639642a8dc1db7a","src/menu/i18n/ids.ts":"aad4eb45a66fb212ed14e82503d36ffafbadd291e5ba32c261fbbe4acc093da9","src/menu/haram/render.ts":"7310b804a66bedb3be3eaad428db906c36faed53e4ffa6eeaa27bfa0e7c8a1e8","src/menu/templates/menu-page.ts":"b2e6adfb0600af7bf4b690f8b28c2645d07658dbd6e45614561a3859e81b3bb3","src/styles/components.css":"d1f09f588c2cc1fce0ea28eaf8e29cf5fb120a4d9d89025831ae844a679d5e03","src/menu/i18n/ice-cream-additions.ts":"2fbd4799be5ccef30c18e68dd8146bc9ac5bd22eed725302ebe9b14efe8d7f6e"};
+export const approvedMenuDataHashes = {"src/menu/data/products.ts":"75ef1adaa392267cab199bde347fda68b28f40b85a24cddce8a44f9e82a48555","src/menu/data/extras.ts":"d8af965722e04e93e24197a9ce48c5382e5f05ca24b858a8cba5af7c3e4af2a4","src/menu/haram/data.ts":"3f336420dedf58d5b5f801e25edfcf2e9700996d86ec166a3bf559b1506471f2","src/menu/haram/locales.ts":"b8b38b07965e86c2edf68cd29e26adb1c8324e6f4632821d27d01d62dcfd02b6","src/menu/haram/types.ts":"2f8fc1193d7243a4ec2e773b4f88da8f687082915e25b0a29f14c29dc70e9b60","src/menu/data/catalog-images.ts":"17ad44e6933c7d84da2f0934fc747c2183ae172bf77326cf02976a5f4e743211","src/menu/i18n/catalog.ts":"ad0febfb17cd2d25d05126369af3e104ed4ff9389aa7a1bb6639642a8dc1db7a","src/menu/i18n/ids.ts":"aad4eb45a66fb212ed14e82503d36ffafbadd291e5ba32c261fbbe4acc093da9","src/menu/haram/render.ts":"63ed92c78f166c7dcd9a86db11aea737c71000cf2564aeb6cbb6cf2593b5921f","src/menu/templates/menu-page.ts":"59df3b19cbaa574737c5ca6d63bfe62662b7bc17c1ee6ab3e6e77b5c40ed3a82","src/styles/components.css":"d1f09f588c2cc1fce0ea28eaf8e29cf5fb120a4d9d89025831ae844a679d5e03","src/menu/i18n/ice-cream-additions.ts":"2fbd4799be5ccef30c18e68dd8146bc9ac5bd22eed725302ebe9b14efe8d7f6e"};
 // BEGIN menu-technical-repair
 // Exact reviewed source changes of the menu technical repair release (fix/menu-technical-repairs).
 // [hash on main before the repair, hash after]; see docs/menu-repair-report.md. No wildcard.
@@ -242,6 +242,19 @@ export const approvedWinterColorsTransition = {
   "src/styles/tokens.css": ["aa47542f8ee7f1db3a117f3c16060d6a67f0dbf96ca56eaecdbe4e15bc73a5f4", "dfecd2d99d6bfb900b5a0e1f6036855dd66506cdffe51e9cb799d0f445333ccc"]
 };
 // END winter-colors
+// BEGIN store-prices
+// Exact reviewed source changes of the store/branch two-price presentation (feat/store-branch-prices, 2026-12-20):
+// [hash on main 5309eb2 before, hash after]; display only (no price, availability or name change), see
+// docs/menu-technical-guide.md section 23. No wildcard. menu-page.ts and haram/render.ts use the exact hashes in
+// approvedMenuDataHashes above; the new store-reference-prices.ts and price-comparison.ts are new files.
+export const approvedStorePricesTransition = {
+  ".github/workflows/sabtiya-browser.yml": ["73e2976fd2a401ed3b0dd812a8651bb079a8cf20541390f266d6e41bc2c9f719", "821b3482e48df896e82880d12129771515cd4662dde5ec816558d0f4092c546f"],
+  "scripts/verify-unified-build.mjs": ["e881923395cae297705ac881849e999240c128d9bf811b464a763887c953b210", "1dd950ad2462700229fd01290c7463193df0b587b6e87a6ca875235fc4b35519"],
+  "src/menu/ipad-main.ts": ["51c20e5114124762e7c6ac612f44f73a86628d71bf9eea3c2a2e219f231910ce", "9bf0699d7fa165db85501cedcd39b7a3b2c7ae75a41b0a95c1fad31b21b255d7"],
+  "src/menu/scripts/product-detail.ts": ["57f81d48c1a671dcdaaae03c1b012efbc958159b02fad6c9f49e65799b7327f0", "2c8db697321000c37c5f63ee6b5fee848197febda2b2770676850cf0db22b142"],
+  "src/styles/product-experience.css": ["6f3a808c1b071c568f76d72235849cbf1379e5617d18d8ef1c3e8d58304a3b4e", "01b89512719f71fb97c8590feb83d234792d0a3d072f8f2613e375cbea6a2474"]
+};
+// END store-prices
 const approvedIpadBuildTransition={"package.json":["58727fe823253ca4fc813a0f9be44fbd7f6401fedb17249c571d142c76e18444","7c44606efae325aa54969a94248e317c1f4caceec17758832533e4e11785fffe"],"vite.config.ts":["b44b6640aaf1ebaf26972430b16f72e0a6c5d397ffe395a958932b856874d2e8","3ee4198be0c1c182535b5bf15c6dd47255f6d8060fd52b37a20d0d08036c9a66"],".github/workflows/global-v1-browser.yml":["432861ffa48e3f132bd7ed1fef697422bca06c9f04165237653dd5813bdcfe5e","000506773bcbbda54bdab17a53d7ada6d05618e07edfe1e90f369ec726964e19"],".github/workflows/sabtiya-browser.yml":["73892f8e6862857d1d9da93dfd7d7beade55eb02f79c00e9086c7ed2d15049da","cdbe4e17f9228f0e2d1fb8c7d2205ec8994d0661740d6a356988a85d6578fe30"]}; export const sourceDigest = bytes => createHash("sha256").update(bytes).digest("hex");
 export function approvedHaramSourceHash(file, originalHash) {
   const menuDataHash = approvedMenuDataHashes[file];
@@ -328,7 +341,14 @@ export function colorSystemHash(file, beforeHash) {
 /** Saweeg winter color system (2026-12-19, style/saweeg-winter-colors): exact reviewed transition only. */
 export function winterColorsHash(file, beforeHash) {
   const change=approvedWinterColorsTransition[file];
-  if(!change) return beforeHash;
+  if(!change) return storePricesHash(file, beforeHash);
   assert.equal(beforeHash,change[0],file+": unexpected pre-winter-colors source");
+  return storePricesHash(file, change[1]);
+}
+/** Store/branch two-price presentation (2026-12-20, feat/store-branch-prices): exact reviewed transition only. */
+export function storePricesHash(file, beforeHash) {
+  const change=approvedStorePricesTransition[file];
+  if(!change) return beforeHash;
+  assert.equal(beforeHash,change[0],file+": unexpected pre-store-prices source");
   return change[1];
 }

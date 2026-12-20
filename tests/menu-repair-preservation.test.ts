@@ -32,7 +32,9 @@ test("public Al-Maqsad and Bustan keep every product, name, price, photo and ext
         const rendered = [...sections.querySelectorAll("[data-product-id]")].map((card) => ({
           id: (card as HTMLElement).dataset.productId!,
           name: text(card.querySelector("h3")),
-          price: text(card.querySelector(".product-card__price, .compact-product-card__price")),
+          // Selling price only: since the store/branch price release (2026-12-20) the branch price of the confirmed
+          // shared products also carries a small "branch price" label; the amount is read as before.
+          price: text(card.querySelector(".price-pair__amount") ?? card.querySelector(".product-card__price, .compact-product-card__price")),
           // Photograph identity = the approved file (data-product-image). Since the image delivery release the
           // browser may fetch a smaller variant of that same file; the original stays the largest candidate.
           image: card.querySelector("img")?.getAttribute("data-product-image") ?? null

@@ -12,6 +12,7 @@ import { haramVatNotice } from "../i18n/vat-notice.ts";
 import type { HaramCategoryId, HaramLocale, HaramLocaleContent, HaramMenuItem } from "./types";
 import { applyProductImage, productImageSizes, resolveProductPhoto, type ResolvedProductPhoto } from "../scripts/product-image.ts";
 import { createProductCue, createProductDetail, createProductOpenButton, productOpenLabel, type ProductDetailController } from "../scripts/product-detail.ts";
+import { comparisonSpeech, createStoreReference, labelBranchPrice, priceComparisonFor } from "../scripts/price-comparison.ts";
 import { productDialogLabels } from "../content/brand-story.ts";
 
 const selectorPath = "/menu/haram/";
@@ -128,7 +129,8 @@ const createImageMedia = (
     article.dataset.imageState = "failed";
     media.remove();
     price.classList.remove("pe-price");
-    body.querySelector(".haram-product__name")?.after(price);
+    // Text card order: name, store reference (if any), branch price.
+    (body.querySelector(".price-pair__store") ?? body.querySelector(".haram-product__name"))?.after(price);
   };
   image.addEventListener("error", removeMedia, { once: true });
   // Price notch on the photograph, as on the public and iPad menus.
@@ -148,8 +150,10 @@ export const attachHaramOpener = (
   controller: () => ProductDetailController | undefined
 ): void => {
   const addition = card.querySelector(".menu-addition")?.textContent?.replace(/\s+/g, " ").trim();
+  const comparison = priceComparisonFor(item.catalogId, item.price, copy.locale, copy.priceLabel);
+  const priceSpeech = comparison ? comparisonSpeech(comparison, copy.direction === "rtl" ? "، " : ", ") : copy.priceLabel(item.price);
   const button = createProductOpenButton(
-    productOpenLabel(copy.direction, [name, copy.priceLabel(item.price), addition]),
+    productOpenLabel(copy.direction, [name, priceSpeech, addition]),
     productDialogLabels[copy.locale].details
   );
   button.addEventListener("click", () => controller()?.open({
@@ -177,8 +181,11 @@ const createProduct = (item: HaramMenuItem, photo: ResolvedProductPhoto | undefi
   article.dataset.presentation = photo ? "photo" : "text";
   const body = create("div", "haram-product__body");
   const price = create("p", "haram-product__price", copy.priceLabel(item.price));
+  const comparison = priceComparisonFor(item.catalogId, item.price, copy.locale, copy.priceLabel);
+  if (comparison) labelBranchPrice(price, comparison);
   const media = createImageMedia(photo, name, copy, article, price, body);
   body.append(create("h3", "haram-product__name", name));
+  if (comparison) body.append(createStoreReference(comparison, "haram-product__store-price"));
   if (!media) body.append(price);
   if (media) article.append(media);
   article.append(body);

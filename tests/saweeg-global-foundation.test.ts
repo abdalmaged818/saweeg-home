@@ -145,7 +145,10 @@ test("all baseline production source, assets, menus, prices and routes stay byte
   // Color system release: exactly one added step, directly after the menu redesign evidence upload.
   const colorRun=repairSteps.findIndex(step=>step.name==="Saweeg digital color system (computed colors, Chromium)");
   assert.equal(colorRun,redesignRun+3);assert.equal(repairSteps[colorRun].run,"node tests/color-system-browser.mjs");
-  repairSteps.splice(colorRun,1);
+  // Store/branch price release: exactly one added step, directly after the color system step.
+  assert.equal(repairSteps[colorRun+1].name,"Store and branch two-price presentation (every menu route, phone and portrait iPad, Chromium)");
+  assert.equal(repairSteps[colorRun+1].run,"node tests/store-price-comparison-browser.mjs");
+  repairSteps.splice(colorRun,2);
   repairSteps.splice(redesignRun,3);
   assert.equal(currentBrowser.jobs.browser["runs-on"],"ubuntu-24.04");currentBrowser.jobs.browser["runs-on"]="ubuntu-latest";assert.deepEqual(currentBrowser,previousBrowser);
 });

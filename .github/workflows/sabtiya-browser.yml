@@ -116,6 +116,10 @@ jobs:
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/sabtiya-browser/node_modules/playwright/index.mjs
         run: node tests/color-system-browser.mjs
+      - name: Store and branch two-price presentation (every menu route, phone and portrait iPad, Chromium)
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/sabtiya-browser/node_modules/playwright/index.mjs
+        run: node tests/store-price-comparison-browser.mjs
       - name: Save non-public Global test evidence
         if: always()
         uses: actions/upload-artifact@v4
