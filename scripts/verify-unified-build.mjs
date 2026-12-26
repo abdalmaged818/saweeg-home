@@ -307,7 +307,8 @@ const requiredProductImages = new Map([
 // Approved photographs release (2026-12): the 41 square 1024 px photographs assigned in catalog-images.ts are
 // added to the 29 earlier product images (the replaced originals stay published).
 const approvedSquarePhotographs = [...new Set(Object.values(canonicalProductImages).flatMap((image) => image && image.file.endsWith("-2026-12.webp") ? [image.file] : []))];
-if (approvedSquarePhotographs.length !== 41) failures.push(`Expected 41 approved square photographs, found ${approvedSquarePhotographs.length}`);
+// Winter menu release (2026-12-26): + the owner's Talbinah Hot Chocolate photograph (42).
+if (approvedSquarePhotographs.length !== 42) failures.push(`Expected 42 approved square photographs, found ${approvedSquarePhotographs.length}`);
 for (const image of approvedSquarePhotographs) {
   if (!productImages.includes(image)) { failures.push(`Missing approved square photograph: ${image}`); continue; }
   const metadata = await sharp(path.join(productDirectory, image)).metadata();
