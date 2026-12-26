@@ -1,7 +1,7 @@
 import goRedesign from "./fixtures/go-redesign-v2-source-transition.json" with {type:"json"};
 import bustanHours from "./fixtures/bustan-hours-source-transition.json" with {type:"json"};
 import { approvedAssetColorChanges, withApprovedAssetColors } from './helpers/approved-color-system.ts';
-import { approvedHaramSourceTransition, approvedMenuDataHashes, approvedMenuRepairTransition, approvedSiteConsistencyTransition, approvedIpadRedesignTransition, approvedImageReadinessTransition, approvedPhotosNamesTransition, approvedMenuRedesignTransition, approvedColorSystemTransition, approvedWinterColorsTransition, approvedStorePricesTransition, assertProtectedSource, siteConsistencyHash } from "./helpers/approved-haram-update.mjs";
+import { approvedHaramSourceTransition, approvedMenuDataHashes, approvedMenuRepairTransition, approvedSiteConsistencyTransition, approvedIpadRedesignTransition, approvedImageReadinessTransition, approvedPhotosNamesTransition, approvedMenuRedesignTransition, approvedColorSystemTransition, approvedWinterColorsTransition, approvedStorePricesTransition, approvedWinterMenuTransition, assertProtectedSource, siteConsistencyHash } from "./helpers/approved-haram-update.mjs";
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -62,6 +62,8 @@ async function compareProduction(){
     for (const file of Object.keys(approvedColorSystemTransition)) if (!mirrored.includes(file) && !addedInRepair.includes(file) && !approvedAssetColorChanges[file] && !copiedWhole.includes(file) && !['scripts/verify-unified-build.mjs'].includes(file) && !file.startsWith('.github/')) approvedFiles.add(file);
     // Winter color release (2026-12-19): its exact reviewed transitions, with the same exclusions as the color system.
     for (const file of Object.keys(approvedWinterColorsTransition)) if (!mirrored.includes(file) && !addedInRepair.includes(file) && !approvedAssetColorChanges[file] && !copiedWhole.includes(file) && !file.startsWith('.github/')) approvedFiles.add(file);
+    // Winter menu release (2026-12-26): its exact reviewed transitions, with the same exclusions.
+    for (const file of Object.keys(approvedWinterMenuTransition)) if (!mirrored.includes(file) && !addedInRepair.includes(file) && !approvedAssetColorChanges[file] && !copiedWhole.includes(file) && file !== 'scripts/verify-unified-build.mjs' && !file.startsWith('.github/')) approvedFiles.add(file);
     // Store/branch two-price release (2026-12-20): its exact reviewed transitions, with the same exclusions.
     for (const file of Object.keys(approvedStorePricesTransition)) if (!mirrored.includes(file) && !addedInRepair.includes(file) && !approvedAssetColorChanges[file] && !copiedWhole.includes(file) && file !== 'scripts/verify-unified-build.mjs' && !file.startsWith('.github/')) approvedFiles.add(file);
     const responsiveImages=fs.readdirSync('public/menu/assets/products/responsive').map(file=>'public/menu/assets/products/responsive/'+file);
@@ -76,7 +78,9 @@ async function compareProduction(){
       // Menu redesign release: the product copy layer, the shared dialog and its stylesheet.
       'src/menu/content/product-copy.ts','src/menu/content/brand-story.ts','src/menu/scripts/product-detail.ts','src/styles/product-experience.css',
       // Store/branch two-price release: the single reference-price source and the shared price helper.
-      'src/menu/data/store-reference-prices.ts','src/menu/scripts/price-comparison.ts']) {
+      'src/menu/data/store-reference-prices.ts','src/menu/scripts/price-comparison.ts',
+      // Winter menu release: the shared winter-product module.
+      'src/menu/data/winter-products.ts']) {
       assert(!fs.existsSync(path.join(scratch,file)),file+' must be new in the repair');
       fs.mkdirSync(path.dirname(path.join(scratch,file)),{recursive:true});
       fs.copyFileSync(file,path.join(scratch,file));

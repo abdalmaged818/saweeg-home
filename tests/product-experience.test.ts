@@ -1,5 +1,6 @@
 // Menu redesign (2026-12): central product copy, Al-Bustan coffee split, prices, story copy and QR code.
 // Browser behaviour (cards, dialog, focus, history, scroll, kiosk) is covered by tests/product-experience-browser.mjs.
+import { winterProductId, withoutApprovedWinterMenu } from "./helpers/approved-winter-menu.ts";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
@@ -61,7 +62,9 @@ test("no silent fallback: a locale without copy renders nothing, and no translat
 });
 
 test("Arabic descriptions and serving equal the approved Google Sheets columns F and D exactly", () => {
-  assert.deepEqual(Object.keys(productCopy).sort(), Object.keys(fixture.descriptionAr).sort());
+  // Winter menu release (2026-12-26): plus the owner-approved winter product copy, pinned exactly here.
+  assert.deepEqual(Object.keys(productCopy).filter((key) => key !== winterProductId).sort(), Object.keys(fixture.descriptionAr).sort());
+  assert.equal(productCopy[winterProductId].description.ar, "١٠ اونز من الشكولاته الغنية بقوام مخملي، تمتزج بأصالة التلبينة وعبق ماء الورد المديني، لتمنحك دفء الشتاء و أصالة المذاق.");
   for (const [key, text] of Object.entries(fixture.descriptionAr)) assert.equal(productCopy[key as keyof typeof productCopy].description.ar, text, key);
   for (const [key, byBranch] of Object.entries(fixture.servingAr as Record<string, Record<string, string>>)) {
     for (const [branch, serving] of Object.entries(byBranch)) {
@@ -115,11 +118,14 @@ test("prices and availability are the production values; only the approved coffe
   for (const item of extras) { now["extra:" + item.id] = item.price; branchesNow["extra:" + item.id] = item.branches; }
   for (const item of haramMenuItems) { now["haram:" + item.id] = item.price; branchesNow["haram:" + item.id] = ["haram"]; }
   const added = { "extra:coffee-of-the-day-hot": 10, "extra:coffee-of-the-day-cold": 10 };
-  assert.deepEqual(now, { ...fixture.pricesBefore, ...added });
+  // Winter menu release: the winter product (19 in all three branches) and Al-Haram Turkish coffee 12 -> 10.
+  assert.deepEqual(withoutApprovedWinterMenu(now), { ...fixture.pricesBefore, ...added });
+  assert.deepEqual([now["product:talbinah-hot-chocolate"], now["haram:talbinah-hot-chocolate"], now["haram:turkish-coffee-plain"], now["haram:turkish-coffee-with-milk"]], [19, 19, 10, 10]);
   assert.equal(now["product:talbinah-ice-cream"], 14, "production ice-cream cup price, not column E");
   assert.equal(now["product:talbinah-matcha"], 22, "production matcha price, not column E");
   // Branch menu updates (2026-12-13): availability only (Al-Bustan chocolate cups -> mango cups).
-  assert.deepEqual(branchesNow, { ...fixture.branchesBefore, "extra:coffee-of-the-day-bustan": [], "extra:coffee-of-the-day-hot": ["bustan"], "extra:coffee-of-the-day-cold": ["bustan"],
+  assert.deepEqual([branchesNow["product:talbinah-hot-chocolate"], branchesNow["haram:talbinah-hot-chocolate"]], [["maqsed", "bustan"], ["haram"]]);
+  assert.deepEqual(withoutApprovedWinterMenu(branchesNow), { ...fixture.branchesBefore, "extra:coffee-of-the-day-bustan": [], "extra:coffee-of-the-day-hot": ["bustan"], "extra:coffee-of-the-day-cold": ["bustan"],
     "product:chocolate-ice-cream-cup": [], "product:mixed-ice-cream-cup": [], "product:mango-ice-cream-cup": ["maqsed", "bustan"], "product:mixed-mango-ice-cream-cup": ["maqsed", "bustan"] });
 });
 

@@ -407,3 +407,54 @@ html.pe-history-step {
   margin-block-start: 2px;
   font-size: 14px;
 }
+
+/* Winter featured card (2026-12-26, data/winter-products.ts). Same card, photo, typography and price treatment;
+   only a restrained winter accent: a winter-terracotta border and a pale terracotta information panel with the
+   standard dark text, so the before/after prices keep their approved colours and contrast. Instead of one card
+   stretched across the row, it spans two grid columns with the square photo beside the panel
+   (full width on phones, two of three columns on portrait iPad, two of four on desktop). */
+.product-grid > .pe-card--winter,
+.haram-product-grid > .pe-card--winter,
+.sm-grid > li:has(> .pe-card--winter) {
+  grid-column: span 2;
+}
+
+.pe-card.pe-card--winter {
+  --pe-notch: var(--sw-terracotta-100);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  border: 2px solid var(--sw-brand-winter-terracotta);
+  background: var(--sw-terracotta-100);
+}
+
+.pe-card--winter > [class$="__media"] {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  align-self: start;
+}
+
+.pe-card--winter > [class$="__content"],
+.pe-card--winter > [class$="__body"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  background: transparent;
+}
+
+.pe-winter-summary {
+  display: -webkit-box;
+  margin: 6px 0 0;
+  overflow: hidden;
+  color: var(--sw-color-text-supporting);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+@media (min-width: 640px) {
+  .pe-winter-summary { font-size: 14px; -webkit-line-clamp: 5; }
+}

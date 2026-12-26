@@ -24,7 +24,13 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 // Confirmed comparisons: [store reference, branch price]. The four unresolved packages must stay single-price.
 const confirmed = {
   "talbinah-powder-sachet": [30, 25], "saweeg-powder-sachet": [30, 25], "talbinah-sachets": [7, 6], "al-jabirah-sachet": [7, 6],
-  "al-jabirah-box": [79, 68], "sachet-box": [74, 68], "gift-box": [52, 42]
+  "al-jabirah-box": [79, 68], "sachet-box": [74, 68], "gift-box": [52, 42],
+  // Winter product (2026-12-26): owner-approved before price, same presentation.
+  "talbinah-hot-chocolate": [25, 19]
+};
+const sections = {
+  ar: "أصناف الشتوية", en: "Winter Specials", ur: "سردیوں کی خاص پیشکشیں", id: "Menu Spesial Musim Dingin", bn: "শীতের বিশেষ পদ",
+  tr: "Kışa Özel", fa: "ویژه‌های زمستان", fr: "Spécialités d’hiver", ms: "Menu Istimewa Musim Sejuk", ru: "Зимние предложения"
 };
 const singlePrice = ["saweeg-maamoul-box", "safawi-dates-nuts-box", "ajwa-dates-nuts-box", "mixed-nuts-sachet"];
 const labels = {
@@ -32,10 +38,10 @@ const labels = {
   tr: ["Önce", "Sonra"], fa: ["قبل", "بعد"], fr: ["Avant", "Après"], ms: ["Sebelum", "Selepas"], ru: ["До", "После"]
 };
 const routes = [
-  ["/menu/?branch=maqsed", "ar", 6], ["/menu/en/?branch=maqsed", "en", 6], ["/menu/?branch=bustan", "ar", 6], ["/menu/en/?branch=bustan", "en", 6],
-  ...["ar", "en", "ur", "id", "bn", "tr", "fa", "fr", "ms", "ru"].map((locale) => [`/menu/haram/${locale}/`, locale, 6]),
-  ["/menu/ipad/maqsed/ar/", "ar", 6], ["/menu/ipad/maqsed/en/", "en", 6], ["/menu/ipad/bustan/ar/", "ar", 6], ["/menu/ipad/bustan/en/", "en", 6],
-  ...["ar", "en", "ur", "id", "bn", "tr", "fa", "fr", "ms", "ru"].map((locale) => [`/menu/ipad/haram/${locale}/`, locale, 6])
+  ["/menu/?branch=maqsed", "ar", 7], ["/menu/en/?branch=maqsed", "en", 7], ["/menu/?branch=bustan", "ar", 7], ["/menu/en/?branch=bustan", "en", 7],
+  ...["ar", "en", "ur", "id", "bn", "tr", "fa", "fr", "ms", "ru"].map((locale) => [`/menu/haram/${locale}/`, locale, 7]),
+  ["/menu/ipad/maqsed/ar/", "ar", 7], ["/menu/ipad/maqsed/en/", "en", 7], ["/menu/ipad/bustan/ar/", "ar", 7], ["/menu/ipad/bustan/en/", "en", 7],
+  ...["ar", "en", "ur", "id", "bn", "tr", "fa", "fr", "ms", "ru"].map((locale) => [`/menu/ipad/haram/${locale}/`, locale, 7])
 ];
 
 const inspect = ({ confirmed, singlePrice }) => {
@@ -115,6 +121,37 @@ try {
       // The optional nuts addition is still separate (+2) and never part of a comparison.
       for (const row of rows.filter((entry) => entry.addition)) assert.match(row.addition, /2/, `${where} ${row.id}: addition`);
 
+      // Winter section (2026-12-26): first section and first category link, one winter card, no nuts addition,
+      // no horizontal overflow; Al-Haram Turkish coffee at a plain SAR 10.
+      const winter = await page.evaluate(() => {
+        const cards = [...document.querySelectorAll(".pe-card--winter")];
+        const card = cards[0];
+        const sectionsInPage = [...document.querySelectorAll("section.menu-category, section.haram-category, section.sm-section")];
+        const firstLink = document.querySelector(".category-navigation a, .haram-category-nav a, .sm-chip");
+        const coffee = ["turkish-coffee-plain", "turkish-coffee-with-milk"].map((id) => {
+          const row = document.querySelector(`article[data-catalog-id="${id}"]`);
+          return row ? [row.querySelector(".pe-price, .haram-product__price, .sm-price")?.textContent.replace(/[^\d٠-٩۰-۹০-৯]/g, ""), Boolean(row.querySelector(".price-pair__store"))] : null;
+        });
+        const r = card?.getBoundingClientRect();
+        return {
+          count: cards.length, sameId: document.querySelectorAll('article[data-catalog-id="talbinah-hot-chocolate"]').length,
+          firstSection: sectionsInPage[0]?.contains(card) ?? false, heading: card?.closest("section")?.querySelector("h2")?.textContent.trim(),
+          firstLink: firstLink?.textContent.trim(), firstLinkCurrent: firstLink?.getAttribute("aria-current"),
+          addition: Boolean(card?.querySelector(".menu-addition")), summary: card?.querySelector(".pe-winter-summary")?.textContent.length ?? 0,
+          kind: card?.querySelector(".price-pair__store")?.dataset.referenceKind,
+          inside: r ? r.left >= -1 && r.right <= document.documentElement.clientWidth + 1 : false,
+          pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, coffee
+        };
+      });
+      assert.deepEqual([winter.count, winter.sameId, winter.firstSection, winter.addition, winter.kind], [1, 1, true, false, "owner-approved"], `${where}: winter card`);
+      assert.deepEqual([winter.heading, winter.firstLink], [sections[locale], sections[locale]], `${where}: winter section title and first category link`);
+      assert.ok(winter.summary > 20 && winter.inside && winter.pageOverflow <= 1, `${where}: winter card layout ${JSON.stringify(winter)}`);
+      if (route.includes("/haram/")) {
+        for (const [digits, compared] of winter.coffee) {
+          assert.ok(["10", "١٠", "۱۰", "১০"].includes(digits) && !compared, `${where}: Turkish coffee ${digits}`);
+        }
+      }
+
       // Product dialog: same amounts and labels as the card.
       if (viewport.width === 820) {
         const card = page.locator("article:has(.price-pair__store)").first();
@@ -130,9 +167,17 @@ try {
           branch: element.querySelector(".pe-dialog__price")?.textContent.replace(/\s+/g, " ").trim(),
           struck: getComputedStyle(element.querySelector(".pe-dialog__store-price .price-pair__struck")).textDecorationLine,
           strike: (() => { const st = getComputedStyle(element.querySelector(".pe-dialog__store-price .price-pair__struck")); return [st.color, st.textDecorationColor, st.textDecorationStyle, st.textDecorationThickness].join(" | "); })(),
-          branchStruck: getComputedStyle(element.querySelector(".pe-dialog__price .price-pair__amount")).textDecorationLine
+          branchStruck: getComputedStyle(element.querySelector(".pe-dialog__price .price-pair__amount")).textDecorationLine,
+          serving: element.querySelector(".pe-dialog__serving")?.textContent.trim(),
+          description: element.querySelector(".pe-dialog__description")?.textContent.trim(),
+          photo: element.querySelector("img")?.getAttribute("src") ?? ""
         }));
+        const cardSummary = await card.evaluate((element) => element.querySelector(".pe-winter-summary")?.textContent.trim());
         assert.deepEqual({ store: dialogData.store, branch: dialogData.branch }, cardData, `${where}: dialog matches card`);
+        // The first comparison card is the winter card: its dialog has the photo, 10 oz and the full description.
+        assert.ok(cardSummary && dialogData.description === cardSummary, `${where}: winter dialog description`);
+        assert.match(dialogData.serving ?? "", /10|١٠|۱۰|১০/, `${where}: winter dialog serving`);
+        assert.match(dialogData.photo, /talbinah-hot-chocolate-2026-12/, `${where}: winter dialog photograph`);
         assert.match(dialogData.struck, /line-through/);
         assert.equal(dialogData.strike, "rgb(63, 74, 61) | rgb(140, 70, 56) | solid | 2px", `${where}: dialog strikethrough style`);
         assert.doesNotMatch(dialogData.branchStruck, /line-through/);
@@ -153,7 +198,7 @@ try {
       const store = card.querySelector(".price-pair__store"); const branch = card.querySelector(".price-pair__branch");
       return { both: Boolean(store && branch), storeFirst: Boolean(store && branch && (store.compareDocumentPosition(branch) & Node.DOCUMENT_POSITION_FOLLOWING)) };
     }));
-    assert.equal(states.length, 6, route + " fallback comparison count");
+    assert.equal(states.length, 7, route + " fallback comparison count");
     for (const state of states) assert.deepEqual(state, { both: true, storeFirst: true }, route + " fallback order");
     fallbackCards += states.length;
     await page.close();

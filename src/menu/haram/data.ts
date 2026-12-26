@@ -15,6 +15,7 @@ const item = (
 // haramCatalogItems keeps EVERY Al-Haram record (id, price, image key; names, descriptions and photos stay in
 // their own files). What Al-Haram shows is haramMenuItems: the catalog minus haramHiddenItemIds below.
 export const haramCatalogItems: HaramMenuItem[] = [
+  item("talbinah-hot-chocolate", "winter", 19, "talbinah-hot-chocolate"),
   item("talbinah-ice-cream-cup", "iceCream", 14, "talbinah-ice-cream-cup"),
   item("chocolate-ice-cream-cup", "iceCream", 14, "chocolate-ice-cream-cup"),
   item("mixed-ice-cream-cup", "iceCream", 14, "mixed-ice-cream-cup"),
@@ -28,8 +29,9 @@ export const haramCatalogItems: HaramMenuItem[] = [
   item("hot-talbinah", "drinks", 15, "hot-talbinah"),
   item("hot-talbinah-one-liter", "drinks", 49, "hot-talbinah-one-liter"),
   item("saudi-coffee", "drinks", 6, "saudi-coffee"),
-  item("turkish-coffee-plain", "drinks", 12, "turkish-coffee-plain"),
-  item("turkish-coffee-with-milk", "drinks", 12, "turkish-coffee-with-milk"),
+  // Selling-price correction 12 -> 10 (owner brief, 2026-12-26); no before price is shown.
+  item("turkish-coffee-plain", "drinks", 10, "turkish-coffee-plain"),
+  item("turkish-coffee-with-milk", "drinks", 10, "turkish-coffee-with-milk"),
   item("coffee-of-the-day-hot", "drinks", 10, "coffee-of-the-day-hot"),
   item("coffee-of-the-day-cold", "drinks", 10, "coffee-of-the-day-cold"),
   item("madini-crepe-cheese", "desserts", 9, "madini-crepe-cheese"),

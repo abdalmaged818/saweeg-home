@@ -1,3 +1,4 @@
+// Winter menu release (2026-12-26): ordinary cards are checked without the winter card, which has its own accent rows.
 // Computed-color contract of the approved Saweeg winter color system (docs/brand/06_Saweeg_Winter_Digital_Colors.css).
 // Shared by tests/color-system-browser.mjs (built site) and the live verification; runs inside the page.
 export const colorChecks = {
@@ -19,13 +20,13 @@ export const colorChecks = {
     [".category-navigation a:not([aria-current='true'])", "color", "#3F4A3D"], [".category-navigation a:not([aria-current='true'])", "border-top-color", "#DCC4A8"],
     [".category-navigation a[aria-current='true']", "background-color", "#F1DDD5"], [".category-navigation a[aria-current='true']", "color", "#5C2E25"],
     [".category-navigation a[aria-current='true']", "border-top-color", "#8C4638"],
-    [".product-card", "background-color", "#FBF6F0"], [".product-card__name", "color", "#3F4A3D"], [".product-card__price", "color", "#8C4638"],
+    [".product-card:not(.pe-card--winter)", "background-color", "#FBF6F0"], [".pe-card--winter", "background-color", "#F1DDD5"], [".pe-card--winter", "border-top-color", "#8C4638"], [".product-card__name", "color", "#3F4A3D"], [".product-card__price", "color", "#8C4638"],
     [".menu-addition", "color", "#4D5A4A"], [".menu-addition__price", "color", "#8C4638"]
   ],
   "/menu/haram/ar/": [
     ["body", "background-color", "#F5E8D9"], [".haram-category-nav a[aria-current='true']", "background-color", "#F1DDD5"],
     [".haram-category-nav a[aria-current='true']", "color", "#5C2E25"],
-    [".haram-product", "background-color", "#FBF6F0"], [".haram-product__name", "color", "#3F4A3D"], [".haram-product__price", "color", "#8C4638"],
+    [".haram-product:not(.pe-card--winter)", "background-color", "#FBF6F0"], [".pe-card--winter", "background-color", "#F1DDD5"], [".haram-product__name", "color", "#3F4A3D"], [".haram-product__price", "color", "#8C4638"],
     [".destination-card--store", "background-color", "#3F4A3D"], [".destination-card--store h2", "color", "#F5E8D9"],
     [".site-footer", "background-color", "#323B30"]
   ],
@@ -35,7 +36,7 @@ export const colorChecks = {
   ...Object.fromEntries(["/menu/ipad/maqsed/ar/", "/menu/ipad/bustan/en/", "/menu/ipad/haram/fr/"].map((route) => [route, [
     ["html", "background-color", "#F5E8D9"], [".sm-header", "background-color", "#F5E8D9"],
     [".sm-chip[aria-current='true']", "background-color", "#F1DDD5"], [".sm-chip[aria-current='true']", "color", "#5C2E25"],
-    [".sm-chip:not([aria-current='true'])", "background-color", "#FBF6F0"], [".sm-card", "background-color", "#FBF6F0"],
+    [".sm-chip:not([aria-current='true'])", "background-color", "#FBF6F0"], [".sm-card:not(.pe-card--winter)", "background-color", "#FBF6F0"], [".pe-card--winter", "background-color", "#F1DDD5"],
     [".sm-name", "color", "#3F4A3D"], [".sm-price", "color", "#8C4638"], [".sm-section__title", "color", "#3F4A3D"],
     [".sm-closing__card", "background-color", "#3F4A3D"], [".sm-closing__text", "color", "#F5E8D9"]
   ]]))

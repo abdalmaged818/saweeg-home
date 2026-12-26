@@ -7,6 +7,12 @@ export interface SharedLocaleCatalog { products: Record<SharedProductId, ItemTex
 export const sharedLocaleCatalogs = {
   "ar": {
     "products": {
+      "talbinah-hot-chocolate": {
+        "name": "هوت شوكلت تلبينة",
+        "quantity": null,
+        "note": null,
+        "showQuantity": false
+      },
       "talbinah-ice-cream": {
         "name": "ايس كريم تلبينة - كوب",
         "quantity": null,
@@ -263,6 +269,7 @@ export const sharedLocaleCatalogs = {
       }
     },
     "categories": {
+      "winter": "أصناف الشتوية",
       "talbinah": "تلبينة وآيس كريم",
       "sweets": "حلويات",
       "boxes": "بوكسات وهدايا",
@@ -276,6 +283,12 @@ export const sharedLocaleCatalogs = {
   },
   "en": {
     "products": {
+      "talbinah-hot-chocolate": {
+        "name": "Talbinah Hot Chocolate",
+        "quantity": null,
+        "note": null,
+        "showQuantity": false
+      },
       "talbinah-ice-cream": {
         "name": "Talbinah Ice Cream",
         "quantity": null,
@@ -532,6 +545,7 @@ export const sharedLocaleCatalogs = {
       }
     },
     "categories": {
+      "winter": "Winter Specials",
       "talbinah": "Talbinah & Ice Cream",
       "sweets": "Desserts",
       "boxes": "Boxes & Gifts",

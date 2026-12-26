@@ -5,6 +5,7 @@ export type Language = "ar" | "en";
 export type BranchId = "maqsed" | "bustan" | "haram";
 
 export type CategoryId =
+  | "winter"
   | "talbinah"
   | "sweets"
   | "boxes"

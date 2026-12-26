@@ -165,6 +165,8 @@ export const imageJobs = [
   squareProductImage("madini-crepe-signature-2026-12.png", "madini-crepe-signature-2026-12.webp"),
   squareProductImage("cold-talbinah-2026-12.png", "cold-talbinah-2026-12.webp"),
   squareProductImage("hot-talbinah-2026-12.png", "hot-talbinah-2026-12.webp"),
+  // Winter product (owner photograph, 2026-12-26): kept whole and square.
+  squareProductImage("talbinah-hot-chocolate-2026-12.png", "talbinah-hot-chocolate-2026-12.webp"),
   squareProductImage("hot-talbinah-one-liter-2026-12.png", "hot-talbinah-one-liter-2026-12.webp"),
   squareProductImage("talbinah-matcha-2026-12.png", "talbinah-matcha-2026-12.webp"),
   squareProductImage("saudi-coffee-2026-12.png", "saudi-coffee-2026-12.webp"),

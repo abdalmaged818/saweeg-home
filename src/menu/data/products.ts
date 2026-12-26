@@ -5,6 +5,14 @@ const sharedBranches = ["maqsed", "bustan"] as const;
 
 const records: Omit<Product, "nameAr" | "nameEn" | "quantityAr" | "quantityEn" | "noteAr" | "noteEn">[] = [
   {
+    // Winter product (owner brief, 2026-12-26). Its SAR 25 before price is owner-approved (ownerApprovedBeforePrices).
+    id: "talbinah-hot-chocolate",
+    catalogId: "talbinah-hot-chocolate",
+    price: 19,
+    category: "winter",
+    branches: [...sharedBranches]
+  },
+  {
     id: "talbinah-ice-cream",
     catalogId: "talbinah-ice-cream-cup",
     price: 14,

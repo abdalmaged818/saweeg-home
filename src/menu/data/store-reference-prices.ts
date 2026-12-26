@@ -105,3 +105,35 @@ export const storeReferencePrice = (catalogId: string, branchPrice: number): num
   if (!Number.isFinite(record.storePrice) || record.storePrice <= branchPrice) return undefined;
   return record.storePrice;
 };
+
+/**
+ * Owner-approved "before" prices (2026-12-26). Unlike the store references above, these are not online-store
+ * prices: the owner approved them explicitly for the product named. They share the before/after presentation.
+ */
+export interface OwnerApprovedBeforePrice {
+  catalogIds: readonly string[];
+  /** Before price in SAR, VAT included. */
+  beforePrice: number;
+  approved: string;
+  evidence: string;
+}
+
+export const ownerApprovedBeforePrices: readonly OwnerApprovedBeforePrice[] = [
+  {
+    catalogIds: ["talbinah-hot-chocolate"],
+    beforePrice: 25,
+    approved: "2026-12-26",
+    evidence: "Owner brief 2026-12-26: Talbinah Hot Chocolate, selling price SAR 19, owner-approved before price SAR 25 (not a store price)."
+  }
+];
+
+export type ReferencePriceKind = "online-store" | "owner-approved";
+
+/** The higher reference shown as the "before" amount, with its kind, or undefined for the normal single price. */
+export const referencePriceFor = (catalogId: string, branchPrice: number): { amount: number; kind: ReferencePriceKind } | undefined => {
+  const store = storeReferencePrice(catalogId, branchPrice);
+  if (store !== undefined) return { amount: store, kind: "online-store" };
+  const owner = ownerApprovedBeforePrices.find((entry) => entry.catalogIds.includes(catalogId));
+  if (!owner || !Number.isFinite(owner.beforePrice) || owner.beforePrice <= branchPrice) return undefined;
+  return { amount: owner.beforePrice, kind: "owner-approved" };
+};

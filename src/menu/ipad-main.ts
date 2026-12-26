@@ -2,6 +2,7 @@
 // the shared nuts-addition line, the kiosk's own self-hosted fonts and (through ipad.css) the shared
 // product card/dialog styles are imported. The general
 // site's scroll-padding, section scroll-margin and page layout rules no longer reach the iPad.
+import { decorateWinterCard } from "./data/winter-products.ts";
 import "../styles/tokens.css";
 import "../styles/menu-addition.css";
 import "./styles/ipad-fonts.css";
@@ -195,6 +196,7 @@ const attachOpener = (card: HTMLElement, item: IpadItem, format: ItemFormat): vo
     branch
   }, button));
   card.classList.add("pe-card");
+  decorateWinterCard(card, item.catalogId, format.locale);
   card.append(button);
 };
 const renderItem = (item: IpadItem, format: ItemFormat): HTMLElement => {

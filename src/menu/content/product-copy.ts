@@ -32,6 +32,33 @@ export interface ProductCopy {
 }
 
 export const productCopy = {
+  // Owner-approved winter content (2026-12-26). Arabic is authoritative; the serving is 10 oz, not converted.
+  "talbinah-hot-chocolate": {
+    description: {
+      ar: "١٠ اونز من الشكولاته الغنية بقوام مخملي، تمتزج بأصالة التلبينة وعبق ماء الورد المديني، لتمنحك دفء الشتاء و أصالة المذاق.",
+      en: "A 10 oz serving of rich, velvety hot chocolate, blended with traditional talbinah and fragrant Madinah rose water—a comforting taste of winter rooted in tradition.",
+      ur: "۱۰ اونس بھرپور، مخملی ہاٹ چاکلیٹ، روایتی تلبینہ اور مدینے کے خوشبودار عرقِ گلاب کے امتزاج کے ساتھ، جو سردیوں کی گرماہٹ اور اصیل ذائقے کا لطف دے۔",
+      id: "Cokelat panas kaya rasa bertekstur lembut seperti beludru dalam sajian 10 oz, dipadukan dengan talbinah tradisional dan harumnya air mawar Madinah untuk menghadirkan kehangatan musim dingin dan cita rasa autentik.",
+      bn: "১০ আউন্স সমৃদ্ধ, মখমলি হট চকলেটের সঙ্গে ঐতিহ্যবাহী তালবিনা ও মদিনার সুগন্ধি গোলাপজলের মিশেল—শীতের উষ্ণতা আর খাঁটি স্বাদের এক অনন্য অভিজ্ঞতা।",
+      tr: "10 oz’luk porsiyonda sunulan yoğun ve kadifemsi sıcak çikolata, geleneksel telbine ve Medine’nin hoş kokulu gül suyuyla buluşarak kışın sıcaklığını ve özgün lezzetini sunar.",
+      fa: "۱۰ اونس هات چاکلت غلیظ با بافتی مخملی، آمیخته با تلبینهٔ اصیل و عطر گلاب مدینه؛ ترکیبی برای لذت بردن از گرمای زمستان و طعمی اصیل.",
+      fr: "Une portion de 10 oz de chocolat chaud riche et velouté, associée à la talbina traditionnelle et à l’eau de rose parfumée de Médine, pour retrouver la chaleur de l’hiver et une saveur authentique.",
+      ms: "Hidangan 10 oz coklat panas yang kaya dengan tekstur selembut baldu, digabungkan dengan talbinah tradisional dan keharuman air mawar Madinah untuk menikmati kehangatan musim sejuk serta cita rasa asli.",
+      ru: "Порция насыщенного горячего шоколада объёмом 10 унций с бархатистой текстурой, традиционной тальбиной и ароматной розовой водой из Медины — согревающий зимний напиток с аутентичным вкусом."
+    },
+    serving: {
+      ar: "10 أونز",
+      en: "10 oz",
+      ur: "10 اونس",
+      id: "10 oz",
+      bn: "10 আউন্স",
+      tr: "10 oz",
+      fa: "10 اونس",
+      fr: "10 oz",
+      ms: "10 oz",
+      ru: "10 унций"
+    }
+  },
   "talbinah-ice-cream-cup": {
     description: {
       ar: "آيس كريم التلبينة بالشعير والحليب والعسل، بنكهة الفانيليا الناعمة. نقدّمه بقوام كريمي في كوب.",

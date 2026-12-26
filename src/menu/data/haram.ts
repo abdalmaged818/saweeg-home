@@ -5,6 +5,7 @@ import type { Extra, Product } from "../types/menu.ts";
 const haram = ["haram"] as const;
 
 const genericCategory = {
+  winter: "winter",
   iceCream: "talbinah",
   desserts: "sweets",
   powders: "ready",

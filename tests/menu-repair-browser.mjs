@@ -11,6 +11,7 @@ import { captureCatalog, catalogRoutes, sortedCatalog } from "./helpers/menu-cat
 import { withApprovedCatalogRoute } from "./helpers/approved-photos-names.ts";
 import { withApprovedCoffeeCaptureExtras, withApprovedCoffeeCaptureProducts } from "./helpers/approved-menu-redesign.ts";
 import { withApprovedBranchCapture } from "./helpers/approved-branch-updates.ts";
+import { withoutApprovedWinterMenu } from "./helpers/approved-winter-menu.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -191,7 +192,9 @@ try {
       const expected = withApprovedBranchCapture(route,
         withApprovedCoffeeCaptureProducts(route, withApprovedCatalogRoute(route, withApprovedCoffeeCaptureExtras(route, before[route]), after[route].extraIds)),
         () => withApprovedCatalogRoute(maqsedRoute, { ...before[maqsedRoute], extras: [] }, []));
-      assert.deepEqual(sortedCatalog(after[route]), sortedCatalog(expected), route + " catalogue unchanged");
+      // Winter menu release (2026-12-26): the winter card and Al-Haram Turkish coffee at 10 are pinned in
+      // tests/winter-menu.test.ts and tests/store-price-comparison-browser.mjs; everything else is unchanged.
+      assert.deepEqual(sortedCatalog(withoutApprovedWinterMenu(after[route])), sortedCatalog(expected), route + " catalogue unchanged");
       await context.close();
       pass("catalogue preserved");
     }
@@ -446,7 +449,7 @@ try {
       const labels = await page.locator(".haram-category-nav a").allTextContents();
       const headings = await page.locator(".haram-category__heading").allTextContents();
       assert.deepEqual(labels, headings, route + " bar uses the translated category names");
-      assert.equal(labels.length, 5);
+      assert.equal(labels.length, 6); // + winter section (2026-12-26)
       await exerciseNavigation(page, "haram", `${route} ${name}`);
       assert.equal(await page.locator(".haram-vat-notice").count(), 1, route + " VAT notice once");
       if (name === "mobile" && ["ar", "ur", "ru"].includes(locale)) { await page.evaluate(() => scrollTo(0, document.querySelector(".haram-category").getBoundingClientRect().top + scrollY - 140)); await settle(page); await shot(page, `public-haram-${locale}-390x844`); }

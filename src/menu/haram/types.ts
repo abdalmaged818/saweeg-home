@@ -4,6 +4,7 @@ export const haramLocales = ["ar", "en", "ur", "id", "bn", "tr", "fa", "fr", "ms
 export type HaramLocale = (typeof haramLocales)[number];
 
 export const haramItemIds = [
+  "talbinah-hot-chocolate",
   "talbinah-ice-cream-cup",
   "chocolate-ice-cream-cup",
   "mixed-ice-cream-cup",
@@ -42,7 +43,7 @@ export const haramItemIds = [
 ] as const;
 
 export type HaramItemId = (typeof haramItemIds)[number];
-export const haramCategoryIds = ["iceCream", "desserts", "drinks", "powders", "boxes"] as const;
+export const haramCategoryIds = ["winter", "iceCream", "desserts", "drinks", "powders", "boxes"] as const;
 export type HaramCategoryId = (typeof haramCategoryIds)[number];
 
 export interface HaramMenuItem {
