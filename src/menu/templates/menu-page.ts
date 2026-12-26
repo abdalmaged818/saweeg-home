@@ -348,7 +348,7 @@ const attachOpener = (card: HTMLElement, entry: CardEntry, language: Language, b
     branch
   }, button));
   card.classList.add("pe-card");
-  decorateWinterCard(card, entry.item.catalogId, language);
+  decorateWinterCard(card, entry.item.catalogId, language, entry.item.price, messages.priceLabel);
   card.append(button);
 };
 

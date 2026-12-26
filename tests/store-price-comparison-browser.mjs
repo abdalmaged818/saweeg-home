@@ -96,6 +96,9 @@ try {
       const compared = rows.filter((row) => row.hasStore);
       assert.equal(compared.length, expected, `${where}: comparison count`);
       for (const row of rows) {
+        // The winter card (owner refinements, 2026-12-26) shows its prices in its own block; the shared notch and
+        // reference line stay in its DOM but hidden, so only their data is checked here (visual checks below).
+        const winterRow = row.id === "talbinah-hot-chocolate";
         if (confirmed[row.id]) {
           const [store, branch] = confirmed[row.id];
           assert.ok(row.hasStore && row.hasBranchLabel, `${where} ${row.id}: comparison shown`);
@@ -103,17 +106,19 @@ try {
           assert.equal(row.branchNumber, branch, `${where} ${row.id}: branch amount unchanged`);
           assert.deepEqual([row.storeLabel, row.branchLabel], labels[locale], `${where} ${row.id}: labels`);
           assert.equal(row.storeCurrency, row.branchCurrency, `${where} ${row.id}: same currency formatting`);
-          assert.match(row.struck, /line-through/, `${where} ${row.id}: store amount struck through`);
-          assert.equal(row.strike, "rgb(63, 74, 61) | rgb(140, 70, 56) | solid | 2px", `${where} ${row.id}: strikethrough style`);
-          assert.equal(row.labelDecorated, false, `${where} ${row.id}: labels and selling price are not crossed`);
-          assert.ok(row.storeSize < row.branchSize, `${where} ${row.id}: branch price is the larger amount`);
-          assert.ok(row.storeContrast >= 4.5 && row.branchLabelContrast >= 4.5, `${where} ${row.id}: contrast ${row.storeContrast.toFixed(2)} / ${row.branchLabelContrast.toFixed(2)}`);
+          if (!winterRow) {
+            assert.match(row.struck, /line-through/, `${where} ${row.id}: store amount struck through`);
+            assert.equal(row.strike, "rgb(63, 74, 61) | rgb(140, 70, 56) | solid | 2px", `${where} ${row.id}: strikethrough style`);
+            assert.equal(row.labelDecorated, false, `${where} ${row.id}: labels and selling price are not crossed`);
+            assert.ok(row.storeSize < row.branchSize, `${where} ${row.id}: branch price is the larger amount`);
+            assert.ok(row.storeContrast >= 4.5 && row.branchLabelContrast >= 4.5, `${where} ${row.id}: contrast ${row.storeContrast.toFixed(2)} / ${row.branchLabelContrast.toFixed(2)}`);
+          }
           assert.ok(row.openLabel.includes(labels[locale][1]) && row.openLabel.includes(labels[locale][0]), `${where} ${row.id}: accessible name names both prices`);
         } else {
           assert.equal(row.hasStore || row.hasBranchLabel, false, `${where} ${row.id}: single price only`);
         }
         assert.equal(row.branchStruck, false, `${where} ${row.id}: branch price is never struck through`);
-        assert.ok(row.fits, `${where} ${row.id}: no overflow or clipping`);
+        if (!winterRow) assert.ok(row.fits, `${where} ${row.id}: no overflow or clipping`);
         checked += 1;
       }
       // The four unresolved packages, where the branch sells them, keep the single price.
@@ -137,7 +142,31 @@ try {
           count: cards.length, sameId: document.querySelectorAll('article[data-catalog-id="talbinah-hot-chocolate"]').length,
           firstSection: sectionsInPage[0]?.contains(card) ?? false, heading: card?.closest("section")?.querySelector("h2")?.textContent.trim(),
           firstLink: firstLink?.textContent.trim(), firstLinkCurrent: firstLink?.getAttribute("aria-current"),
-          addition: Boolean(card?.querySelector(".menu-addition")), summary: card?.querySelector(".pe-winter-summary")?.textContent.length ?? 0,
+          addition: Boolean(card?.querySelector(".menu-addition")),
+          // Approved winter card: brown with cream type, framed photograph, no offer line or description on the card,
+          // 19 large and 25 smaller and struck, both with the Riyal symbol, labels only for screen readers.
+          design: card ? (() => {
+            const style = (selector) => { const element = card.querySelector(selector); return element ? getComputedStyle(element) : null; };
+            const digits = (selector) => (card.querySelector(selector)?.textContent ?? "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[০-৯]/g, (d) => "০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/\D/g, "");
+            const media = card.querySelector('[class$="__media"]').getBoundingClientRect();
+            const image = card.querySelector('[class$="__media"] > img').getBoundingClientRect();
+            const block = card.querySelector(".pe-winter-price").getBoundingClientRect();
+            const cardBox = card.getBoundingClientRect();
+            const hidden = [...card.querySelectorAll(".pe-price, .price-pair__store")].every((element) => getComputedStyle(element).display === "none");
+            return {
+              colors: [getComputedStyle(card).backgroundColor, style("h3").color, style(".pe-winter-price__amount").color].join(" | "),
+              noExtras: !card.querySelector(".pe-winter-summary, .pe-winter-offer"),
+              now: digits(".pe-winter-price__amount-number"), was: digits(".pe-winter-price__struck-number"),
+              symbols: card.querySelectorAll(".pe-winter-price .riyal-symbol").length,
+              bigger: parseFloat(style(".pe-winter-price__amount").fontSize) > 1.5 * parseFloat(style(".pe-winter-price__struck").fontSize),
+              nameSize: parseFloat(style("h3").fontSize),
+              strike: getComputedStyle(card.querySelector(".pe-winter-price__struck"), "::after").backgroundColor,
+              speech: [...card.querySelectorAll(".pe-winter-price .pe-visually-hidden")].map((element) => element.textContent).join(" | "),
+              hidden,
+              framed: image.left - media.left >= 8 && media.right - image.right >= 8 && image.top - media.top >= 8 && parseFloat(style('[class$="__media"] > img').borderTopLeftRadius) >= 8,
+              blockInside: block.left >= cardBox.left && block.right <= cardBox.right + 1 && block.bottom <= cardBox.bottom + 1
+            };
+          })() : null,
           kind: card?.querySelector(".price-pair__store")?.dataset.referenceKind,
           inside: r ? r.left >= -1 && r.right <= document.documentElement.clientWidth + 1 : false,
           pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, coffee
@@ -145,7 +174,14 @@ try {
       });
       assert.deepEqual([winter.count, winter.sameId, winter.firstSection, winter.addition, winter.kind], [1, 1, true, false, "owner-approved"], `${where}: winter card`);
       assert.deepEqual([winter.heading, winter.firstLink], [sections[locale], sections[locale]], `${where}: winter section title and first category link`);
-      assert.ok(winter.summary > 20 && winter.inside && winter.pageOverflow <= 1, `${where}: winter card layout ${JSON.stringify(winter)}`);
+      assert.ok(winter.inside && winter.pageOverflow <= 1, `${where}: winter card layout ${JSON.stringify(winter)}`);
+      const design = winter.design;
+      assert.equal(design.colors, "rgb(140, 70, 56) | rgb(245, 232, 217) | rgb(245, 232, 217)", `${where}: winter card colours`);
+      assert.deepEqual([design.noExtras, design.now, design.was, design.symbols, design.bigger, design.hidden, design.framed, design.blockInside],
+        [true, "19", "25", 2, true, true, true, true], `${where}: winter card design ${JSON.stringify(design)}`);
+      assert.ok(design.nameSize >= 20, `${where}: winter name size ${design.nameSize}`);
+      assert.equal(design.strike, "rgb(222, 179, 122)", `${where}: winter before-price line`);
+      assert.ok(design.speech.includes(labels[locale][1]) && design.speech.includes(labels[locale][0]), `${where}: winter prices for screen readers`);
       if (route.includes("/haram/")) {
         for (const [digits, compared] of winter.coffee) {
           assert.ok(["10", "١٠", "۱۰", "১০"].includes(digits) && !compared, `${where}: Turkish coffee ${digits}`);
@@ -172,10 +208,9 @@ try {
           description: element.querySelector(".pe-dialog__description")?.textContent.trim(),
           photo: element.querySelector("img")?.getAttribute("src") ?? ""
         }));
-        const cardSummary = await card.evaluate((element) => element.querySelector(".pe-winter-summary")?.textContent.trim());
         assert.deepEqual({ store: dialogData.store, branch: dialogData.branch }, cardData, `${where}: dialog matches card`);
         // The first comparison card is the winter card: its dialog has the photo, 10 oz and the full description.
-        assert.ok(cardSummary && dialogData.description === cardSummary, `${where}: winter dialog description`);
+        assert.ok((dialogData.description ?? "").length > 60, `${where}: winter dialog description`);
         assert.match(dialogData.serving ?? "", /10|١٠|۱۰|১০/, `${where}: winter dialog serving`);
         assert.match(dialogData.photo, /talbinah-hot-chocolate-2026-12/, `${where}: winter dialog photograph`);
         assert.match(dialogData.struck, /line-through/);
