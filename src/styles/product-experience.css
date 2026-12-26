@@ -408,11 +408,13 @@ html.pe-history-step {
   font-size: 14px;
 }
 
-/* Winter featured card (2026-12-26, data/winter-products.ts). Same card, photo, typography and price treatment;
-   only a restrained winter accent: a winter-terracotta border and a pale terracotta information panel with the
-   standard dark text, so the before/after prices keep their approved colours and contrast. Instead of one card
-   stretched across the row, it spans two grid columns with the square photo beside the panel
-   (full width on phones, two of three columns on portrait iPad, two of four on desktop). */
+/* Winter featured card (2026-12-26, data/winter-products.ts; owner refinements the same day).
+   Same structure as approved: the card spans two grid columns with the square photograph beside the panel
+   (full width on phones, two of three columns on portrait iPad, two of four on desktop).
+   Winter brown card (--sw-brand-winter-terracotta) with cream type (--sw-brand-talbeenah-beige). The photograph sits inside a fine frame: an even inset of
+   brown, rounded corners and a hairline of barley gold. In the panel, vertically centred: the name, then the
+   selling price as the strongest element after the photograph, then the smaller struck before price, both with the
+   Saudi Riyal symbol. */
 .product-grid > .pe-card--winter,
 .haram-product-grid > .pe-card--winter,
 .sm-grid > li:has(> .pe-card--winter) {
@@ -420,19 +422,44 @@ html.pe-history-step {
 }
 
 .pe-card.pe-card--winter {
-  --pe-notch: var(--sw-terracotta-100);
+  --winter-frame: clamp(10px, 2.6vw, 16px);
+  --winter-panel-pad: clamp(14px, 3.6vw, 32px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: stretch;
-  border: 2px solid var(--sw-brand-winter-terracotta);
-  background: var(--sw-terracotta-100);
+  border: 0;
+  background: var(--sw-brand-winter-terracotta);
+  color: var(--sw-brand-talbeenah-beige);
 }
 
+/* Photograph: square area, framed. The image keeps its own proportions and pixels (object-fit: cover on a square
+   photograph in a square frame), only its corners are rounded. */
 .pe-card--winter > [class$="__media"] {
+  position: relative;
   width: 100%;
   height: auto;
   aspect-ratio: 1 / 1;
-  align-self: start;
+  align-self: center;
+  background: transparent;
+  overflow: visible;
+}
+
+.pe-card--winter > [class$="__media"] > img {
+  position: absolute !important;
+  inset: var(--winter-frame) !important;
+  width: calc(100% - 2 * var(--winter-frame)) !important;
+  height: calc(100% - 2 * var(--winter-frame)) !important;
+  max-width: none;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--sw-brand-barley-gold) 75%, transparent),
+    0 6px 18px color-mix(in srgb, var(--sw-green-900) 22%, transparent);
+}
+
+.pe-card--winter .pe-cue {
+  inset-block-start: calc(var(--winter-frame) + 8px);
+  inset-inline-end: calc(var(--winter-frame) + 8px);
 }
 
 .pe-card--winter > [class$="__content"],
@@ -441,20 +468,96 @@ html.pe-history-step {
   flex-direction: column;
   justify-content: center;
   min-width: 0;
+  padding: var(--winter-panel-pad);
+  padding-inline-start: max(6px, calc(var(--winter-panel-pad) - var(--winter-frame)));
   background: transparent;
 }
 
-.pe-winter-summary {
-  display: -webkit-box;
-  margin: 6px 0 0;
-  overflow: hidden;
-  color: var(--sw-color-text-supporting);
-  font-size: 13px;
-  line-height: 1.5;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+.pe-card--winter > [class$="__content"] > *,
+.pe-card--winter > [class$="__body"] > * {
+  flex: none !important;
+  margin-block: 0 !important;
 }
 
-@media (min-width: 640px) {
-  .pe-winter-summary { font-size: 14px; -webkit-line-clamp: 5; }
+/* The shared price notch and labelled reference line stay in the DOM for shared behaviour but are not shown here. */
+.pe-card--winter .pe-price,
+.pe-card--winter .price-pair__store,
+.pe-card--winter .price-pair__branch,
+.pe-card--winter [class$="__details"] {
+  display: none !important;
+}
+
+.pe-card--winter h3 {
+  margin: 0;
+  color: var(--sw-brand-talbeenah-beige);
+  font-size: clamp(22px, 5.4vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.pe-card--winter:lang(en) h3,
+.pe-card--winter:lang(fr) h3,
+.pe-card--winter:lang(id) h3,
+.pe-card--winter:lang(ms) h3,
+.pe-card--winter:lang(tr) h3,
+.pe-card--winter:lang(ru) h3 {
+  font-size: clamp(20px, 4.8vw, 30px);
+}
+
+.pe-winter-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 12px;
+  row-gap: 4px;
+  margin-block-start: clamp(14px, 3vw, 24px) !important;
+}
+
+.pe-winter-price p {
+  margin: 0;
+}
+
+.pe-winter-price__amount,
+.pe-winter-price__struck {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.pe-winter-price__amount {
+  color: var(--sw-brand-talbeenah-beige);
+  font-size: clamp(30px, 6.4vw, 44px);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.pe-winter-price__struck {
+  position: relative;
+  color: var(--sw-brand-talbeenah-beige);
+  font-size: clamp(15px, 2.2vw, 19px);
+  font-weight: 500;
+  line-height: 1;
+  opacity: 0.92;
+}
+
+/* One straight line across the before amount and its symbol (text-decoration does not cross an inline SVG). */
+.pe-winter-price__struck::after {
+  content: "";
+  position: absolute;
+  inset-inline: -2px;
+  top: 52%;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--sw-brand-barley-gold);
+  transform: translateY(-50%);
+}
+
+.riyal-symbol {
+  flex: none;
+  width: auto;
+  height: 0.78em;
+  align-self: center;
 }

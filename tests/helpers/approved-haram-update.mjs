@@ -39,7 +39,7 @@ export const approvedHaramSourceTransition = {
     "7e8eb50c9b507b3027f2aeb409c7b84dedc62be87c1ed4a3ca5d18156a4aa952"
   ],
 };
-export const approvedMenuDataHashes = {"src/menu/data/products.ts":"da0a5440d3517f039fcdeb712888b5ab7a0227ea8451822389cbf87fc2111de2","src/menu/data/extras.ts":"d8af965722e04e93e24197a9ce48c5382e5f05ca24b858a8cba5af7c3e4af2a4","src/menu/haram/data.ts":"585d20f726298d59ad51d6252a7c634350e9c4a73e58c827ca82be87fe1afd40","src/menu/haram/locales.ts":"f4f73491772ee9b9d0780c8fc7f4a9ec71206bff9075a5a26e50ca44ea2f5a15","src/menu/haram/types.ts":"bed0a401a65277518499b5474f54d6b52d1bb29905ae3fe07e239024c6765a39","src/menu/data/catalog-images.ts":"c361376657070bcf6cf274faa625029a6bf548cbf50cf51b394d5092866f2cd3","src/menu/i18n/catalog.ts":"f72245146408cfc16e7ecd62d94ba02f5793f51757b5098b1073daf92b17f62b","src/menu/i18n/ids.ts":"ee0c8135d06c2e72e2ea6c82cc88224add9c88b799fc2177bbc2c78e8d04db17","src/menu/haram/render.ts":"3bf388d6b60efadf367f0d9ddf86cca62b2ba5ffce2d97a868010e3f67851a3c","src/menu/templates/menu-page.ts":"8f093e79fba6522920bfa5237727bcd8c2d1e2a8e035d2ed4baf40c79b796c9e","src/styles/components.css":"d1f09f588c2cc1fce0ea28eaf8e29cf5fb120a4d9d89025831ae844a679d5e03","src/menu/i18n/ice-cream-additions.ts":"2fbd4799be5ccef30c18e68dd8146bc9ac5bd22eed725302ebe9b14efe8d7f6e"};
+export const approvedMenuDataHashes = {"src/menu/data/products.ts":"da0a5440d3517f039fcdeb712888b5ab7a0227ea8451822389cbf87fc2111de2","src/menu/data/extras.ts":"d8af965722e04e93e24197a9ce48c5382e5f05ca24b858a8cba5af7c3e4af2a4","src/menu/haram/data.ts":"585d20f726298d59ad51d6252a7c634350e9c4a73e58c827ca82be87fe1afd40","src/menu/haram/locales.ts":"f4f73491772ee9b9d0780c8fc7f4a9ec71206bff9075a5a26e50ca44ea2f5a15","src/menu/haram/types.ts":"bed0a401a65277518499b5474f54d6b52d1bb29905ae3fe07e239024c6765a39","src/menu/data/catalog-images.ts":"c361376657070bcf6cf274faa625029a6bf548cbf50cf51b394d5092866f2cd3","src/menu/i18n/catalog.ts":"f72245146408cfc16e7ecd62d94ba02f5793f51757b5098b1073daf92b17f62b","src/menu/i18n/ids.ts":"ee0c8135d06c2e72e2ea6c82cc88224add9c88b799fc2177bbc2c78e8d04db17","src/menu/haram/render.ts":"55ba04cbe40ee5f4a81b66f85361f0f4519cfedfb9821d79a84f5b836274ad79","src/menu/templates/menu-page.ts":"35566df06553754bde988a3e5a0e862fd3094d190534a1aac7d30614254eac02","src/styles/components.css":"d1f09f588c2cc1fce0ea28eaf8e29cf5fb120a4d9d89025831ae844a679d5e03","src/menu/i18n/ice-cream-additions.ts":"2fbd4799be5ccef30c18e68dd8146bc9ac5bd22eed725302ebe9b14efe8d7f6e"};
 // BEGIN menu-technical-repair
 // Exact reviewed source changes of the menu technical repair release (fix/menu-technical-repairs).
 // [hash on main before the repair, hash after]; see docs/menu-repair-report.md. No wildcard.
@@ -282,6 +282,16 @@ export const approvedWinterMenuTransition = {
   "src/styles/product-experience.css": ["0fc91655287fb57b8b57bca33cfb8037710587516dd3bc0e9719a0ba446a57d1", "19ae9379fad5e1740a65721456c9c9382748b703824e5d719de6866e9a104da8"]
 };
 // END winter-menu
+// BEGIN winter-card
+// Exact reviewed source changes of the owner-approved winter card refinements (brown card, framed photograph,
+// Saudi Riyal symbol, no labels on the card) (feat/winter-card-refine, 2026-12-26): [hash on main e31c5c9 before,
+// hash after]. Display only: no price, product or availability change. No wildcard.
+export const approvedWinterCardTransition = {
+  "src/menu/data/winter-products.ts": ["a2b22a85a5450051aefef5b65d27f340cc56759fdad5048499e976cb6ce53d08", "04cfa8d1ae6b2c3dd02d7f2253ea4c7e08aab098c96bf406b38fc5b2ff1a0dba"],
+  "src/menu/ipad-main.ts": ["09b75e628d201d6654dfb6aa1ebf3e3fa47df0af84fb64575bd963017e80c579", "ee8593f00c1b7c77446ad830c89df9177f2038b7886697440f9853b74c4b87ed"],
+  "src/styles/product-experience.css": ["19ae9379fad5e1740a65721456c9c9382748b703824e5d719de6866e9a104da8", "7a82d9dd70cacf08123869d4faa34187fc26f8c8f1b063862cd92c174d8b0a52"]
+};
+// END winter-card
 const approvedIpadBuildTransition={"package.json":["58727fe823253ca4fc813a0f9be44fbd7f6401fedb17249c571d142c76e18444","7c44606efae325aa54969a94248e317c1f4caceec17758832533e4e11785fffe"],"vite.config.ts":["b44b6640aaf1ebaf26972430b16f72e0a6c5d397ffe395a958932b856874d2e8","3ee4198be0c1c182535b5bf15c6dd47255f6d8060fd52b37a20d0d08036c9a66"],".github/workflows/global-v1-browser.yml":["432861ffa48e3f132bd7ed1fef697422bca06c9f04165237653dd5813bdcfe5e","000506773bcbbda54bdab17a53d7ada6d05618e07edfe1e90f369ec726964e19"],".github/workflows/sabtiya-browser.yml":["73892f8e6862857d1d9da93dfd7d7beade55eb02f79c00e9086c7ed2d15049da","cdbe4e17f9228f0e2d1fb8c7d2205ec8994d0661740d6a356988a85d6578fe30"]}; export const sourceDigest = bytes => createHash("sha256").update(bytes).digest("hex");
 export function approvedHaramSourceHash(file, originalHash) {
   const menuDataHash = approvedMenuDataHashes[file];
@@ -389,7 +399,14 @@ export function priceLabelsHash(file, beforeHash) {
 /** Winter product and Al-Haram Turkish coffee price (2026-12-26, feat/winter-hot-chocolate): exact reviewed transition only. */
 export function winterMenuHash(file, beforeHash) {
   const change=approvedWinterMenuTransition[file];
-  if(!change) return beforeHash;
+  if(!change) return winterCardHash(file, beforeHash);
   assert.equal(beforeHash,change[0],file+": unexpected pre-winter-menu source");
+  return winterCardHash(file, change[1]);
+}
+/** Approved winter card refinements (2026-12-26, feat/winter-card-refine): exact reviewed transition only. */
+export function winterCardHash(file, beforeHash) {
+  const change=approvedWinterCardTransition[file];
+  if(!change) return beforeHash;
+  assert.equal(beforeHash,change[0],file+": unexpected pre-winter-card source");
   return change[1];
 }

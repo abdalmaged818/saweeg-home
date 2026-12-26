@@ -168,7 +168,7 @@ export const attachHaramOpener = (
     branch: "haram"
   }, button));
   card.classList.add("pe-card");
-  decorateWinterCard(card, item.catalogId, copy.locale);
+  decorateWinterCard(card, item.catalogId, copy.locale, item.price, copy.priceLabel);
   card.append(button);
 };
 

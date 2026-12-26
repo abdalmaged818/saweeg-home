@@ -196,7 +196,7 @@ const attachOpener = (card: HTMLElement, item: IpadItem, format: ItemFormat): vo
     branch
   }, button));
   card.classList.add("pe-card");
-  decorateWinterCard(card, item.catalogId, format.locale);
+  decorateWinterCard(card, item.catalogId, format.locale, item.price, format.priceLabel);
   card.append(button);
 };
 const renderItem = (item: IpadItem, format: ItemFormat): HTMLElement => {
