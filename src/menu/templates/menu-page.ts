@@ -1,4 +1,5 @@
 import { renderReturnNavigation } from "../../components/return-navigation.ts";
+import { decorateWinterCard } from "../data/winter-products.ts";
 import { goCopy } from "../../content/go-redesign.ts";
 import { getCopy } from "../../i18n/index.ts";
 import { renderHeader } from "../../components/header.ts";
@@ -347,6 +348,7 @@ const attachOpener = (card: HTMLElement, entry: CardEntry, language: Language, b
     branch
   }, button));
   card.classList.add("pe-card");
+  decorateWinterCard(card, entry.item.catalogId, language);
   card.append(button);
 };
 

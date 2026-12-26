@@ -21,6 +21,7 @@ export const canonicalProductImages = {
   "mixed-ice-cream-cup": {"file":"mixed-ice-cream-cup-2026-12.webp","fit":"contain","position":"center"},
   "cold-talbinah": {"file":"cold-talbinah-2026-12.webp","fit":"contain","position":"center"},
   "hot-talbinah": {"file":"hot-talbinah-2026-12.webp","fit":"contain","position":"center"},
+  "talbinah-hot-chocolate": {"file":"talbinah-hot-chocolate-2026-12.webp","fit":"contain","position":"center"},
   "hot-talbinah-one-liter": {"file":"hot-talbinah-one-liter-2026-12.webp","fit":"contain","position":"center"},
   "talbinah-matcha": {"file":"talbinah-matcha-2026-12.webp","fit":"contain","position":"center"},
   "lotus-cheesecake": {"file":"lotus-cheesecake-2026-12.webp","fit":"contain","position":"center"},

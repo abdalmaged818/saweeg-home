@@ -31,7 +31,8 @@ const records = [
 
 test("every product, serving variant, drink/extra and Al-Haram item has a valid explicit image reference", () => {
   // Menu redesign release: two Al-Bustan extras (hot and cold coffee of the day) were added.
-  assert.equal(records.length, 29 + 13 + 35);
+  // Winter menu release (2026-12-26): + talbinah-hot-chocolate in the shared catalog and at Al-Haram.
+  assert.equal(records.length, 30 + 13 + 36);
   for (const { source, id, key, record } of records) {
     assert.equal(typeof key, "string", `${source} ${id}: missing image reference`);
     assert(Object.hasOwn(registry, key), `${source} ${id}: unknown image key ${key}`);
@@ -113,7 +114,7 @@ test("assigned files, processing jobs and generated metadata are consistent (bui
 
 test("docs/menu-image-map.csv is the current derived view of the registry (never an input)", () => {
   const output = execFileSync(process.execPath, ["--experimental-strip-types", "scripts/generate-menu-image-map.ts", "--check"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
-  assert.match(output, /"imageMap":"current","rows":54/);
+  assert.match(output, /"imageMap":"current","rows":55/); // + the winter product (2026-12-26)
   // Only comments may mention it; the generator is the only code that touches it (and only writes it).
   const mentions = execFileSync("grep", ["-rn", "menu-image-map.csv", "src", "scripts"], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
   for (const line of mentions.filter((entry) => !entry.startsWith("scripts/generate-menu-image-map.ts:"))) {

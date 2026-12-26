@@ -21,6 +21,7 @@ import { sharedProductIds, sharedExtraIds, sharedCategoryIds, sharedBranchIds } 
 import { getMessages } from "../src/menu/i18n/index.ts";
 import { localizationSnapshot } from "./helpers/menu-localization-snapshot.ts";
 import {withApprovedMenuContentUpdates} from "./helpers/approved-menu-content.ts";
+import { withoutApprovedWinterMenu } from "./helpers/approved-winter-menu.ts";
 const fixture = JSON.parse(fs.readFileSync(new URL("./fixtures/foundation-phase3-localization-baseline.json", import.meta.url), "utf8"));
 const exactKeys = (object: object, keys: readonly string[]) => { assert.equal(new Set(keys).size, keys.length); assert.deepEqual(Object.keys(object).sort(), [...keys].sort()); };
 test("resolved localization and every commercial record equal the approved Phase 2 semantic baseline outside the approved menu changes", () => {
@@ -33,14 +34,15 @@ test("resolved localization and every commercial record equal the approved Phase
   };
   // Approved photographs and Arabic names release (2026-12): the fixture's photographs and Arabic names only.
   // Menu redesign release (2026-12): exactly the Al-Bustan coffee-of-the-day split.
-  assert.deepEqual(stripChanges(localizationSnapshot()), stripChanges(withApprovedMenuRedesign(withApprovedPhotosNames(withApprovedHaramPrices(withApprovedMenuContentUpdates(expected))))));
+  // Winter menu release (2026-12-26): the winter product, its category and the Turkish coffee price are pinned in tests/winter-menu.test.ts.
+  assert.deepEqual(stripChanges(withoutApprovedWinterMenu(localizationSnapshot())), stripChanges(withApprovedMenuRedesign(withApprovedPhotosNames(withApprovedHaramPrices(withApprovedMenuContentUpdates(expected))))));
 });
 test("shared product, extra, category and branch catalogs have complete exact stable IDs", () => { const domains = { products: sharedProductIds, extras: sharedExtraIds, categories: sharedCategoryIds, branches: sharedBranchIds }; const records = { products, extras, categories, branches }; for (const locale of ["ar", "en"] as const)
     for (const domain of Object.keys(domains) as (keyof typeof domains)[]) {
         exactKeys(sharedLocaleCatalogs[locale][domain], domains[domain]);
         assert.deepEqual([...domains[domain]].sort(), records[domain].map(x => x.id).sort());
     } assert.equal(new Set([...sharedProductIds, ...sharedExtraIds, ...sharedCategoryIds, ...sharedBranchIds]).size, sharedProductIds.length + sharedExtraIds.length + sharedCategoryIds.length + sharedBranchIds.length); });
-test("all ten Haram locales have exact product/category identities and approved direction/native labels", () => { const metadata = { ar: ["العربية", "rtl"], en: ["English", "ltr"], ur: ["اردو", "rtl"], id: ["Bahasa Indonesia", "ltr"], bn: ["বাংলা", "ltr"], tr: ["Türkçe", "ltr"], fa: ["فارسی", "rtl"], fr: ["Français", "ltr"], ms: ["Bahasa Melayu", "ltr"], ru: ["Русский", "ltr"] }; exactKeys(haramLocaleContent, haramLocales); assert.equal(haramItemIds.length, 35); assert.deepEqual(haramMenuItems.map(x => x.id), [...haramItemIds]); for (const locale of haramLocales) {
+test("all ten Haram locales have exact product/category identities and approved direction/native labels", () => { const metadata = { ar: ["العربية", "rtl"], en: ["English", "ltr"], ur: ["اردو", "rtl"], id: ["Bahasa Indonesia", "ltr"], bn: ["বাংলা", "ltr"], tr: ["Türkçe", "ltr"], fa: ["فارسی", "rtl"], fr: ["Français", "ltr"], ms: ["Bahasa Melayu", "ltr"], ru: ["Русский", "ltr"] }; exactKeys(haramLocaleContent, haramLocales); assert.equal(haramItemIds.length, 36); /* 35 + talbinah-hot-chocolate (2026-12-26) */ assert.deepEqual(haramMenuItems.map(x => x.id), [...haramItemIds]); for (const locale of haramLocales) {
     const copy = getHaramLocale(locale);
     assert.deepEqual([copy.nativeLabel, copy.direction], metadata[locale]);
     assert.equal(copy.locale, locale);

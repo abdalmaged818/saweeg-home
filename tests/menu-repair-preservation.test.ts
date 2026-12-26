@@ -1,4 +1,5 @@
 import { withApprovedBustanProductRows } from "./helpers/approved-branch-updates.ts";
+import { withoutApprovedWinterMenu } from "./helpers/approved-winter-menu.ts";
 import { approvedPhotoFor, approvedSharedArabicName } from "./helpers/approved-photos-names.ts";
 import { withApprovedCoffeeRows } from "./helpers/approved-menu-redesign.ts";
 import assert from "node:assert/strict";
@@ -58,7 +59,8 @@ test("public Al-Maqsad and Bustan keep every product, name, price, photo and ext
         const expectedProducts = branch === "bustan"
           ? withApprovedBustanProductRows(approvedProducts, (id) => { const row = maqsedRows.find((entry) => entry.id === id)!; return { ...row, name: language === "ar" ? approvedSharedArabicName(id, row.name) : row.name, image: approvedPhotoFor(id)?.file ?? row.image }; })
           : approvedProducts;
-        assert.deepEqual(sorted(rendered), sorted(expectedProducts), route + " products, names, prices and photos unchanged");
+        // Winter menu release (2026-12-26): the winter product card is pinned in tests/winter-menu.test.ts.
+        assert.deepEqual(sorted(withoutApprovedWinterMenu(rendered)), sorted(expectedProducts), route + " products, names, prices and photos unchanged");
         const branchExtras = extras.filter((extra) => extra.branches.includes(branch));
         assert.deepEqual(extraCards.map((row) => (row as HTMLElement).dataset.extraId), branchExtras.map((extra) => extra.id), route + " extras in order");
         // Menu redesign release: the Al-Bustan coffee-of-the-day row is now the hot and the cold row.

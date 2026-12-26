@@ -2,6 +2,7 @@ import { approvedHaramArabicName, approvedPhotoFor, approvedPhotosNames, approve
 import { parseHTML } from "linkedom";
 import approvedHaramPrices from "./fixtures/approved-haram-prices.json" with { type: "json" };
 import { localizationSnapshot } from "./helpers/menu-localization-snapshot.ts";
+import { withApprovedWinterPrices, withoutApprovedWinterMenu } from "./helpers/approved-winter-menu.ts";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
@@ -28,6 +29,8 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 test("Arabic terminology changes are targeted to approved categories and stable products", () => {
   assert.equal(sharedArabic.extrasTitle, "مشروبات وإضافات");
   assert.deepEqual(categories.map(category => [category.id, category.nameAr, category.nameEn]), [
+    // Winter menu release (2026-12-26): the seasonal section comes first.
+    ["winter", "أصناف الشتوية", "Winter Specials"],
     ["talbinah", "تلبينة وآيس كريم", "Talbinah & Ice Cream"],
     ["sweets", "حلويات", "Desserts"],
     ["boxes", "بوكسات وهدايا", "Boxes & Gifts"],
@@ -35,7 +38,7 @@ test("Arabic terminology changes are targeted to approved categories and stable 
     ["drinks", "مشروبات وإضافات", "Drinks & Extras"]
   ]);
   assert.deepEqual(haramLocaleContent.ar.categories, {
-    iceCream: "آيس كريم", desserts: "حلويات", drinks: "مشروبات",
+    winter: "أصناف الشتوية", iceCream: "آيس كريم", desserts: "حلويات", drinks: "مشروبات",
     powders: "منتجات رف", boxes: "بوكسات وهدايا"
   });
   for (const title of [...categories.map(category => category.nameAr), ...Object.values(haramLocaleContent.ar.categories)]) {
@@ -64,7 +67,8 @@ test("Arabic terminology changes are targeted to approved categories and stable 
   }
   // Protect every resolved locale value while allowing the approved ID-keyed source representation.
   const expectedLocales = withApprovedPhotosNames({ haramLocales: JSON.parse(fs.readFileSync(path.join(projectRoot, "tests/fixtures/foundation-phase3-localization-baseline.json"), "utf8")).haramLocales }).haramLocales;
-  const actualLocales = localizationSnapshot().haramLocales;
+  // Winter menu release: the new product and category are pinned in tests/winter-menu.test.ts; all else is unchanged.
+  const actualLocales = withoutApprovedWinterMenu(localizationSnapshot().haramLocales);
   const addedHaramIds = ["turkish-coffee-plain", "turkish-coffee-with-milk", "coffee-of-the-day-hot", "coffee-of-the-day-cold", "madini-crepe-cheese", "madini-crepe-signature"] as const;
 const removedHaramIds = ["talbinah-ice-cream-biscuit", "chocolate-ice-cream-biscuit", "mixed-ice-cream-biscuit", "saudi-coffee-dallah", "saudi-coffee-dallah-with-sweets"] as const;
   for (const locale of haramLocales) for (const id of addedHaramIds) {
@@ -81,11 +85,13 @@ test("Only the approved Haram price and availability rows may change", () => {
   const source = fs.readFileSync(path.join(projectRoot, "src/menu/haram/data.ts"), "utf8").replace(/\r/g, "");
   
   const sourceRows = [...source.matchAll(/item\(\"([^\"]+)\", \"([^\"]+)\", (\d+)/g)].map(([, id]) => id).sort();
-  assert.deepEqual(sourceRows, Object.keys(approvedHaramPrices).sort());
+  // Winter menu release: the approved fixture plus the winter product (19) and Turkish coffee 12 -> 10.
+  const approvedPrices = withApprovedWinterPrices(approvedHaramPrices);
+  assert.deepEqual(sourceRows, Object.keys(approvedPrices).sort());
   for (const locale of haramLocales) for (const item of haramMenuItems) {
-    assert.equal(item.price, approvedHaramPrices[item.id]);
+    assert.equal(item.price, approvedPrices[item.id]);
     assert.equal(haramLocaleContent[locale].priceLabel(item.price),
-      haramLocaleContent[locale].priceLabel(approvedHaramPrices[item.id]));
+      haramLocaleContent[locale].priceLabel(approvedPrices[item.id]));
   }
 });
 test("Shared product records outside the approved Maqsed changes remain unchanged", () => {
@@ -114,7 +120,7 @@ test("Shared product records outside the approved Maqsed changes remain unchange
   // catalogId is now an explicit required reference, checked against the former key below.
   const withoutLegacyImageFields = ({ image, imageFit, imagePosition, imageScale, displayMode, catalogId, ...data }: Record<string, unknown>) => data;
   assert.deepEqual(
-    products.filter(product => !changedAvailabilityIds.has(product.id) && !addedMaqsedIds.has(product.id)).map(product => withoutLegacyImageFields({ ...product })),
+    withoutApprovedWinterMenu(products.filter(product => !changedAvailabilityIds.has(product.id) && !addedMaqsedIds.has(product.id)).map(product => withoutLegacyImageFields({ ...product }))),
     approved.filter((product: { id: string }) => !changedAvailabilityIds.has(product.id)).map(withoutLegacyImageFields)
   );
   for (const id of changedAvailabilityIds) {
@@ -251,8 +257,9 @@ const branchExtraPrices = (branch: BranchId): Record<string, number> =>
 test("Maqsed and Bustan product availability reflects the approved branch updates", () => {
   const maqsed = branchProductIds("maqsed");
   const bustan = branchProductIds("bustan");
-  assert.equal(maqsed.length, 23);
-  assert.equal(bustan.length, 21);
+  // Winter menu release: + talbinah-hot-chocolate at both branches.
+  assert.equal(maqsed.length, 24);
+  assert.equal(bustan.length, 22);
   // Branch menu updates (2026-12-13): the chocolate cups are hidden at Al-Bustan (records kept, price unchanged).
   for (const productId of ["chocolate-ice-cream-cup", "mixed-ice-cream-cup"]) {
     const product = products.find((candidate) => candidate.id === productId);
@@ -321,10 +328,11 @@ test("optional nuts addition is centrally priced and scoped to ice-cream variant
   assert.equal(getIceCreamNutsAddition("hot-talbinah", "ar"), undefined);
 });
 
-test("Al Haram has exactly the approved 35 priced variants without duplicates", () => {
-  const expectedPrices = approvedHaramPrices;
-  assert.equal(haramMenuItems.length, 35);
-  assert.equal(new Set(haramMenuItems.map((item) => item.id)).size, 35);
+test("Al Haram has exactly the approved 36 priced variants without duplicates", () => {
+  // Winter menu release: 35 approved variants + talbinah-hot-chocolate; Turkish coffee 12 -> 10.
+  const expectedPrices = withApprovedWinterPrices(approvedHaramPrices);
+  assert.equal(haramMenuItems.length, 36);
+  assert.equal(new Set(haramMenuItems.map((item) => item.id)).size, 36);
   assert.deepEqual(Object.fromEntries(haramMenuItems.map((item) => [item.id, item.price])), expectedPrices);
   const matcha = haramMenuItems.find((item) => item.id === "talbinah-matcha");
   assert.equal(matcha?.category, "drinks");
@@ -332,7 +340,8 @@ test("Al Haram has exactly the approved 35 priced variants without duplicates", 
   assert.equal(haramMenuItems.filter((item) => item.category === "drinks").length, 12);
   assert.equal(haramMenuItems.some((item) => item.id.endsWith("-biscuit")), false);
   assert.equal(haramMenuItems.some((item) => item.id === "saudi-coffee-dallah" || item.id === "saudi-coffee-dallah-with-sweets"), false);
-  const additions = { "turkish-coffee-plain": 12, "turkish-coffee-with-milk": 12, "coffee-of-the-day-hot": 10, "coffee-of-the-day-cold": 10, "madini-crepe-cheese": 9, "madini-crepe-signature": 9 } as const;
+  // Turkish coffee: SAR 10 since the winter menu release (2026-12-26), previously 12.
+  const additions = { "turkish-coffee-plain": 10, "turkish-coffee-with-milk": 10, "coffee-of-the-day-hot": 10, "coffee-of-the-day-cold": 10, "madini-crepe-cheese": 9, "madini-crepe-signature": 9 } as const;
   for (const [id, price] of Object.entries(additions)) {
     const item = haramMenuItems.find(candidate => candidate.id === id);
     assert(item, "Missing approved Haram product " + id);

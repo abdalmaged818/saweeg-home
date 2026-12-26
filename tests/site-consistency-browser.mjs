@@ -150,7 +150,7 @@ try {
       const haram = await chrome(page);
       const home = homeChrome[`${vname}:${locale === "ar" || locale === "ur" ? "ar" : "en"}`];
       for (const key of ["strip", "header", "inner", "logo"]) assert.deepEqual(haram[key], home[key], `${vname} haram ${locale} ${key}`);
-      assert.equal(await page.locator(".haram-category-nav a").count(), 5);
+      assert.equal(await page.locator(".haram-category-nav a").count(), 6); // + winter section (2026-12-26)
       assert.equal(await page.locator(".footer-downloads, .footer-language").count(), 0);
       assert.deepEqual(errors, []);
       await context.close(); pass();

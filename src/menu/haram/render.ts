@@ -1,4 +1,5 @@
 import { renderFooter } from "../../components/footer.ts";
+import { decorateWinterCard } from "../data/winter-products.ts";
 import { getCopy } from "../../i18n/index.ts";
 import { createPathFor } from "../../pages/routes.ts";
 import { returnCopy } from "../../content/go-redesign.ts";
@@ -16,7 +17,7 @@ import { comparisonSpeech, createStoreReference, labelBranchPrice, priceComparis
 import { productDialogLabels } from "../content/brand-story.ts";
 
 const selectorPath = "/menu/haram/";
-const categoryOrder: HaramCategoryId[] = ["iceCream", "desserts", "drinks", "powders", "boxes"];
+const categoryOrder: HaramCategoryId[] = ["winter", "iceCream", "desserts", "drinks", "powders", "boxes"];
 
 const create = <K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -167,6 +168,7 @@ export const attachHaramOpener = (
     branch: "haram"
   }, button));
   card.classList.add("pe-card");
+  decorateWinterCard(card, item.catalogId, copy.locale);
   card.append(button);
 };
 

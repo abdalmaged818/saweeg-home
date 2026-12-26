@@ -1,4 +1,4 @@
-import { storeReferencePrice } from "../data/store-reference-prices.ts";
+import { referencePriceFor, type ReferencePriceKind } from "../data/store-reference-prices.ts";
 
 /**
  * Two-price presentation for products sold in both the online store and the branches (2026-12-20).
@@ -30,6 +30,8 @@ export const priceComparisonLabels: Record<PriceLocale, PriceComparisonLabels> =
 };
 
 export interface PriceComparison {
+  /** online-store: confirmed store price of the same package; owner-approved: explicit owner before price. */
+  kind: ReferencePriceKind;
   labels: PriceComparisonLabels;
   storeText: string;
   branchText: string;
@@ -42,10 +44,10 @@ export const priceComparisonFor = (
   locale: string,
   priceLabel: (price: number) => string
 ): PriceComparison | undefined => {
-  const store = storeReferencePrice(catalogId, branchPrice);
-  if (store === undefined) return undefined;
+  const reference = referencePriceFor(catalogId, branchPrice);
+  if (!reference) return undefined;
   const labels = priceComparisonLabels[locale as PriceLocale] ?? priceComparisonLabels.en;
-  return { labels, storeText: priceLabel(store), branchText: priceLabel(branchPrice) };
+  return { kind: reference.kind, labels, storeText: priceLabel(reference.amount), branchText: priceLabel(branchPrice) };
 };
 
 const span = (className: string, text: string): HTMLSpanElement => {
@@ -68,6 +70,7 @@ export const labelBranchPrice = (price: HTMLElement, comparison: PriceComparison
 export const createStoreReference = (comparison: PriceComparison, className = ""): HTMLParagraphElement => {
   const line = document.createElement("p");
   line.className = `price-pair__store ${className}`.trim();
+  line.dataset.referenceKind = comparison.kind;
   line.append(span("price-pair__label", comparison.labels.store), " ", span("price-pair__struck", comparison.storeText));
   return line;
 };

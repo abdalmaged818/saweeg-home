@@ -349,7 +349,8 @@ try {
       assert.match(card.price, /14/); assert.match(card.addition, /\+/); assert.match(card.addition, /2/);
       assert.equal(card.photo, `${card.id}-2026-12.webp`, route + " " + card.id + " photograph");
     }
-    assert.equal(state.ids.filter((id) => /chocolate|biscuit|cone/.test(id)).length, 0, route + ": no chocolate, cone or biscuit");
+    // The chocolate ice-cream cups stay hidden; the winter hot chocolate (2026-12-26) is a different product.
+    assert.equal(state.ids.filter((id) => id !== "talbinah-hot-chocolate" && /chocolate|biscuit|cone/.test(id)).length, 0, route + ": no chocolate, cone or biscuit");
     assert.deepEqual(state.ids.filter((id) => id.startsWith("coffee-of-the-day")), ["coffee-of-the-day-hot", "coffee-of-the-day-cold"]);
     for (const id of ["mango-ice-cream-cup", "mixed-mango-ice-cream-cup", "coffee-of-the-day-hot", "coffee-of-the-day-cold"]) {
       await openDialog(page, id);
@@ -373,8 +374,8 @@ try {
         categories: document.querySelectorAll(".haram-category, .sm-section").length,
         emptySections: [...document.querySelectorAll(".haram-category, .sm-section")].filter((section) => !section.querySelector("[data-catalog-id]")).length
       }));
-      assert.equal(state.crepes, 0, route + ": no Madini crepe"); assert.equal(state.cards, 33, route); assert.equal(state.desserts, 1);
-      assert.equal(state.categories, 5, route + ": all five categories stay"); assert.equal(state.emptySections, 0, route + ": no empty section");
+      assert.equal(state.crepes, 0, route + ": no Madini crepe"); assert.equal(state.cards, 34, route); /* 33 + winter product (2026-12-26) */ assert.equal(state.desserts, 1);
+      assert.equal(state.categories, 6, route + ": all six categories stay (winter added 2026-12-26)"); assert.equal(state.emptySections, 0, route + ": no empty section");
       pass("branch-updates-haram");
       await context.close();
     }
