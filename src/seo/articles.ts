@@ -43,7 +43,7 @@ export const articles: Article[] = [
     modified: "2026-12-30T15:00:00+03:00",
     author: "saweeg",
     heroImage: "talbinah-ice-cream-cup",
-    related: [],
+    related: ["sawiq-vs-talbinah"],
     references: [],
     text: {
       ar: { // Approved article copy, verbatim; photographs and links added around it.
@@ -83,6 +83,55 @@ export const articles: Article[] = [
           { title: "Where to try Talbinah in Madinah", paragraphs: ["Visit us at Al Haram, Al-Maqsed or Bustan Al-Mustazal, and explore the menu and choices at each branch."], links: [{ to: "branches", label: "Branch locations and opening hours" }, { to: "menu", label: "Saweeg menu" }, { to: "talbinah", label: "All about Talbinah at Saweeg" }] }
         ],
         closing: ["Saweeg: a moment of peace beside the Prophet’s Mosque."]
+      }
+    }
+  },
+  {
+    slug: "sawiq-vs-talbinah",
+    status: "published",
+    published: "2026-12-30T15:00:00+03:00",
+    modified: "2026-12-30T15:00:00+03:00",
+    author: "saweeg",
+    heroImage: "saweeg-powder-sachet",
+    related: ["talbinah-experience"],
+    references: [
+      { label: { ar: "بودرة السويق من الدخن المحمّص", en: "Sawiq powder made from roasted millet (Arabic)" }, url: "https://saweegsa.com/ar/sawiq-powder/p992987208" },
+      { label: { ar: "مكونات الجابرة وطريقة تحضيرها", en: "Al-Jabirah ingredients and preparation (Arabic)" }, url: "https://saweegsa.com/ar/al-jabirah-talbina/p723606908" }
+    ],
+    text: {
+      ar: {
+        title: "وش الفرق بين السويق والتلبينة النبوية؟",
+        seoTitle: "الفرق بين السويق والتلبينة النبوية في منتجات سويق",
+        description: "بودرة السويق من الدخن المحمّص، والجابرة من الشعير مع الهيل والقرفة. تعرّف على العبوتين بالصور واختر ما يناسب كوبك أو حلى الضيافة.",
+        excerpt: "عبوتان بالوزن نفسه وحبّتان مختلفتان. أيهما تختار لكوب التلبينة وأيهما لمعمول التمر؟",
+        intro: ["إذا طلبت «سويق» فقد تقصد اسمنا، وقد تقصد بودرة السويق نفسها. والفرق بين عبوتينا يبدأ من الحبوب. نستخدم الدخن المحمّص لبودرة السويق، والشعير المطحون للتلبينة النبوية."],
+        sections: [
+          { title: "لكوب التلبينة في البيت", paragraphs: ["ابحث عن اسم «الجابرة» على العبوة. تجمع خلطتنا الشعير المطحون مع الهيل والقرفة. لتحضير كوب واحد، اخلط 20 جرامًا مع 250 مل من الحليب أو الماء، وحرّك على نار هادئة لمدة خمس دقائق.", "إذا كنت تفضّل مقدارًا جاهزًا لكوب واحد، اختر ظرف التلبينة بوزن 20 جرامًا."],
+            photos: ["talbinah-powder-sachet", "al-jabirah-sachet"],
+            links: [{ to: "store:jabirah", label: "شاهد عبوة الجابرة في المتجر" }, { to: "store:sachet", label: "ظرف التلبينة لكوب واحد" }] },
+          { title: "لمعمول التمر وحلى الضيافة", paragraphs: ["اختر بودرة السويق إذا كنت تبحث عن نكهة الدخن المحمّص اللي تميّز معمولنا. نستخدمها في عجينة المعمول مع حشوة التمر. وهذا هو السويق المقصود في اسم «معمول السويق»."],
+            links: [{ to: "menu", label: "تصفّح منيو سويق" }] },
+          { title: "كيف تفرّق بين العبوتين؟", paragraphs: ["عبوة بودرة السويق وعبوة الجابرة كلتاهما بوزن 250 جرامًا. اقرأ اسم الحبوب على العبوة قبل ما تختار. الدخن المحمّص لبودرة السويق، والشعير للجابرة. هذه المقارنة تخص وصفات سويق في المدينة المنورة، وقد تختلف مكونات السويق عند غيرنا."],
+            links: [{ to: "gallery", label: "شاهد صور التلبينة النبوية في سويق" }] }
+        ],
+        closing: ["وإذا ودّك تجرّبها قبل ما تحضّرها في البيت، شوف خيارات التلبينة في منيو الفرع الأقرب لك."]
+      },
+      en: {
+        title: "What’s the difference between sawiq and Talbinah?",
+        seoTitle: "Sawiq vs. Talbinah at Saweeg | Millet or barley?",
+        description: "Compare Saweeg’s roasted millet powder with Al-Jabirah barley Talbinah. See the packs and choose one for a warm cup or date-filled maamoul.",
+        excerpt: "Two 250 g packs, two grains. Which one goes into a cup of Talbinah and which into date-filled maamoul?",
+        intro: ["Saweeg is our name. Sawiq is also the name of a food. At our shops in Madinah, we make sawiq powder from roasted millet and Prophetic Talbinah from ground barley."],
+        sections: [
+          { title: "For a cup of Talbinah at home", paragraphs: ["Look for Al-Jabirah (الجابرة). Our blend combines ground barley with cardamom and cinnamon. For one cup, mix 20 g with 250 ml of milk or water and stir over low heat for five minutes.", "For a pre-measured portion, choose the 20 g Talbinah sachet."],
+            photos: ["talbinah-powder-sachet", "al-jabirah-sachet"],
+            links: [{ to: "store:jabirah", label: "View Al-Jabirah in the store" }, { to: "store:sachet", label: "Single-serving Talbinah sachet (Arabic)" }] },
+          { title: "For date-filled maamoul", paragraphs: ["Choose sawiq powder for the toasted millet flavour of our maamoul. We use it in the dough that wraps around the date filling. That’s where our sawiq maamoul gets its name."],
+            links: [{ to: "menu", label: "Browse the Saweeg menu" }] },
+          { title: "How to tell the packs apart", paragraphs: ["Both full-size packs weigh 250 g. Check the grain on the label. Millet (دخن) means our sawiq powder. Barley (شعير) means Al-Jabirah. This comparison describes our recipes in Madinah. Other makers may use different grains for sawiq."],
+            links: [{ to: "gallery", label: "Explore our Talbinah photo gallery" }] }
+        ],
+        closing: ["To try Talbinah before making it at home, check the menu at your nearest branch."]
       }
     }
   }
