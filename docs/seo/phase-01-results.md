@@ -1,6 +1,23 @@
 # GO SAWEEG SEO, phase 01: results
 
-Branch `feat/saweeg-seo-image-foundation`, 2026-12-30. Production status is recorded in the pull request and the final report.
+Released on 2026-12-30 in [PR #75](https://github.com/abdalmaged818/saweeg-home/pull/75), merge `1949065`.
+
+## Status
+
+**Completed and verified in production (2026-12-30)**
+- The deployed revision equals the merge commit.
+- All 39 sitemap pages: status 200, correct canonical, one main heading, no accidental `noindex`.
+- 41 internal addresses and 68 images on the live site load. A missing address returns 404. `/talbinah` redirects to `/talbinah/`.
+- Menus checked live: Al-Maqsed, and Al-Haram in Arabic (34 product photographs).
+- Google Rich Results Test: `/talbinah/` 8 valid items (breadcrumb, image, 3 branches, 3 organizations), `/blog/talbinah-experience/` 2 valid items (article, breadcrumb). On `/talbinah/` the image, branch and organization items also carry non-critical notices. These are normally optional fields; the individual notices were not opened, and nothing was invented to fill them.
+
+**Accepted by Google, waiting for crawling and indexing**
+- `sitemap.xml` resubmitted and read: 39 pages. `sitemap-images.xml` submitted and read: 8 pages.
+- Indexing requested and accepted: `/talbinah/`, `/en/talbinah/`, `/talbinah/gallery/`. Accepted is not indexed.
+
+**Blocked for now**
+- Indexing requests for `/en/talbinah/gallery/`, both `/products/` pages and both article pages: Google's daily request quota was reached. They are in both sitemaps, so Google can still find them.
+- INP and real-user Core Web Vitals: need visitor data after release.
 
 ## New pages
 
