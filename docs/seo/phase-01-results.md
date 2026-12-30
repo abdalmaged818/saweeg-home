@@ -61,6 +61,36 @@ Playwright Chromium, 390 px phone, 1.6 Mbps, 150 ms latency, CPU slowed four tim
 
 Differences of about 100 ms are within run-to-run noise.
 
+## Search Console baseline, before release
+
+Property `saweegsa.com`, filtered to pages containing `go.saweegsa.com`, 29 September to 28 December 2026. Store pages are excluded. Google leaves some rows out of filtered tables, so countries and queries do not add up to the totals.
+
+| | Clicks | Impressions | CTR | Average position |
+| --- | --- | --- | --- | --- |
+| Web search | 131 | 8.12 thousand | 1.6% | 7.5 |
+| Image search | 0 | 18 | 0% | 27.6 |
+| Web, Saudi Arabia (table row) | 35 | 4,480 | 0.8% | 8.7 |
+
+Other countries with clicks in the table: United Kingdom 2, Malaysia 1, France 1, Canada 1.
+
+| Top queries | Clicks | Impressions | Position |
+| --- | --- | --- | --- |
+| سويق | 16 | 3,115 | 7.7 |
+| prophetic talbina madinah | 6 | 97 | 1.5 |
+| prophetic talbina | 4 | 60 | 2.5 |
+| سويق المدينة | 2 | 258 | 7.1 |
+| متجر سويق | 2 | 68 | 5.7 |
+
+| Top pages | Clicks | Impressions | Position |
+| --- | --- | --- | --- |
+| `/` | 86 | 5,733 | 7.3 |
+| `/menu/` | 16 | 603 | 8.0 |
+| `/branches/` | 11 | 1,036 | 8.7 |
+| `/menu/?branch=maqsed` | 5 | 147 | 5.4 |
+| `/en/` | 4 | 240 | 4.4 |
+
+No Arabic Talbinah query is among the ten top queries. English Talbina queries already rank well with few impressions; watch that `/en/talbinah/` takes them over from the homepage without losing position.
+
 ## Approved snapshot and protection updates
 
 - `tests/helpers/approved-haram-update.mjs`: `approvedSeoFoundationTransition` lists the exact before and after hash of each changed protected file. No wildcard.
