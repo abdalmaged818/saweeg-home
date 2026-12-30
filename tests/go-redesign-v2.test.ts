@@ -25,7 +25,7 @@ console.log("Go v2 verification module loaded");
 const read = (file: string) => fs.readFileSync(file, "utf8");
 const assertAdditiveSitemap = (before: string, after: string): void => {
   // SEO foundation (2026-12-30): the new indexable pages.
-  const additions=["branches/","en/branches/","contact/","en/contact/","talbinah/","en/talbinah/","talbinah/gallery/","en/talbinah/gallery/","products/","en/products/","blog/talbinah-experience/","en/blog/talbinah-experience/"].map(path=>"https://go.saweegsa.com/"+path);
+  const additions=["branches/","en/branches/","contact/","en/contact/","talbinah/","en/talbinah/","talbinah/gallery/","en/talbinah/gallery/","products/","en/products/","blog/talbinah-experience/","en/blog/talbinah-experience/","blog/","en/blog/","blog/sawiq-vs-talbinah/","en/blog/sawiq-vs-talbinah/"].map(path=>"https://go.saweegsa.com/"+path);
   let original=after;
   for(const href of additions){
     const line="  <url><loc>"+href+"</loc></url>\n";

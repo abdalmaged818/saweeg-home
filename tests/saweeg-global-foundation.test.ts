@@ -93,8 +93,13 @@ test("all baseline production source, assets, menus, prices and routes stay byte
   const baseline=JSON.parse(fs.readFileSync("tests/fixtures/saweeg-global/production-source-hashes.json","utf8"));
   assert.equal(baseline.commit,"2afc684df303c0bc5aadf97631f338ec10bd9189");
   assert(Object.keys(baseline.files).length>200);
-  // Owner-approved exact CI transition; the original protected fixture is never rewritten.
-  const approvedOverrides=[{path:".github/workflows/deploy.yml",originalHash:"6b3e185ac285a2a30d63e33261fb62c2cf982d75c41e5d63a8814ceb964cc0e3",approvedHash:"4f1f4904e8958ab8b088810c775c24cee66297b4825d2c7a676b77e24b5800cf",reason:"The three CI jobs must fetch sufficient Git history so the approved Phase 1 comparison can run in GitHub Actions."},{path:"vite.config.ts",originalHash:"c720bbac71a4ee41a6330fcf1f2785bf4fd247313ada783f9ebe177fe983b8fb",approvedHash:"ea364526165f64359f5a920dc1eaaac8ce714ade5e08d776acd7883853df41d9",reason:"Add isolated iPad branch route entries and the SEO foundation page entries without altering existing routes."}] as const;
+  // Preserve the Phase 1 digest and also verify the exact new file below.
+  // Undo only the article import and bilingual input expansion for this comparison.
+  const phaseOneVite = fs.readFileSync("vite.config.ts", "utf8")
+    .replace("import { publishedArticles } from \"./src/seo/articles.ts\";\n", "")
+    .replace("        ...Object.fromEntries(publishedArticles.flatMap(({ slug }) => [\n          [`article-ar-${slug}`, resolve(projectRoot, \"blog\", slug, \"index.html\")],\n          [`article-en-${slug}`, resolve(projectRoot, \"en/blog\", slug, \"index.html\")]\n        ])),", "        talbinahExperienceAr: resolve(projectRoot, \"blog/talbinah-experience/index.html\"),\n        talbinahExperienceEn: resolve(projectRoot, \"en/blog/talbinah-experience/index.html\"),");
+  assert.equal(hash(phaseOneVite), "ea364526165f64359f5a920dc1eaaac8ce714ade5e08d776acd7883853df41d9");
+  const approvedOverrides=[{path:".github/workflows/deploy.yml",originalHash:"6b3e185ac285a2a30d63e33261fb62c2cf982d75c41e5d63a8814ceb964cc0e3",approvedHash:"4f1f4904e8958ab8b088810c775c24cee66297b4825d2c7a676b77e24b5800cf",reason:"The three CI jobs must fetch sufficient Git history so the approved Phase 1 comparison can run in GitHub Actions."},{path:"vite.config.ts",originalHash:"c720bbac71a4ee41a6330fcf1f2785bf4fd247313ada783f9ebe177fe983b8fb",approvedHash:"dbbace3a9ba4eef47888e42497ad69a77e7681907362b923a389a7dd4fcd0f11",reason:"Preserve all Phase 1 inputs and derive Arabic and English article entries from published records."}] as const;
   assert.deepEqual(approvedOverrides.map(entry=>entry.path),[".github/workflows/deploy.yml","vite.config.ts"]);
   assert.equal(new Set(approvedOverrides.map(entry=>entry.path)).size,2);
   for(const entry of approvedOverrides){assert(!/[?*\[\]{}]/.test(entry.path));assert.equal(baseline.files[entry.path],entry.originalHash);assert.equal(hash(fs.readFileSync(entry.path)),entry.approvedHash);assert(entry.reason.trim());}

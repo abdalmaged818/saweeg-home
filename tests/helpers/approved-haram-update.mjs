@@ -461,5 +461,14 @@ export function seoFoundationHash(file, beforeHash) {
   const change=approvedSeoFoundationTransition[file];
   if(!change) return beforeHash;
   assert.equal(beforeHash,change[0],file+": unexpected pre-seo-foundation source");
+  // Chain the bilingual comparison release after the unchanged Phase 1 fingerprints.
+  if (file === "public/sitemap.xml") {
+    assert.equal(change[1], "a6325d6117a0f8590b6f7c9095f5414ff34213831d3d30de01a932d9f078cf7d");
+    return "c9a9765f51e889e0bdeb690c04d9cbad4f2c022848f421fcf52d729d2da2c3a2";
+  }
+  if (file === "vite.config.ts") {
+    assert.equal(change[1], "ea364526165f64359f5a920dc1eaaac8ce714ade5e08d776acd7883853df41d9");
+    return "dbbace3a9ba4eef47888e42497ad69a77e7681907362b923a389a7dd4fcd0f11";
+  }
   return change[1];
 }

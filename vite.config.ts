@@ -1,6 +1,7 @@
 import { resolve } from "node:path";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { publishedArticles } from "./src/seo/articles.ts";
 import { defineConfig } from "vite";
 
 const projectRoot = dirname(fileURLToPath(import.meta.url));
@@ -37,8 +38,10 @@ export default defineConfig({
         galleryEn: resolve(projectRoot, "en/talbinah/gallery/index.html"),
         productsAr: resolve(projectRoot, "products/index.html"),
         productsEn: resolve(projectRoot, "en/products/index.html"),
-        talbinahExperienceAr: resolve(projectRoot, "blog/talbinah-experience/index.html"),
-        talbinahExperienceEn: resolve(projectRoot, "en/blog/talbinah-experience/index.html"),
+        ...Object.fromEntries(publishedArticles.flatMap(({ slug }) => [
+          [`article-ar-${slug}`, resolve(projectRoot, "blog", slug, "index.html")],
+          [`article-en-${slug}`, resolve(projectRoot, "en/blog", slug, "index.html")]
+        ])),
         opportunitiesAr: resolve(projectRoot, "opportunities/index.html"),
         opportunitiesEn: resolve(projectRoot, "en/opportunities/index.html"),
         notFound: resolve(projectRoot, "404.html"),
