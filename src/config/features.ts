@@ -20,6 +20,9 @@ export const pageAvailability: Record<PageId, boolean> = {
   about: true,
   branches: true,
   contact: true,
+  talbinah: true,
+  gallery: true,
+  products: true,
   news: siteConfig.features.news,
   blog: siteConfig.features.blog,
   opportunities: siteConfig.features.opportunities && hasAvailableOpportunity

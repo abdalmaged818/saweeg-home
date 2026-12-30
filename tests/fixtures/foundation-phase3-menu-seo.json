@@ -25,8 +25,19 @@
             "@type": "Organization",
             "@id": "https://go.saweegsa.com/#organization",
             "name": "سويق",
+            "alternateName": [
+              "SAWEEG",
+              "Saweeg"
+            ],
             "url": "https://go.saweegsa.com/",
-            "logo": "https://go.saweegsa.com/menu/assets/brand/logo-saweeg.svg"
+            "logo": "https://go.saweegsa.com/assets/brand/logo-saweeg.svg",
+            "sameAs": [
+              "https://saweegsa.com/ar",
+              "https://www.instagram.com/saweeg.sa/",
+              "https://www.snapchat.com/add/saweeg.sa",
+              "https://www.tiktok.com/@saweeg.sa",
+              "https://x.com/saweegsa"
+            ]
           },
           {
             "@type": "WebSite",
@@ -88,9 +99,20 @@
           {
             "@type": "Organization",
             "@id": "https://go.saweegsa.com/#organization",
-            "name": "Saweeg",
+            "name": "سويق",
+            "alternateName": [
+              "SAWEEG",
+              "Saweeg"
+            ],
             "url": "https://go.saweegsa.com/",
-            "logo": "https://go.saweegsa.com/menu/assets/brand/logo-saweeg.svg"
+            "logo": "https://go.saweegsa.com/assets/brand/logo-saweeg.svg",
+            "sameAs": [
+              "https://saweegsa.com/ar",
+              "https://www.instagram.com/saweeg.sa/",
+              "https://www.snapchat.com/add/saweeg.sa",
+              "https://www.tiktok.com/@saweeg.sa",
+              "https://x.com/saweegsa"
+            ]
           },
           {
             "@type": "WebSite",
@@ -128,7 +150,7 @@
     ]
   },
   "menu/haram/index.html": {
-    "title": "فرع الحرم | سويق",
+    "title": "منيو سويق الحرم | فرع الحرم بالمدينة المنورة",
     "description": "اختر لغتك لاستعراض منيو سويق لفرع الحرم.",
     "canonical": "https://go.saweegsa.com/menu/haram/",
     "alternates": [
@@ -184,14 +206,25 @@
           {
             "@type": "Organization",
             "@id": "https://go.saweegsa.com/#organization",
-            "name": "Saweeg",
+            "name": "سويق",
+            "alternateName": [
+              "SAWEEG",
+              "Saweeg"
+            ],
             "url": "https://go.saweegsa.com/",
-            "logo": "https://go.saweegsa.com/menu/assets/brand/logo-saweeg.svg"
+            "logo": "https://go.saweegsa.com/assets/brand/logo-saweeg.svg",
+            "sameAs": [
+              "https://saweegsa.com/ar",
+              "https://www.instagram.com/saweeg.sa/",
+              "https://www.snapchat.com/add/saweeg.sa",
+              "https://www.tiktok.com/@saweeg.sa",
+              "https://x.com/saweegsa"
+            ]
           },
           {
             "@type": "WebPage",
             "@id": "https://go.saweegsa.com/menu/haram/#webpage",
-            "name": "فرع الحرم | سويق",
+            "name": "منيو سويق الحرم | فرع الحرم بالمدينة المنورة",
             "url": "https://go.saweegsa.com/menu/haram/",
             "inLanguage": "ar",
             "provider": {
@@ -203,8 +236,8 @@
     ]
   },
   "menu/haram/ar/index.html": {
-    "title": "منيو | فرع الحرم | Saweeg",
-    "description": "منيو — فرع الحرم. جميع الأسعار بالريال السعودي وشاملة ضريبة القيمة المضافة",
+    "title": "منيو سويق الحرم | التلبينة النبوية عند باب السلام",
+    "description": "منيو فرع سويق في الحرم بالمدينة المنورة، عند باب السلام ٣١٤: التلبينة الساخنة والباردة وآيس كريم التلبينة والحلويات والمشروبات مع الأسعار.",
     "canonical": "https://go.saweegsa.com/menu/haram/ar/",
     "alternates": [
       [
@@ -259,14 +292,25 @@
           {
             "@type": "Organization",
             "@id": "https://go.saweegsa.com/#organization",
-            "name": "Saweeg",
+            "name": "سويق",
+            "alternateName": [
+              "SAWEEG",
+              "Saweeg"
+            ],
             "url": "https://go.saweegsa.com/",
-            "logo": "https://go.saweegsa.com/menu/assets/brand/logo-saweeg.svg"
+            "logo": "https://go.saweegsa.com/assets/brand/logo-saweeg.svg",
+            "sameAs": [
+              "https://saweegsa.com/ar",
+              "https://www.instagram.com/saweeg.sa/",
+              "https://www.snapchat.com/add/saweeg.sa",
+              "https://www.tiktok.com/@saweeg.sa",
+              "https://x.com/saweegsa"
+            ]
           },
           {
             "@type": "Menu",
             "@id": "https://go.saweegsa.com/menu/haram/ar/#menu",
-            "name": "منيو | فرع الحرم | Saweeg",
+            "name": "منيو سويق الحرم | التلبينة النبوية عند باب السلام",
             "url": "https://go.saweegsa.com/menu/haram/ar/",
             "inLanguage": "ar",
             "provider": {
@@ -278,8 +322,8 @@
     ]
   },
   "menu/haram/en/index.html": {
-    "title": "Menu | Al Haram Branch | Saweeg",
-    "description": "Menu — Al Haram Branch. All prices are in Saudi riyals and include VAT",
+    "title": "Saweeg Al Haram Menu | Talbinah near the Prophet’s Mosque",
+    "description": "The Saweeg menu at Al Haram, Bab Al-Salam 314, Madinah: hot and cold Talbinah, Talbinah ice cream, desserts and drinks with prices.",
     "canonical": "https://go.saweegsa.com/menu/haram/en/",
     "alternates": [
       [
@@ -334,14 +378,25 @@
           {
             "@type": "Organization",
             "@id": "https://go.saweegsa.com/#organization",
-            "name": "Saweeg",
+            "name": "سويق",
+            "alternateName": [
+              "SAWEEG",
+              "Saweeg"
+            ],
             "url": "https://go.saweegsa.com/",
-            "logo": "https://go.saweegsa.com/menu/assets/brand/logo-saweeg.svg"
+            "logo": "https://go.saweegsa.com/assets/brand/logo-saweeg.svg",
+            "sameAs": [
+              "https://saweegsa.com/ar",
+              "https://www.instagram.com/saweeg.sa/",
+              "https://www.snapchat.com/add/saweeg.sa",
+              "https://www.tiktok.com/@saweeg.sa",
+              "https://x.com/saweegsa"
+            ]
           },
           {
             "@type": "Menu",
             "@id": "https://go.saweegsa.com/menu/haram/en/#menu",
-            "name": "Menu | Al Haram Branch | Saweeg",
+            "name": "Saweeg Al Haram Menu | Talbinah near the Prophet’s Mosque",
             "url": "https://go.saweegsa.com/menu/haram/en/",
             "inLanguage": "en",
             "provider": {
@@ -409,9 +464,20 @@
           {
             "@type": "Organization",
             "@id": "https://go.saweegsa.com/#organization",
-            "name": "Saweeg",
+            "name": "سويق",
+            "alternateName": [
+              "SAWEEG",
+              "Saweeg"
+            ],
             "url": "https://go.saweegsa.com/",
-            "logo": "https://go.saweegsa.com/menu/assets/brand/logo-saweeg.svg"
+            "logo": "https://go.saweegsa.com/assets/brand/logo-saweeg.svg",
+            "sameAs": [
+              "https://saweegsa.com/ar",
+              "https://www.instagram.com/saweeg.sa/",
+              "https://www.snapchat.com/add/saweeg.sa",
+              "https://www.tiktok.com/@saweeg.sa",
+              "https://x.com/saweegsa"
+            ]
           },
           {
             "@type": "Menu",
@@ -484,9 +550,20 @@
           {
             "@type": "Organization",
             "@id": "https://go.saweegsa.com/#organization",
-            "name": "Saweeg",
+            "name": "سويق",
+            "alternateName": [
+              "SAWEEG",
+              "Saweeg"
+            ],
             "url": "https://go.saweegsa.com/",
-            "logo": "https://go.saweegsa.com/menu/assets/brand/logo-saweeg.svg"
+            "logo": "https://go.saweegsa.com/assets/brand/logo-saweeg.svg",
+            "sameAs": [
+              "https://saweegsa.com/ar",
+              "https://www.instagram.com/saweeg.sa/",
+              "https://www.snapchat.com/add/saweeg.sa",
+              "https://www.tiktok.com/@saweeg.sa",
+              "https://x.com/saweegsa"
+            ]
           },
           {
             "@type": "Menu",
@@ -559,9 +636,20 @@
           {
             "@type": "Organization",
             "@id": "https://go.saweegsa.com/#organization",
-            "name": "Saweeg",
+            "name": "سويق",
+            "alternateName": [
+              "SAWEEG",
+              "Saweeg"
+            ],
             "url": "https://go.saweegsa.com/",
-            "logo": "https://go.saweegsa.com/menu/assets/brand/logo-saweeg.svg"
+            "logo": "https://go.saweegsa.com/assets/brand/logo-saweeg.svg",
+            "sameAs": [
+              "https://saweegsa.com/ar",
+              "https://www.instagram.com/saweeg.sa/",
+              "https://www.snapchat.com/add/saweeg.sa",
+              "https://www.tiktok.com/@saweeg.sa",
+              "https://x.com/saweegsa"
+            ]
           },
           {
             "@type": "Menu",
@@ -634,9 +722,20 @@
           {
             "@type": "Organization",
             "@id": "https://go.saweegsa.com/#organization",
-            "name": "Saweeg",
+            "name": "سويق",
+            "alternateName": [
+              "SAWEEG",
+              "Saweeg"
+            ],
             "url": "https://go.saweegsa.com/",
-            "logo": "https://go.saweegsa.com/menu/assets/brand/logo-saweeg.svg"
+            "logo": "https://go.saweegsa.com/assets/brand/logo-saweeg.svg",
+            "sameAs": [
+              "https://saweegsa.com/ar",
+              "https://www.instagram.com/saweeg.sa/",
+              "https://www.snapchat.com/add/saweeg.sa",
+              "https://www.tiktok.com/@saweeg.sa",
+              "https://x.com/saweegsa"
+            ]
           },
           {
             "@type": "Menu",
@@ -709,9 +808,20 @@
           {
             "@type": "Organization",
             "@id": "https://go.saweegsa.com/#organization",
-            "name": "Saweeg",
+            "name": "سويق",
+            "alternateName": [
+              "SAWEEG",
+              "Saweeg"
+            ],
             "url": "https://go.saweegsa.com/",
-            "logo": "https://go.saweegsa.com/menu/assets/brand/logo-saweeg.svg"
+            "logo": "https://go.saweegsa.com/assets/brand/logo-saweeg.svg",
+            "sameAs": [
+              "https://saweegsa.com/ar",
+              "https://www.instagram.com/saweeg.sa/",
+              "https://www.snapchat.com/add/saweeg.sa",
+              "https://www.tiktok.com/@saweeg.sa",
+              "https://x.com/saweegsa"
+            ]
           },
           {
             "@type": "Menu",
@@ -784,9 +894,20 @@
           {
             "@type": "Organization",
             "@id": "https://go.saweegsa.com/#organization",
-            "name": "Saweeg",
+            "name": "سويق",
+            "alternateName": [
+              "SAWEEG",
+              "Saweeg"
+            ],
             "url": "https://go.saweegsa.com/",
-            "logo": "https://go.saweegsa.com/menu/assets/brand/logo-saweeg.svg"
+            "logo": "https://go.saweegsa.com/assets/brand/logo-saweeg.svg",
+            "sameAs": [
+              "https://saweegsa.com/ar",
+              "https://www.instagram.com/saweeg.sa/",
+              "https://www.snapchat.com/add/saweeg.sa",
+              "https://www.tiktok.com/@saweeg.sa",
+              "https://x.com/saweegsa"
+            ]
           },
           {
             "@type": "Menu",
@@ -859,9 +980,20 @@
           {
             "@type": "Organization",
             "@id": "https://go.saweegsa.com/#organization",
-            "name": "Saweeg",
+            "name": "سويق",
+            "alternateName": [
+              "SAWEEG",
+              "Saweeg"
+            ],
             "url": "https://go.saweegsa.com/",
-            "logo": "https://go.saweegsa.com/menu/assets/brand/logo-saweeg.svg"
+            "logo": "https://go.saweegsa.com/assets/brand/logo-saweeg.svg",
+            "sameAs": [
+              "https://saweegsa.com/ar",
+              "https://www.instagram.com/saweeg.sa/",
+              "https://www.snapchat.com/add/saweeg.sa",
+              "https://www.tiktok.com/@saweeg.sa",
+              "https://x.com/saweegsa"
+            ]
           },
           {
             "@type": "Menu",
@@ -934,9 +1066,20 @@
           {
             "@type": "Organization",
             "@id": "https://go.saweegsa.com/#organization",
-            "name": "Saweeg",
+            "name": "سويق",
+            "alternateName": [
+              "SAWEEG",
+              "Saweeg"
+            ],
             "url": "https://go.saweegsa.com/",
-            "logo": "https://go.saweegsa.com/menu/assets/brand/logo-saweeg.svg"
+            "logo": "https://go.saweegsa.com/assets/brand/logo-saweeg.svg",
+            "sameAs": [
+              "https://saweegsa.com/ar",
+              "https://www.instagram.com/saweeg.sa/",
+              "https://www.snapchat.com/add/saweeg.sa",
+              "https://www.tiktok.com/@saweeg.sa",
+              "https://x.com/saweegsa"
+            ]
           },
           {
             "@type": "Menu",

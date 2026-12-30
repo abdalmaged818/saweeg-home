@@ -1,0 +1,46 @@
+name: SEO pages browser verification
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'menu/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - package.json
+      - pnpm-lock.yaml
+      - vite.config.ts
+      - .github/workflows/seo-browser.yml
+permissions:
+  contents: read
+jobs:
+  seo-browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.19.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+      - name: Install isolated Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/seo-browser" --no-package-lock playwright@1.56.1
+          node "$RUNNER_TEMP/seo-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Talbinah, gallery, products and article pages (phone, tablet, desktop, no JavaScript)
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/seo-browser/node_modules/playwright/index.mjs
+        run: node tests/seo-browser.mjs
+      - name: Save SEO page screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-browser-results
+          path: test-results/seo

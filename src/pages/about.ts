@@ -1,5 +1,6 @@
 import { aboutPageCopy } from "../content/about.ts";
 import type { Locale } from "../types/site.ts";
+import { createPathFor } from "./routes.ts";
 import { renderPageHero } from "../components/page-hero.ts";
 import { renderResponsiveImage } from "../components/responsive-image.ts";
 
@@ -59,7 +60,7 @@ export const renderAboutPage = (locale: Locale, prefix: string): string => {
     <section class="section about-features">
       <div class="container about-features-grid">
         <article class="about-feature">${bustan}<div><h2>${copy.cityTitle}</h2><p>${copy.cityText}</p></div></article>
-        <article class="about-feature">${talbinah}<div><h2>${copy.productsTitle}</h2><p>${copy.productsText}</p></div></article>
+        <article class="about-feature">${talbinah}<div><h2>${copy.productsTitle}</h2><p>${copy.productsText}</p><a class="text-link" href="${createPathFor(prefix)(locale, "talbinah")}">${locale === "ar" ? "اكتشف التلبينة النبوية من سويق" : "Discover Prophetic Talbinah by Saweeg"}</a></div></article>
       </div>
     </section>
     <section class="section about-purpose" aria-label="${copy.visionTitle}">

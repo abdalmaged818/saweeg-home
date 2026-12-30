@@ -4,6 +4,7 @@ import type { Locale, PageId } from "../types/site.ts";
 import { renderFooter } from "../components/footer.ts";
 import { renderHeader } from "../components/header.ts";
 import { renderReturnNavigation } from "../components/return-navigation.ts";
+import { organizationId, organizationNode, websiteId, websiteNode, type SchemaNode } from "../seo/schema.ts";
 import { canonicalFor, createPathFor } from "./routes.ts";
 
 const homepageWelcome = "سلام من لدن أرض السلام";
@@ -32,6 +33,11 @@ interface DocumentOptions {
   socialImageHeight?: number;
   articleHeadline?: string;
   breadcrumbs?: BreadcrumbItem[];
+  /** Extra page stylesheets, relative to the project root (bundled by Vite). */
+  stylesheets?: string[];
+  /** Properties merged into the page (or article) node, and further nodes of the same graph. */
+  pageNode?: SchemaNode;
+  graph?: SchemaNode[];
 }
 
 const jsonLd = (
@@ -40,26 +46,14 @@ const jsonLd = (
   title: string,
   socialImage: string,
   articleHeadline?: string,
-  breadcrumbs: BreadcrumbItem[] = []
+  breadcrumbs: BreadcrumbItem[] = [],
+  pageNode: SchemaNode = {},
+  graph: SchemaNode[] = []
 ): string => JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${siteConfig.brand.origin}/#organization`,
-      name: locale === "ar" ? siteConfig.brand.nameAr : siteConfig.brand.nameEn,
-      url: siteConfig.brand.origin,
-      logo: `${siteConfig.brand.origin}/assets/brand/logo-saweeg.svg`,
-      sameAs: [siteConfig.links.tiktok, siteConfig.links.x]
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${siteConfig.brand.origin}/#website`,
-      url: siteConfig.brand.origin,
-      name: locale === "ar" ? "بوابة سويق الرسمية" : "Official Saweeg Gateway",
-      inLanguage: locale,
-      publisher: { "@id": `${siteConfig.brand.origin}/#organization` }
-    },
+    organizationNode(),
+    websiteNode(locale),
     articleHeadline ? {
       "@type": "Article",
       url: canonical,
@@ -67,13 +61,16 @@ const jsonLd = (
       image: socialImage,
       inLanguage: locale,
       mainEntityOfPage: canonical,
-      publisher: { "@id": `${siteConfig.brand.origin}/#organization` }
+      publisher: { "@id": organizationId },
+      ...pageNode
     } : {
       "@type": "WebPage",
+      "@id": `${canonical}#webpage`,
       url: canonical,
       name: title,
       inLanguage: locale,
-      isPartOf: { "@id": `${siteConfig.brand.origin}/#website` }
+      isPartOf: { "@id": websiteId },
+      ...pageNode
     },
     ...(breadcrumbs.length > 0 ? [{
       "@type": "BreadcrumbList",
@@ -83,7 +80,8 @@ const jsonLd = (
         name: item.name,
         item: item.url
       }))
-    }] : [])
+    }] : []),
+    ...graph
   ]
 }).replaceAll("<", "\\u003c");
 
@@ -105,7 +103,10 @@ export const renderDocument = ({
   socialImageWidth = 1200,
   socialImageHeight = 630,
   articleHeadline,
-  breadcrumbs = []
+  breadcrumbs = [],
+  stylesheets = [],
+  pageNode,
+  graph
 }: DocumentOptions): string => {
   const copy = getCopy(locale);
   const pathFor = createPathFor(prefix);
@@ -134,7 +135,7 @@ export const renderDocument = ({
   <title>${metadata.title}</title>
   <meta name="description" content="${metadata.description}">
   <meta name="theme-color" content="#F5E8D9">
-  ${noIndex ? '<meta name="robots" content="noindex, follow">' : ""}
+  ${noIndex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="max-image-preview:large">'}
   <link rel="canonical" href="${canonical}">
   <link rel="alternate" hreflang="ar" href="${arCanonical}">
   <link rel="alternate" hreflang="en" href="${enCanonical}">
@@ -165,7 +166,8 @@ export const renderDocument = ({
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script type="application/ld+json">${jsonLd(locale, canonical, metadata.title, socialImage, articleHeadline, breadcrumbs)}</script>
+  <script type="application/ld+json">${jsonLd(locale, canonical, metadata.title, socialImage, articleHeadline, breadcrumbs, pageNode, graph)}</script>${stylesheets.map((file) => `
+  <link rel="stylesheet" href="${prefix}${file}">`).join("")}
 </head>
 <body>
   <a class="skip-link" href="#main-content">${copy.skipLink}</a>

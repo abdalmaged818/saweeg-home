@@ -25,6 +25,7 @@ export const renderFooter = ({locale,page,copy,prefix,pathFor,localeSwitchPath,v
     <nav class="footer-nav" aria-label="${copy.navigationLabel}"><h2 class="footer-nav-title">${ui.links}</h2>
       <a href="${pathFor(locale,"home")}">${copy.nav.home}</a><a href="${locale === "en" ? "/menu/en/" : siteConfig.links.menu}" data-analytics-event="menu_click">${ui.menu}</a>
       <a href="${pathFor(locale,"branches")}">${ui.branches}</a><a href="${pathFor(locale,"about")}">${copy.nav.about}</a>
+      <a href="${locale === "en" ? "/en" : ""}/talbinah/">${locale === "ar" ? "التلبينة النبوية" : "Talbinah"}</a>
       ${pageAvailability.news ? `<a href="${pathFor(locale,"news")}">${copy.nav.news}</a>` : ""}
       <a href="${pathFor(locale,"contact")}">${copy.nav.contact}</a>
     </nav>

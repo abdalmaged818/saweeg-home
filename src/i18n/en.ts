@@ -17,11 +17,11 @@ export const en = {
     contact: "Contact"
   },
   meta: {
-    branches: { title: "Saweeg Branches", description: "Saweeg branches in Madinah, opening hours, digital menus and Maps destinations." },
-    contact: { title: "Contact Saweeg", description: "Contact Saweeg, order through delivery partners, visit our store and download company profiles." },
+    branches: { title: "Saweeg Branches in Madinah | Al Haram, Quba and Bustan", description: "Find Saweeg in Madinah: Al Haram at Bab Al-Salam, Al-Maqsed beside Quba Mosque, and Bustan Al-Mustazal. Opening hours, menus and maps." },
+    contact: { title: "Contact Saweeg", description: "Contact Saweeg on WhatsApp, TikTok or X, order through our delivery partners, or visit the online store." },
     home: {
-      title: "Saweeg | Everything Saweeg in One Place",
-      description: "The official Saweeg gateway for the online store, digital menu, delivery, branches, and ways to connect."
+      title: "Saweeg | Prophetic Talbina and Sawiq from Madinah",
+      description: "The official website of Saweeg, a Madinah brand specialising in Prophetic Talbinah and authentic sawiq. Menus, branches, online store and delivery."
     },
     about: {
       title: "About Saweeg | A Brand Story from Madinah",
@@ -34,6 +34,18 @@ export const en = {
     blog: {
       title: "Saweeg Blog | Heritage, Thoughtfully Presented",
       description: "Stories about talbinah, Madinah's food heritage, and contemporary presentation from Saweeg."
+    },
+    talbinah: {
+      title: "Prophetic Talbinah (Talbina) by Saweeg | Madinah",
+      description: "Discover Prophetic Talbinah by Saweeg in Madinah: hot and cold cups, Talbinah ice cream, how to prepare it at home, and where to find our branches."
+    },
+    gallery: {
+      title: "Prophetic Talbina Photos and Saweeg Products in Madinah",
+      description: "Photos of Saweeg Prophetic Talbinah: hot and cold cups, ice cream, desserts and gift boxes, with the name of each item and the branches that serve it."
+    },
+    products: {
+      title: "Saweeg Products | Madinah Sweets, Saudi Coffee and Gift Boxes",
+      description: "Browse Saweeg’s Madinah sweets with dates and sawiq, Saudi coffee and tea, and hospitality gift boxes, with the branches that serve each item."
     },
     opportunities: {
       title: "Careers and Collaboration | Saweeg",
@@ -192,7 +204,7 @@ export const en = {
     newsIntro: "Concise official highlights without unverified dates or details.",
     blogEyebrow: "From the blog",
     blogTitle: "Stories of heritage and contemporary presentation",
-    blogIntro: "An expandable home for Saweeg's editorial content when full articles become available.",
+    blogIntro: "Stories about Talbinah and Madinah’s food heritage, and how we serve it today.",
     backHome: "Back to home"
   },
   notFound: {

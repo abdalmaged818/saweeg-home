@@ -17,14 +17,15 @@ import { createPathFor } from "../src/pages/routes.ts";
 import { renderReturnNavigation, safeInternalPrevious } from "../src/components/return-navigation.ts";
 import { goCopy, returnCopy } from "../src/content/go-redesign.ts";
 import "./bustan-hours.test.ts";
-import {approvedMenuDataHashes,approvedSiteConsistencyTransition,siteConsistencyHash,sourceDigest, approvedImageReadinessTransition, approvedPhotosNamesTransition, approvedWinterMenuTransition, approvedWinterCardTransition } from "./helpers/approved-haram-update.mjs";
+import {approvedMenuDataHashes,approvedSiteConsistencyTransition,siteConsistencyHash,sourceDigest, approvedImageReadinessTransition, approvedPhotosNamesTransition, approvedWinterMenuTransition, approvedWinterCardTransition, approvedSeoFoundationTransition } from "./helpers/approved-haram-update.mjs";
 
 const baseline = "dc961fd9810857c0f544b40698f179a90fe21a61";
 const gitFile=promisify(execFile);
 console.log("Go v2 verification module loaded");
 const read = (file: string) => fs.readFileSync(file, "utf8");
 const assertAdditiveSitemap = (before: string, after: string): void => {
-  const additions=["branches/","en/branches/","contact/","en/contact/"].map(path=>"https://go.saweegsa.com/"+path);
+  // SEO foundation (2026-12-30): the new indexable pages.
+  const additions=["branches/","en/branches/","contact/","en/contact/","talbinah/","en/talbinah/","talbinah/gallery/","en/talbinah/gallery/","products/","en/products/","blog/talbinah-experience/","en/blog/talbinah-experience/"].map(path=>"https://go.saweegsa.com/"+path);
   let original=after;
   for(const href of additions){
     const line="  <url><loc>"+href+"</loc></url>\n";
@@ -83,6 +84,8 @@ test("v2 preserves all commercial data, localization, image assets, campaigns an
     // Winter menu release (2026-12-26): exact reviewed transition (chained after the earlier releases).
     else if((approvedWinterMenuTransition as Record<string,unknown>)[file]) assert.equal(sourceDigest(after),siteConsistencyHash(file,sourceDigest(before)),file+": exact approved winter menu change");
     else if((approvedWinterCardTransition as Record<string,unknown>)[file]) assert.equal(sourceDigest(after),siteConsistencyHash(file,sourceDigest(before)),file+": exact approved winter card change");
+    // SEO foundation (2026-12-30): exact reviewed transition (chained after the earlier releases).
+    else if((approvedSeoFoundationTransition as Record<string,unknown>)[file]) assert.equal(sourceDigest(after),siteConsistencyHash(file,sourceDigest(before)),file+": exact approved SEO foundation change");
     // Compare the complete buffers byte-for-byte, but report only the filename
     // and comparison result instead of constructing a multi-megabyte image diff.
     else assert.equal(Buffer.compare(after,before),0,file);

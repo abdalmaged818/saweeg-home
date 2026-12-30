@@ -290,7 +290,8 @@ export const renderHaramSelector = (root: HTMLElement): void => {
   const arabic = haramLocaleContent.ar;
   document.documentElement.lang = "ar";
   document.documentElement.dir = "rtl";
-  document.title = arabic.selectorTitle;
+  // The generated page already carries its search title (scripts/generate-pages.ts); keep it.
+  if (!document.title) document.title = arabic.selectorTitle;
   const page = create("div", "haram haram--selector");
   const main = create("main", "haram-selector-main");
   const shell = create("div", "container haram-selector-main__inner");
@@ -323,7 +324,7 @@ export const renderHaramMenu = (root: HTMLElement, locale: HaramLocale): void =>
   const copy = getHaramLocale(locale);
   document.documentElement.lang = locale;
   document.documentElement.dir = copy.direction;
-  document.title = `${copy.menuTitle} | ${copy.branchName} | Saweeg`;
+  if (!document.title) document.title = `${copy.menuTitle} | ${copy.branchName} | Saweeg`;
   let nav: ReturnType<typeof bindSectionNavigation> | undefined;
   haramDetail = createProductDetail({
     variant: "public",

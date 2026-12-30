@@ -39,7 +39,7 @@ export const approvedHaramSourceTransition = {
     "7e8eb50c9b507b3027f2aeb409c7b84dedc62be87c1ed4a3ca5d18156a4aa952"
   ],
 };
-export const approvedMenuDataHashes = {"src/menu/data/products.ts":"da0a5440d3517f039fcdeb712888b5ab7a0227ea8451822389cbf87fc2111de2","src/menu/data/extras.ts":"d8af965722e04e93e24197a9ce48c5382e5f05ca24b858a8cba5af7c3e4af2a4","src/menu/haram/data.ts":"585d20f726298d59ad51d6252a7c634350e9c4a73e58c827ca82be87fe1afd40","src/menu/haram/locales.ts":"f4f73491772ee9b9d0780c8fc7f4a9ec71206bff9075a5a26e50ca44ea2f5a15","src/menu/haram/types.ts":"bed0a401a65277518499b5474f54d6b52d1bb29905ae3fe07e239024c6765a39","src/menu/data/catalog-images.ts":"c361376657070bcf6cf274faa625029a6bf548cbf50cf51b394d5092866f2cd3","src/menu/i18n/catalog.ts":"f72245146408cfc16e7ecd62d94ba02f5793f51757b5098b1073daf92b17f62b","src/menu/i18n/ids.ts":"ee0c8135d06c2e72e2ea6c82cc88224add9c88b799fc2177bbc2c78e8d04db17","src/menu/haram/render.ts":"55ba04cbe40ee5f4a81b66f85361f0f4519cfedfb9821d79a84f5b836274ad79","src/menu/templates/menu-page.ts":"35566df06553754bde988a3e5a0e862fd3094d190534a1aac7d30614254eac02","src/styles/components.css":"d1f09f588c2cc1fce0ea28eaf8e29cf5fb120a4d9d89025831ae844a679d5e03","src/menu/i18n/ice-cream-additions.ts":"2fbd4799be5ccef30c18e68dd8146bc9ac5bd22eed725302ebe9b14efe8d7f6e"};
+export const approvedMenuDataHashes = {"src/menu/data/products.ts":"da0a5440d3517f039fcdeb712888b5ab7a0227ea8451822389cbf87fc2111de2","src/menu/data/extras.ts":"d8af965722e04e93e24197a9ce48c5382e5f05ca24b858a8cba5af7c3e4af2a4","src/menu/haram/data.ts":"585d20f726298d59ad51d6252a7c634350e9c4a73e58c827ca82be87fe1afd40","src/menu/haram/locales.ts":"f4f73491772ee9b9d0780c8fc7f4a9ec71206bff9075a5a26e50ca44ea2f5a15","src/menu/haram/types.ts":"bed0a401a65277518499b5474f54d6b52d1bb29905ae3fe07e239024c6765a39","src/menu/data/catalog-images.ts":"c361376657070bcf6cf274faa625029a6bf548cbf50cf51b394d5092866f2cd3","src/menu/i18n/catalog.ts":"f72245146408cfc16e7ecd62d94ba02f5793f51757b5098b1073daf92b17f62b","src/menu/i18n/ids.ts":"ee0c8135d06c2e72e2ea6c82cc88224add9c88b799fc2177bbc2c78e8d04db17","src/menu/haram/render.ts":"81cdd3b75910d49444fb0b01aed6b6b72c29c97e7d0e396758943030d185b147","src/menu/templates/menu-page.ts":"35566df06553754bde988a3e5a0e862fd3094d190534a1aac7d30614254eac02","src/styles/components.css":"d1f09f588c2cc1fce0ea28eaf8e29cf5fb120a4d9d89025831ae844a679d5e03","src/menu/i18n/ice-cream-additions.ts":"2fbd4799be5ccef30c18e68dd8146bc9ac5bd22eed725302ebe9b14efe8d7f6e"};
 // BEGIN menu-technical-repair
 // Exact reviewed source changes of the menu technical repair release (fix/menu-technical-repairs).
 // [hash on main before the repair, hash after]; see docs/menu-repair-report.md. No wildcard.
@@ -292,6 +292,45 @@ export const approvedWinterCardTransition = {
   "src/styles/product-experience.css": ["19ae9379fad5e1740a65721456c9c9382748b703824e5d719de6866e9a104da8", "7a82d9dd70cacf08123869d4faa34187fc26f8c8f1b063862cd92c174d8b0a52"]
 };
 // END winter-card
+// BEGIN seo-foundation
+// Exact reviewed source changes of the SEO and image search foundation (feat/saweeg-seo-image-foundation, 2026-12-30):
+// [hash on main 0cfb912 before, hash after]. New public pages, metadata, internal links and sitemaps only: no price,
+// product, availability or photograph change. See docs/seo/phase-01-results.md. No wildcard.
+export const approvedSeoFoundationTransition = {
+  "menu/en/index.html": ["ea84417dd5021e6ad55789cadb5d4326bf6e2b97ffe2f59e24b4e095b29b6602", "f0eaebcaead8e739df871db65956a89756e7b84f8ff970d0bab8ae66a46fbe6d"],
+  "menu/haram/404.html": ["371f6497f77229a41c4b9c9d22a50d6b0b3002613b4ffb154eb07cea50cbe74b", "abd492a6247f1f02f8775a4234f692764b0e826e84e14f2a45627b278281e73f"],
+  "menu/haram/ar/index.html": ["0b858db3367eedb91b1002bdfc55b67eea0a727c88dbe2c648116050319f3ece", "ca3a6cfea3995a2d77ca82f9d71120309aacc3d9b25276fe07a049a3cfdce42b"],
+  "menu/haram/bn/index.html": ["59d55a8e0a7cc0182fa9c5ffb77018d5d80416e7c7e190fad7eb71fb6747b415", "7808688c18e9a652b4359ae399d4dbfd01de633ee4ef2c139bb2e49f8bfe6ccd"],
+  "menu/haram/en/index.html": ["6001071d90461247b989f3c0a0f7cc950ccaa4c3d5c93a4a68d978d646ad4093", "2c33e178119e5ab9d86767f6b47c9ec2beb8e171f9948ba7d106f30de0f2f7be"],
+  "menu/haram/fa/index.html": ["70c409bfe305c79e8433c6dc96c89cde5d8dfa0f4c3208083a1d015c9e83f66e", "ad13fc8a5523e5e0f9f22ed657f7246581d83b2f5653f90d95e57cd0dc670b35"],
+  "menu/haram/fr/index.html": ["74e6cd21e7663bca588c6c8f05f5959d6bbdca3aed006b6b820c47345d5ad261", "99bea710d444fb6120f28b6d7c26986c29ffc99605d729d313303caede9531a0"],
+  "menu/haram/id/index.html": ["3755c98d4a16a0cc324c36e1db5244965f24e517f43c2bf88e619a47334674ed", "7dcca60217383b7b44feec625260b1e69993ab4cc77ad5796c3bbd43cfeb999f"],
+  "menu/haram/index.html": ["371f6497f77229a41c4b9c9d22a50d6b0b3002613b4ffb154eb07cea50cbe74b", "abd492a6247f1f02f8775a4234f692764b0e826e84e14f2a45627b278281e73f"],
+  "menu/haram/ms/index.html": ["6166735af09a96e57f9f6a49848775edfab0bf8da0f5fe4373936952219f5444", "e5bb2da6f89486a4481bee8623c2281a819bdc8ddde4dc53381bdc0f16f3b045"],
+  "menu/haram/ru/index.html": ["44df671363b3ce11af4431eb14a25307070a0c56b33b560cbcbd39a7169b9858", "ff448747f2781f2d4f5dd219d7139a2ea2d68b75b3ee30c6893a363b9c22a129"],
+  "menu/haram/tr/index.html": ["597d5f961bfc0c808e3dc37269a4f8d89e213b6edc200f0236df03ed358cc7e4", "442d8bf33a44d29be42ecb4a9a1939575ab1eeba219078849efa52a69719edce"],
+  "menu/haram/ur/index.html": ["3e0745b955868a8417adb277576723bca8ac827bdebea6ff36a32b256b30aca0", "a573806fe659b3cd7ea83e066030ca37501e1ba39f2cba71e20f574e7b7f3500"],
+  "menu/index.html": ["0596288ce6399f4b9fa148d91d158405bb5b1287dbb003834c2a13f83d39cda5", "c5033560f45490ca4c28501e69afe97aa216539e784429fbb61a6c7597557275"],
+  "package.json": ["04bc3c9afd5225074948a9465320423a21fe360bb1b4a1bf9108953260f9194e", "06aa7dc58679a90e58e5a2e2b51871fa153ecf104f97e33af23ab6519103ddfb"],
+  "public/robots.txt": ["24327b67b014d758e05fd742e629729eb8f22ad28d8aa36645c5a875997ad7d2", "1d981c9627490481e340e3fd46e7a4015e4ccf2f6c565f2664aaeba65226d97e"],
+  "public/sitemap.xml": ["ceb5ebf05f14fd2b71e7f882aa1355dc17ef7b53333cf16cd0ad73f9bf04ce26", "a6325d6117a0f8590b6f7c9095f5414ff34213831d3d30de01a932d9f078cf7d"],
+  "scripts/build-global-v1.mjs": ["9537a9c1869b58d3af5b58fafaecd03c98fa8e04e74e86951aeddd178e1d3d18", "a02c8ecfcbc0c4a503df7de15b78f7110c1aa18f1a8aa21fa42e4412428fccde"],
+  "scripts/generate-pages.ts": ["093cbf1c29e300a87c616f100a2b25e1b69774b075d875f2b0204d0dd57e9a6c", "2ff43ff6cc99d410ec8ad0c9c1926ea533b3afa08c933cc8d1edd56bfee8547a"],
+  "src/components/footer.ts": ["7ab5ed4084f45f2c42037b081313bf9f3b0549cdd823e24e4f26a6a92117d892", "fdb0e3705b60f76237a27e94dd9af5d60e469504e6a1374f77d7f2764e70fba0"],
+  "src/config/features.ts": ["0af96609d186d45a94646f37356672ae1d015f419437a037b54423c5e44afef1", "2653e487820d825cb0ce35b57a74f208d93e7910be12484c6e66129f26bad3c0"],
+  "src/config/site.ts": ["dcf0906902513a633e9833508baee0fa2e9cebfd49dc1719b1e68f7cefc2c7fa", "bd0de51ab11d7510a21a73b503a2b95fbbe93621b312c62584ca577f477c13b7"],
+  "src/i18n/ar.ts": ["e9c54ff46131c3f85f69f8b46871b229adce73599d471e237551be043c5ce41f", "3e1228f313db3be50b525d2cf19229a2b38f9420483f0ec956a41b02eb3d9002"],
+  "src/i18n/en.ts": ["c2995840f48e17977438ef021c7d7b577661cff687651c7092a17eb72053e457", "17c2dd78f66f146168288a531f8a9c8ee0f0246826081ac5f2de3eb507087edc"],
+  "src/pages/about.ts": ["f1e5c8c7c6584e0dcf0946ef473af7c1a7089239a9cc90b5e416e4e119ee1986", "7748c53d480e8a79ca22ec1e6bcba3519870f49e1a99a94f0dc4c934783214fb"],
+  "src/pages/blog.ts": ["cfc851c84205bce97b0f05607b4505d6f0cf9cf6325379a4d23162cef8216014", "2f7df932b836811a18176f3d90253a7bd43be4ebb4da60fa78698394e036f108"],
+  "src/pages/branches.ts": ["5e718c20ac864e5b7c060a3239832fb591e7b4b269b8d5c4d5931678b9dd5d2d", "edf9f5345783afca0d343ec04928f5954b0c7baf4a9464e01448bc152f3ddb50"],
+  "src/pages/document.ts": ["cddee44e78aae43a67f787b50bd0e30dfa513b347cbe5edc9a3bfbb32841cc74", "bd51ead73f8689ae094a0a441bb9ee902086a12dd6c0fc968406ead358ca36f0"],
+  "src/pages/home.ts": ["52c6888a81abc6576667517bf8ea468a9ff60648d4ffd5a07075aa2425b4fa0e", "3447462720bedbd4e4f8173f15acc442db615636478492c32905ec292fef0d1d"],
+  "src/pages/routes.ts": ["ca979f84988831fc6ec3f0825d1132305bc11eda5a3a34cc860fa7b1e6f998f8", "4bff68afa1254825bd4bb11f11b050b4a22ee5e35419bd39f64b95cf9de321e8"],
+  "src/types/site.ts": ["67351f21d732a93a1151b616626ed9d400a89e474c66f966b343a22ff2b68a0a", "a4e4b97183345c5c5fd1bddb04c0a23c15884601cdd07170b4fec0c703962ffc"],
+  "vite.config.ts": ["3ee4198be0c1c182535b5bf15c6dd47255f6d8060fd52b37a20d0d08036c9a66", "ea364526165f64359f5a920dc1eaaac8ce714ade5e08d776acd7883853df41d9"]
+};
+// END seo-foundation
 const approvedIpadBuildTransition={"package.json":["58727fe823253ca4fc813a0f9be44fbd7f6401fedb17249c571d142c76e18444","7c44606efae325aa54969a94248e317c1f4caceec17758832533e4e11785fffe"],"vite.config.ts":["b44b6640aaf1ebaf26972430b16f72e0a6c5d397ffe395a958932b856874d2e8","3ee4198be0c1c182535b5bf15c6dd47255f6d8060fd52b37a20d0d08036c9a66"],".github/workflows/global-v1-browser.yml":["432861ffa48e3f132bd7ed1fef697422bca06c9f04165237653dd5813bdcfe5e","000506773bcbbda54bdab17a53d7ada6d05618e07edfe1e90f369ec726964e19"],".github/workflows/sabtiya-browser.yml":["73892f8e6862857d1d9da93dfd7d7beade55eb02f79c00e9086c7ed2d15049da","cdbe4e17f9228f0e2d1fb8c7d2205ec8994d0661740d6a356988a85d6578fe30"]}; export const sourceDigest = bytes => createHash("sha256").update(bytes).digest("hex");
 export function approvedHaramSourceHash(file, originalHash) {
   const menuDataHash = approvedMenuDataHashes[file];
@@ -413,7 +452,14 @@ export function winterCardHash(file, beforeHash) {
 
 /** Bilingual Talbina store links, 2026-12-30. Keep the existing navigation checks intact. */
 function talbinaFooterHash(file, beforeHash) {
-  if (file !== "src/components/footer.ts") return beforeHash;
+  if (file !== "src/components/footer.ts") return seoFoundationHash(file, beforeHash);
   assert.equal(beforeHash, "b457d70f24a4e9f0b87d39d91b29da63323d8587fd18791e7e069b1419e2fbd6", "unexpected pre-Talbina footer");
-  return "7ab5ed4084f45f2c42037b081313bf9f3b0549cdd823e24e4f26a6a92117d892";
+  return seoFoundationHash(file, "7ab5ed4084f45f2c42037b081313bf9f3b0549cdd823e24e4f26a6a92117d892");
+}
+/** SEO and image search foundation (2026-12-30, feat/saweeg-seo-image-foundation): exact reviewed transition only. */
+export function seoFoundationHash(file, beforeHash) {
+  const change=approvedSeoFoundationTransition[file];
+  if(!change) return beforeHash;
+  assert.equal(beforeHash,change[0],file+": unexpected pre-seo-foundation source");
+  return change[1];
 }
