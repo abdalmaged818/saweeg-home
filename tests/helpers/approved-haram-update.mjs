@@ -406,7 +406,14 @@ export function winterMenuHash(file, beforeHash) {
 /** Approved winter card refinements (2026-12-26, feat/winter-card-refine): exact reviewed transition only. */
 export function winterCardHash(file, beforeHash) {
   const change=approvedWinterCardTransition[file];
-  if(!change) return beforeHash;
+  if(!change) return talbinaFooterHash(file, beforeHash);
   assert.equal(beforeHash,change[0],file+": unexpected pre-winter-card source");
-  return change[1];
+  return talbinaFooterHash(file, change[1]);
+}
+
+/** Bilingual Talbina store links, 2026-12-30. Keep the existing navigation checks intact. */
+function talbinaFooterHash(file, beforeHash) {
+  if (file !== "src/components/footer.ts") return beforeHash;
+  assert.equal(beforeHash, "b457d70f24a4e9f0b87d39d91b29da63323d8587fd18791e7e069b1419e2fbd6", "unexpected pre-Talbina footer");
+  return "7ab5ed4084f45f2c42037b081313bf9f3b0549cdd823e24e4f26a6a92117d892";
 }
