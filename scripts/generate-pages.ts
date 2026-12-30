@@ -4,9 +4,7 @@ import { fileURLToPath } from "node:url";
 import { getCopy } from "../src/i18n/index.ts";
 import type { Locale, PageId } from "../src/types/site.ts";
 import { renderAboutPage } from "../src/pages/about.ts";
-import { renderBranchesPage } from "../src/pages/branches.ts";
 import { renderContactPage } from "../src/pages/contact.ts";
-import { renderBlogPage } from "../src/pages/blog.ts";
 import { renderDocument } from "../src/pages/document.ts";
 import { renderHomePage } from "../src/pages/home.ts";
 import { renderNewsPage } from "../src/pages/news.ts";
@@ -20,6 +18,10 @@ import { renderParticipationPage } from "../src/pages/participation.ts";
 import { participationsUi } from "../src/content/participations.ts";
 import { haramLocaleContent } from "../src/menu/haram/locales.ts";
 import { haramLocales, type HaramLocale } from "../src/menu/haram/types.ts";
+import { organizationNode } from "../src/seo/schema.ts";
+import { buildImageSitemap, isIndexable, renderSeoPage, renderArticleDocument } from "../src/seo/pages.ts";
+import { publishedArticles } from "../src/seo/articles.ts";
+import { articleCanonicalFor } from "../src/pages/article.ts";
 
 interface PageTarget {
   locale: Locale;
@@ -27,6 +29,7 @@ interface PageTarget {
   file: string;
   prefix: string;
   participationSlug?: string;
+  articleSlug?: string;
 }
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -43,6 +46,12 @@ const baseTargets: PageTarget[] = [
   { locale: "en", page: "news", file: "en/news/index.html", prefix: "../../" },
   { locale: "ar", page: "blog", file: "blog/index.html", prefix: "../" },
   { locale: "en", page: "blog", file: "en/blog/index.html", prefix: "../../" },
+  { locale: "ar", page: "talbinah", file: "talbinah/index.html", prefix: "../" },
+  { locale: "en", page: "talbinah", file: "en/talbinah/index.html", prefix: "../../" },
+  { locale: "ar", page: "gallery", file: "talbinah/gallery/index.html", prefix: "../../" },
+  { locale: "en", page: "gallery", file: "en/talbinah/gallery/index.html", prefix: "../../../" },
+  { locale: "ar", page: "products", file: "products/index.html", prefix: "../" },
+  { locale: "en", page: "products", file: "en/products/index.html", prefix: "../../" },
   { locale: "ar", page: "opportunities", file: "opportunities/index.html", prefix: "../" },
   { locale: "en", page: "opportunities", file: "en/opportunities/index.html", prefix: "../../" }
 ];
@@ -64,7 +73,12 @@ const participationTargets: PageTarget[] = publishedParticipations.flatMap((part
   }
 ]);
 
-const targets: PageTarget[] = [...baseTargets, ...participationTargets];
+const articleTargets: PageTarget[] = publishedArticles.flatMap(({ slug }) => [
+  { locale: "ar" as const, page: "blog" as const, file: `blog/${slug}/index.html`, prefix: "../../", articleSlug: slug },
+  { locale: "en" as const, page: "blog" as const, file: `en/blog/${slug}/index.html`, prefix: "../../../", articleSlug: slug }
+]);
+
+const targets: PageTarget[] = [...baseTargets, ...participationTargets, ...articleTargets];
 
 const haramUrl = (locale?: HaramLocale): string =>
   `${siteConfig.brand.origin}/menu/haram/${locale ? `${locale}/` : ""}`;
@@ -78,15 +92,21 @@ const escapeHtml = (value: string): string =>
     "'": "&#39;"
   })[character] ?? character);
 
+/** Search titles of the Arabic and English Al-Haram menus; the other languages keep their approved pattern. */
+const haramSeo: Partial<Record<HaramLocale, { title: string; description: string; links: string }>> = {
+  ar: { title: "منيو سويق الحرم | التلبينة النبوية عند باب السلام", description: "منيو فرع سويق في الحرم بالمدينة المنورة، عند باب السلام ٣١٤: التلبينة الساخنة والباردة وآيس كريم التلبينة والحلويات والمشروبات مع الأسعار.", links: '<a href="/talbinah/">التلبينة النبوية من سويق</a> · <a href="/branches/">فروع سويق</a>' },
+  en: { title: "Saweeg Al Haram Menu | Talbinah near the Prophet’s Mosque", description: "The Saweeg menu at Al Haram, Bab Al-Salam 314, Madinah: hot and cold Talbinah, Talbinah ice cream, desserts and drinks with prices.", links: '<a href="/en/talbinah/">Prophetic Talbinah by Saweeg</a> · <a href="/en/branches/">Saweeg branches</a>' }
+};
+
 const renderHaramDocument = (locale?: HaramLocale): string => {
   const copy = locale ? haramLocaleContent[locale] : haramLocaleContent.ar;
   const isSelector = !locale;
   const title = isSelector
-    ? "فرع الحرم | سويق"
-    : `${copy.menuTitle} | ${copy.branchName} | Saweeg`;
+    ? "منيو سويق الحرم | فرع الحرم بالمدينة المنورة"
+    : haramSeo[locale]?.title ?? `${copy.menuTitle} | ${copy.branchName} | Saweeg`;
   const description = isSelector
     ? "اختر لغتك لاستعراض منيو سويق لفرع الحرم."
-    : `${copy.menuTitle} — ${copy.branchName}. ${copy.vatNotice}`;
+    : haramSeo[locale]?.description ?? `${copy.menuTitle} — ${copy.branchName}. ${copy.vatNotice}`;
   const canonical = haramUrl(locale);
   const alternateLinks = haramLocales
     .map((entry) => `<link rel="alternate" hreflang="${entry}" href="${haramUrl(entry)}" />`)
@@ -102,13 +122,7 @@ const renderHaramDocument = (locale?: HaramLocale): string => {
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${siteConfig.brand.origin}/#organization`,
-        name: "Saweeg",
-        url: `${siteConfig.brand.origin}/`,
-        logo: `${siteConfig.brand.origin}/menu/assets/brand/logo-saweeg.svg`
-      },
+      organizationNode(),
       {
         "@type": isSelector ? "WebPage" : "Menu",
         "@id": `${canonical}#${isSelector ? "webpage" : "menu"}`,
@@ -155,7 +169,7 @@ const renderHaramDocument = (locale?: HaramLocale): string => {
   <script type="application/ld+json">${jsonLd}</script>
 </head>
 <body ${bodyData}>
-  <div id="app"><main><h1>${fallbackTitle}</h1><p>${fallbackBody}</p></main></div>
+  <div id="app"><main><h1>${fallbackTitle}</h1><p>${fallbackBody}</p>${locale && haramSeo[locale] ? `<p>${haramSeo[locale].links}</p>` : ""}</main></div>
   <script type="module" src="/src/menu/haram-main.ts"></script>
 </body>
 </html>
@@ -175,10 +189,12 @@ const renderHiddenPage = (locale: Locale, homePath: string): string => {
     </section>`;
 };
 
-const renderPage = ({ locale, page, prefix, participationSlug }: PageTarget): string => {
+const renderPage = ({ locale, page, prefix, participationSlug, articleSlug }: PageTarget): string => {
   const copy = getCopy(locale);
   const pathFor = createPathFor(prefix);
   let content = "";
+
+  if (articleSlug) return renderArticleDocument(articleSlug, locale, prefix);
 
   if (participationSlug) {
     const participation = publishedParticipations.find((item) => item.slug === participationSlug);
@@ -227,6 +243,9 @@ const renderPage = ({ locale, page, prefix, participationSlug }: PageTarget): st
     return renderDocument({ locale, page, prefix, content, noIndex: true });
   }
 
+  const seoPage = renderSeoPage(page, locale, prefix);
+  if (seoPage) return seoPage;
+
   if (page === "home") content = renderHomePage(
     locale,
     copy,
@@ -235,13 +254,11 @@ const renderPage = ({ locale, page, prefix, participationSlug }: PageTarget): st
     pathFor(locale, "opportunities")
   );
   if (page === "about") content = renderAboutPage(locale, prefix);
-  if (page === "branches") content = renderBranchesPage(locale, copy);
   if (page === "contact") content = renderContactPage(locale, copy);
   if (page === "news") content = renderNewsPage(locale, prefix);
-  if (page === "blog") content = renderBlogPage(copy, pathFor(locale, "home"));
   if (page === "opportunities") content = renderOpportunitiesPage(copy, pathFor(locale, "home"));
 
-  return renderDocument({ locale, page, prefix, content, noIndex: !isPagePublic(page) });
+  return renderDocument({ locale, page, prefix, content, noIndex: !isPagePublic(page), stylesheets: page === "home" ? ["src/styles/talbinah.css"] : [] });
 };
 
 for (const target of targets) {
@@ -268,8 +285,8 @@ await writeFile(
 );
 
 const sitemapUrls = targets
-  .filter(({ page }) => isPagePublic(page))
-  .map(({ locale, page, participationSlug }) => participationSlug ? participationCanonicalFor(locale, participationSlug) : canonicalFor(locale, page));
+  .filter(({ page, articleSlug }) => isPagePublic(page) && (articleSlug || isIndexable(page)))
+  .map(({ locale, page, participationSlug, articleSlug }) => articleSlug ? articleCanonicalFor(locale, articleSlug) : participationSlug ? participationCanonicalFor(locale, participationSlug) : canonicalFor(locale, page));
 const menuSitemapUrls = [
   `${siteConfig.brand.origin}/menu/`,
   `${siteConfig.brand.origin}/menu/en/`,
@@ -285,6 +302,7 @@ ${sitemapEntries}
 </urlset>
 `;
 await writeFile(resolve(projectRoot, "public/sitemap.xml"), sitemap, "utf8");
+await writeFile(resolve(projectRoot, "public/sitemap-images.xml"), buildImageSitemap(), "utf8");
 
 const notFoundCopy = getCopy("ar");
 const notFoundContent = `

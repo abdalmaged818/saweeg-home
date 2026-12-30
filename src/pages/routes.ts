@@ -8,7 +8,10 @@ const pageSegments: Record<PageId, string> = {
   contact: "contact/",
   news: "news/",
   blog: "blog/",
-  opportunities: "opportunities/"
+  opportunities: "opportunities/",
+  talbinah: "talbinah/",
+  gallery: "talbinah/gallery/",
+  products: "products/"
 };
 
 export const createPathFor = (prefix: string) => (locale: Locale, page: PageId): string => {
@@ -18,8 +21,7 @@ export const createPathFor = (prefix: string) => (locale: Locale, page: PageId):
 
 export const canonicalFor = (locale: Locale, page: PageId): string => {
   const localeSegment = locale === "en" ? "/en" : "";
-  const pageSegment = page === "home" ? "" : `/${page}`;
-  return `${siteConfig.brand.origin}${localeSegment}${pageSegment}/`;
+  return `${siteConfig.brand.origin}${localeSegment}/${pageSegments[page]}`;
 };
 
 export const participationPathFor = (prefix: string, locale: Locale, slug: string): string => {

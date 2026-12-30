@@ -26,7 +26,7 @@ export const siteConfig = {
   },
   features: {
     news: true,
-    blog: false,
+    blog: true,
     opportunities: false,
     careers: false,
     collaboration: false

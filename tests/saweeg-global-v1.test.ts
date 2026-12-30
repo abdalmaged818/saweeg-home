@@ -1,3 +1,4 @@
+import {seoOutputs} from '../src/seo/pages.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -112,7 +113,11 @@ test('Only approved Global routes/assets are emitted; all original image bytes a
   // Approved photographs release (2026-12): exactly the new square photographs assigned in the central registry.
   const approvedSquarePhotographs=[...new Set(Object.values(canonicalProductImages).flatMap(image=>image&&image.file.endsWith('-2026-12.webp')?['menu/assets/products/'+image.file]:[]))];
   for(const file of approvedSquarePhotographs)assert(goFiles.includes(file),file);
-  assert.equal(goFiles.length,183+approvedGoPages.length+22+approvedKioskFonts.length+approvedSiteConsistencyChunkDelta+approvedResponsiveImages.length+approvedSquarePhotographs.length);
+  // SEO foundation (2026-12-30): exactly the new public pages, their shared stylesheet and the image sitemap.
+  const approvedSeoFiles=[...seoOutputs.map(entry=>entry.file),'sitemap-images.xml'];
+  for(const file of approvedSeoFiles)assert(goFiles.includes(file),file);
+  assert.equal(goFiles.filter(file=>/^assets\/talbinah-[\w-]+\.css$/.test(file)).length,1);
+  assert.equal(goFiles.length,approvedSeoFiles.length+1+183+approvedGoPages.length+22+approvedKioskFonts.length+approvedSiteConsistencyChunkDelta+approvedResponsiveImages.length+approvedSquarePhotographs.length);
   assert.equal(goFiles.filter(file=>file.endsWith('.woff2')).length,approvedKioskFonts.length);
   for(const page of approvedGoPages)assert(goFiles.includes(page),page);
   assert(!/from\s+["'][^"']*review/.test(fs.readFileSync('src/saweeg-global/main.ts','utf8')));

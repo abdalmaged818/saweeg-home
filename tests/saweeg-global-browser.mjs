@@ -1,7 +1,7 @@
 import goRedesign from "./fixtures/go-redesign-v2-source-transition.json" with {type:"json"};
 import bustanHours from "./fixtures/bustan-hours-source-transition.json" with {type:"json"};
 import { approvedAssetColorChanges, withApprovedAssetColors } from './helpers/approved-color-system.ts';
-import { approvedHaramSourceTransition, approvedMenuDataHashes, approvedMenuRepairTransition, approvedSiteConsistencyTransition, approvedIpadRedesignTransition, approvedImageReadinessTransition, approvedPhotosNamesTransition, approvedMenuRedesignTransition, approvedColorSystemTransition, approvedWinterColorsTransition, approvedStorePricesTransition, approvedWinterMenuTransition, approvedWinterCardTransition, assertProtectedSource, siteConsistencyHash } from "./helpers/approved-haram-update.mjs";
+import {approvedSeoFoundationTransition, approvedHaramSourceTransition, approvedMenuDataHashes, approvedMenuRepairTransition, approvedSiteConsistencyTransition, approvedIpadRedesignTransition, approvedImageReadinessTransition, approvedPhotosNamesTransition, approvedMenuRedesignTransition, approvedColorSystemTransition, approvedWinterColorsTransition, approvedStorePricesTransition, approvedWinterMenuTransition, approvedWinterCardTransition, assertProtectedSource, siteConsistencyHash } from "./helpers/approved-haram-update.mjs";
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -68,6 +68,10 @@ async function compareProduction(){
     for (const file of Object.keys(approvedWinterMenuTransition)) if (!mirrored.includes(file) && !addedInRepair.includes(file) && !approvedAssetColorChanges[file] && !copiedWhole.includes(file) && !['scripts/verify-unified-build.mjs','src/menu/data/product-image-variants.ts','src/menu/content/product-copy.ts','src/styles/product-experience.css','src/menu/data/store-reference-prices.ts','src/menu/scripts/price-comparison.ts'].includes(file) && !file.startsWith('.github/')) approvedFiles.add(file); // these are copied whole below
     // Store/branch two-price release (2026-12-20): its exact reviewed transitions, with the same exclusions.
     for (const file of Object.keys(approvedStorePricesTransition)) if (!mirrored.includes(file) && !addedInRepair.includes(file) && !approvedAssetColorChanges[file] && !copiedWhole.includes(file) && file !== 'scripts/verify-unified-build.mjs' && !file.startsWith('.github/')) approvedFiles.add(file);
+    // SEO foundation (2026-12-30): its exact reviewed transitions (build scripts, package.json and generated files are
+    // not inputs of this historical build); its new modules, pages and stylesheet are copied whole below.
+    for (const file of Object.keys(approvedSeoFoundationTransition)) if (!mirrored.includes(file) && !copiedWhole.includes(file) && !['package.json','scripts/build-global-v1.mjs','public/sitemap.xml'].includes(file) && !file.startsWith('menu/haram/')) approvedFiles.add(file);
+    const seoFiles=[...fs.readdirSync('src/seo').map(file=>'src/seo/'+file),'src/pages/talbinah.ts','src/pages/gallery.ts','src/pages/products.ts','src/pages/article.ts','src/styles/talbinah.css'];
     const responsiveImages=fs.readdirSync('public/menu/assets/products/responsive').map(file=>'public/menu/assets/products/responsive/'+file);
     // Approved photographs release (2026-12): the new square photographs are new files as well.
     const approvedSquarePhotographs=fs.readdirSync('public/menu/assets/products').filter(file=>file.endsWith('-2026-12.webp')).map(file=>'public/menu/assets/products/'+file);
@@ -84,7 +88,9 @@ async function compareProduction(){
       // Winter menu release: the shared winter-product module.
       'src/menu/data/winter-products.ts',
       // Winter card refinements: the shared Saudi Riyal symbol.
-      'src/menu/scripts/riyal-symbol.ts']) {
+      'src/menu/scripts/riyal-symbol.ts',
+      // SEO foundation: only its new files.
+      ...seoFiles]) {
       assert(!fs.existsSync(path.join(scratch,file)),file+' must be new in the repair');
       fs.mkdirSync(path.dirname(path.join(scratch,file)),{recursive:true});
       fs.copyFileSync(file,path.join(scratch,file));

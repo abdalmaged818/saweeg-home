@@ -35,7 +35,12 @@ for(const file of approvedResponsiveImages)assert(fs.existsSync(path.join('dist'
 const {canonicalProductImages}=await import('../src/menu/data/catalog-images.ts');
 const approvedSquarePhotographs=[...new Set(Object.values(canonicalProductImages).flatMap(image=>image&&image.file.endsWith('-2026-12.webp')?['menu/assets/products/'+image.file]:[]))];
 for(const file of approvedSquarePhotographs)assert(fs.existsSync(path.join('dist',file)),'Missing approved photograph output: '+file);
-const previous=walk('dist');assert.equal(previous.length,183+approvedGoPages.length+approvedIpadOutputCount+approvedKioskFonts.length+approvedSiteConsistencyChunkDelta+approvedResponsiveImages.length+approvedSquarePhotographs.length,'Existing production file set changed beyond approved Go, iPad and kiosk font outputs');
+// SEO foundation (2026-12-30): exactly the new public pages, their shared stylesheet and the image sitemap.
+const {seoOutputs}=await import('../src/seo/pages.ts');
+const approvedSeoFiles=[...seoOutputs.map(entry=>entry.file),'sitemap-images.xml'];
+for(const file of approvedSeoFiles)assert(fs.existsSync(path.join('dist',file)),'Missing SEO page output: '+file);
+assert.equal(fs.readdirSync('dist/assets').filter(file=>/^talbinah-[\w-]+\.css$/.test(file)).length,1,'One shared SEO stylesheet');
+const previous=walk('dist');assert.equal(previous.length,approvedSeoFiles.length+1+183+approvedGoPages.length+approvedIpadOutputCount+approvedKioskFonts.length+approvedSiteConsistencyChunkDelta+approvedResponsiveImages.length+approvedSquarePhotographs.length,'Existing production file set changed beyond approved Go, iPad and kiosk font outputs');
 assert.equal(previous.filter(file=>file.endsWith('.woff2')).length,approvedKioskFonts.length,'Only the approved kiosk fonts may be emitted as WOFF2');
 for(const page of approvedGoPages)assert(previous.includes(page),page);
 const protectedFiles=Object.fromEntries(previous.map(file=>[file,hash(path.join('dist',file))]));
@@ -106,4 +111,4 @@ for(const locale of compatibilityLocales){
 }
 for(const [file,digest]of Object.entries(protectedFiles))assert.equal(hash(path.join('dist',file)),digest,`Existing public output changed: ${file}`);
 assert(walk('dist').filter(file=>!previous.includes(file)).every(file=>file.startsWith('global/')));
-console.log('Global Wave 2: 9 content/selector routes and 2 compatibility redirects; 10 authoritative language destinations; original Hadith only; all 187 Go public files unchanged during the Global build.');
+console.log(`Global Wave 2: 9 content/selector routes and 2 compatibility redirects; 10 authoritative language destinations; original Hadith only; all ${previous.length} Go public files unchanged during the Global build.`);

@@ -16,7 +16,9 @@
     "test:menu": "node --experimental-strip-types --test tests/menu-official-data.test.ts",
     "test:brand": "node --test tests/brand-color-tokens.test.mjs",
     "typecheck": "tsc --noEmit",
-    "build": "node scripts/generate-favicons.mjs && node scripts/generate-social-preview.mjs && node --experimental-strip-types scripts/generate-pages.ts && node --experimental-strip-types scripts/generate-ipad-pages.ts && node --experimental-strip-types scripts/verify-product-images.ts && tsc --noEmit && vite build && node --experimental-strip-types scripts/build-global-v1.mjs && node scripts/verify-unified-build.mjs && node scripts/verify-ipad-build.mjs",
+    "build": "node scripts/generate-favicons.mjs && node scripts/generate-social-preview.mjs && node --experimental-strip-types scripts/generate-pages.ts && node --experimental-strip-types scripts/generate-ipad-pages.ts && node --experimental-strip-types scripts/verify-product-images.ts && tsc --noEmit && vite build && node --experimental-strip-types scripts/build-global-v1.mjs && node scripts/verify-unified-build.mjs && node scripts/verify-ipad-build.mjs && node --experimental-strip-types --test tests/seo-foundation.test.ts && node --experimental-strip-types scripts/verify-seo-build.mjs",
+    "seo:inventory": "node --experimental-strip-types scripts/generate-image-inventory.ts",
+    "verify:seo": "node --experimental-strip-types --test tests/seo-foundation.test.ts && node --experimental-strip-types scripts/verify-seo-build.mjs",
     "verify:build": "node scripts/verify-unified-build.mjs",
     "preview": "vite preview"
   },
