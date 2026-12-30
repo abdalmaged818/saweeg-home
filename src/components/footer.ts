@@ -30,6 +30,7 @@ export const renderFooter = ({locale,page,copy,prefix,pathFor,localeSwitchPath,v
     </nav>
     <nav class="footer-order" aria-label="${ui.order}"><h2>${ui.order}</h2>
       <a href="${siteConfig.links.store}" target="_blank" rel="noopener noreferrer" data-analytics-event="store_click">${ui.storeLabel}<span aria-hidden="true">↗</span></a>
+      <a href="${locale === "ar" ? "https://saweegsa.com/ar/التلبينة-النبوية/c103389004" : "https://saweegsa.com/en/blog/what-is-talbinah/a-1727922089"}" target="_blank" rel="noopener noreferrer" data-analytics-event="store_click">${locale === "ar" ? "منتجات التلبينة النبوية" : "What is Prophetic Talbina?"}<span aria-hidden="true">↗</span></a>
       <a href="${siteConfig.links.hungerstation}" target="_blank" rel="noopener noreferrer" data-analytics-event="hungerstation_click">${copy.destinations.cards.delivery.hungerstation}</a>
       <a href="${siteConfig.links.keeta}" target="_blank" rel="noopener noreferrer" data-analytics-event="keeta_click">${copy.destinations.cards.delivery.keeta}</a>
     </nav>
