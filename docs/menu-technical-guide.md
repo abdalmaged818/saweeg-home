@@ -1079,3 +1079,56 @@ export const resolveProductPhoto = (catalogId: string): ResolvedProductPhoto | u
 | `tests/helpers/approved-winter-menu.ts` | يزيل الإضافات المعتمدة فقط ويعيد سعري القهوة، لتُقارن باقي البيانات بخطوطها الأساسية التاريخية دون أي تغيير |
 | `tests/store-price-comparison-browser.mjs` | كل المسارات: قسم الشتاء أولاً، بطاقة واحدة، 25 و19 في البطاقة والنافذة، بلا إضافة، بلا تجاوز أفقي، والقهوة التركية 10 |
 | `approvedWinterMenuTransition` | الحماية |
+
+## 25. أم علي بالتلبينة النبوية: صنف شتوي ثانٍ بلا صورة بعد (31 ديسمبر 2026)
+
+### الصنف
+
+| | |
+|---|---|
+| المعرّف الثابت (catalog ID) | `umm-ali-talbinah` (في الحرم أيضاً `umm-ali-talbinah`، والمعرّف المعروض في الصفحة `haram-umm-ali-talbinah` حيث يلزم) |
+| الاسم | «أم علي بالتلبينة النبوية» / "Umm Ali with Talbinah"، واللغات العشر في `haram/locales.ts` |
+| الفروع | المقصد والبستان (`data/products.ts`) والحرم (`haram/data.ts`) |
+| الموضع | قسم `winter` مباشرة بعد هوت شوكلت تلبينة (`winterCatalogIds` في `data/winter-products.ts`) |
+| السعر | 27 ر.س سعر واحد: بلا سعر قبل، بلا خصم، بلا إضافة مكسرات |
+| الحجم والوصف | `content/product-copy.ts`: «حوالي 400 جرام، يكفي شخصين»، والوصف المعتمد بالعربية والإنجليزية، وترجمات طبيعية للغات الثماني الأخرى |
+| القيم الغذائية ومسببات الحساسية | لا توجد حقول لها في المنيو؛ لم تُضف سعرات ولا أنواع مكسرات ولا مسببات حساسية |
+| الصورة | **غير متوفرة بعد**: `"umm-ali-talbinah": null` في `src/menu/data/catalog-images.ts` |
+
+### البطاقة النصية المؤقتة
+
+- `null` يعني بطاقة نصية مقصودة في كل المنيوهات: لا صورة صنف آخر، ولا إطار فارغ، ولا «قريباً».
+- `decorateWinterCard` تضيف سطر الحجم (`.pe-winter-serving`) وسعر 27 بعلامة الريال؛ ويظهر سطر الحجم في الحالة النصية فقط.
+- في المنيو العام والحرم تبقى بطاقة الشتاء النصية داخل شبكة الصور (`presentationRuns` في `templates/menu-page.ts` و`createProductRuns` في `haram/render.ts`)، فتأخذ عرض عمودين مثل هوت شوكلت وبالارتفاع نفسه في الصف الواحد. في الآيباد كانت الشبكة واحدة أصلاً.
+- البطاقة قابلة للنقر، والنافذة تعرض 27 والحجم والوصف بلا صورة.
+- `src/seo/product-images.ts` فيه نص بديل وتعليق للصورة، لكن الصنف لا يدخل صفحات الصور ولا `sitemap-images.xml` ما دامت الصورة `null`.
+
+### إضافة الصورة لاحقاً (المكان الوحيد للتعيين)
+
+1. احفظ صورة المالك كما هي في `assets-source/menu/product-images/umm-ali-talbinah-YYYY-MM.png`، دون توليد ودون تعديل للمنتج.
+2. أضف إلى `scripts/process-menu-product-images.mjs` بجانب سطر هوت شوكلت:
+   `squareProductImage("umm-ali-talbinah-YYYY-MM.png", "umm-ali-talbinah-YYYY-MM.webp"),`
+3. استبدل `null` في `src/menu/data/catalog-images.ts` بـ:
+   `"umm-ali-talbinah": { file: "umm-ali-talbinah-YYYY-MM.webp", fit: "contain", position: "center" },`
+4. شغّل المعالجة، ثم `node --experimental-strip-types scripts/generate-menu-image-map.ts`.
+5. في `scripts/verify-unified-build.mjs` غيّر عدد الصور المربعة المعتمدة من 42 إلى 43، إن كان اسم الملف ينتهي بـ`-2026-12.webp` (وإلا عدّل نمط الحصر بدقة).
+6. راجع النص البديل والتعليق في `src/seo/product-images.ts` مقابل الصورة الفعلية.
+7. الاختبارات التي تنتظر `null` صراحة ويجب تحديثها بقيمة الصورة الفعلية:
+   - `tests/winter-menu.test.ts`
+   - `tests/product-image-catalog.test.ts`
+   - `tests/product-image-readiness.test.ts` (احذف الصنف من `explicitTextOnly`)
+   - `tests/menu-repair-browser.mjs` (قائمة البطاقات النصية في الآيباد تعود فارغة)
+   - `tests/store-price-comparison-browser.mjs` (`noMedia`)
+8. سجّل انتقال التجزئة الدقيق في كتلة جديدة بعد `// END umm-ali` في `tests/helpers/approved-haram-update.mjs`، كما في هذا الإصدار.
+
+بعد ذلك تتحول البطاقة تلقائياً إلى بطاقة الشتاء المؤطّرة بالصورة في كل المنيوهات واللغات والنافذة، ويدخل الصنف فهرس الصور.
+
+### الاختبارات والحماية
+
+| الموضع | ما يتحقق منه |
+|---|---|
+| `tests/winter-menu.test.ts` | السجل الواحد لكل فرع، 27، لا سعر قبل ولا إضافة، الصورة `null`، الأسماء والأوصاف والحجم بالعربية والإنجليزية حرفياً، و400 جرام في اللغات العشر دون سعرات |
+| `tests/helpers/approved-winter-menu.ts` | يزيل أم علي ضمن الإضافات المعتمدة، فتبقى مقارنة باقي البيانات بخطوطها الأساسية التاريخية |
+| `tests/store-price-comparison-browser.mjs` | في كل المسارات: بطاقتا شتاء، أم علي مرة واحدة بعد هوت شوكلت، 27 بعلامة الريال دون مبلغ مشطوب، نصية، حدود متطابقة، لا قص، والنافذة بسعر 27 والحجم والوصف |
+| `approvedUmmAliTransition` و`ummAliHash` | انتقالات التجزئة الدقيقة (الأساس main `c4f90f3`)، وملفات بيانات المنيو بقيمها في `approvedMenuDataHashes` |
+

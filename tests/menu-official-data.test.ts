@@ -257,9 +257,9 @@ const branchExtraPrices = (branch: BranchId): Record<string, number> =>
 test("Maqsed and Bustan product availability reflects the approved branch updates", () => {
   const maqsed = branchProductIds("maqsed");
   const bustan = branchProductIds("bustan");
-  // Winter menu release: + talbinah-hot-chocolate at both branches.
-  assert.equal(maqsed.length, 24);
-  assert.equal(bustan.length, 22);
+  // Winter menu releases: + talbinah-hot-chocolate and umm-ali-talbinah at both branches.
+  assert.equal(maqsed.length, 25);
+  assert.equal(bustan.length, 23);
   // Branch menu updates (2026-12-13): the chocolate cups are hidden at Al-Bustan (records kept, price unchanged).
   for (const productId of ["chocolate-ice-cream-cup", "mixed-ice-cream-cup"]) {
     const product = products.find((candidate) => candidate.id === productId);
@@ -328,11 +328,11 @@ test("optional nuts addition is centrally priced and scoped to ice-cream variant
   assert.equal(getIceCreamNutsAddition("hot-talbinah", "ar"), undefined);
 });
 
-test("Al Haram has exactly the approved 36 priced variants without duplicates", () => {
-  // Winter menu release: 35 approved variants + talbinah-hot-chocolate; Turkish coffee 12 -> 10.
+test("Al Haram has exactly the approved 37 priced variants without duplicates", () => {
+  // Winter menu releases: 35 approved variants + talbinah-hot-chocolate + umm-ali-talbinah; Turkish coffee 12 -> 10.
   const expectedPrices = withApprovedWinterPrices(approvedHaramPrices);
-  assert.equal(haramMenuItems.length, 36);
-  assert.equal(new Set(haramMenuItems.map((item) => item.id)).size, 36);
+  assert.equal(haramMenuItems.length, 37);
+  assert.equal(new Set(haramMenuItems.map((item) => item.id)).size, 37);
   assert.deepEqual(Object.fromEntries(haramMenuItems.map((item) => [item.id, item.price])), expectedPrices);
   const matcha = haramMenuItems.find((item) => item.id === "talbinah-matcha");
   assert.equal(matcha?.category, "drinks");

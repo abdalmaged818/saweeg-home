@@ -21,6 +21,7 @@ import { priceComparisonFor } from "../src/menu/scripts/price-comparison.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const id = "talbinah-hot-chocolate";
+const ummAli = "umm-ali-talbinah";
 
 const approved = {
   ar: ["أصناف الشتوية", "هوت شوكلت تلبينة", "١٠ اونز من الشكولاته الغنية بقوام مخملي، تمتزج بأصالة التلبينة وعبق ماء الورد المديني، لتمنحك دفء الشتاء و أصالة المذاق."],
@@ -37,7 +38,7 @@ const approved = {
 const serving = { ar: "10 أونز", en: "10 oz", ur: "10 اونس", id: "10 oz", bn: "10 আউন্স", tr: "10 oz", fa: "10 اونس", fr: "10 oz", ms: "10 oz", ru: "10 унций" } as const;
 
 test("one winter product record per catalog, in the first category, at SAR 19 in all three branches", () => {
-  assert.deepEqual([...winterCatalogIds], [id]);
+  assert.deepEqual([...winterCatalogIds], [id, ummAli]);
   assert.equal(categories[0].id, "winter");
   assert.deepEqual(haramCategoryIds[0], "winter");
   const shared = products.filter((product) => product.catalogId === id);
@@ -46,9 +47,9 @@ test("one winter product record per catalog, in the first category, at SAR 19 in
     { id, catalogId: id, price: 19, category: "winter", branches: ["maqsed", "bustan"], nameAr: undefined, nameEn: undefined, quantityAr: undefined, quantityEn: undefined, noteAr: undefined, noteEn: undefined });
   assert.deepEqual(haramCatalogItems.filter((item) => item.catalogId === id), [{ id, catalogId: id, category: "winter", price: 19 }]);
   assert.ok(haramMenuItems.some((item) => item.id === id));
-  // The only product in the winter category, and nowhere else (no duplicate in drinks).
-  assert.deepEqual(products.filter((product) => product.category === "winter").map((product) => product.id), [id]);
-  assert.deepEqual(haramMenuItems.filter((item) => item.category === "winter").map((item) => item.id), [id]);
+  // Hot chocolate first, Umm Ali (2026-12-31) immediately after; nowhere else (no duplicate in drinks or desserts).
+  assert.deepEqual(products.filter((product) => product.category === "winter").map((product) => product.id), [id, ummAli]);
+  assert.deepEqual(haramMenuItems.filter((item) => item.category === "winter").map((item) => item.id), [id, ummAli]);
 });
 
 test("owner-approved SAR 25 before price, kept apart from the online-store references", () => {
@@ -91,4 +92,37 @@ test("Al-Haram Turkish coffee, plain and with milk, sells at SAR 10 with no befo
   assert.deepEqual(["turkish-coffee-plain", "turkish-coffee-with-milk"].map(price), [10, 10]);
   for (const itemId of ["turkish-coffee-plain", "turkish-coffee-with-milk"]) assert.equal(referencePriceFor(itemId, 10), undefined);
   assert.deepEqual(["saudi-coffee", "coffee-of-the-day-hot", "coffee-of-the-day-cold"].map(price), [6, 10, 10]);
+});
+
+// Winter release 2 (owner brief, 2026-12-31): Umm Ali with Talbinah, SAR 27, single price, no photograph yet.
+const ummAliApproved = {
+  ar: ["أم علي بالتلبينة النبوية", "طبقات من الرقاق المحمّص والمكسرات، تتشرّب مزيجًا غنيًا من التلبينة النبوية والحليب المحلّى، بنفحات الهيل والقرفة وماء الورد. تُقدّم ساخنة في كوب فخار، بكمية تقارب ٤٠٠ جرام تكفي شخصين.", "حوالي 400 جرام، يكفي شخصين"],
+  en: ["Umm Ali with Talbinah", "Layers of toasted pastry and nuts, soaked in a rich blend of talbinah and sweetened milk, with cardamom, cinnamon, and rose water. Served hot in a pottery cup; approximately 400 g, serves two.", "Approximately 400 g, serves two"]
+} as const;
+
+test("Umm Ali with Talbinah: SAR 27 in all three branches, single price, explicit text-only image, all ten locales", () => {
+  const shared = products.filter((product) => product.catalogId === ummAli);
+  assert.deepEqual(shared.map((p) => [p.id, p.price, p.category, p.branches]), [[ummAli, 27, "winter", ["maqsed", "bustan"]]]);
+  assert.deepEqual(haramCatalogItems.filter((item) => item.catalogId === ummAli), [{ id: ummAli, catalogId: ummAli, category: "winter", price: 27 }]);
+  assert.equal(haramMenuItems.filter((item) => item.catalogId === ummAli).length, 1);
+  // No before price, no discount, no nuts addition.
+  assert.equal(referencePriceFor(ummAli, 27), undefined);
+  assert.equal(storeReferencePrice(ummAli, 27), undefined);
+  assert.equal(priceComparisonFor(ummAli, 27, "ar", (price) => `${price} ر.س`), undefined);
+  assert.equal(getIceCreamNutsAddition(ummAli, "ar"), undefined);
+  // Photograph not supplied yet: explicit null, never another product's photo.
+  assert.equal(canonicalImageFor(ummAli), undefined);
+  // Names, descriptions and serving.
+  assert.deepEqual([sharedLocaleCatalogs.ar.products[ummAli].name, productCopy[ummAli].description.ar, productCopyFor(ummAli, "ar").serving], [...ummAliApproved.ar]);
+  assert.deepEqual([sharedLocaleCatalogs.en.products[ummAli].name, productCopy[ummAli].description.en, productCopyFor(ummAli, "en").serving], [...ummAliApproved.en]);
+  for (const locale of haramLocales) {
+    const name = haramLocaleContent[locale].productNames[ummAli];
+    const copy = productCopyFor(ummAli, locale);
+    assert.ok(name && name.trim().length > 3, locale + " name");
+    assert.ok(copy.description.length > 40, locale + " description");
+    assert.match(copy.serving, /400/, locale + " serving keeps the approximate 400 g");
+    assert.doesNotMatch(copy.description + copy.serving, /\d+\s*(kcal|cal|سعر)/i, locale + ": no invented calories");
+  }
+  assert.equal(haramLocaleContent.ar.productNames[ummAli], ummAliApproved.ar[0]);
+  assert.equal(haramLocaleContent.en.productNames[ummAli], ummAliApproved.en[0]);
 });

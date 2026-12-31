@@ -16,6 +16,7 @@ const item = (
 // their own files). What Al-Haram shows is haramMenuItems: the catalog minus haramHiddenItemIds below.
 export const haramCatalogItems: HaramMenuItem[] = [
   item("talbinah-hot-chocolate", "winter", 19, "talbinah-hot-chocolate"),
+  item("umm-ali-talbinah", "winter", 27, "umm-ali-talbinah"),
   item("talbinah-ice-cream-cup", "iceCream", 14, "talbinah-ice-cream-cup"),
   item("chocolate-ice-cream-cup", "iceCream", 14, "chocolate-ice-cream-cup"),
   item("mixed-ice-cream-cup", "iceCream", 14, "mixed-ice-cream-cup"),

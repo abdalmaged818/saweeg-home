@@ -1,5 +1,5 @@
 import { withApprovedBustanPriceRows } from "./helpers/approved-branch-updates.ts";
-import { winterProductId, withoutApprovedWinterMenu } from "./helpers/approved-winter-menu.ts";
+import { ummAliProductId, winterProductId, withoutApprovedWinterMenu } from "./helpers/approved-winter-menu.ts";
 import { withApprovedCoffeePriceRows, withApprovedMenuRedesign } from "./helpers/approved-menu-redesign.ts";
 import { withApprovedHaramPrices } from "./helpers/approved-haram-prices.ts";
 import approvedHaramPrices from "./fixtures/approved-haram-prices.json" with { type: "json" };
@@ -69,12 +69,14 @@ test("canonical image keys are unique, exhaustive, explicitly text-only, and nev
   });
   assert.equal(new Set(declaredKeys).size, declaredKeys.length);
   // Winter menu release (2026-12-26): plus the registry entry of the new winter product's photograph.
-  const expectedKeys = [...new Set([...approvedExpectedRows.map(row => row.key), winterProductId])].sort();
+  const expectedKeys = [...new Set([...approvedExpectedRows.map(row => row.key), winterProductId, ummAliProductId])].sort();
   assert.deepEqual(Object.keys(canonicalProductImages).sort(), expectedKeys);
   assert.deepEqual(declaredKeys.sort(), expectedKeys);
   assert.deepEqual(canonicalProductImages[winterProductId], { file: "talbinah-hot-chocolate-2026-12.webp", fit: "contain", position: "center" });
+  // Umm Ali (2026-12-31): photograph not supplied yet, so an explicit text-only entry. Update this when the photo is assigned.
+  assert.equal(canonicalProductImages[ummAliProductId], null);
   for (const [key, image] of Object.entries(canonicalProductImages)) {
-    if (key === winterProductId) continue;
+    if (key === winterProductId || key === ummAliProductId) continue;
     const expected = approvedExpectedRows.find(row => row.key === key)!;
     if (!image) { assert.equal(expected.image, null); assert.equal(canonicalImageFor(key), undefined); }
     else { assert(expected.image); assert.deepEqual(Object.keys(image).sort(), ["file", "fit", "position"]); assert.equal(typeof image.position, "string"); }
@@ -147,7 +149,7 @@ test("complete shared-branch and independent Haram price tables equal the approv
   // Branch menu updates (2026-12-13): plus the chocolate cups replaced by the mango cups (SAR 14).
   assert.deepEqual(withoutApprovedWinterMenu(sharedPrices("bustan")), withApprovedBustanPriceRows(withApprovedCoffeePriceRows(baseline.prices.bustan)));
   const haramChanged = new Set(["talbinah-ice-cream-biscuit", "chocolate-ice-cream-biscuit", "mixed-ice-cream-biscuit", "saudi-coffee-dallah", "saudi-coffee-dallah-with-sweets", "turkish-coffee-plain", "turkish-coffee-with-milk", "coffee-of-the-day-hot", "coffee-of-the-day-cold", "madini-crepe-cheese", "madini-crepe-signature"]);
-  const currentHaram = haramMenuItems.filter(p => p.id !== winterProductId).map(p => ["product", p.id, p.price]);
+  const currentHaram = haramMenuItems.filter(p => p.id !== winterProductId && p.id !== ummAliProductId).map(p => ["product", p.id, p.price]);
   const baselineHaram = baseline.prices.haram.map(([kind, id]) => [kind, id, approvedHaramPrices[id as keyof typeof approvedHaramPrices]]);
   assert.deepEqual(currentHaram.filter(([, id]) => !haramChanged.has(String(id))), baselineHaram.filter(([, id]) => !haramChanged.has(String(id))));
   assert.deepEqual(Object.fromEntries(currentHaram.filter(([, id]) => haramChanged.has(String(id))).map(([, id, price]) => [id, price])), { "turkish-coffee-plain": 10, "turkish-coffee-with-milk": 10, "coffee-of-the-day-hot": 10, "coffee-of-the-day-cold": 10, "madini-crepe-cheese": 9, "madini-crepe-signature": 9 }); // Turkish coffee 12 -> 10 (2026-12-26)

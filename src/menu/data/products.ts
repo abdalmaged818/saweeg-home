@@ -13,6 +13,14 @@ const records: Omit<Product, "nameAr" | "nameEn" | "quantityAr" | "quantityEn" |
     branches: [...sharedBranches]
   },
   {
+    // Winter product (owner brief, 2026-12-31): single selling price SAR 27, no before price, no nuts addition.
+    id: "umm-ali-talbinah",
+    catalogId: "umm-ali-talbinah",
+    price: 27,
+    category: "winter",
+    branches: [...sharedBranches]
+  },
+  {
     id: "talbinah-ice-cream",
     catalogId: "talbinah-ice-cream-cup",
     price: 14,

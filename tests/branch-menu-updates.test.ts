@@ -1,6 +1,6 @@
 // Branch menu updates (2026-12-13): availability only. Browser checks of the visible menus are in
 // tests/product-experience-browser.mjs (section 11).
-import { winterProductId } from "./helpers/approved-winter-menu.ts";
+import { ummAliProductId, winterProductId } from "./helpers/approved-winter-menu.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { products } from "../src/menu/data/products.ts";
@@ -46,9 +46,9 @@ test("Al-Bustan ice cream: talbinah, mango and mixed mango cups at SAR 14 with t
 
 test("Al-Haram: both Madini crepes hidden in every language; records, names, photographs and copy kept", () => {
   assert.deepEqual([...haramHiddenItemIds], ["madini-crepe-cheese", "madini-crepe-signature"]);
-  // 35 + the winter product (2026-12-26); 34 shown.
-  assert.equal(haramCatalogItems.length, 36);
-  assert.equal(haramMenuItems.length, 34);
+  // 35 + the winter products (hot chocolate 2026-12-26, Umm Ali 2026-12-31); 35 shown.
+  assert.equal(haramCatalogItems.length, 37);
+  assert.equal(haramMenuItems.length, 35);
   assert.deepEqual(haramMenuItems, haramCatalogItems.filter((item) => !item.id.startsWith("madini-crepe")));
   // Desserts keep their other products, so the category stays.
   assert.equal(haramMenuItems.filter((item) => item.category === "desserts").length, 6);
@@ -66,12 +66,12 @@ test("Al-Haram: both Madini crepes hidden in every language; records, names, pho
 });
 
 test("other branches are unchanged: Al-Maqsad offers exactly what it offered", () => {
-  // The winter product (2026-12-26) leads the list; everything else is as offered before.
-  assert.equal(offered("maqsed")[0], winterProductId);
-  assert.deepEqual(offered("maqsed").slice(1), [
+  // The winter products (2026-12-26, 2026-12-31) lead the list; everything else is as offered before.
+  assert.deepEqual(offered("maqsed").slice(0, 2), [winterProductId, ummAliProductId]);
+  assert.deepEqual(offered("maqsed").slice(2), [
     "talbinah-ice-cream", "mango-ice-cream-cup", "mango-ice-cream-biscuit", "mixed-mango-ice-cream-cup", "mixed-mango-ice-cream-biscuit",
-    ...offered("maqsed").slice(6)
+    ...offered("maqsed").slice(7)
   ]);
-  assert.equal(offered("maqsed").length, 24);
-  assert.equal(offered("bustan").length, 22); // + the winter product (2026-12-26)
+  assert.equal(offered("maqsed").length, 25);
+  assert.equal(offered("bustan").length, 23); // + the two winter products
 });

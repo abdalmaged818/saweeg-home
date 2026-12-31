@@ -59,6 +59,33 @@ export const productCopy = {
       ru: "10 унций"
     }
   },
+  // Owner-approved winter content (2026-12-31). Arabic is authoritative; "approximately" and "serves two" kept.
+  "umm-ali-talbinah": {
+    description: {
+      ar: "طبقات من الرقاق المحمّص والمكسرات، تتشرّب مزيجًا غنيًا من التلبينة النبوية والحليب المحلّى، بنفحات الهيل والقرفة وماء الورد. تُقدّم ساخنة في كوب فخار، بكمية تقارب ٤٠٠ جرام تكفي شخصين.",
+      en: "Layers of toasted pastry and nuts, soaked in a rich blend of talbinah and sweetened milk, with cardamom, cinnamon, and rose water. Served hot in a pottery cup; approximately 400 g, serves two.",
+      ur: "بھنی ہوئی پیسٹری اور میوہ جات کی تہیں، تلبینہ اور میٹھے دودھ کے بھرپور آمیزے میں بھیگی ہوئی، الائچی، دارچینی اور عرقِ گلاب کی خوشبو کے ساتھ۔ مٹی کے کپ میں گرم پیش کی جاتی ہے؛ تقریباً ۴۰۰ گرام، دو افراد کے لیے۔",
+      id: "Lapisan pastri panggang dan kacang, direndam dalam campuran kaya talbinah dan susu manis, dengan sentuhan kapulaga, kayu manis, dan air mawar. Disajikan hangat dalam cangkir tembikar; sekitar 400 g, untuk dua orang.",
+      bn: "সেঁকা পেস্ট্রি ও বাদামের স্তর, তালবিনা ও মিষ্টি দুধের সমৃদ্ধ মিশ্রণে ভেজানো, সঙ্গে এলাচ, দারুচিনি ও গোলাপজলের সুবাস। মাটির কাপে গরম পরিবেশিত; প্রায় ৪০০ গ্রাম, দুজনের জন্য।",
+      tr: "Kızarmış hamur ve kuruyemiş katmanları, telbine ve tatlandırılmış sütün yoğun karışımıyla ıslatılır; kakule, tarçın ve gül suyu dokunuşuyla. Toprak bir fincanda sıcak servis edilir; yaklaşık 400 g, iki kişiliktir.",
+      fa: "لایه‌هایی از خمیر برشته و مغزها، خیس‌خورده در ترکیبی غنی از تلبینه و شیر شیرین، با رایحهٔ هل، دارچین و گلاب. داغ در فنجان سفالی سرو می‌شود؛ حدود ۴۰۰ گرم، برای دو نفر.",
+      fr: "Des couches de pâte grillée et de fruits secs, imbibées d’un riche mélange de talbina et de lait sucré, relevé de cardamome, de cannelle et d’eau de rose. Servi chaud dans une tasse en terre cuite ; environ 400 g, pour deux personnes.",
+      ms: "Lapisan pastri bakar dan kacang, direndam dalam campuran kaya talbinah dan susu manis, dengan sentuhan buah pelaga, kayu manis dan air mawar. Dihidangkan panas dalam cawan tembikar; kira-kira 400 g, untuk dua orang.",
+      ru: "Слои поджаренного теста и орехов, пропитанные насыщенной смесью тальбины и сладкого молока, с нотками кардамона, корицы и розовой воды. Подаётся горячим в глиняной чашке; около 400 г, на двоих."
+    },
+    serving: {
+      ar: "حوالي 400 جرام، يكفي شخصين",
+      en: "Approximately 400 g, serves two",
+      ur: "تقریباً 400 گرام، دو افراد کے لیے",
+      id: "Sekitar 400 g, untuk dua orang",
+      bn: "প্রায় 400 গ্রাম, দুজনের জন্য",
+      tr: "Yaklaşık 400 g, iki kişilik",
+      fa: "حدود 400 گرم، برای دو نفر",
+      fr: "Environ 400 g, pour deux personnes",
+      ms: "Kira-kira 400 g, untuk dua orang",
+      ru: "Около 400 г, на двоих"
+    }
+  },
   "talbinah-ice-cream-cup": {
     description: {
       ar: "آيس كريم التلبينة بالشعير والحليب والعسل، بنكهة الفانيليا الناعمة. نقدّمه بقوام كريمي في كوب.",

@@ -1,6 +1,6 @@
 // Menu redesign (2026-12): central product copy, Al-Bustan coffee split, prices, story copy and QR code.
 // Browser behaviour (cards, dialog, focus, history, scroll, kiosk) is covered by tests/product-experience-browser.mjs.
-import { winterProductId, withoutApprovedWinterMenu } from "./helpers/approved-winter-menu.ts";
+import { winterProductIds, winterProductId, withoutApprovedWinterMenu } from "./helpers/approved-winter-menu.ts";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
@@ -63,7 +63,7 @@ test("no silent fallback: a locale without copy renders nothing, and no translat
 
 test("Arabic descriptions and serving equal the approved Google Sheets columns F and D exactly", () => {
   // Winter menu release (2026-12-26): plus the owner-approved winter product copy, pinned exactly here.
-  assert.deepEqual(Object.keys(productCopy).filter((key) => key !== winterProductId).sort(), Object.keys(fixture.descriptionAr).sort());
+  assert.deepEqual(Object.keys(productCopy).filter((key) => !(winterProductIds as readonly string[]).includes(key)).sort(), Object.keys(fixture.descriptionAr).sort());
   assert.equal(productCopy[winterProductId].description.ar, "١٠ اونز من الشكولاته الغنية بقوام مخملي، تمتزج بأصالة التلبينة وعبق ماء الورد المديني، لتمنحك دفء الشتاء و أصالة المذاق.");
   for (const [key, text] of Object.entries(fixture.descriptionAr)) assert.equal(productCopy[key as keyof typeof productCopy].description.ar, text, key);
   for (const [key, byBranch] of Object.entries(fixture.servingAr as Record<string, Record<string, string>>)) {

@@ -292,8 +292,9 @@ try {
   // and the cold record, both photographed), so the text-card layout is exercised through failed photo loads.
   for (const route of ["/menu/ipad/maqsed/ar/", "/menu/ipad/bustan/ar/", "/menu/ipad/haram/ar/", "/menu/ipad/haram/ru/"]) {
     const { page, context } = await open(route, viewports.ipadPortrait);
-    const state = await page.evaluate(() => ({ text: document.querySelectorAll(".sm-card--text").length, emptyMedia: [...document.querySelectorAll(".sm-card__media")].filter((media) => !media.querySelector("img")).length }));
-    assert.deepEqual(state, { text: 0, emptyMedia: 0 }, route + ": every item shows its approved photograph");
+    const state = await page.evaluate(() => ({ text: [...document.querySelectorAll(".sm-card--text")].map((card) => card.dataset.catalogId), emptyMedia: [...document.querySelectorAll(".sm-card__media")].filter((media) => !media.querySelector("img")).length }));
+    // The only exception is Umm Ali with Talbinah (2026-12-31): intentionally text-only until its photograph is supplied.
+    assert.deepEqual(state, { text: ["umm-ali-talbinah"], emptyMedia: 0 }, route + ": every item shows its approved photograph (Umm Ali text-only by design)");
     await context.close();
     pass("all photographed");
   }

@@ -1,5 +1,5 @@
 import { renderFooter } from "../../components/footer.ts";
-import { decorateWinterCard } from "../data/winter-products.ts";
+import { decorateWinterCard, isWinterProduct } from "../data/winter-products.ts";
 import { getCopy } from "../../i18n/index.ts";
 import { createPathFor } from "../../pages/routes.ts";
 import { returnCopy } from "../../content/go-redesign.ts";
@@ -203,7 +203,8 @@ const createProduct = (item: HaramMenuItem, photo: ResolvedProductPhoto | undefi
 type ResolvedItem = { item: HaramMenuItem; photo: ResolvedProductPhoto | undefined };
 
 const createProductRun = (items: ResolvedItem[], copy: HaramLocaleContent): HTMLElement => {
-  const hasMedia = Boolean(items[0]?.photo);
+  // A winter card without a photograph stays in the media grid beside the other winter cards (2026-12-31).
+  const hasMedia = Boolean(items[0]?.photo) || (items[0] ? isWinterProduct(items[0].item.catalogId) : false);
   const grid = create(
     "div",
     `haram-product-grid haram-product-grid--${hasMedia ? "media" : "text-only"}`
@@ -219,7 +220,7 @@ export const createProductRuns = (menuItems: HaramMenuItem[], copy: HaramLocaleC
   let currentRunHasMedia: boolean | undefined;
 
   items.forEach((item) => {
-    const hasMedia = Boolean(item.photo);
+    const hasMedia = Boolean(item.photo) || isWinterProduct(item.item.catalogId);
     if (currentRunHasMedia !== undefined && currentRunHasMedia !== hasMedia) {
       runs.push(currentRun);
       currentRun = [];

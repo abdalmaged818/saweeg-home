@@ -374,7 +374,7 @@ try {
         categories: document.querySelectorAll(".haram-category, .sm-section").length,
         emptySections: [...document.querySelectorAll(".haram-category, .sm-section")].filter((section) => !section.querySelector("[data-catalog-id]")).length
       }));
-      assert.equal(state.crepes, 0, route + ": no Madini crepe"); assert.equal(state.cards, 34, route); /* 33 + winter product (2026-12-26) */ assert.equal(state.desserts, 1);
+      assert.equal(state.crepes, 0, route + ": no Madini crepe"); assert.equal(state.cards, 35, route); /* 33 + winter products (hot chocolate 2026-12-26, Umm Ali 2026-12-31) */ assert.equal(state.desserts, 1);
       assert.equal(state.categories, 6, route + ": all six categories stay (winter added 2026-12-26)"); assert.equal(state.emptySections, 0, route + ": no empty section");
       pass("branch-updates-haram");
       await context.close();

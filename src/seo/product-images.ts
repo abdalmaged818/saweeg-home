@@ -82,6 +82,13 @@ export const productImageText = {
     ar: { title: "هوت شوكليت التلبينة", alt: "هوت شوكليت التلبينة من سويق في كوب شتوي بحافة من الرقائق المقرمشة", caption: "هوت شوكليت التلبينة في كوب الشتوية." },
     en: { title: "Talbinah hot chocolate", alt: "Saweeg Talbinah hot chocolate in a winter cup with a crunchy flake rim", caption: "Talbinah hot chocolate in its winter cup." }
   },
+  // Winter product (2026-12-31). No photograph yet (catalog-images.ts: null), so it is not in any page or sitemap.
+  // When the photograph is assigned it appears automatically; check this alt text and caption against it then.
+  "umm-ali-talbinah": {
+    section: "desserts", season: "winter",
+    ar: { title: "أم علي بالتلبينة النبوية", alt: "أم علي بالتلبينة النبوية من سويق تُقدّم ساخنة في كوب فخار", caption: "أم علي بالتلبينة النبوية في كوب فخار، تكفي شخصين." },
+    en: { title: "Umm Ali with Talbinah", alt: "Saweeg Umm Ali with Talbinah served hot in a pottery cup", caption: "Umm Ali with Talbinah in a pottery cup, serves two." }
+  },
   "talbinah-powder-sachet": {
     section: "home",
     ar: { title: "الجابرة – تلبينة نبوية 250 جم", alt: "عبوة الجابرة للتلبينة النبوية من سويق بلون أخضر ورسم روشان", caption: "عبوة الجابرة 250 جم، لتحضير التلبينة في البيت." },

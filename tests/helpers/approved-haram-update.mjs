@@ -39,7 +39,7 @@ export const approvedHaramSourceTransition = {
     "7e8eb50c9b507b3027f2aeb409c7b84dedc62be87c1ed4a3ca5d18156a4aa952"
   ],
 };
-export const approvedMenuDataHashes = {"src/menu/data/products.ts":"da0a5440d3517f039fcdeb712888b5ab7a0227ea8451822389cbf87fc2111de2","src/menu/data/extras.ts":"d8af965722e04e93e24197a9ce48c5382e5f05ca24b858a8cba5af7c3e4af2a4","src/menu/haram/data.ts":"585d20f726298d59ad51d6252a7c634350e9c4a73e58c827ca82be87fe1afd40","src/menu/haram/locales.ts":"f4f73491772ee9b9d0780c8fc7f4a9ec71206bff9075a5a26e50ca44ea2f5a15","src/menu/haram/types.ts":"bed0a401a65277518499b5474f54d6b52d1bb29905ae3fe07e239024c6765a39","src/menu/data/catalog-images.ts":"c361376657070bcf6cf274faa625029a6bf548cbf50cf51b394d5092866f2cd3","src/menu/i18n/catalog.ts":"f72245146408cfc16e7ecd62d94ba02f5793f51757b5098b1073daf92b17f62b","src/menu/i18n/ids.ts":"ee0c8135d06c2e72e2ea6c82cc88224add9c88b799fc2177bbc2c78e8d04db17","src/menu/haram/render.ts":"81cdd3b75910d49444fb0b01aed6b6b72c29c97e7d0e396758943030d185b147","src/menu/templates/menu-page.ts":"35566df06553754bde988a3e5a0e862fd3094d190534a1aac7d30614254eac02","src/styles/components.css":"d1f09f588c2cc1fce0ea28eaf8e29cf5fb120a4d9d89025831ae844a679d5e03","src/menu/i18n/ice-cream-additions.ts":"2fbd4799be5ccef30c18e68dd8146bc9ac5bd22eed725302ebe9b14efe8d7f6e"};
+export const approvedMenuDataHashes = {"src/menu/data/products.ts":"1907e9eebb6c8eca0bdc93723357780099795faad8878c9dbe0d23908adf22f7","src/menu/data/extras.ts":"d8af965722e04e93e24197a9ce48c5382e5f05ca24b858a8cba5af7c3e4af2a4","src/menu/haram/data.ts":"5378c84cef7934db827b94bece4ee1d02970a2297d7c93675bb1e69c2794946d","src/menu/haram/locales.ts":"9b0873a5cd4cb61b175b47b97575c2e6778e15e070111cdbeeb86d3387cda411","src/menu/haram/types.ts":"6702f79798e89229527df2823b4abafa69b0efdd41eedf40240365890427b1b8","src/menu/data/catalog-images.ts":"957cc0b961b42839090a3f9cb5856cbfc5826ad8b207f35e63a2fc035281d7ae","src/menu/i18n/catalog.ts":"eafde04a96674df767c7648bfd3f588a0ae4bd4f7a9abdfb838e77e15100d806","src/menu/i18n/ids.ts":"e432338e8ab005e7ff74a84de356e991d1c3d307de7ce2a4955050756e88e4dc","src/menu/haram/render.ts":"e0d1ea3e83f46884c48dc1303d3486ad37839bae2967c936a3b9763cf85fa0ec","src/menu/templates/menu-page.ts":"5a09f582d65dd0343a609209f6485431be3966a0eae91c4cfcdb1e9bdb24f383","src/styles/components.css":"d1f09f588c2cc1fce0ea28eaf8e29cf5fb120a4d9d89025831ae844a679d5e03","src/menu/i18n/ice-cream-additions.ts":"2fbd4799be5ccef30c18e68dd8146bc9ac5bd22eed725302ebe9b14efe8d7f6e"};
 // BEGIN menu-technical-repair
 // Exact reviewed source changes of the menu technical repair release (fix/menu-technical-repairs).
 // [hash on main before the repair, hash after]; see docs/menu-repair-report.md. No wildcard.
@@ -331,6 +331,18 @@ export const approvedSeoFoundationTransition = {
   "vite.config.ts": ["3ee4198be0c1c182535b5bf15c6dd47255f6d8060fd52b37a20d0d08036c9a66", "ea364526165f64359f5a920dc1eaaac8ce714ade5e08d776acd7883853df41d9"]
 };
 // END seo-foundation
+// BEGIN umm-ali
+// Exact reviewed source changes of the approved Umm Ali winter product (feat/winter-umm-ali, 2026-12-31):
+// [hash on main c4f90f3 before, hash after]; see docs/menu-technical-guide.md section 25. No wildcard.
+// The menu data files of this release (products, haram data, catalog, ids, locales, types, catalog-images, menu-page, haram render) use the exact
+// hashes in approvedMenuDataHashes above.
+export const approvedUmmAliTransition = {
+  "src/menu/content/product-copy.ts": ["9ee3858e2566016dc76749d6af09de0d16dde99ec5bdf37963fa95b00fdb7e02", "21c9e1708c2c5eafbbf384745d88ec5ffb5986e2e6b73bb6aa23b077cd84dac7"],
+  "src/menu/data/winter-products.ts": ["04cfa8d1ae6b2c3dd02d7f2253ea4c7e08aab098c96bf406b38fc5b2ff1a0dba", "1c0f0f78e03c2c2d678d3060ca6ef37e49d1de4ee76110eea45f718118b47c85"],
+  "src/seo/product-images.ts": ["9466f6e3913338dcc124723113460f8d5ef567fef5f62c93ce61a0995871aca2", "d856969b55b86a3fc633e883fdbd5897d2b1d86853014452909e5b0c6dae80c5"],
+  "src/styles/product-experience.css": ["7a82d9dd70cacf08123869d4faa34187fc26f8c8f1b063862cd92c174d8b0a52", "a29cc16735a02edc9b2010efda4e890419db69d1484e7746373fca3d93590926"]
+};
+// END umm-ali
 const approvedIpadBuildTransition={"package.json":["58727fe823253ca4fc813a0f9be44fbd7f6401fedb17249c571d142c76e18444","7c44606efae325aa54969a94248e317c1f4caceec17758832533e4e11785fffe"],"vite.config.ts":["b44b6640aaf1ebaf26972430b16f72e0a6c5d397ffe395a958932b856874d2e8","3ee4198be0c1c182535b5bf15c6dd47255f6d8060fd52b37a20d0d08036c9a66"],".github/workflows/global-v1-browser.yml":["432861ffa48e3f132bd7ed1fef697422bca06c9f04165237653dd5813bdcfe5e","000506773bcbbda54bdab17a53d7ada6d05618e07edfe1e90f369ec726964e19"],".github/workflows/sabtiya-browser.yml":["73892f8e6862857d1d9da93dfd7d7beade55eb02f79c00e9086c7ed2d15049da","cdbe4e17f9228f0e2d1fb8c7d2205ec8994d0661740d6a356988a85d6578fe30"]}; export const sourceDigest = bytes => createHash("sha256").update(bytes).digest("hex");
 export function approvedHaramSourceHash(file, originalHash) {
   const menuDataHash = approvedMenuDataHashes[file];
@@ -459,16 +471,23 @@ function talbinaFooterHash(file, beforeHash) {
 /** SEO and image search foundation (2026-12-30, feat/saweeg-seo-image-foundation): exact reviewed transition only. */
 export function seoFoundationHash(file, beforeHash) {
   const change=approvedSeoFoundationTransition[file];
-  if(!change) return beforeHash;
+  if(!change) return ummAliHash(file, beforeHash);
   assert.equal(beforeHash,change[0],file+": unexpected pre-seo-foundation source");
   // Chain the bilingual comparison release after the unchanged Phase 1 fingerprints.
   if (file === "public/sitemap.xml") {
     assert.equal(change[1], "a6325d6117a0f8590b6f7c9095f5414ff34213831d3d30de01a932d9f078cf7d");
-    return "c9a9765f51e889e0bdeb690c04d9cbad4f2c022848f421fcf52d729d2da2c3a2";
+    return ummAliHash(file, "c9a9765f51e889e0bdeb690c04d9cbad4f2c022848f421fcf52d729d2da2c3a2");
   }
   if (file === "vite.config.ts") {
     assert.equal(change[1], "ea364526165f64359f5a920dc1eaaac8ce714ade5e08d776acd7883853df41d9");
-    return "dbbace3a9ba4eef47888e42497ad69a77e7681907362b923a389a7dd4fcd0f11";
+    return ummAliHash(file, "dbbace3a9ba4eef47888e42497ad69a77e7681907362b923a389a7dd4fcd0f11");
   }
+  return ummAliHash(file, change[1]);
+}
+/** Umm Ali with Talbinah winter product (2026-12-31, feat/winter-umm-ali): exact reviewed transition only. */
+export function ummAliHash(file, beforeHash) {
+  const change=approvedUmmAliTransition[file];
+  if(!change) return beforeHash;
+  assert.equal(beforeHash,change[0],file+": unexpected pre-umm-ali source");
   return change[1];
 }
