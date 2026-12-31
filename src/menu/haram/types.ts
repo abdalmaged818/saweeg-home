@@ -5,6 +5,7 @@ export type HaramLocale = (typeof haramLocales)[number];
 
 export const haramItemIds = [
   "talbinah-hot-chocolate",
+  "umm-ali-talbinah",
   "talbinah-ice-cream-cup",
   "chocolate-ice-cream-cup",
   "mixed-ice-cream-cup",

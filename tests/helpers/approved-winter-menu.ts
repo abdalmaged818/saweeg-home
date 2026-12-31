@@ -2,10 +2,13 @@
 //   - New product talbinah-hot-chocolate (SAR 19; owner-approved before price SAR 25) at Al-Maqsad, Bustan and
 //     Al-Haram, in a new first category "winter" (أصناف الشتوية / Winter Specials and eight more translations).
 //   - Al-Haram Turkish coffee plain and with milk: selling price SAR 12 -> SAR 10 (no before price).
+// Winter release 2 (2026-12-31): umm-ali-talbinah (SAR 27, single price, no photograph yet) in the same section.
 // Historical baselines compare against current data after withoutApprovedWinterMenu(), which removes exactly the
 // additions and reverts exactly the two prices. The added values themselves are pinned in tests/winter-menu.test.ts.
 
 export const winterProductId = "talbinah-hot-chocolate";
+export const ummAliProductId = "umm-ali-talbinah";
+export const winterProductIds = [winterProductId, ummAliProductId] as const;
 export const winterCategoryId = "winter";
 export const approvedTurkishCoffee: Record<string, { from: number; to: number }> = {
   "turkish-coffee-plain": { from: 12, to: 10 },
@@ -13,7 +16,7 @@ export const approvedTurkishCoffee: Record<string, { from: number; to: number }>
 };
 
 const isWinterId = (value: unknown): boolean =>
-  value === winterProductId || value === `haram-${winterProductId}` || value === winterCategoryId;
+  value === winterCategoryId || winterProductIds.some((id) => value === id || value === `haram-${id}`);
 
 const isWinterEntry = (value: unknown): boolean => {
   if (isWinterId(value)) return true;
@@ -21,7 +24,7 @@ const isWinterEntry = (value: unknown): boolean => {
   if (Array.isArray(value)) return value.slice(0, 2).some(isWinterId);
   if (value && typeof value === "object") {
     const record = value as Record<string, unknown>;
-    return isWinterId(record.id) || record.catalogId === winterProductId || record.category === winterCategoryId;
+    return isWinterId(record.id) || winterProductIds.includes(record.catalogId as never) || record.category === winterCategoryId;
   }
   return false;
 };
@@ -56,7 +59,7 @@ export function withoutApprovedWinterMenu<T>(input: T): T {
     if (!node || typeof node !== "object") return;
     const record = node as Record<string, unknown>;
     for (const key of Object.keys(record)) {
-      if (isWinterId(key) || key.endsWith(`:${winterProductId}`)) { delete record[key]; continue; }
+      if (isWinterId(key) || winterProductIds.some((id) => key.endsWith(`:${id}`))) { delete record[key]; continue; }
       const turkish = turkishIdOf(key);
       if (turkish && record[key] === approvedTurkishCoffee[turkish].to) { record[key] = approvedTurkishCoffee[turkish].from; continue; }
       walk(record[key]);
@@ -79,7 +82,7 @@ export function withoutApprovedWinterMenu<T>(input: T): T {
 
 /** An approved historical price table ({ id: price }) brought to the current approved prices. */
 export function withApprovedWinterPrices(prices: Record<string, number>, options: { includeProduct?: boolean } = {}): Record<string, number> {
-  const result: Record<string, number> = options.includeProduct === false ? {} : { [winterProductId]: 19 };
+  const result: Record<string, number> = options.includeProduct === false ? {} : { [winterProductId]: 19, [ummAliProductId]: 27 };
   for (const [id, price] of Object.entries(prices)) {
     const change = approvedTurkishCoffee[id];
     if (change) {

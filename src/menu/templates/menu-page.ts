@@ -1,5 +1,5 @@
 import { renderReturnNavigation } from "../../components/return-navigation.ts";
-import { decorateWinterCard } from "../data/winter-products.ts";
+import { decorateWinterCard, isWinterProduct } from "../data/winter-products.ts";
 import { goCopy } from "../../content/go-redesign.ts";
 import { getCopy } from "../../i18n/index.ts";
 import { renderHeader } from "../../components/header.ts";
@@ -468,9 +468,12 @@ const presentationRuns = <T extends { catalogId: string }>(items: T[]): { photo:
   const runs: { photo: boolean; items: { item: T; photo?: ResolvedProductPhoto }[] }[] = [];
   for (const item of items) {
     const photo = resolveProductPhoto(item.catalogId);
+    // A winter card without a photograph (text-only state) stays in the photo grid beside the other winter cards,
+    // so both share the same two-column span and boundaries (2026-12-31).
+    const photoGrid = Boolean(photo) || isWinterProduct(item.catalogId);
     const last = runs[runs.length - 1];
-    if (last && last.photo === Boolean(photo)) last.items.push({ item, photo });
-    else runs.push({ photo: Boolean(photo), items: [{ item, photo }] });
+    if (last && last.photo === photoGrid) last.items.push({ item, photo });
+    else runs.push({ photo: photoGrid, items: [{ item, photo }] });
   }
   return runs;
 };

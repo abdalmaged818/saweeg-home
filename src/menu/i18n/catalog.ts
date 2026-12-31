@@ -13,6 +13,12 @@ export const sharedLocaleCatalogs = {
         "note": null,
         "showQuantity": false
       },
+      "umm-ali-talbinah": {
+        "name": "أم علي بالتلبينة النبوية",
+        "quantity": null,
+        "note": null,
+        "showQuantity": false
+      },
       "talbinah-ice-cream": {
         "name": "ايس كريم تلبينة - كوب",
         "quantity": null,
@@ -285,6 +291,12 @@ export const sharedLocaleCatalogs = {
     "products": {
       "talbinah-hot-chocolate": {
         "name": "Talbinah Hot Chocolate",
+        "quantity": null,
+        "note": null,
+        "showQuantity": false
+      },
+      "umm-ali-talbinah": {
+        "name": "Umm Ali with Talbinah",
         "quantity": null,
         "note": null,
         "showQuantity": false

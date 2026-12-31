@@ -32,7 +32,7 @@ const records = [
 test("every product, serving variant, drink/extra and Al-Haram item has a valid explicit image reference", () => {
   // Menu redesign release: two Al-Bustan extras (hot and cold coffee of the day) were added.
   // Winter menu release (2026-12-26): + talbinah-hot-chocolate in the shared catalog and at Al-Haram.
-  assert.equal(records.length, 30 + 13 + 36);
+  assert.equal(records.length, 31 + 13 + 37); // + umm-ali-talbinah shared and at Al-Haram (2026-12-31)
   for (const { source, id, key, record } of records) {
     assert.equal(typeof key, "string", `${source} ${id}: missing image reference`);
     assert(Object.hasOwn(registry, key), `${source} ${id}: unknown image key ${key}`);
@@ -59,7 +59,8 @@ test("intentional absence is an explicit null entry; unknown keys are rejected",
   // After the approved photographs release (2026-12) only the coffee-of-the-day records remain text-only.
   // Both are inactive since the menu redesign release (Al-Bustan's single record was replaced by the hot and
   // cold records; the Al-Maqsad record has no branch).
-  const explicitTextOnly = ["coffee-of-the-day-bustan", "coffee-of-the-day-maqsed"];
+  // + umm-ali-talbinah (2026-12-31) until its photograph is supplied.
+  const explicitTextOnly = ["coffee-of-the-day-bustan", "coffee-of-the-day-maqsed", "umm-ali-talbinah"];
   assert.deepEqual(Object.keys(registry).filter((key) => registry[key] === null).sort(), [...explicitTextOnly].sort());
   for (const key of explicitTextOnly) assert.equal(registry[key], null, key + " is explicitly text-only");
   assert.throws(() => canonicalImageFor("unknown-product"), /Unknown product-image key: unknown-product/);
@@ -114,7 +115,7 @@ test("assigned files, processing jobs and generated metadata are consistent (bui
 
 test("docs/menu-image-map.csv is the current derived view of the registry (never an input)", () => {
   const output = execFileSync(process.execPath, ["--experimental-strip-types", "scripts/generate-menu-image-map.ts", "--check"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
-  assert.match(output, /"imageMap":"current","rows":55/); // + the winter product (2026-12-26)
+  assert.match(output, /"imageMap":"current","rows":56/); // + talbinah-hot-chocolate (2026-12-26) + umm-ali-talbinah (2026-12-31)
   // Only comments may mention it; the generator is the only code that touches it (and only writes it).
   const mentions = execFileSync("grep", ["-rn", "menu-image-map.csv", "src", "scripts"], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
   for (const line of mentions.filter((entry) => !entry.startsWith("scripts/generate-menu-image-map.ts:"))) {

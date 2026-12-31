@@ -21,6 +21,7 @@ export const haramLocaleContent: Record<HaramLocale, HaramLocaleContent> = {
     categories: { winter: "أصناف الشتوية", iceCream: "آيس كريم", desserts: "حلويات", drinks: "مشروبات", powders: "منتجات رف", boxes: "بوكسات وهدايا" },
     productNames: {
       "talbinah-hot-chocolate": "هوت شوكلت تلبينة",
+      "umm-ali-talbinah": "أم علي بالتلبينة النبوية",
   "talbinah-ice-cream-cup": "ايس كريم تلبينة - كوب",
   "chocolate-ice-cream-cup": "ايس كريم تلبينة شوكلت - كوب",
   "mixed-ice-cream-cup": "ايس كريم مكس (تلبينة + شوكولاتة) - كوب",
@@ -66,6 +67,7 @@ export const haramLocaleContent: Record<HaramLocale, HaramLocaleContent> = {
     categories: { winter: "Winter Specials", iceCream: "Ice Cream", desserts: "Desserts", drinks: "Drinks", powders: "Packaged Products", boxes: "Boxes & Gifts" },
     productNames: {
       "talbinah-hot-chocolate": "Talbinah Hot Chocolate",
+      "umm-ali-talbinah": "Umm Ali with Talbinah",
   "talbinah-ice-cream-cup": "Talbinah Ice Cream — Cup",
   "chocolate-ice-cream-cup": "Talbinah Chocolate Ice Cream — Cup",
   "mixed-ice-cream-cup": "Mixed Ice Cream — Cup",
@@ -111,6 +113,7 @@ export const haramLocaleContent: Record<HaramLocale, HaramLocaleContent> = {
     categories: { winter: "سردیوں کی خاص پیشکشیں", iceCream: "آئس کریم", desserts: "مٹھائیاں", drinks: "مشروبات", powders: "پیک شدہ مصنوعات", boxes: "باکس اور تحائف" },
     productNames: {
       "talbinah-hot-chocolate": "تلبینہ ہاٹ چاکلیٹ",
+      "umm-ali-talbinah": "تلبینہ کے ساتھ اُمِّ علی",
   "talbinah-ice-cream-cup": "تلبینہ آئس کریم — کپ",
   "chocolate-ice-cream-cup": "تلبینہ چاکلیٹ آئس کریم — کپ",
   "mixed-ice-cream-cup": "مکس آئس کریم — کپ",
@@ -156,6 +159,7 @@ export const haramLocaleContent: Record<HaramLocale, HaramLocaleContent> = {
     categories: { winter: "Menu Spesial Musim Dingin", iceCream: "Es Krim", desserts: "Hidangan Penutup", drinks: "Minuman", powders: "Produk Kemasan", boxes: "Kotak & Hadiah" },
     productNames: {
       "talbinah-hot-chocolate": "Cokelat Panas Talbinah",
+      "umm-ali-talbinah": "Umm Ali dengan Talbinah",
   "talbinah-ice-cream-cup": "Es Krim Talbinah — Cup",
   "chocolate-ice-cream-cup": "Es Krim Talbinah Cokelat — Cup",
   "mixed-ice-cream-cup": "Es Krim Campur — Cup",
@@ -201,6 +205,7 @@ export const haramLocaleContent: Record<HaramLocale, HaramLocaleContent> = {
     categories: { winter: "শীতের বিশেষ পদ", iceCream: "আইসক্রিম", desserts: "মিষ্টান্ন", drinks: "পানীয়", powders: "প্যাকেটজাত পণ্য", boxes: "বক্স ও উপহার" },
     productNames: {
       "talbinah-hot-chocolate": "তালবিনা হট চকলেট",
+      "umm-ali-talbinah": "তালবিনা সহ উম্মে আলী",
   "talbinah-ice-cream-cup": "তালবিনা আইসক্রিম — কাপ",
   "chocolate-ice-cream-cup": "তালবিনা চকলেট আইসক্রিম — কাপ",
   "mixed-ice-cream-cup": "মিক্স আইসক্রিম — কাপ",
@@ -246,6 +251,7 @@ export const haramLocaleContent: Record<HaramLocale, HaramLocaleContent> = {
     categories: { winter: "Kışa Özel", iceCream: "Dondurma", desserts: "Tatlılar", drinks: "İçecekler", powders: "Paketli Ürünler", boxes: "Kutular ve Hediyeler" },
     productNames: {
       "talbinah-hot-chocolate": "Telbineli Sıcak Çikolata",
+      "umm-ali-talbinah": "Telbineli Ümmü Ali",
   "talbinah-ice-cream-cup": "Talbinah Dondurma — Kap",
   "chocolate-ice-cream-cup": "Talbinah Çikolatalı Dondurma — Kap",
   "mixed-ice-cream-cup": "Karışık Dondurma — Kap",
@@ -291,6 +297,7 @@ export const haramLocaleContent: Record<HaramLocale, HaramLocaleContent> = {
     categories: { winter: "ویژه‌های زمستان", iceCream: "بستنی", desserts: "دسرها", drinks: "نوشیدنی‌ها", powders: "محصولات بسته‌بندی‌شده", boxes: "باکس‌ها و هدایا" },
     productNames: {
       "talbinah-hot-chocolate": "هات چاکلت تلبینه",
+      "umm-ali-talbinah": "ام علی با تلبینه",
   "talbinah-ice-cream-cup": "بستنی تلبینه — لیوانی",
   "chocolate-ice-cream-cup": "بستنی تلبینه شکلاتی — لیوانی",
   "mixed-ice-cream-cup": "بستنی میکس — لیوانی",
@@ -336,6 +343,7 @@ export const haramLocaleContent: Record<HaramLocale, HaramLocaleContent> = {
     categories: { winter: "Spécialités d’hiver", iceCream: "Glaces", desserts: "Desserts", drinks: "Boissons", powders: "Produits emballés", boxes: "Boîtes et cadeaux" },
     productNames: {
       "talbinah-hot-chocolate": "Chocolat chaud à la talbina",
+      "umm-ali-talbinah": "Umm Ali à la talbina",
   "talbinah-ice-cream-cup": "Glace à la talbinah — Pot",
   "chocolate-ice-cream-cup": "Glace à la talbinah au chocolat — Pot",
   "mixed-ice-cream-cup": "Glace mixte — Pot",
@@ -381,6 +389,7 @@ export const haramLocaleContent: Record<HaramLocale, HaramLocaleContent> = {
     categories: { winter: "Menu Istimewa Musim Sejuk", iceCream: "Ais Krim", desserts: "Pencuci Mulut", drinks: "Minuman", powders: "Produk Berbungkus", boxes: "Kotak dan Hadiah" },
     productNames: {
       "talbinah-hot-chocolate": "Coklat Panas Talbinah",
+      "umm-ali-talbinah": "Umm Ali dengan Talbinah",
   "talbinah-ice-cream-cup": "Ais Krim Talbinah — Cawan",
   "chocolate-ice-cream-cup": "Ais Krim Talbinah Coklat — Cawan",
   "mixed-ice-cream-cup": "Ais Krim Campuran — Cawan",
@@ -426,6 +435,7 @@ export const haramLocaleContent: Record<HaramLocale, HaramLocaleContent> = {
     categories: { winter: "Зимние предложения", iceCream: "Мороженое", desserts: "Десерты", drinks: "Напитки", powders: "Упакованные продукты", boxes: "Наборы и подарки" },
     productNames: {
       "talbinah-hot-chocolate": "Горячий шоколад с тальбиной",
+      "umm-ali-talbinah": "Умм Али с тальбиной",
   "talbinah-ice-cream-cup": "Мороженое из тальбины — стаканчик",
   "chocolate-ice-cream-cup": "Шоколадное мороженое из тальбины — стаканчик",
   "mixed-ice-cream-cup": "Мороженое микс — стаканчик",

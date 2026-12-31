@@ -462,8 +462,8 @@ html.pe-history-step {
   inset-inline-end: calc(var(--winter-frame) + 8px);
 }
 
-.pe-card--winter > [class$="__content"],
-.pe-card--winter > [class$="__body"] {
+.pe-card.pe-card--winter > [class$="__content"],
+.pe-card.pe-card--winter > [class$="__body"] {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -480,6 +480,9 @@ html.pe-history-step {
 }
 
 /* The shared price notch and labelled reference line stay in the DOM for shared behaviour but are not shown here. */
+.pe-card--winter .compact-product-card__price,
+.pe-card--winter .haram-product__price,
+.pe-card--winter .sm-price,
 .pe-card--winter .pe-price,
 .pe-card--winter .price-pair__store,
 .pe-card--winter .price-pair__branch,
@@ -487,7 +490,7 @@ html.pe-history-step {
   display: none !important;
 }
 
-.pe-card--winter h3 {
+.pe-card.pe-card--winter h3 {
   margin: 0;
   color: var(--sw-brand-talbeenah-beige);
   font-size: clamp(22px, 5.4vw, 34px);
@@ -497,12 +500,12 @@ html.pe-history-step {
   text-wrap: balance;
 }
 
-.pe-card--winter:lang(en) h3,
-.pe-card--winter:lang(fr) h3,
-.pe-card--winter:lang(id) h3,
-.pe-card--winter:lang(ms) h3,
-.pe-card--winter:lang(tr) h3,
-.pe-card--winter:lang(ru) h3 {
+.pe-card.pe-card--winter:lang(en) h3,
+.pe-card.pe-card--winter:lang(fr) h3,
+.pe-card.pe-card--winter:lang(id) h3,
+.pe-card.pe-card--winter:lang(ms) h3,
+.pe-card.pe-card--winter:lang(tr) h3,
+.pe-card.pe-card--winter:lang(ru) h3 {
   font-size: clamp(20px, 4.8vw, 30px);
 }
 
@@ -560,4 +563,45 @@ html.pe-history-step {
   width: auto;
   height: 0.78em;
   align-self: center;
+}
+
+/* Text-only winter card (2026-12-31): no photograph yet, or one that failed to load. Same brown card, type and
+   price; the panel takes the whole card, and the approved serving line fills the photograph's place in meaning,
+   not with an empty frame. Height matches the photo card beside it where they share a row (grid stretch). */
+.pe-winter-serving {
+  display: none;
+  margin-block-start: 8px !important;
+  color: var(--sw-brand-talbeenah-beige);
+  font-size: clamp(14px, 1.8vw, 16px);
+  font-weight: 500;
+  line-height: 1.5;
+  opacity: 0.92;
+}
+
+.pe-card.pe-card--winter:not(:has(> [class$="__media"])) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Winter cards sharing a row (desktop) take the same height, whichever grid alignment the menu uses. */
+.pe-card.pe-card--winter,
+.haram-product-grid--media > .pe-card.pe-card--winter {
+  align-self: stretch;
+}
+
+.pe-card.pe-card--winter:not(:has(> [class$="__media"])) > :is([class$="__content"], [class$="__body"], [class$="__copy"], [class$="__text"]) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  min-width: 0;
+  padding: var(--winter-panel-pad);
+}
+
+.pe-card.pe-card--winter:not(:has(> [class$="__media"])) > :is([class$="__content"], [class$="__body"], [class$="__copy"], [class$="__text"]) > * {
+  flex: none !important;
+  margin-block: 0;
+}
+
+.pe-card--winter:not(:has(> [class$="__media"])) .pe-winter-serving {
+  display: block;
 }

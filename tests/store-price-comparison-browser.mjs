@@ -98,7 +98,7 @@ try {
       for (const row of rows) {
         // The winter card (owner refinements, 2026-12-26) shows its prices in its own block; the shared notch and
         // reference line stay in its DOM but hidden, so only their data is checked here (visual checks below).
-        const winterRow = row.id === "talbinah-hot-chocolate";
+        const winterRow = row.id === "talbinah-hot-chocolate" || row.id === "umm-ali-talbinah";
         if (confirmed[row.id]) {
           const [store, branch] = confirmed[row.id];
           assert.ok(row.hasStore && row.hasBranchLabel, `${where} ${row.id}: comparison shown`);
@@ -169,10 +169,37 @@ try {
           })() : null,
           kind: card?.querySelector(".price-pair__store")?.dataset.referenceKind,
           inside: r ? r.left >= -1 && r.right <= document.documentElement.clientWidth + 1 : false,
-          pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, coffee
+          pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, coffee,
+          // Umm Ali with Talbinah (2026-12-31): second winter card, single SAR 27, text-only until its photograph arrives.
+          ummAli: (() => {
+            const all = document.querySelectorAll('article[data-catalog-id="umm-ali-talbinah"]');
+            const second = cards[1];
+            if (!second || !card) return { count: all.length };
+            const a = card.getBoundingClientRect(), b = second.getBoundingClientRect();
+            const name = second.querySelector("h3");
+            const clipped = [...second.querySelectorAll("h3, .pe-winter-serving, .pe-winter-price")].some((element) => element.scrollWidth > element.clientWidth + 1 || element.getBoundingClientRect().right > b.right + 1 || element.getBoundingClientRect().left < b.left - 1);
+            const digits = (second.querySelector(".pe-winter-price__amount-number")?.textContent ?? "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[০-৯]/g, (d) => "০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/\D/g, "");
+            const sameRow = Math.abs(a.top - b.top) < 2;
+            return {
+              count: all.length, id: second.dataset.catalogId, now: digits,
+              struck: Boolean(second.querySelector(".pe-winter-price__was, .pe-winter-price__struck, .price-pair__store")),
+              symbols: second.querySelectorAll(".pe-winter-price .riyal-symbol").length,
+              noMedia: !second.querySelector('[class$="__media"], img'), serving: (second.querySelector(".pe-winter-serving")?.textContent ?? "").trim(),
+              colors: [getComputedStyle(second).backgroundColor, getComputedStyle(name).color].join(" | "), nameSize: parseFloat(getComputedStyle(name).fontSize),
+              // Same card boundaries: same width; same left and right edges when stacked, same height side by side.
+              aligned: Math.abs(a.width - b.width) <= 1 && (sameRow ? Math.abs(a.height - b.height) <= 1 : Math.abs(a.left - b.left) <= 1),
+              clipped, emptyRoom: b.height - name.getBoundingClientRect().height < 40 ? "tight" : b.height > 360 ? "excessive" : "ok"
+            };
+          })()
         };
       });
-      assert.deepEqual([winter.count, winter.sameId, winter.firstSection, winter.addition, winter.kind], [1, 1, true, false, "owner-approved"], `${where}: winter card`);
+      assert.deepEqual([winter.count, winter.sameId, winter.firstSection, winter.addition, winter.kind], [2, 1, true, false, "owner-approved"], `${where}: winter cards`);
+      const ummAli = winter.ummAli;
+      assert.deepEqual([ummAli.count, ummAli.id, ummAli.now, ummAli.struck, ummAli.symbols, ummAli.noMedia, ummAli.aligned, ummAli.clipped, ummAli.emptyRoom],
+        [1, "umm-ali-talbinah", "27", false, 1, true, true, false, "ok"], `${where}: Umm Ali card ${JSON.stringify(ummAli)}`);
+      assert.match(ummAli.serving, /400|٤٠٠|۴۰۰|৪০০/, `${where}: Umm Ali serving on the text-only card`);
+      assert.equal(ummAli.colors, "rgb(140, 70, 56) | rgb(245, 232, 217)", `${where}: Umm Ali card colours`);
+      assert.ok(ummAli.nameSize >= 20, `${where}: Umm Ali name size ${ummAli.nameSize}`);
       assert.deepEqual([winter.heading, winter.firstLink], [sections[locale], sections[locale]], `${where}: winter section title and first category link`);
       assert.ok(winter.inside && winter.pageOverflow <= 1, `${where}: winter card layout ${JSON.stringify(winter)}`);
       const design = winter.design;
@@ -216,6 +243,23 @@ try {
         assert.match(dialogData.struck, /line-through/);
         assert.equal(dialogData.strike, "rgb(63, 74, 61) | rgb(140, 70, 56) | solid | 2px", `${where}: dialog strikethrough style`);
         assert.doesNotMatch(dialogData.branchStruck, /line-through/);
+        await page.keyboard.press("Escape");
+        // Umm Ali (text-only) opens the same dialog with SAR 27, the serving and the description, and no photograph.
+        const umm = page.locator('article[data-catalog-id="umm-ali-talbinah"]').first();
+        await umm.locator(".pe-open").click();
+        const ummDialog = page.locator("dialog[open], .pe-dialog[open], [data-product-dialog]").first();
+        await ummDialog.waitFor({ state: "visible" });
+        const ummData = await ummDialog.evaluate((element) => ({
+          price: (element.querySelector(".pe-dialog__price")?.textContent ?? "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[০-৯]/g, (d) => "০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/\D/g, ""),
+          store: Boolean(element.querySelector(".pe-dialog__store-price .price-pair__struck")),
+          serving: element.querySelector(".pe-dialog__serving")?.textContent.trim() ?? "",
+          description: element.querySelector(".pe-dialog__description")?.textContent.trim() ?? "",
+          photo: element.querySelector("img")?.getAttribute("src") ?? ""
+        }));
+        assert.deepEqual([ummData.price, ummData.store, ummData.photo], ["27", false, ""], `${where}: Umm Ali dialog ${JSON.stringify(ummData)}`);
+        assert.match(ummData.serving, /400|٤٠٠|۴۰۰|৪০০/, `${where}: Umm Ali dialog serving`);
+        assert.ok(ummData.description.length > 60, `${where}: Umm Ali dialog description`);
+        await page.keyboard.press("Escape");
         dialogs += 1;
       }
       await page.close();

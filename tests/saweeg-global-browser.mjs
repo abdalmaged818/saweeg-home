@@ -1,7 +1,7 @@
 import goRedesign from "./fixtures/go-redesign-v2-source-transition.json" with {type:"json"};
 import bustanHours from "./fixtures/bustan-hours-source-transition.json" with {type:"json"};
 import { approvedAssetColorChanges, withApprovedAssetColors } from './helpers/approved-color-system.ts';
-import {approvedSeoFoundationTransition, approvedHaramSourceTransition, approvedMenuDataHashes, approvedMenuRepairTransition, approvedSiteConsistencyTransition, approvedIpadRedesignTransition, approvedImageReadinessTransition, approvedPhotosNamesTransition, approvedMenuRedesignTransition, approvedColorSystemTransition, approvedWinterColorsTransition, approvedStorePricesTransition, approvedWinterMenuTransition, approvedWinterCardTransition, assertProtectedSource, siteConsistencyHash } from "./helpers/approved-haram-update.mjs";
+import {approvedUmmAliTransition, approvedSeoFoundationTransition, approvedHaramSourceTransition, approvedMenuDataHashes, approvedMenuRepairTransition, approvedSiteConsistencyTransition, approvedIpadRedesignTransition, approvedImageReadinessTransition, approvedPhotosNamesTransition, approvedMenuRedesignTransition, approvedColorSystemTransition, approvedWinterColorsTransition, approvedStorePricesTransition, approvedWinterMenuTransition, approvedWinterCardTransition, assertProtectedSource, siteConsistencyHash } from "./helpers/approved-haram-update.mjs";
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -71,6 +71,9 @@ async function compareProduction(){
     // SEO foundation (2026-12-30): its exact reviewed transitions (build scripts, package.json and generated files are
     // not inputs of this historical build); its new modules, pages and stylesheet are copied whole below.
     for (const file of Object.keys(approvedSeoFoundationTransition)) if (!mirrored.includes(file) && !copiedWhole.includes(file) && !['package.json','scripts/build-global-v1.mjs','public/sitemap.xml'].includes(file) && !file.startsWith('menu/haram/')) approvedFiles.add(file);
+    // Umm Ali winter product (2026-12-31): its exact reviewed transitions; whole-copied modules (product copy, winter
+    // products, product-experience.css, src/seo) excluded. Its menu data files use approvedMenuDataHashes.
+    for (const file of Object.keys(approvedUmmAliTransition)) if (!mirrored.includes(file) && !copiedWhole.includes(file) && !['src/menu/data/winter-products.ts'].includes(file) && !file.startsWith('src/seo/') && !file.startsWith('.github/')) approvedFiles.add(file);
     const seoFiles=[...fs.readdirSync('src/seo').map(file=>'src/seo/'+file),'src/pages/talbinah.ts','src/pages/gallery.ts','src/pages/products.ts','src/pages/article.ts','src/styles/talbinah.css'];
     const responsiveImages=fs.readdirSync('public/menu/assets/products/responsive').map(file=>'public/menu/assets/products/responsive/'+file);
     // Approved photographs release (2026-12): the new square photographs are new files as well.

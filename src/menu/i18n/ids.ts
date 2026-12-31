@@ -1,6 +1,7 @@
 // Stable identities, not display order or translation-array positions.
 export const sharedProductIds = [
   "talbinah-hot-chocolate",
+  "umm-ali-talbinah",
   "talbinah-ice-cream",
   "chocolate-ice-cream-cup",
   "chocolate-ice-cream-biscuit",
