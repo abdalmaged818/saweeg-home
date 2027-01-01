@@ -22,9 +22,8 @@ export const canonicalProductImages = {
   "cold-talbinah": {"file":"cold-talbinah-2026-12.webp","fit":"contain","position":"center"},
   "hot-talbinah": {"file":"hot-talbinah-2026-12.webp","fit":"contain","position":"center"},
   "talbinah-hot-chocolate": {"file":"talbinah-hot-chocolate-2026-12.webp","fit":"contain","position":"center"},
-  // Winter product (2026-12-31): photograph not supplied yet -> intentional text-only card everywhere.
-  // To add it: see docs/menu-technical-guide.md section 25 (one entry here + the image pipeline).
-  "umm-ali-talbinah": null,
+  // Winter product (2026-12-31); owner's photograph assigned 2027-01-01 (docs/menu-technical-guide.md section 26).
+  "umm-ali-talbinah": { file: "umm-ali-talbinah-2027-01.webp", fit: "contain", position: "center" },
   "hot-talbinah-one-liter": {"file":"hot-talbinah-one-liter-2026-12.webp","fit":"contain","position":"center"},
   "talbinah-matcha": {"file":"talbinah-matcha-2026-12.webp","fit":"contain","position":"center"},
   "lotus-cheesecake": {"file":"lotus-cheesecake-2026-12.webp","fit":"contain","position":"center"},

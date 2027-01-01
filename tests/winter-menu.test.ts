@@ -94,13 +94,13 @@ test("Al-Haram Turkish coffee, plain and with milk, sells at SAR 10 with no befo
   assert.deepEqual(["saudi-coffee", "coffee-of-the-day-hot", "coffee-of-the-day-cold"].map(price), [6, 10, 10]);
 });
 
-// Winter release 2 (owner brief, 2026-12-31): Umm Ali with Talbinah, SAR 27, single price, no photograph yet.
+// Winter release 2 (owner brief, 2026-12-31): Umm Ali with Talbinah, SAR 27, single price; photograph assigned 2027-01-01.
 const ummAliApproved = {
   ar: ["أم علي بالتلبينة النبوية", "طبقات من الرقاق المحمّص والمكسرات، تتشرّب مزيجًا غنيًا من التلبينة النبوية والحليب المحلّى، بنفحات الهيل والقرفة وماء الورد. تُقدّم ساخنة في كوب فخار، بكمية تقارب ٤٠٠ جرام تكفي شخصين.", "حوالي 400 جرام، يكفي شخصين"],
   en: ["Umm Ali with Talbinah", "Layers of toasted pastry and nuts, soaked in a rich blend of talbinah and sweetened milk, with cardamom, cinnamon, and rose water. Served hot in a pottery cup; approximately 400 g, serves two.", "Approximately 400 g, serves two"]
 } as const;
 
-test("Umm Ali with Talbinah: SAR 27 in all three branches, single price, explicit text-only image, all ten locales", () => {
+test("Umm Ali with Talbinah: SAR 27 in all three branches, single price, its own photograph, all ten locales", () => {
   const shared = products.filter((product) => product.catalogId === ummAli);
   assert.deepEqual(shared.map((p) => [p.id, p.price, p.category, p.branches]), [[ummAli, 27, "winter", ["maqsed", "bustan"]]]);
   assert.deepEqual(haramCatalogItems.filter((item) => item.catalogId === ummAli), [{ id: ummAli, catalogId: ummAli, category: "winter", price: 27 }]);
@@ -110,8 +110,8 @@ test("Umm Ali with Talbinah: SAR 27 in all three branches, single price, explici
   assert.equal(storeReferencePrice(ummAli, 27), undefined);
   assert.equal(priceComparisonFor(ummAli, 27, "ar", (price) => `${price} ر.س`), undefined);
   assert.equal(getIceCreamNutsAddition(ummAli, "ar"), undefined);
-  // Photograph not supplied yet: explicit null, never another product's photo.
-  assert.equal(canonicalImageFor(ummAli), undefined);
+  // The owner's photograph (2027-01-01): its own file, never another product's photo.
+  assert.deepEqual(canonicalImageFor(ummAli), { file: "umm-ali-talbinah-2027-01.webp", fit: "contain", position: "center" });
   // Names, descriptions and serving.
   assert.deepEqual([sharedLocaleCatalogs.ar.products[ummAli].name, productCopy[ummAli].description.ar, productCopyFor(ummAli, "ar").serving], [...ummAliApproved.ar]);
   assert.deepEqual([sharedLocaleCatalogs.en.products[ummAli].name, productCopy[ummAli].description.en, productCopyFor(ummAli, "en").serving], [...ummAliApproved.en]);

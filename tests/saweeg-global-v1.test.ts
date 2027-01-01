@@ -111,7 +111,7 @@ test('Only approved Global routes/assets are emitted; all original image bytes a
   const approvedResponsiveImages=Object.entries(productImageVariants).flatMap(([file,entry])=>entry.variants.map(width=>'menu/assets/products/responsive/'+file.replace(/\.webp$/,`-${width}w.webp`)));
   for(const file of approvedResponsiveImages)assert(goFiles.includes(file),file);
   // Approved photographs release (2026-12): exactly the new square photographs assigned in the central registry.
-  const approvedSquarePhotographs=[...new Set(Object.values(canonicalProductImages).flatMap(image=>image&&image.file.endsWith('-2026-12.webp')?['menu/assets/products/'+image.file]:[]))];
+  const approvedSquarePhotographs=[...new Set(Object.values(canonicalProductImages).flatMap(image=>image&&(image.file.endsWith('-2026-12.webp')||image.file==='umm-ali-talbinah-2027-01.webp')?['menu/assets/products/'+image.file]:[]))]; // + Umm Ali photograph (2027-01-01)
   for(const file of approvedSquarePhotographs)assert(goFiles.includes(file),file);
   // SEO foundation (2026-12-30): exactly the new public pages, their shared stylesheet and the image sitemap.
   const approvedSeoFiles=[...seoOutputs.map(entry=>entry.file),'sitemap-images.xml'];

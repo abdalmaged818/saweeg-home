@@ -32,8 +32,9 @@ const approvedResponsiveImages=Object.entries(productImageVariants).flatMap(([fi
 for(const file of approvedResponsiveImages)assert(fs.existsSync(path.join('dist',file)),'Missing responsive image output: '+file);
 // Approved photographs release (2026-12): the new square full-size photographs assigned in catalog-images.ts are
 // the only further new production files (the replaced originals stay published; their variants are pruned).
+// Umm Ali photograph (2027-01-01): + umm-ali-talbinah-2027-01.webp, the same kind of square photograph.
 const {canonicalProductImages}=await import('../src/menu/data/catalog-images.ts');
-const approvedSquarePhotographs=[...new Set(Object.values(canonicalProductImages).flatMap(image=>image&&image.file.endsWith('-2026-12.webp')?['menu/assets/products/'+image.file]:[]))];
+const approvedSquarePhotographs=[...new Set(Object.values(canonicalProductImages).flatMap(image=>image&&(image.file.endsWith('-2026-12.webp')||image.file==='umm-ali-talbinah-2027-01.webp')?['menu/assets/products/'+image.file]:[]))];
 for(const file of approvedSquarePhotographs)assert(fs.existsSync(path.join('dist',file)),'Missing approved photograph output: '+file);
 // SEO foundation (2026-12-30): exactly the new public pages, their shared stylesheet and the image sitemap.
 const {seoOutputs}=await import('../src/seo/pages.ts');

@@ -73,8 +73,8 @@ test("canonical image keys are unique, exhaustive, explicitly text-only, and nev
   assert.deepEqual(Object.keys(canonicalProductImages).sort(), expectedKeys);
   assert.deepEqual(declaredKeys.sort(), expectedKeys);
   assert.deepEqual(canonicalProductImages[winterProductId], { file: "talbinah-hot-chocolate-2026-12.webp", fit: "contain", position: "center" });
-  // Umm Ali (2026-12-31): photograph not supplied yet, so an explicit text-only entry. Update this when the photo is assigned.
-  assert.equal(canonicalProductImages[ummAliProductId], null);
+  // Umm Ali (2026-12-31): the owner's photograph assigned 2027-01-01 (square 1024 source, contained, centred).
+  assert.deepEqual(canonicalProductImages[ummAliProductId], { file: "umm-ali-talbinah-2027-01.webp", fit: "contain", position: "center" });
   for (const [key, image] of Object.entries(canonicalProductImages)) {
     if (key === winterProductId || key === ummAliProductId) continue;
     const expected = approvedExpectedRows.find(row => row.key === key)!;
@@ -204,7 +204,7 @@ test("processor jobs are unique, baseline-identical, and cover active or explici
   // Approved photographs release: one square job per approved photograph file, nothing else.
   const squareJobs = jobs.slice(baseline.processingJobs.length) as (Baseline["processingJobs"][number] & { square?: boolean })[];
   // Winter menu release: plus the square job of the owner's winter product photograph.
-  assert.deepEqual(squareJobs.map(job => job.outputName).sort(), [...new Set([...Object.values(approvedPhotosNames.photographs).map(image => image.file), "talbinah-hot-chocolate-2026-12.webp"])].sort());
+  assert.deepEqual(squareJobs.map(job => job.outputName).sort(), [...new Set([...Object.values(approvedPhotosNames.photographs).map(image => image.file), "talbinah-hot-chocolate-2026-12.webp", "umm-ali-talbinah-2027-01.webp"])].sort()); // + Umm Ali photograph (2027-01-01)
   for (const job of squareJobs) { assert.equal(job.square, true, job.outputName); assert.equal(job.sourceName, job.outputName.replace(/\.webp$/, ".png")); }
   const outputs = jobs.map(job => job.outputName);
   assert.equal(new Set(outputs).size, outputs.length);

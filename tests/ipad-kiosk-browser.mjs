@@ -240,8 +240,11 @@ try {
       const { page, context } = await open(route, viewport);
       const layout = await noOverflow(page);
       assert.equal(layout.overflow, false, `${route} ${name} overflow`); assert.deepEqual(layout.clipped, [], `${route} ${name} clipped`);
-      const grid = await page.evaluate(() => getComputedStyle(document.querySelector(".sm-grid")).gridTemplateColumns.split(" ").length);
+      // Product grids (the winter section's grid has its own two-up layout from 720px to 939px, 2027-01-01).
+      const grid = await page.evaluate(() => getComputedStyle(document.querySelector(".sm-grid:not(:has(.pe-card--winter))")).gridTemplateColumns.split(" ").length);
       assert.equal(grid, columns, `${route} ${name}: ${columns} columns`);
+      const winterColumns = await page.evaluate(() => getComputedStyle(document.querySelector(".sm-grid:has(.pe-card--winter)")).gridTemplateColumns.split(" ").length);
+      assert.equal(winterColumns, { mini: 2, pro13: 4, "narrow-600": 3, "narrow-390": 2 }[name], `${route} ${name}: winter grid columns`);
       if (route !== "/menu/ipad/haram/bn/" && !name.startsWith("narrow")) await shot(page, `menu-${route.split("/")[3]}-${route.split("/")[4]}-${name}`);
       pass("sizes");
       await context.close();

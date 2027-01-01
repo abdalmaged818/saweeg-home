@@ -293,8 +293,8 @@ try {
   for (const route of ["/menu/ipad/maqsed/ar/", "/menu/ipad/bustan/ar/", "/menu/ipad/haram/ar/", "/menu/ipad/haram/ru/"]) {
     const { page, context } = await open(route, viewports.ipadPortrait);
     const state = await page.evaluate(() => ({ text: [...document.querySelectorAll(".sm-card--text")].map((card) => card.dataset.catalogId), emptyMedia: [...document.querySelectorAll(".sm-card__media")].filter((media) => !media.querySelector("img")).length }));
-    // The only exception is Umm Ali with Talbinah (2026-12-31): intentionally text-only until its photograph is supplied.
-    assert.deepEqual(state, { text: ["umm-ali-talbinah"], emptyMedia: 0 }, route + ": every item shows its approved photograph (Umm Ali text-only by design)");
+    // Umm Ali with Talbinah has its photograph since 2027-01-01, so no iPad card is text-only.
+    assert.deepEqual(state, { text: [], emptyMedia: 0 }, route + ": every item shows its approved photograph");
     await context.close();
     pass("all photographed");
   }

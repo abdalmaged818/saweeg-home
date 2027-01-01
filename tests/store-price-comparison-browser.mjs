@@ -170,21 +170,29 @@ try {
           kind: card?.querySelector(".price-pair__store")?.dataset.referenceKind,
           inside: r ? r.left >= -1 && r.right <= document.documentElement.clientWidth + 1 : false,
           pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, coffee,
-          // Umm Ali with Talbinah (2026-12-31): second winter card, single SAR 27, text-only until its photograph arrives.
+          // Umm Ali with Talbinah (2026-12-31): second winter card, single SAR 27; owner's photograph since 2027-01-01.
           ummAli: (() => {
             const all = document.querySelectorAll('article[data-catalog-id="umm-ali-talbinah"]');
             const second = cards[1];
             if (!second || !card) return { count: all.length };
             const a = card.getBoundingClientRect(), b = second.getBoundingClientRect();
             const name = second.querySelector("h3");
-            const clipped = [...second.querySelectorAll("h3, .pe-winter-serving, .pe-winter-price")].some((element) => element.scrollWidth > element.clientWidth + 1 || element.getBoundingClientRect().right > b.right + 1 || element.getBoundingClientRect().left < b.left - 1);
+            const clipped = [...second.querySelectorAll("h3, .pe-winter-serving, .pe-winter-price")].filter((element) => getComputedStyle(element).display !== "none").some((element) => element.scrollWidth > element.clientWidth + 1 || element.getBoundingClientRect().right > b.right + 1 || element.getBoundingClientRect().left < b.left - 1);
             const digits = (second.querySelector(".pe-winter-price__amount-number")?.textContent ?? "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[০-৯]/g, (d) => "০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/\D/g, "");
             const sameRow = Math.abs(a.top - b.top) < 2;
             return {
               count: all.length, id: second.dataset.catalogId, now: digits,
               struck: Boolean(second.querySelector(".pe-winter-price__was, .pe-winter-price__struck, .price-pair__store")),
               symbols: second.querySelectorAll(".pe-winter-price .riyal-symbol").length,
-              noMedia: !second.querySelector('[class$="__media"], img'), serving: (second.querySelector(".pe-winter-serving")?.textContent ?? "").trim(),
+              // Same square image area as Hot Chocolate, the owner's photograph fully loaded, contained (no crop, no stretch).
+              photo: (() => {
+                const image = second.querySelector('[class$="__media"] img'); const other = card.querySelector('[class$="__media"] img');
+                if (!image || !other) return "missing";
+                const box = image.getBoundingClientRect(), ref = other.getBoundingClientRect();
+                return [/umm-ali-talbinah-2027-01/.test(image.currentSrc || image.src), image.complete && image.naturalWidth > 0 && image.naturalWidth === image.naturalHeight,
+                  Math.abs(box.width - box.height) <= 1, Math.abs(box.width - ref.width) <= 1, getComputedStyle(image).objectFit].join(" ");
+              })(),
+              servingShown: getComputedStyle(second.querySelector(".pe-winter-serving") ?? second).display !== "none" && Boolean(second.querySelector(".pe-winter-serving")),
               colors: [getComputedStyle(second).backgroundColor, getComputedStyle(name).color].join(" | "), nameSize: parseFloat(getComputedStyle(name).fontSize),
               // Same card boundaries: same width; same left and right edges when stacked, same height side by side.
               aligned: Math.abs(a.width - b.width) <= 1 && (sameRow ? Math.abs(a.height - b.height) <= 1 : Math.abs(a.left - b.left) <= 1),
@@ -195,9 +203,8 @@ try {
       });
       assert.deepEqual([winter.count, winter.sameId, winter.firstSection, winter.addition, winter.kind], [2, 1, true, false, "owner-approved"], `${where}: winter cards`);
       const ummAli = winter.ummAli;
-      assert.deepEqual([ummAli.count, ummAli.id, ummAli.now, ummAli.struck, ummAli.symbols, ummAli.noMedia, ummAli.aligned, ummAli.clipped, ummAli.emptyRoom],
-        [1, "umm-ali-talbinah", "27", false, 1, true, true, false, "ok"], `${where}: Umm Ali card ${JSON.stringify(ummAli)}`);
-      assert.match(ummAli.serving, /400|٤٠٠|۴۰۰|৪০০/, `${where}: Umm Ali serving on the text-only card`);
+      assert.deepEqual([ummAli.count, ummAli.id, ummAli.now, ummAli.struck, ummAli.symbols, ummAli.photo, ummAli.servingShown, ummAli.aligned, ummAli.clipped, ummAli.emptyRoom],
+        [1, "umm-ali-talbinah", "27", false, 1, "true true true true contain", false, true, false, "ok"], `${where}: Umm Ali card ${JSON.stringify(ummAli)}`);
       assert.equal(ummAli.colors, "rgb(140, 70, 56) | rgb(245, 232, 217)", `${where}: Umm Ali card colours`);
       assert.ok(ummAli.nameSize >= 20, `${where}: Umm Ali name size ${ummAli.nameSize}`);
       assert.deepEqual([winter.heading, winter.firstLink], [sections[locale], sections[locale]], `${where}: winter section title and first category link`);
@@ -244,7 +251,7 @@ try {
         assert.equal(dialogData.strike, "rgb(63, 74, 61) | rgb(140, 70, 56) | solid | 2px", `${where}: dialog strikethrough style`);
         assert.doesNotMatch(dialogData.branchStruck, /line-through/);
         await page.keyboard.press("Escape");
-        // Umm Ali (text-only) opens the same dialog with SAR 27, the serving and the description, and no photograph.
+        // Umm Ali opens the same dialog with SAR 27, the serving, the description and its own photograph.
         const umm = page.locator('article[data-catalog-id="umm-ali-talbinah"]').first();
         await umm.locator(".pe-open").click();
         const ummDialog = page.locator("dialog[open], .pe-dialog[open], [data-product-dialog]").first();
@@ -256,7 +263,8 @@ try {
           description: element.querySelector(".pe-dialog__description")?.textContent.trim() ?? "",
           photo: element.querySelector("img")?.getAttribute("src") ?? ""
         }));
-        assert.deepEqual([ummData.price, ummData.store, ummData.photo], ["27", false, ""], `${where}: Umm Ali dialog ${JSON.stringify(ummData)}`);
+        assert.deepEqual([ummData.price, ummData.store], ["27", false], `${where}: Umm Ali dialog ${JSON.stringify(ummData)}`);
+        assert.match(ummData.photo, /umm-ali-talbinah-2027-01/, `${where}: Umm Ali dialog photograph`);
         assert.match(ummData.serving, /400|٤٠٠|۴۰۰|৪০০/, `${where}: Umm Ali dialog serving`);
         assert.ok(ummData.description.length > 60, `${where}: Umm Ali dialog description`);
         await page.keyboard.press("Escape");
@@ -278,6 +286,14 @@ try {
       return { both: Boolean(store && branch), storeFirst: Boolean(store && branch && (store.compareDocumentPosition(branch) & Node.DOCUMENT_POSITION_FOLLOWING)) };
     }));
     assert.equal(states.length, 7, route + " fallback comparison count");
+    // Umm Ali keeps its single SAR 27 and serving line as a text-only winter card when its photograph fails.
+    const umm = await page.evaluate(() => {
+      const card = document.querySelector('article[data-catalog-id="umm-ali-talbinah"]');
+      const serving = card?.querySelector(".pe-winter-serving");
+      return { media: Boolean(card?.querySelector('[class$="__media"]')), winter: card?.classList.contains("pe-card--winter"),
+        price: card?.querySelectorAll(".pe-winter-price__amount").length, serving: Boolean(serving) && getComputedStyle(serving).display !== "none" };
+    });
+    assert.deepEqual(umm, { media: false, winter: true, price: 1, serving: true }, route + " Umm Ali text-only fallback");
     for (const state of states) assert.deepEqual(state, { both: true, storeFirst: true }, route + " fallback order");
     fallbackCards += states.length;
     await page.close();

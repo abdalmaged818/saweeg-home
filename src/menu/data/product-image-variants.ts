@@ -182,6 +182,15 @@ export const productImageVariants: Readonly<Record<string, ProductImageVariantEn
       800
     ]
   },
+  "umm-ali-talbinah-2027-01.webp": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      400,
+      560,
+      800
+    ]
+  },
   "hot-talbinah-one-liter-2026-12.webp": {
     "width": 1024,
     "height": 1024,
