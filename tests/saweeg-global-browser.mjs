@@ -1,7 +1,7 @@
 import goRedesign from "./fixtures/go-redesign-v2-source-transition.json" with {type:"json"};
 import bustanHours from "./fixtures/bustan-hours-source-transition.json" with {type:"json"};
 import { approvedAssetColorChanges, withApprovedAssetColors } from './helpers/approved-color-system.ts';
-import {approvedUmmAliTransition, approvedSeoFoundationTransition, approvedHaramSourceTransition, approvedMenuDataHashes, approvedMenuRepairTransition, approvedSiteConsistencyTransition, approvedIpadRedesignTransition, approvedImageReadinessTransition, approvedPhotosNamesTransition, approvedMenuRedesignTransition, approvedColorSystemTransition, approvedWinterColorsTransition, approvedStorePricesTransition, approvedWinterMenuTransition, approvedWinterCardTransition, assertProtectedSource, siteConsistencyHash } from "./helpers/approved-haram-update.mjs";
+import {approvedUmmAliPhotoTransition, approvedUmmAliTransition, approvedSeoFoundationTransition, approvedHaramSourceTransition, approvedMenuDataHashes, approvedMenuRepairTransition, approvedSiteConsistencyTransition, approvedIpadRedesignTransition, approvedImageReadinessTransition, approvedPhotosNamesTransition, approvedMenuRedesignTransition, approvedColorSystemTransition, approvedWinterColorsTransition, approvedStorePricesTransition, approvedWinterMenuTransition, approvedWinterCardTransition, assertProtectedSource, siteConsistencyHash } from "./helpers/approved-haram-update.mjs";
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -74,10 +74,13 @@ async function compareProduction(){
     // Umm Ali winter product (2026-12-31): its exact reviewed transitions; whole-copied modules (product copy, winter
     // products, product-experience.css, src/seo) excluded. Its menu data files use approvedMenuDataHashes.
     for (const file of Object.keys(approvedUmmAliTransition)) if (!mirrored.includes(file) && !copiedWhole.includes(file) && !['src/menu/data/winter-products.ts'].includes(file) && !file.startsWith('src/seo/') && !file.startsWith('.github/')) approvedFiles.add(file);
+    // Umm Ali photograph (2027-01-01): its exact reviewed transitions; whole-copied modules and build verifiers excluded.
+    for (const file of Object.keys(approvedUmmAliPhotoTransition)) if (!mirrored.includes(file) && !copiedWhole.includes(file) && !['scripts/verify-unified-build.mjs','scripts/build-global-v1.mjs','src/menu/data/product-image-variants.ts'].includes(file) && !file.startsWith('.github/')) approvedFiles.add(file);
     const seoFiles=[...fs.readdirSync('src/seo').map(file=>'src/seo/'+file),'src/pages/talbinah.ts','src/pages/gallery.ts','src/pages/products.ts','src/pages/article.ts','src/styles/talbinah.css'];
     const responsiveImages=fs.readdirSync('public/menu/assets/products/responsive').map(file=>'public/menu/assets/products/responsive/'+file);
     // Approved photographs release (2026-12): the new square photographs are new files as well.
-    const approvedSquarePhotographs=fs.readdirSync('public/menu/assets/products').filter(file=>file.endsWith('-2026-12.webp')).map(file=>'public/menu/assets/products/'+file);
+    // + the Umm Ali photograph (2027-01-01), the same kind of square photograph.
+    const approvedSquarePhotographs=fs.readdirSync('public/menu/assets/products').filter(file=>file.endsWith('-2026-12.webp')||file==='umm-ali-talbinah-2027-01.webp').map(file=>'public/menu/assets/products/'+file);
     const fonts=fs.readdirSync('src/menu/assets/fonts').map(file=>'src/menu/assets/fonts/'+file);
     for (const file of ['src/menu/scripts/section-navigation.ts','src/menu/scripts/addition-line.ts','src/menu/i18n/vat-notice.ts','src/menu/ipad-copy.ts','src/styles/menu-addition.css','src/menu/styles/ipad-fonts.css',...fonts,
       // Site consistency release: only the new modules its approved sources import.

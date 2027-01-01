@@ -605,3 +605,50 @@ html.pe-history-step {
 .pe-card--winter:not(:has(> [class$="__media"])) .pe-winter-serving {
   display: block;
 }
+
+/* Winter pair (2027-01-01): where the menu grid has three columns (portrait iPad and tablets), two winter cards
+   spanning two of three columns left an empty column beside each. The winter section's grid (it holds only winter
+   cards) switches to two equal columns there (from 720px, every portrait iPad), so the pair sits side by side like on
+   desktop; narrower three-column widths show each winter card across the full row, as on phones. Other grids unchanged. */
+@media (min-width: 640px) and (max-width: 719.98px) {
+  .product-grid > .pe-card--winter,
+  .haram-product-grid > .pe-card--winter {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 600px) and (max-width: 719.98px) {
+  .sm-grid > li:has(> .pe-card--winter) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 720px) and (max-width: 1023.98px) {
+  .product-grid:has(> .pe-card--winter + .pe-card--winter),
+  .haram-product-grid:has(> .pe-card--winter + .pe-card--winter) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .product-grid > .pe-card--winter,
+  .haram-product-grid > .pe-card--winter {
+    grid-column: auto;
+  }
+}
+@media (min-width: 720px) and (max-width: 939.98px) {
+  .sm-grid:has(> li > .pe-card--winter):has(> li + li > .pe-card--winter) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sm-grid > li:has(> .pe-card--winter) {
+    grid-column: auto;
+  }
+}
+/* Side by side, each winter card is about half as wide, so the name scales with the card (as on phones). */
+@media (min-width: 720px) and (max-width: 1023.98px) {
+  .product-grid > .pe-card.pe-card--winter h3,
+  .haram-product-grid > .pe-card.pe-card--winter h3,
+  .sm-grid > li > .pe-card.pe-card--winter h3 {
+    font-size: clamp(20px, 2.9vw, 28px);
+  }
+  .product-grid > .pe-card.pe-card--winter:is(:lang(en), :lang(fr), :lang(id), :lang(ms), :lang(tr), :lang(ru)) h3,
+  .haram-product-grid > .pe-card.pe-card--winter:is(:lang(en), :lang(fr), :lang(id), :lang(ms), :lang(tr), :lang(ru)) h3,
+  .sm-grid > li > .pe-card.pe-card--winter:is(:lang(en), :lang(fr), :lang(id), :lang(ms), :lang(tr), :lang(ru)) h3 {
+    font-size: clamp(18px, 2.5vw, 25px);
+  }
+}

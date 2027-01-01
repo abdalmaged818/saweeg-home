@@ -17,7 +17,7 @@ import { createPathFor } from "../src/pages/routes.ts";
 import { renderReturnNavigation, safeInternalPrevious } from "../src/components/return-navigation.ts";
 import { goCopy, returnCopy } from "../src/content/go-redesign.ts";
 import "./bustan-hours.test.ts";
-import {approvedMenuDataHashes,approvedSiteConsistencyTransition,siteConsistencyHash,sourceDigest, approvedImageReadinessTransition, approvedPhotosNamesTransition, approvedWinterMenuTransition, approvedWinterCardTransition, approvedSeoFoundationTransition, approvedUmmAliTransition } from "./helpers/approved-haram-update.mjs";
+import {approvedMenuDataHashes,approvedSiteConsistencyTransition,siteConsistencyHash,sourceDigest, approvedImageReadinessTransition, approvedPhotosNamesTransition, approvedWinterMenuTransition, approvedWinterCardTransition, approvedSeoFoundationTransition, approvedUmmAliTransition, approvedUmmAliPhotoTransition } from "./helpers/approved-haram-update.mjs";
 
 const baseline = "dc961fd9810857c0f544b40698f179a90fe21a61";
 const gitFile=promisify(execFile);
@@ -88,6 +88,8 @@ test("v2 preserves all commercial data, localization, image assets, campaigns an
     else if((approvedSeoFoundationTransition as Record<string,unknown>)[file]) assert.equal(sourceDigest(after),siteConsistencyHash(file,sourceDigest(before)),file+": exact approved SEO foundation change");
     // Umm Ali winter product (2026-12-31): exact reviewed transition (chained after the SEO foundation).
     else if((approvedUmmAliTransition as Record<string,unknown>)[file]) assert.equal(sourceDigest(after),siteConsistencyHash(file,sourceDigest(before)),file+": exact approved Umm Ali change");
+    // Umm Ali photograph (2027-01-01): exact reviewed transition, chained after the Umm Ali release.
+    else if((approvedUmmAliPhotoTransition as Record<string,unknown>)[file]) assert.equal(sourceDigest(after),siteConsistencyHash(file,sourceDigest(before)),file+": exact approved Umm Ali photograph change");
     // Compare the complete buffers byte-for-byte, but report only the filename
     // and comparison result instead of constructing a multi-megabyte image diff.
     else assert.equal(Buffer.compare(after,before),0,file);

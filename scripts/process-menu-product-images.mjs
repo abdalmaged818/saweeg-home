@@ -167,6 +167,8 @@ export const imageJobs = [
   squareProductImage("hot-talbinah-2026-12.png", "hot-talbinah-2026-12.webp"),
   // Winter product (owner photograph, 2026-12-26): kept whole and square.
   squareProductImage("talbinah-hot-chocolate-2026-12.png", "talbinah-hot-chocolate-2026-12.webp"),
+  // Owner's Umm Ali with Talbinah photograph (2027-01-01), square 1024 source, unchanged.
+  squareProductImage("umm-ali-talbinah-2027-01.png", "umm-ali-talbinah-2027-01.webp"),
   squareProductImage("hot-talbinah-one-liter-2026-12.png", "hot-talbinah-one-liter-2026-12.webp"),
   squareProductImage("talbinah-matcha-2026-12.png", "talbinah-matcha-2026-12.webp"),
   squareProductImage("saudi-coffee-2026-12.png", "saudi-coffee-2026-12.webp"),

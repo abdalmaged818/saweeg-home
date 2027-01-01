@@ -59,8 +59,8 @@ test("intentional absence is an explicit null entry; unknown keys are rejected",
   // After the approved photographs release (2026-12) only the coffee-of-the-day records remain text-only.
   // Both are inactive since the menu redesign release (Al-Bustan's single record was replaced by the hot and
   // cold records; the Al-Maqsad record has no branch).
-  // + umm-ali-talbinah (2026-12-31) until its photograph is supplied.
-  const explicitTextOnly = ["coffee-of-the-day-bustan", "coffee-of-the-day-maqsed", "umm-ali-talbinah"];
+  // umm-ali-talbinah was text-only 2026-12-31 until its photograph (2027-01-01).
+  const explicitTextOnly = ["coffee-of-the-day-bustan", "coffee-of-the-day-maqsed"];
   assert.deepEqual(Object.keys(registry).filter((key) => registry[key] === null).sort(), [...explicitTextOnly].sort());
   for (const key of explicitTextOnly) assert.equal(registry[key], null, key + " is explicitly text-only");
   assert.throws(() => canonicalImageFor("unknown-product"), /Unknown product-image key: unknown-product/);
